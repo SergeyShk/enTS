@@ -11,6 +11,11 @@ def test_iter_tokens():
     assert all(text[start:end] == token for start, end, token in tokens)
 
 
+def test_abbreviation_ending_a_sentence():
+    tokens = [token for *_, token in iter_tokens("She moved to the U.S. The U.S. grew.")]
+    assert tokens == ["She", "moved", "to", "the", "U.S", ".", "The", "U.S.", "grew", "."]
+
+
 def test_iter_text_words():
     assert list(iter_text_words("Well-known, isn't it?")) == [
         (0, 4, "Well"),

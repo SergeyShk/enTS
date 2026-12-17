@@ -55,13 +55,19 @@ class TestSentsExtractor:
     def test_extract(self, text, expected):
         assert SentsExtractor().extract(text) == expected
 
-    def test_lines(self):
-        text = "What's new\n\nFaster import\nand fewer errors\n\nThanks!"
-        assert SentsExtractor().extract(text) == (
-            "What's new",
-            "Faster import\nand fewer errors",
-            "Thanks!",
-        )
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            (
+                "What's new\n\nFaster import\nand fewer errors\n\nThanks!",
+                ("What's new", "Faster import\nand fewer errors", "Thanks!"),
+            ),
+            ("Introduction\nThe book is about cats.", ("Introduction", "The book is about cats.")),
+            ("Shopping list\n- apples\n- pears", ("Shopping list", "- apples", "- pears")),
+        ],
+    )
+    def test_lines(self, text, expected):
+        assert SentsExtractor().extract(text) == expected
 
 
 class TestWordsExtractor:
@@ -82,7 +88,19 @@ class TestWordsExtractor:
 
     @pytest.mark.parametrize(
         "number",
-        ["+7", "1,500.50", "3/4", "12/03/2020", "3:30", "1st", "22nd", "3rd", "100th", "1990s"],
+        [
+            "+7",
+            "1,500.50",
+            ".08",
+            "3/4",
+            "12/03/2020",
+            "3:30",
+            "1st",
+            "22nd",
+            "3rd",
+            "100th",
+            "1990s",
+        ],
     )
     def test_filter_nums(self, number):
         assert WordsExtractor(filter_nums=True).extract(f"It was {number} here.") == (
@@ -91,8 +109,8 @@ class TestWordsExtractor:
             "here",
         )
 
-    @pytest.mark.parametrize("word", ["'90s", "’90s", "1990's"])
-    def test_filter_decades(self, word):
+    @pytest.mark.parametrize("word", ["'90s", "’90s", "1990's", "'71", "’72", "'60's"])
+    def test_filter_years(self, word):
         assert WordsExtractor.number_pattern.fullmatch(word)
 
     @pytest.mark.parametrize("word", ["Q3", "3.5x", "1e6", "COVID", "s"])
@@ -108,8 +126,13 @@ class TestWordsExtractor:
         )
 
     def test_stopwords(self):
-        text = "I don’t think it’s the cat that we've seen before."
-        assert WordsExtractor(stopwords=STOPWORDS).extract(text) == ("think", "cat", "seen")
+        text = "Oh, I don’t think it’s the cat that we've seen somewhere in the past."
+        assert WordsExtractor(stopwords=STOPWORDS).extract(text) == (
+            "think",
+            "cat",
+            "seen",
+            "past",
+        )
 
 
 class TestCharNgramsExtractor:

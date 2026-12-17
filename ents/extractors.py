@@ -7,7 +7,9 @@ from anyts.extractors import split_paragraphs as split_paragraphs
 
 from .utils import iter_text_sents, iter_tokens
 
-NUMBER_PATTERN = re.compile(r"[+\-−]?\d+(?:[.,:/-]\d+)*(?:%|st|nd|rd|th|['’]?s)?|['’]\d+s")
+NUMBER_PATTERN = re.compile(
+    r"[+\-−]?(?:\d+|\.\d+)(?:[.,:/-]\d+)*(?:%|st|nd|rd|th|['’]?s)?|['’]\d+(?:['’]?s)?"
+)
 
 
 class SentsExtractor(anyts.SentsExtractor):
@@ -59,8 +61,9 @@ class WordsExtractor(anyts.WordsExtractor):
         The default tokenizer is the segmenter anySeg (ents.utils.iter_tokens):
         a contraction (don't) is one word. The filters are applied in order:
         punctuation, numbers, lemmatization, lower case, stop words, word length.
-        Numbers include signed numbers, fractions, dates, times, percentages,
-        ordinals and decades: +7, 1,500.50, 12/03/2020, 3:30, 10%, 21st, 1990s, '90s
+        Numbers include signed numbers, decimals, fractions, dates, times,
+        percentages, ordinals, decades and abbreviated years: +7, 1,500.50, .08,
+        12/03/2020, 3:30, 10%, 21st, 1990s, '90s, '71
 
     Arguments:
         tokenizer (pattern|callable): Tokenizer or regular expression

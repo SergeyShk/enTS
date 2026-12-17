@@ -19,7 +19,8 @@ def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
         (don't, it's) and a possessive (Mary's) are a single token, whose words
         are the parts of the document of anySeg (do, n't); numbers (1,500.50,
         12/03/2020, 3:30) and abbreviations (Dr., p.m., U.S.) are single tokens,
-        a hyphen between words is a token of its own (well - known)
+        but the period of an abbreviation that ends a sentence is a token of its
+        own (U.S + .); a hyphen between words is a token of its own (well - known)
 
     Arguments:
         text (str): Text string
@@ -75,7 +76,10 @@ def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
         with an ellipsis before a word in upper case. A period after an initial
         or an abbreviation (Dr., e.g.) ends a sentence only if the abbreviation
         may close one (p.m., etc.) and a word in upper case follows. A blank line
-        ends a sentence. Sentences are stripped of the surrounding whitespace
+        ends a sentence, and so does a line break before a list item or after a
+        line without a final mark before a line in upper case (a heading), except
+        in text wrapped at the width of the page and in verse. Sentences are
+        stripped of the surrounding whitespace
 
     Arguments:
         text (str): Text string

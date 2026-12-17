@@ -12,10 +12,10 @@ The class extends the `WordsExtractor` of the [anyTS](https://sergeyshk.github.i
 | :--- | :------ |
 | `tokenize(text)` | the tokens of the segmenter [anySeg](https://github.com/SergeyShk/anySeg), `ents.utils.iter_tokens` |
 | `lemmatize(word)` | the word itself, the default of the core |
-| `number_pattern` | signed numbers, fractions, dates, times, percentages, ordinals and decades: `-5`, `+7`, `1,500.50`, `3/4`, `12/03/2020`, `3:30`, `10%`, `21st`, `1990s`, `'90s` |
+| `number_pattern` | signed numbers, decimals, fractions, dates, times, percentages, ordinals, decades and abbreviated years: `-5`, `+7`, `1,500.50`, `.08`, `3/4`, `12/03/2020`, `3:30`, `10%`, `21st`, `1990s`, `'90s`, `'71` |
 
 !!! note "Note"
-    The tokens follow the conventions of UD for English (EWT): a contraction (`don't`, `I'm`) and a possessive (`Mary's`) are one word, numbers like `1,500.50` and abbreviations like `Dr.` and `U.S.` are single tokens, and a hyphen between words is a token of its own (`well - known`).
+    The tokens follow the conventions of UD for English (EWT): a contraction (`don't`, `I'm`) and a possessive (`Mary's`) are one word, numbers like `1,500.50` and abbreviations like `Dr.` and `U.S.` are single tokens inside a sentence, and a hyphen between words is a token of its own (`well - known`).
 
 === "Code"
 
@@ -39,7 +39,7 @@ The class extends the `WordsExtractor` of the [anyTS](https://sergeyshk.github.i
 --8<-- "extractors/words.md:WordsExtractor-parameters"
 
 !!! note "Note"
-    A ready stop word list is `ents.constants.STOPWORDS`, the word forms without content: the closed classes of the grammar with their contracted forms, written with either apostrophe (`don't`, `don’t`), and the adverbs that point, ask, negate, affirm or focus.
+    A ready stop word list is `ents.constants.STOPWORDS`, the word forms without content: the closed classes of the grammar with their contracted forms, written with either apostrophe (`don't`, `don’t`), the adverbs that point, ask, negate, affirm or focus and the interjections.
 
 ## Methods
 
