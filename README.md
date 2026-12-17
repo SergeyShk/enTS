@@ -21,24 +21,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
 ## Planned scope
 
-* **0.1** - extraction of sentences, words and character N-grams; syllables and stress by the CMU Pronouncing Dictionary with a rule for the words it lacks; basic statistics; the readability formulas derived on English (Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau, ARI, Linsear Write, FORCAST, LIX, RIX) with reading time and the formulas of other languages; lexical diversity; corpus measures and stylometry with plots; the command `ents`
+* **0.1** - extraction of sentences, words and character N-grams; syllables and stress by the CMU Pronouncing Dictionary with a rule for the words it lacks; basic statistics; the English readability formulas (Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau, ARI, Linsear Write, FORCAST), LIX and RIX with reading time and the formulas of other languages; lexical diversity; corpus measures and stylometry with plots; the command `ents`
 * **0.2** - morphology by enMorph and syntax by enSyntax: the passive, phrasal verbs, noun chains, the production units of L2SCA; cohesion with English discourse markers; Dale-Chall and Spache; lexical sophistication by a frequency dictionary; style metrics with the markers of plain English
 * **0.3** - phonostatistics by pronunciation, accentual-syllabic verse with the rhyme by pronunciation, datasets and the HTML report
 
-## Development
+## Contributing
 
-The project uses [uv](https://docs.astral.sh/uv/) for dependencies and [ruff](https://docs.astral.sh/ruff/) for linting and formatting. Python 3.11 or newer is required.
-
-```bash
-git clone https://github.com/SergeyShk/enTS.git
-cd enTS
-
-make deps                   # create the environment and install all dependencies
-uv run pre-commit install   # hooks: linters on commit, tests on push
-```
-
-The checks and the full list of commands are in [CONTRIBUTING.md](CONTRIBUTING.md) and `make help`.
+Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/SergeyShk/enTS/issues). The development environment, the checks before a pull request and the layout of the repository are in [CONTRIBUTING.md](https://github.com/SergeyShk/enTS/blob/master/CONTRIBUTING.md); the rules of conduct are in the [code of conduct](https://github.com/SergeyShk/enTS/blob/master/CODE_OF_CONDUCT.md).
 
 ## License
 
-[MIT](LICENSE.txt)
+[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt)
