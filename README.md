@@ -31,4 +31,4 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## License
 
-[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt)
+[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md)

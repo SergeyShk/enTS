@@ -17,6 +17,7 @@ nav:
       - Sentence extraction: extractors/sentences.md
       - Word extraction: extractors/words.md
       - Character N-gram extraction: extractors/char_ngrams.md
+    - Syllables and stress: syllables.md
 
 theme:
   name: material

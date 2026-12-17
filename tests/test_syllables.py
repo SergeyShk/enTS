@@ -1,0 +1,155 @@
+import pytest
+
+from ents.exceptions import SourceTypeError
+from ents.syllables import (
+    STRESS_TYPES,
+    _cmudict,
+    _nuclei,
+    _rule_stress,
+    count_syllables,
+    stress_type,
+    word_stress,
+    word_stresses,
+)
+
+# Word, syllables, stressed syllables, main stress
+WORDS = [
+    # The first pronunciation of the dictionary
+    ("the", 1, [0], 0),
+    ("today", 2, [1], 1),
+    ("understand", 3, [0, 2], 2),
+    ("every", 3, [0], 0),
+    ("fire", 2, [0], 0),
+    # Several primary stresses: the last one is the main
+    ("FBI", 3, [0, 1, 2], 2),
+    # No primary stress: the first secondary one is promoted
+    ("gasify", 3, [0, 2], 0),
+    # Possessives: a syllable more after a sibilant
+    ("Stillman's", 2, [0], 0),
+    ("Hamas's", 3, [0, 1], 1),
+    ("Bush’s", 2, [0], 0),
+    # Runs of letters, stressed on the last one; letters glued to a digit have no syllables
+    ("COVID-19", 2, [0], 0),
+    ("xml-based", 4, [0, 1, 2, 3], 3),
+    ("post-war", 2, [0, 1], 1),
+    ("re-elected", 4, [0, 2], 2),
+    ("dec.", 1, [0], 0),
+    ("1990s", 0, [], None),
+    ("21st", 0, [], None),
+    ("'90s", 0, [], None),
+    # Diacritics are dropped
+    ("Dvořák", 2, [0], 0),
+    ("Zurbarán", 3, [0], 0),
+    # Compounds of two words of the dictionary
+    ("datasheet", 3, [0, 2], 0),
+    ("hashtags", 2, [0, 1], 0),
+    # The spelling rule
+    ("gamification", 5, [3], 3),
+    ("brexiteer", 3, [2], 2),
+    ("mansplaining", 3, [0], 0),
+    # No vowels
+    ("CSS", 0, [], None),
+    ("hmm", 0, [], None),
+    ("", 0, [], None),
+]
+
+# Words of the dictionary counted by the spelling rule alone
+RULE_WORDS = [
+    ("hope", 1),
+    ("makes", 1),
+    ("jumped", 1),
+    ("wanted", 2),
+    ("table", 2),
+    ("acre", 2),
+    ("cycles", 2),
+    ("places", 2),
+    ("judges", 2),
+    ("unique", 2),
+    ("league", 1),
+    ("tongue", 1),
+    ("lovely", 2),
+    ("statement", 2),
+    ("hopeful", 2),
+    ("lying", 2),
+    ("bye", 1),
+    ("hyena", 3),
+    ("player", 2),
+    ("yes", 1),
+    ("queen", 1),
+    ("nation", 2),
+    ("social", 2),
+    ("radio", 3),
+    ("ocean", 2),
+    ("cushion", 2),
+    ("actual", 3),
+    ("language", 2),
+    ("idea", 3),
+    ("european", 4),
+    ("going", 2),
+    ("being", 2),
+    ("various", 3),
+    ("gracious", 2),
+    ("courageous", 3),
+    ("video", 3),
+    ("theory", 3),
+    ("prism", 2),
+    ("rhythm", 2),
+    ("mcdonald", 3),
+]
+
+# Words of the dictionary stressed by the rule alone
+RULE_STRESSES = [
+    ("engineer", 2),
+    ("japanese", 2),
+    ("cigarette", 2),
+    ("electric", 1),
+    ("magnetic", 1),
+    ("musician", 1),
+    ("possibility", 2),
+    ("evaluate", 1),
+    ("national", 0),
+    ("photograph", 0),
+    ("water", 0),
+]
+
+
+@pytest.mark.parametrize(("word", "syllables", "stresses", "main"), WORDS)
+def test_words(word, syllables, stresses, main):
+    assert count_syllables(word) == syllables
+    assert word_stresses(word) == stresses
+    assert word_stress(word) == main
+
+
+@pytest.mark.parametrize(("word", "syllables"), RULE_WORDS)
+def test_rule(word, syllables):
+    assert len(_nuclei(word)) == syllables
+
+
+@pytest.mark.parametrize(("word", "stress"), RULE_STRESSES)
+def test_rule_stress(word, stress):
+    assert _rule_stress(word, _nuclei(word)) == stress
+
+
+def test_case_and_apostrophe():
+    assert count_syllables("Water") == count_syllables("WATER") == count_syllables("water")
+    assert count_syllables("don’t") == count_syllables("don't") == 1
+
+
+def test_stress_type():
+    words = ("today", "water", "beautiful", "comfortable")
+    assert tuple(stress_type(word) for word in words) == STRESS_TYPES
+    assert stress_type("CSS") is None
+
+
+def test_dictionary():
+    cmudict = _cmudict()
+    assert len(cmudict) == 126_052
+    # Variants follow the first pronunciation: every(2) has two syllables
+    assert cmudict["every"] == "100"
+    assert all("1" in pattern for pattern in cmudict.values() if pattern)
+
+
+@pytest.mark.parametrize("function", [count_syllables, word_stress, word_stresses, stress_type])
+def test_word_type(function):
+    with pytest.raises(SourceTypeError, match="The word must be a string, not int"):
+        function(1)

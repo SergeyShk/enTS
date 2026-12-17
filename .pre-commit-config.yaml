@@ -10,6 +10,7 @@ repos:
         exclude: ^mkdocs\.yml$
       - id: check-toml
       - id: check-added-large-files
+        exclude: ^ents/resources/cmudict\.dict\.gz$
       - id: check-merge-conflict
 
   - repo: https://github.com/astral-sh/uv-pre-commit
