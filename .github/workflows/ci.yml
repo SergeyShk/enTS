@@ -1,0 +1,122 @@
+name: build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked --no-default-groups --group lint
+      - name: Ruff
+        run: |
+          uv run --no-sync ruff check ents tests scripts
+          uv run --no-sync ruff format ents tests scripts --check
+      - name: Ruff format of the Python in Markdown
+        run: git ls-files -z '*.md' | xargs -0 uv run --no-sync ruff format --check
+      - name: Mypy
+        run: uv run --no-sync mypy
+
+  test:
+    name: test (${{ matrix.python-version }}${{ matrix.os != 'ubuntu-latest' && format(', {0}', matrix.os) || '' }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          - os: ubuntu-latest
+            python-version: "3.14t"
+          - os: ubuntu-latest
+            python-version: "3.15t"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.12"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: uv sync --locked --no-default-groups --group test
+      - name: Fetch the pages of anyTS
+        run: uv run --no-sync python scripts/core_docs.py
+      - name: Run tests
+        run: uv run --no-sync pytest --cov ents
+
+  test-lowest:
+    name: test (lowest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.11"
+      - name: Install dependencies
+        run: uv sync --resolution lowest-direct --no-default-groups --group test
+      - name: Fetch the pages of anyTS
+        run: uv run --no-sync python scripts/core_docs.py
+      - name: Run tests
+        run: uv run --no-sync pytest
+
+  test-no-viz:
+    name: test (no viz)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - name: Install the package without the extra viz
+        run: |
+          uv sync --locked --no-default-groups
+          uv pip install pytest
+      - name: Fetch the pages of anyTS
+        run: uv run --no-sync python scripts/core_docs.py
+      - name: Run the tests without matplotlib and graphviz
+        run: uv run --no-sync pytest
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.13"
+      - name: Install dependencies
+        run: uv sync --locked --only-group docs
+      - name: Fetch the pages of anyTS
+        run: uv run --no-sync python scripts/core_docs.py
+      - name: Build docs
+        run: uv run --no-sync mkdocs build --strict
