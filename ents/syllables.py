@@ -68,9 +68,9 @@ def word_stress(word: str) -> int | None:
         Syllables are counted from zero. The primary stress of the first
         pronunciation of the dictionary, the last one when there are several
         (FBI); without a primary stress the first secondary one, a monosyllable
-        is stressed on its only syllable. A compound and a word of several
-        parts are stressed on their first part (datasheet - 0). A word missing
-        from the dictionary is stressed on the syllable before the suffixes
+        is stressed on its only syllable. A compound is stressed on its first
+        part (datasheet - 0), a word with a hyphen or a period on its last part
+        (post-war - 1). A word missing from the dictionary is stressed on the syllable before the suffixes
         -tion, -ic, -ity, -ial, -ious and the like, on the last syllable with
         -ee, -eer, -ese, -ette, -esque, -ique and the like, otherwise on the
         third syllable from the end or on the first one of a shorter word
@@ -94,9 +94,9 @@ def word_stresses(word: str) -> list[int]:
 
     Description:
         The primary and the secondary stresses of the first pronunciation of
-        the dictionary (understand - 0 and 2); the main stress of every part of
-        a compound or a word of several parts. A word missing from the
-        dictionary has one stress, that of word_stress
+        the dictionary (understand - 0 and 2), the stresses of every part of
+        a compound or a word with a hyphen or a period. A word counted by the
+        spelling rule has one stress, that of word_stress
 
     Arguments:
         word (str): Word
@@ -166,7 +166,8 @@ def _analyze(key: str) -> str:
         part_pattern = cmudict.get(match.group())
         if part_pattern is None:
             part_pattern = _part_pattern(match.group().replace("'", ""))
-        pattern += part_pattern.replace("1", "2") if "1" in pattern else part_pattern
+        if part_pattern:
+            pattern = pattern.replace("1", "2") + part_pattern
     return pattern
 
 

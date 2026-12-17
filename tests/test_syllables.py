@@ -28,9 +28,11 @@ WORDS = [
     ("Stillman's", 2, [0], 0),
     ("Hamas's", 3, [0, 1], 1),
     ("Bush’s", 2, [0], 0),
-    # Runs of letters; letters glued to a digit have no syllables
+    # Runs of letters, stressed on the last one; letters glued to a digit have no syllables
     ("COVID-19", 2, [0], 0),
-    ("xml-based", 4, [0, 1, 2, 3], 2),
+    ("xml-based", 4, [0, 1, 2, 3], 3),
+    ("post-war", 2, [0, 1], 1),
+    ("re-elected", 4, [0, 2], 2),
     ("dec.", 1, [0], 0),
     ("1990s", 0, [], None),
     ("21st", 0, [], None),

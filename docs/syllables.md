@@ -16,9 +16,9 @@ The number of vowels in the pronunciation of a word. A word missing from the dic
 | a word with a hyphen or a period | the sum of its runs of letters | COVID-19 - 2, xml-based - 4 |
 | letters glued to a digit | no syllables | 21st, 1990s - 0 |
 | a compound of two words of the dictionary, each of at least four letters | the sum of the two | datasheet - 3 |
-| any other word | the spelling rule | gamification - 5 |
+| any other word | a spelling rule over the vowel letters | gamification - 5 |
 
-The spelling rule counts the groups of vowel letters. It splits the pairs read as two vowels (`ra-di-o`, `i-de-a`, `go-ing`), drops a silent `e` (`hope`, `makes`, `lovely`) but keeps it after a consonant and `l` or `r` (`ta-ble`, `a-cre`), and counts a syllable in a final `m` after `s` or `th` (`prism`, `rhythm`). Words missing from the dictionary are counted right in 94% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (`Dvořák`), and a word without a vowel letter, such as the abbreviation `CSS`, has no syllables.
+Words missing from the dictionary are counted right in 94% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (`Dvořák`), and a word without a vowel letter, such as the abbreviation `CSS`, has no syllables.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -48,7 +48,7 @@ Raises:
 word_stress(word)
 ```
 
-The index of the stressed syllable of a word, counted from zero. It is the primary stress of the pronunciation, the last one of several (`FBI` - 2). A monosyllable is stressed on its only syllable, including the words left unstressed in the dictionary (`the`). A compound and a word of several parts are stressed on their first part (`datasheet` - 0).
+The index of the stressed syllable of a word, counted from zero. It is the primary stress of the pronunciation, the last one of several (`FBI` - 2). A monosyllable is stressed on its only syllable, including the words left unstressed in the dictionary (`the`). A compound is stressed on its first part (`datasheet` - 0), a word with a hyphen or a period on its last part (`post-war` - 1).
 
 A word missing from the dictionary is stressed by its ending:
 
@@ -90,7 +90,7 @@ Raises:
 word_stresses(word)
 ```
 
-All stressed syllables of a word in ascending order: the primary and the secondary stresses of the pronunciation (`un-der-stand` - 0 and 2), and the stresses of every part of a compound (`da-ta-sheet` - 0 and 2). A word missing from the dictionary has one stress, that of [`word_stress`](#word_stress).
+All stressed syllables of a word in ascending order: the primary and the secondary stresses of the pronunciation (`un-der-stand` - 0 and 2), and the stresses of every part of a compound or a word with a hyphen (`da-ta-sheet` - 0 and 2, `post-war` - 0 and 1). A word counted by the spelling rule has one stress, that of [`word_stress`](#word_stress).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
