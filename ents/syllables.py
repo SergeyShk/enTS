@@ -21,7 +21,8 @@ SILENT_E = re.compile(r"(?<=[^aeiouy])e(?:ly|ments?|ness|ful|less|some|man|men)$
 SYLLABIC_E = re.compile(r"[^aeiouylr][lr]$")
 FINAL_STRESS = re.compile(r"(?:ee|eer|ese|ette|esque|ique|oon|aire|eur|ade)s?$")
 PRE_SUFFIX_STRESS = re.compile(
-    r"(?:[tscgx]i?on|ic|ical|ically|ity|ities|i(?:al|an|ous|ent|ence|ency|a)|eous|uous|ual|ually)s?$"
+    r"(?:[tscgx]i?on|ic|ical|ically|ity|ities|i(?:al|an|ous|ent|ence|ency|a)"
+    r"|eous|uous|ual|ually)s?$"
 )
 SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh", "ce", "ge", "se", "ze")
 
@@ -70,10 +71,11 @@ def word_stress(word: str) -> int | None:
         (FBI); without a primary stress the first secondary one, a monosyllable
         is stressed on its only syllable. A compound is stressed on its first
         part (datasheet - 0), a word with a hyphen or a period on its last part
-        (post-war - 1). A word missing from the dictionary is stressed on the syllable before the suffixes
-        -tion, -ic, -ity, -ial, -ious and the like, on the last syllable with
-        -ee, -eer, -ese, -ette, -esque, -ique and the like, otherwise on the
-        third syllable from the end or on the first one of a shorter word
+        (post-war - 1). A word missing from the dictionary is stressed on the
+        syllable before the suffixes -tion, -ic, -ity, -ial, -ious and the
+        like, on the last syllable with -ee, -eer, -ese, -ette, -esque, -ique
+        and the like, otherwise on the third syllable from the end or on the
+        first one of a shorter word
 
     Arguments:
         word (str): Word
