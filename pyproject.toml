@@ -1,11 +1,11 @@
 [project]
 name = "pyents"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 description = "English Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
-license-files = ["LICENSE.txt"]
+license = "MIT AND BSD-2-Clause"
+license-files = ["LICENSE.txt", "ents/resources/README.md"]
 authors = [{ name = "Sergey Shkarin", email = "kouki.sergey@gmail.com" }]
 maintainers = [{ name = "Sergey Shkarin", email = "kouki.sergey@gmail.com" }]
 keywords = [
