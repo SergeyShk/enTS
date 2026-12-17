@@ -28,9 +28,9 @@ body:
   - type: input
     id: dependencies
     attributes:
-      label: Version of anyTS
-      description: "`python -c \"import anyts; print(anyts.__version__)\"`"
-      placeholder: "1.0.0"
+      label: Versions of anyTS and anySeg
+      description: "`python -c \"import anyts, anyseg; print(anyts.__version__, anyseg.__version__)\"`"
+      placeholder: "1.0.1 0.7.0"
     validations:
       required: true
   - type: input

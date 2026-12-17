@@ -17,6 +17,7 @@ from .exceptions import (
     SourceTypeError,
     UnknownStatError,
 )
+from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
 
 # The distribution is pyents, the package it installs is ents
 try:
@@ -30,14 +31,17 @@ __author__ = "Sergey Shkarin"
 __author_email__ = "kouki.sergey@gmail.com"
 
 __all__ = [
+    "CharNgramsExtractor",
     "DataFileError",
     "DatasetNotFoundError",
     "DownloadError",
     "EntsError",
     "MissingDependencyError",
     "ParameterError",
+    "SentsExtractor",
     "SourceError",
     "SourceTypeError",
     "UnknownStatError",
+    "WordsExtractor",
     "__version__",
 ]
