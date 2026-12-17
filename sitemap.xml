@@ -16,4 +16,16 @@
          <loc>https://sergeyshk.github.io/enTS/installation/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
+    <url>
+         <loc>https://sergeyshk.github.io/enTS/extractors/char_ngrams/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://sergeyshk.github.io/enTS/extractors/sentences/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://sergeyshk.github.io/enTS/extractors/words/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
 </urlset>

@@ -256,6 +256,26 @@
   
 
       
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../extractors/sentences/" class="md-tabs__link">
+          
+  
+  
+  Extraction
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -544,6 +564,147 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extraction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extractors/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extractors/words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extractors/char_ngrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Character N-gram extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -616,10 +777,11 @@
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>python</code> 3.11 or newer</li>
-<li><a href="https://sergeyshk.github.io/anyTS/"><code>anyts</code></a> 1.0 or newer within 1.0, the language-independent core of the statistics</li>
+<li><a href="https://sergeyshk.github.io/anyTS/"><code>anyts</code></a> 1.0.1 or newer within 1.0, the language-independent core of the statistics: the extractors come from it with the hooks of English</li>
+<li><a href="https://github.com/SergeyShk/anySeg"><code>anyseg</code></a> 0.7 or newer within 0.7, the segmenter into tokens and sentences</li>
 <li><code>matplotlib</code> and <code>graphviz</code> for the plots, the extra <code>viz</code></li>
 </ul>
-<p>The dependencies are installed with the package, those of the plots with the extra <code>viz</code>.</p>
+<p>The dependencies are installed with the package, those of the plots with the extra <code>viz</code>. anySeg is written in Rust and comes as wheels for Linux, macOS and Windows on x86-64 and arm64; elsewhere pip builds it from the source, which needs <a href="https://rustup.rs/">Rust</a>.</p>
 <h2 id="from-the-repository">From the repository<a class="headerlink" href="#from-the-repository" title="Permanent link">&para;</a></h2>
 <p>The library is not released yet; until the first release it is installed from the repository:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/SergeyShk/enTS.git
