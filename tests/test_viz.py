@@ -8,6 +8,7 @@ import sys
 import pytest
 
 import ents.visualizers
+from ents.cli import Command
 from ents.exceptions import MissingDependencyError
 
 # Functions of the package that draw nothing
@@ -43,6 +44,14 @@ def test_plot_without_viz(no_viz, name):
 
 def test_sentence_lengths_without_viz(no_viz):
     assert ents.visualizers.sentence_lengths("The cat sleeps. The dog barks.") == [3, 3]
+
+
+def test_command_without_viz(no_viz, tmp_path):
+    source, page = tmp_path / "text.txt", tmp_path / "text.html"
+    source.write_text("The cat sleeps. The dog barks in the yard.", encoding="utf-8")
+    assert Command().run(["stats", "-s", "basic", str(source)]) == 0
+    assert Command().run(["report", "-s", "basic", str(source), "-o", str(page)]) == 0
+    assert "<svg" not in page.read_text(encoding="utf-8")
 
 
 def test_every_module_imports_without_viz():

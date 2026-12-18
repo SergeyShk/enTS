@@ -18,6 +18,7 @@ nav:
       - Word extraction: extractors/words.md
       - Character N-gram extraction: extractors/char_ngrams.md
     - Syllables and stress: syllables.md
+    - Command line: cli.md
     - Statistics:
       - Basic statistics: stats/basic_stats.md
       - Readability metrics: stats/readability_stats.md

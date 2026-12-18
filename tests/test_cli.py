@@ -1,0 +1,98 @@
+"""The command ents"""
+
+import json
+import re
+import runpy
+import sys
+from importlib.metadata import entry_points, version
+
+import anyts
+import pytest
+
+import ents
+from ents.cli import Command
+from ents.utils import get_document
+
+TEXT = (
+    "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
+    "A bird sings in the garden. No, it doesn't sing!"
+)
+
+
+@pytest.fixture
+def text_file(tmp_path):
+    path = tmp_path / "text.txt"
+    path.write_text(TEXT, encoding="utf-8")
+    return str(path)
+
+
+def by_source(out: str) -> dict:
+    """Statistics of the JSON records of the command by source"""
+    return {record["source"]: record["stats"] for record in json.loads(out)}
+
+
+def finite(stats):
+    return {
+        key: None if isinstance(value, float) and value != value else value
+        for key, value in stats.items()
+    }
+
+
+def test_json_is_the_flat_statistics(capsys, text_file):
+    """JSON is get_stats(flat=True) of every class on the document of the text, nan null"""
+    command = Command()
+    assert command.run(["stats", "-f", "json", text_file]) == 0
+    found = by_source(capsys.readouterr().out)[text_file]
+    assert list(found) == ["basic", "readability", "unadapted_readability", "diversity"]
+    for name, cls in command.stats_classes.items():
+        assert found[name] == finite(cls(get_document(TEXT)).get_stats(flat=True)), name
+
+
+def test_default_classes(capsys):
+    assert Command().run(["stats", "--help"]) == 0
+    help_text = " ".join(capsys.readouterr().out.split())
+    assert "basic, readability, unadapted_readability, diversity; all by default" in help_text
+
+
+def test_parts(capsys, text_file):
+    """Parts without --stats: the classes that count them"""
+    assert Command().run(["stats", "-p", "sentences", "-f", "json", text_file]) == 0
+    found = by_source(capsys.readouterr().out)[text_file]
+    assert list(found) == ["basic", "readability", "unadapted_readability"]
+    assert [record["n_words"] for record in found["basic"]] == [6, 6, 6, 4]
+
+
+def test_report(tmp_path, text_file):
+    """The report opens without the network: no scripts, no external resources"""
+    output = tmp_path / "report.html"
+    assert Command().run(["report", "-t", "Example", "-o", str(output), text_file]) == 0
+    page = output.read_text(encoding="utf-8")
+    assert page.startswith('<!DOCTYPE html>\n<html lang="en">')
+    assert not re.search(r"<script|<link|<img|(src|href)=\"(https?:)?//", page)
+    assert ">Example<" in page
+    assert "Flesch reading ease" in page
+
+
+def test_version_and_file_errors(capsys, tmp_path):
+    """--version names the versions of enTS, of the core and of anySeg"""
+    assert Command().run(["--version"]) == 0
+    assert capsys.readouterr().out == (
+        f"ents {ents.__version__} (anyTS {anyts.__version__}, anySeg {version('anyseg')})\n"
+    )
+    missing = str(tmp_path / "no.txt")
+    assert Command().run(["stats", missing, str(tmp_path)]) == 1
+    assert capsys.readouterr().err.splitlines() == [
+        f"ents: {missing}: no such file or directory",
+        f"ents: {tmp_path}: is a directory",
+    ]
+
+
+def test_entry_points(capsys, monkeypatch):
+    """The command ents is an entry point of the package and python -m ents"""
+    (script,) = entry_points(group="console_scripts", name="ents")
+    assert script.value == "ents.cli:main"
+    monkeypatch.setattr(sys, "argv", ["ents", "--help"])
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_module("ents", run_name="__main__")
+    assert exit_info.value.code == 0
+    assert "Statistics of English texts" in capsys.readouterr().out
