@@ -95,6 +95,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         wheeler_smith (float): Wheeler-Smith index
         lix (float): LIX readability index
         rix (float): RIX readability index
+        mu_index (float): Legibilidad µ of the core for Spanish, outside get_stats
         consensus_grade (float): Consensus grade over the grade formulas and the reading ease
         reading_time (float): Reading time in minutes at 238 words per minute
 

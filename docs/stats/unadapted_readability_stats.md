@@ -4,9 +4,14 @@
 UnadaptedReadabilityStats(source, *, sents_extractor=None, words_extractor=None, filter_nums=None)
 ```
 
---8<-- "stats/unadapted_readability_stats.md:UnadaptedReadabilityStats"
+Readability formulas made for German and Italian, computed from the [basic statistics](basic_stats.md) of an English text with the coefficients they were published with, without a calibration for English. Their values compare English texts with each other and with other tools, give no English grade and do not enter the consensus grade. The data source is a text, a `Document` of [anySeg](https://github.com/SergeyShk/anySeg) or a ready `BasicStats` object, as for [`ReadabilityStats`](readability_stats.md).
 
-The class extends the `UnadaptedReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/) core with the [basic statistics](basic_stats.md) of enTS and keeps the formulas made for German and Italian; the formulas of the core made for English are metrics of [`ReadabilityStats`](readability_stats.md). Their values compare English texts with each other and with other tools, give no English grade and do not enter the consensus grade. The `print_stats` table takes the descriptions of `UNADAPTED_READABILITY_STATS_DESC` of `ents.constants`.
+Raises:
+
+- `SourceTypeError` - a source that is neither a string, a `Document` nor a `BasicStats` object, basic statistics of another class, an extractor of another type;
+- `SourceError` - a source without words or without sentences.
+
+The class extends the `UnadaptedReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/unadapted_readability_stats/) core, whose formulas made for English are metrics of `ReadabilityStats`; they stay properties of this class outside `get_stats`. The `print_stats` table takes the descriptions of `UNADAPTED_READABILITY_STATS_DESC` of `ents.constants`.
 
 === "Code"
 

@@ -148,7 +148,7 @@ The methods [`by_parts`](#by_parts) and `describe` are those of the [statistics 
 
 --8<-- "stats/basic_stats.md:count_punctuations"
 
-enTS counts with the marks of the core, `PUNCTUATION_MARKS` of `anyts.basic_stats`: `—`, `–` and the horizontal bar `―` are dashes, `"“”‘’` quotation marks and a hyphen inside a word or before a digit a hyphen (`well-known`, `-5`). Its `DASH_PATTERN` keeps a hanging hyphen before `and`, `or`, `to` or a comma a hyphen (`pre- and post-war`, `two-, three- and four-year`, `5- to 10-year`), and a hyphen between spaces is a dash typed with hyphens. An apostrophe inside a word is another mark, the curly one as the straight one (`don’t` as `don't`), not a quotation mark.
+enTS counts with the marks of the core, `PUNCTUATION_MARKS` of `anyts.basic_stats`: `—`, `–` and the horizontal bar `―` are dashes, `"“”‘’` quotation marks and a hyphen inside a word or before a digit a hyphen (`well-known`, `-5`). Its `DASH_PATTERN` keeps a hanging hyphen before `and`, `or`, `to` or a comma a hyphen (`pre- and post-war`, `two-, three- and four-year`, `5- to 10-year`), and a hyphen between spaces is a dash typed with hyphens. An apostrophe inside or at the start of a word is another mark, the curly one as the straight one (`don’t` as `don't`, `’90s` as `'90s`), not a quotation mark.
 
 === "Code"
 

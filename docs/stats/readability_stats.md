@@ -79,6 +79,7 @@ A formula is computed by the function of its card on the counts of `bs`. The Fle
 | [`rix`](#rix) | Long words per sentence | 0 and above | A harder text |
 | [`consensus_grade`](#consensus_grade) | Median of the grade formulas and the reading ease as a grade | Years of schooling | A harder text |
 | [`reading_time`](#reading_time) | Reading time at the reading speed (`reading_speed`) | Minutes, above 0 | A longer text |
+| [`mu_index`](https://sergeyshk.github.io/anyTS/stats/readability_stats/#mu_index) | Legibilidad µ of the core for Spanish: mean word length in letters against its variance; outside `get_stats` | Above 0, `nan` with fewer than two words or without variability | An easier text |
 
 <div class="metric-card" markdown>
 

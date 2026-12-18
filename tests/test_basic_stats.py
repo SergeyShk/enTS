@@ -108,15 +108,15 @@ def test_count_punctuations_hanging_hyphens(text, hyphens):
     assert (counts["hyphen"], counts["dash"]) == (hyphens, 0)
 
 
-@pytest.mark.parametrize("text", ["don’t", "o’clock", "Smith’s 1’000"])
+@pytest.mark.parametrize("text", ["don’t", "o’clock", "Smith’s 1’000", "the ’90s", "tell ’em"])
 def test_count_punctuations_apostrophe_in_a_word(text):
     assert count_punctuations(text) == count_punctuations(text.replace("’", "'"))
     assert count_punctuations(text)["quotes"] == 0
 
 
 def test_count_punctuations_curly_quotes():
-    counts = count_punctuations("‘Hello’, she said, ’90s style")
-    assert counts["quotes"] == 3
+    counts = count_punctuations("‘Hello’, the boys’ ’90s style")
+    assert (counts["quotes"], counts["other"]) == (3, 1)
 
 
 def test_count_punctuations_type():

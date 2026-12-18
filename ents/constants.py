@@ -53,9 +53,7 @@ _STOPWORDS = {
 STOPWORDS = frozenset(_STOPWORDS | {word.replace("'", "’") for word in _STOPWORDS})
 
 
-# Readability formulas: those of the core without the Spanish Legibilidad µ and the formulas made
-# for English among its formulas of other languages; the consensus grade adds Linsear Write, as
-# text_standard of textstat
+# The formulas of the core without Legibilidad µ and the English ones of its unadapted formulas
 _READABILITY_FORMULAS = (
     "flesch_reading_ease",
     "flesch_kincaid_grade",

@@ -16,8 +16,8 @@ if TYPE_CHECKING:
     from anyseg import Document
 
 DASH_PATTERN = dash_pattern(conjunctions=("and", "or", "to"), hanging_before_comma=True)
-# A curly apostrophe between letters or digits (don’t, o’clock) is the straight one of don't
-_WORD_APOSTROPHE = re.compile(r"(?<=[^\W_])’(?=[^\W_])")
+# A curly apostrophe before a letter or a digit (don’t, ’90s) is the straight one of don't
+_WORD_APOSTROPHE = re.compile(r"’(?=[^\W_])")
 
 
 class BasicStats(anyts.basic_stats.BasicStats):
@@ -165,8 +165,9 @@ def count_punctuations(
     Description:
         The types of PUNCTUATION_TYPES, as in the core. A hanging hyphen before
         and, or, to or a comma is a hyphen (pre- and post-war, two-, three- and
-        four-year, 5- to 10-year); an apostrophe inside a word is another mark,
-        the curly one (don’t) as the straight one (don't), not a quote
+        four-year, 5- to 10-year); an apostrophe inside or at the start of a word
+        is another mark, the curly one (don’t, ’90s) as the straight one, not a
+        quote
 
     Arguments:
         text (str): Text string

@@ -47,6 +47,9 @@ class UnadaptedReadabilityStats(anyts.unadapted_readability_stats.UnadaptedReada
         dickes_steiwer (float): Dickes-Steiwer index
         gulpease (float): Gulpease index
         fucks (float): Fucks index
+        forcast, linsear_write, powers_sumner_kearl, eflaw, strain_index, elf,
+            wheeler_smith (float): The formulas of the core made for English,
+            outside get_stats; those of ReadabilityStats leave the numbers out
 
     Methods:
         describe: Reading of a formula by its scale, None for every formula
