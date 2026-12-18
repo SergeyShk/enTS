@@ -1,0 +1,158 @@
+import anyts.readability_stats
+import anyts.unadapted_readability_stats
+from anyts.readability_stats import (
+    calc_automated_readability_index as calc_automated_readability_index,
+    calc_coleman_liau_index as calc_coleman_liau_index,
+    calc_consensus_grade as calc_consensus_grade,
+    calc_flesch_kincaid_grade as calc_flesch_kincaid_grade,
+    calc_flesch_reading_ease as calc_flesch_reading_ease,
+    calc_gunning_fog_index as calc_gunning_fog_index,
+    calc_lix as calc_lix,
+    calc_reading_time as calc_reading_time,
+    calc_rix as calc_rix,
+    calc_smog_index as calc_smog_index,
+    flesch_reading_ease_to_grade as flesch_reading_ease_to_grade,
+    grade_to_age as grade_to_age,
+    scale_level as scale_level,
+)
+from anyts.unadapted_readability_stats import (
+    calc_eflaw as calc_eflaw,
+    calc_elf as calc_elf,
+    calc_forcast as calc_forcast,
+    calc_linsear_write as calc_linsear_write,
+    calc_powers_sumner_kearl as calc_powers_sumner_kearl,
+    calc_strain_index as calc_strain_index,
+    calc_wheeler_smith as calc_wheeler_smith,
+)
+
+from .basic_stats import BasicStats
+from .constants import READABILITY_GRADE_STATS, READABILITY_STATS_DESC
+
+
+class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
+    """
+    Class for computing the readability metrics of a text
+
+    Description:
+        The readability formulas of English with the coefficients of their
+        authors, LIX and RIX, over the syllables of the CMU Pronouncing
+        Dictionary; the school stages of the United States and the silent
+        reading speed of adults in English
+
+    Example:
+        >>> from ents import ReadabilityStats
+        >>> text = "There are three kinds of lies: lies, damned lies, and statistics"
+        >>> rs = ReadabilityStats(text)
+        >>> rs.get_stats()
+        {'flesch_reading_ease': 95.68818181818183,
+         'flesch_kincaid_grade': 2.6454545454545446,
+         'coleman_liau_index': 8.77090909090909,
+         'automated_readability_index': 5.90727272727273,
+         'smog_index': 8.841846274778883,
+         'gunning_fog_index': 8.036363636363637,
+         'forcast': 6.363636363636363,
+         'linsear_write': 5.5,
+         'powers_sumner_kearl': 4.030172727272728,
+         'eflaw': 14.0,
+         'strain_index': 3.9,
+         'elf': 2.0,
+         'wheeler_smith': 10.0,
+         'lix': 20.090909090909093,
+         'rix': 1.0,
+         'consensus_grade': 6.0,
+         'reading_time': 0.046218487394957986}
+        >>> rs.describe_level()
+        '5th grade'
+        >>> rs.describe_grade()
+        'middle school, grades 6-8 (11-14 years)'
+
+    Arguments:
+        source (str|Document|BasicStats): Data source - a string, a
+            Document or a ready BasicStats object to reuse
+        sents_extractor (SentsExtractor): Sentence extraction tool
+        words_extractor (WordsExtractor): Word extraction tool
+        preset (str): Coefficient preset; original, the only one
+        filter_nums (bool): Leave out the numbers among the words; None - the class
+            attribute filter_nums (True), for ready basic statistics - as in them
+
+    Attributes:
+        bs (BasicStats): Basic statistics of the text
+        preset (str): Name of the coefficient preset
+        coefficients (dict[str, tuple[float, ...]]): Coefficients of the preset, a
+            copy that can be changed for one object
+        flesch_reading_ease (float): Flesch reading ease
+        flesch_kincaid_grade (float): Flesch-Kincaid grade
+        coleman_liau_index (float): Coleman-Liau index
+        automated_readability_index (float): Automated readability index
+        smog_index (float): SMOG index
+        gunning_fog_index (float): Gunning fog index
+        forcast (float): FORCAST grade
+        linsear_write (float): Linsear Write grade
+        powers_sumner_kearl (float): Powers-Sumner-Kearl grade
+        eflaw (float): McAlpine EFLAW score
+        strain_index (float): Strain index
+        elf (float): Easy listening formula (ELF)
+        wheeler_smith (float): Wheeler-Smith index
+        lix (float): LIX readability index
+        rix (float): RIX readability index
+        mu_index (float): Legibilidad µ of the core for Spanish, outside get_stats
+        consensus_grade (float): Consensus grade over the grade formulas and the reading ease
+        reading_time (float): Reading time in minutes at 238 words per minute
+
+    Methods:
+        reading_ease_to_grade: Years of schooling for a value of the reading ease
+        level_scale: Interpretation scale of a metric
+        describe_level: Band of the scale of the reading ease, LIX or RIX
+        describe_grade: School stage and reader age for the consensus grade or a grade formula
+        describe: Reading of any metric by its scale, None for a metric without one
+        reading_time_by_speed: Reading time at a given speed
+        reading_time_by_norm: Reading time aloud and silently by a norm of READING_SPEED_NORMS
+        get_stats: Getting the computed readability metrics of the text
+        by_parts: Getting the metrics of every sentence, line or paragraph
+        print_stats: Printing the computed readability metrics with descriptions
+
+    Raises:
+        SourceTypeError: If the source is neither a string, a Document nor a
+            BasicStats object, the basic statistics are not those of enTS, or an
+            extractor is of another type
+        SourceError: If the source has no words or no sentences
+        ParameterError: If the coefficient preset is not a string or is unknown, or
+            filter_nums is not a bool or differs from the ready basic statistics
+    """
+
+    basic_stats_class = BasicStats
+    grade_stats = READABILITY_GRADE_STATS
+    stats_desc = READABILITY_STATS_DESC
+
+    def _english(self) -> anyts.unadapted_readability_stats.UnadaptedReadabilityStats:
+        """The formulas of other languages of the core over the basic statistics, of which
+        the English ones are read"""
+        return anyts.unadapted_readability_stats.UnadaptedReadabilityStats(self.bs)
+
+    @property
+    def forcast(self) -> float:
+        return self._english().forcast
+
+    @property
+    def linsear_write(self) -> float:
+        return self._english().linsear_write
+
+    @property
+    def powers_sumner_kearl(self) -> float:
+        return self._english().powers_sumner_kearl
+
+    @property
+    def eflaw(self) -> float:
+        return self._english().eflaw
+
+    @property
+    def strain_index(self) -> float:
+        return self._english().strain_index
+
+    @property
+    def elf(self) -> float:
+        return self._english().elf
+
+    @property
+    def wheeler_smith(self) -> float:
+        return self._english().wheeler_smith

@@ -6,6 +6,7 @@
 
 from importlib.metadata import PackageNotFoundError, version
 
+from .basic_stats import BasicStats
 from .exceptions import (
     DataFileError,
     DatasetNotFoundError,
@@ -18,6 +19,8 @@ from .exceptions import (
     UnknownStatError,
 )
 from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
+from .readability_stats import ReadabilityStats
+from .unadapted_readability_stats import UnadaptedReadabilityStats
 
 # The distribution is pyents, the package it installs is ents
 try:
@@ -31,6 +34,7 @@ __author__ = "Sergey Shkarin"
 __author_email__ = "kouki.sergey@gmail.com"
 
 __all__ = [
+    "BasicStats",
     "CharNgramsExtractor",
     "DataFileError",
     "DatasetNotFoundError",
@@ -38,9 +42,11 @@ __all__ = [
     "EntsError",
     "MissingDependencyError",
     "ParameterError",
+    "ReadabilityStats",
     "SentsExtractor",
     "SourceError",
     "SourceTypeError",
+    "UnadaptedReadabilityStats",
     "UnknownStatError",
     "WordsExtractor",
     "__version__",

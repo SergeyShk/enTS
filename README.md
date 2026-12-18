@@ -17,7 +17,7 @@
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document. The language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core; the morphology will come from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 > [!WARNING]
-> Work in progress: the repository, the tooling, CI and the documentation skeleton are in place, the statistics are not written yet. Versions `0.1.0.devN` are published on TestPyPI.
+> Work in progress: extraction, syllables and stress, basic statistics and readability are in place, the other statistics are not written yet. Versions `0.1.0.devN` are published on TestPyPI.
 
 ## Planned scope
 

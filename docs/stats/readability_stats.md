@@ -1,0 +1,511 @@
+# Readability metrics
+
+``` {.python .signature}
+ReadabilityStats(source, *, sents_extractor=None, words_extractor=None, preset=None, filter_nums=None)
+```
+
+--8<-- "stats/readability_stats.md:ReadabilityStats"
+
+The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones and long words make reading harder.
+
+The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core, whose defaults are the original English formulas, with the [basic statistics](basic_stats.md) of enTS and the formulas fitted on English that the core keeps among the [formulas of other languages](unadapted_readability_stats.md): FORCAST, Linsear Write, Powers-Sumner-Kearl, McAlpine EFLAW, Strain, ELF and Wheeler-Smith. The `print_stats` table takes the descriptions of `READABILITY_STATS_DESC` of `ents.constants`.
+
+=== "Code"
+
+    ``` python
+    from ents import ReadabilityStats
+
+    text = "There are three kinds of lies: lies, damned lies, and statistics"
+    rs = ReadabilityStats(text)
+    rs.print_stats()
+    ```
+
+=== "Result"
+
+    ```
+               Metric            |  Value
+    ----------------------------------------
+    Flesch reading ease          |  95.69
+    Flesch-Kincaid grade         |   2.65
+    Coleman-Liau index           |   8.77
+    Automated readability index  |   5.91
+    SMOG index                   |   8.84
+    Gunning fog index            |   8.04
+    FORCAST grade                |   6.36
+    Linsear Write grade          |   5.50
+    Powers-Sumner-Kearl grade    |   4.03
+    McAlpine EFLAW score         |  14.00
+    Strain index                 |   3.90
+    Easy listening formula (ELF) |   2.00
+    Wheeler-Smith index          |  10.00
+    LIX readability index        |  20.09
+    RIX readability index        |   1.00
+    Consensus grade              |   6.00
+    Reading time (min)           |   0.05
+    ```
+
+## Parameters
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `source` | `str` / `Document` / `BasicStats` | - | Data source (a string, a Document or ready basic statistics) |
+| `sents_extractor` | `SentsExtractor` | `None` | Sentence extraction tool |
+| `words_extractor` | `WordsExtractor` | `None` | Word extraction tool |
+| `preset` | `str` | `None` | Coefficient preset: `original`, the only one; `None` - the class attribute `default_preset` |
+| `filter_nums` | `bool` | `None` | Leave out the numbers among the words; `None` - the class attribute `filter_nums`, `True` in enTS, for ready `BasicStats` - as in them; a value that differs from theirs raises `ParameterError` |
+
+The object keeps the basic statistics of the text in `bs`, the name of the preset in `preset`, read-only, and the coefficients of the preset by formula in `coefficients`, a copy that can be changed for one object. A ready `BasicStats(text)` counts the numbers as words; the formulas of `ReadabilityStats(text)` come from `BasicStats(text, filter_nums=True)`, as a number has no syllables, and the reading time counts the numbers left out.
+
+## Metrics
+
+A formula is computed by the function of its card on the counts of `bs`. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from `coefficients`, the coefficients of their authors (the preset `original` of `anyts.constants.READABILITY_PRESETS`); the other formulas have none. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises `ParameterError`. The formulas made for German and Italian are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
+
+| Metric | Measures | Range | Higher means |
+| :----- | :------- | :---- | :----------- |
+| [`flesch_reading_ease`](#flesch_reading_ease) | Ease of reading by the sentence length and the syllables per word | Nominally 0-100, above 100 for the simplest texts and below 0 for the hardest | An easier text |
+| [`flesch_kincaid_grade`](#flesch_kincaid_grade) | Grade by the sentence length and the syllables per word | Years of schooling, below 0 for the simplest texts | A harder text |
+| [`coleman_liau_index`](#coleman_liau_index) | Grade by the letters and the sentences per 100 words | Years of schooling, below 0 for the simplest texts | A harder text |
+| [`automated_readability_index`](#automated_readability_index) | Grade by the letters per word and the sentence length | Years of schooling, below 0 for the simplest texts | A harder text |
+| [`smog_index`](#smog_index) | Grade by the polysyllabic words per sentence | Years of schooling | A harder text |
+| [`gunning_fog_index`](#gunning_fog_index) | Grade by the sentence length and the share of complex words | Years of schooling | A harder text |
+| [`forcast`](#forcast) | Grade by the monosyllabic words, for technical texts | 5-20 | A harder text |
+| [`linsear_write`](#linsear_write) | Grade by the easy and the hard words per sentence | -1 and above | A harder text |
+| [`powers_sumner_kearl`](#powers_sumner_kearl) | Grade by the sentence length and the syllables per word, for primary school texts | Any | A harder text |
+| [`eflaw`](#eflaw) | Words and mini words per sentence, for readers of English as a foreign language | 1 and above | A harder text |
+| [`strain_index`](#strain_index) | Syllables of three sentences | 0 and above | A harder text |
+| [`elf`](#elf) | Syllables above one per word, per sentence, for texts read aloud | 0 and above | A harder text |
+| [`wheeler_smith`](#wheeler_smith) | Words of two syllables or more per sentence, for primary school texts | 0 and above | A harder text |
+| [`lix`](#lix) | Sentence length and the share of long words | 0 and above | A harder text |
+| [`rix`](#rix) | Long words per sentence | 0 and above | A harder text |
+| [`consensus_grade`](#consensus_grade) | Median of the grade formulas and the reading ease as a grade | Years of schooling | A harder text |
+| [`reading_time`](#reading_time) | Reading time at the reading speed (`reading_speed`) | Minutes, above 0 | A longer text |
+| [`mu_index`](https://sergeyshk.github.io/anyTS/stats/readability_stats/#mu_index) | Legibilidad µ of the core for Spanish: mean word length in letters against its variance; outside `get_stats` | Above 0, `nan` with fewer than two words or without variability | An easier text |
+
+<div class="metric-card" markdown>
+
+### Flesch reading ease { #flesch_reading_ease }
+
+`flesch_reading_ease` · Flesch, 1948
+{ .metric-meta }
+
+``` {.python .signature}
+calc_flesch_reading_ease(n_syllables, n_words, n_sents, *, a=1.015, b=84.6, c=206.835, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:calc_flesch_reading_ease"
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_syllables` | `int` | - | Number of syllables |
+| `n_words` | `int` | - | Number of words |
+| `n_sents` | `int` | - | Number of sentences |
+| `a` | `float` | `1.015` | Coefficient a, at the mean sentence length |
+| `b` | `float` | `84.6` | Coefficient b, at the mean word length |
+| `c` | `float` | `206.835` | Coefficient c, the constant |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
+
+The scale of `describe_level` and `describe` is that of the [scales](#scales). Source: Flesch, R. A new readability yardstick. *Journal of Applied Psychology*, 32(3), 1948.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Flesch-Kincaid grade { #flesch_kincaid_grade }
+
+`flesch_kincaid_grade` · Kincaid et al., 1975
+{ .metric-meta }
+
+``` {.python .signature}
+calc_flesch_kincaid_grade(n_syllables, n_words, n_sents, *, a=0.39, b=11.8, c=15.59, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:calc_flesch_kincaid_grade"
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_syllables` | `int` | - | Number of syllables |
+| `n_words` | `int` | - | Number of words |
+| `n_sents` | `int` | - | Number of sentences |
+| `a` | `float` | `0.39` | Coefficient a, at the mean sentence length |
+| `b` | `float` | `11.8` | Coefficient b, at the mean word length |
+| `c` | `float` | `15.59` | Coefficient c, the constant |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
+
+Source: Kincaid, J. P., Fishburne, R. P., Rogers, R. L., Chissom, B. S. Derivation of new readability formulas for Navy enlisted personnel. Research Branch Report 8-75, 1975.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Coleman-Liau index { #coleman_liau_index }
+
+`coleman_liau_index` · Coleman and Liau, 1975
+{ .metric-meta }
+
+``` {.python .signature}
+calc_coleman_liau_index(n_letters, n_words, n_sents, *, a=0.0588, b=0.296, c=15.8, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:calc_coleman_liau_index"
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_letters` | `int` | - | Number of letters of the words |
+| `n_words` | `int` | - | Number of words |
+| `n_sents` | `int` | - | Number of sentences |
+| `a` | `float` | `0.0588` | Coefficient a, at the letters per 100 words |
+| `b` | `float` | `0.296` | Coefficient b, at the sentences per 100 words |
+| `c` | `float` | `15.8` | Coefficient c, the constant |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
+
+Source: Coleman, M., Liau, T. L. A computer readability formula designed for machine scoring. *Journal of Applied Psychology*, 60(2), 1975.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Automated readability index (ARI) { #automated_readability_index }
+
+`automated_readability_index` · Smith and Senter, 1967
+{ .metric-meta }
+
+``` {.python .signature}
+calc_automated_readability_index(n_letters, n_words, n_sents, *, a=4.71, b=0.5, c=21.43, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:calc_automated_readability_index"
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_letters` | `int` | - | Number of letters of the words |
+| `n_words` | `int` | - | Number of words |
+| `n_sents` | `int` | - | Number of sentences |
+| `a` | `float` | `4.71` | Coefficient a, at the letters per word |
+| `b` | `float` | `0.5` | Coefficient b, at the mean sentence length |
+| `c` | `float` | `21.43` | Coefficient c, the constant |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
+
+Source: Smith, E. A., Senter, R. J. *Automated readability index*. AMRL-TR-66-220, Aerospace Medical Research Laboratories, 1967.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### SMOG index { #smog_index }
+
+`smog_index` · McLaughlin, 1969
+{ .metric-meta }
+
+``` {.python .signature}
+calc_smog_index(n_complex, n_sents, *, a=1.043, b=30, c=3.1291, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:calc_smog_index"
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_complex` | `int` | - | Number of polysyllabic words |
+| `n_sents` | `int` | - | Number of sentences |
+| `a` | `float` | `1.043` | Coefficient a, at the square root |
+| `b` | `float` | `30` | Coefficient b, the number of sentences of the sample |
+| `c` | `float` | `3.1291` | Coefficient c, the constant |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
+
+Source: McLaughlin, G. H. SMOG grading: a new readability formula. *Journal of Reading*, 12(8), 1969.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Gunning fog index { #gunning_fog_index }
+
+`gunning_fog_index` · Gunning, 1952
+{ .metric-meta }
+
+``` {.python .signature}
+calc_gunning_fog_index(n_complex, n_words, n_sents, *, a=0.4, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:calc_gunning_fog_index"
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_complex` | `int` | - | Number of complex words |
+| `n_words` | `int` | - | Number of words |
+| `n_sents` | `int` | - | Number of sentences |
+| `a` | `float` | `0.4` | Coefficient a |
+| `messages` | `dict[str, str]` | `None` | Messages of the errors by key, in place of those of the library |
+
+Every word of three or more syllables is complex: the exceptions of Gunning (proper names, compounds of easy words, verbs that reach three syllables by `-ed` or `-es`) are not applied. Source: Gunning, R. *The technique of clear writing*. McGraw-Hill, 1952.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### FORCAST { #forcast }
+
+`forcast` · Caylor et al., 1973
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_forcast"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Linsear Write { #linsear_write }
+
+`linsear_write`
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_linsear_write"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Powers-Sumner-Kearl { #powers_sumner_kearl }
+
+`powers_sumner_kearl` · [Powers et al. 1958](https://doi.org/10.1037/h0043254)
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_powers_sumner_kearl"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### McAlpine EFLAW { #eflaw }
+
+`eflaw` · McAlpine, 2005
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_eflaw"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Strain index { #strain_index }
+
+`strain_index` · Nathaniel, 2009
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_strain_index"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Easy listening formula { #elf }
+
+`elf` · [Fang 1966](https://doi.org/10.1080/08838156609363529)
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_elf"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Wheeler-Smith { #wheeler_smith }
+
+`wheeler_smith` · Wheeler and Smith, 1954
+{ .metric-meta }
+
+--8<-- "stats/unadapted_readability_stats.md:calc_wheeler_smith"
+
+</div>
+
+<div class="metric-card" markdown>
+
+### LIX readability index { #lix }
+
+`lix` · Björnsson, 1968
+{ .metric-meta }
+
+--8<-- "stats/readability_stats.md:calc_lix"
+
+These bands, `anyts.constants.LIX_LEVELS`, are the scale of `describe_level` and `describe`; its last band is open above.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### RIX readability index { #rix }
+
+`rix` · Anderson, 1983
+{ .metric-meta }
+
+--8<-- "stats/readability_stats.md:calc_rix"
+
+These bands, `anyts.constants.RIX_LEVELS`, are the scale of `describe_level` and `describe`.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Consensus grade { #consensus_grade }
+
+`consensus_grade`
+{ .metric-meta }
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-consensus"
+
+The grade formulas of enTS (`ents.constants.READABILITY_GRADE_STATS`) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in `text_standard` of [textstat](https://github.com/textstat/textstat) without Dale-Chall.
+
+--8<-- "stats/readability_stats.md:calc_consensus_grade"
+
+``` {.python .signature}
+flesch_reading_ease_to_grade(flesch_reading_ease, *, grades=((90, 5), (80, 6), (70, 7), (60, 8.5), (50, 10), (40, 11), (30, 12)), below=13, messages=None)
+```
+
+--8<-- "stats/readability_stats.md:flesch_reading_ease_to_grade"
+
+The bands are those of `text_standard` of textstat after the table of Flesch (1948): 90-100 - 5, 80-90 - 6, 70-80 - 7, 60-70 - 8.5, 50-60 - 10, 40-50 - 11, 30-40 - 12, below 30 - 13 (`anyts.constants.READING_EASE_GRADES`).
+
+=== "Code"
+
+    ``` python
+    from ents.readability_stats import calc_consensus_grade, flesch_reading_ease_to_grade
+
+    flesch_reading_ease_to_grade(95.69)
+    calc_consensus_grade([2.65, 8.77, 5.91, 8.84, 8.04, 5.5], flesch_reading_ease=95.69)
+    ```
+
+=== "Result"
+
+    ```
+    5
+    6.0
+    ```
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Reading time { #reading_time }
+
+`reading_time` · `reading_time_by_speed(wpm)` · `reading_time_by_norm(norm)` · Brysbaert, 2019
+{ .metric-meta }
+
+``` {.python .signature}
+calc_reading_time(n_words, *, wpm=238, messages=MESSAGES)
+```
+
+--8<-- "stats/readability_stats.md:calc_reading_time"
+
+The default speed is the silent reading speed of adults in English, 238 words per minute, and the norm `adult` of `reading_time_by_norm` gives 183 words per minute aloud and 238 silently (`READING_SPEED_NORMS` of `anyts.constants`).
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `n_words` | `int` | - | Number of words |
+| `wpm` | `float` | `238` | Reading speed, words per minute (`READING_SPEED_WPM`) |
+| `messages` | `dict[str, str]` | `MESSAGES` | Messages of the errors by key, a keyword |
+
+Source: Brysbaert, M. How many words do we read per minute? A review and meta-analysis of reading rate. *Journal of Memory and Language*, 109, 2019.
+
+</div>
+
+## Methods
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-describe_grade"
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-describe_level"
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-describe"
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-reading_time_by_speed"
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-reading_time_by_norm"
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-get_stats"
+
+--8<-- "stats/readability_stats.md:ReadabilityStats-print_stats"
+
+=== "Code"
+
+    ``` python
+    rs.describe_grade(), rs.describe_grade("smog_index")
+    rs.describe_level(), rs.describe_level("lix")
+    rs.reading_time_by_speed(200), rs.reading_time_by_norm("adult")
+    {stat: rs.describe(stat) for stat in rs.get_stats()}
+    ```
+
+=== "Result"
+
+    ```
+    ('middle school, grades 6-8 (11-14 years)', 'high school, grades 9-12 (14-18 years)')
+    ('5th grade', "very easy texts, children's books")
+    (0.055, (0.060109289617486336, 0.046218487394957986))
+    {'flesch_reading_ease': '5th grade',
+     'flesch_kincaid_grade': 'elementary school, grades 1-5 (6-11 years)',
+     'coleman_liau_index': 'high school, grades 9-12 (14-18 years)',
+     'automated_readability_index': 'middle school, grades 6-8 (11-14 years)',
+     'smog_index': 'high school, grades 9-12 (14-18 years)',
+     'gunning_fog_index': 'middle school, grades 6-8 (11-14 years)',
+     'forcast': None,
+     'linsear_write': 'middle school, grades 6-8 (11-14 years)',
+     'powers_sumner_kearl': None,
+     'eflaw': None,
+     'strain_index': None,
+     'elf': None,
+     'wheeler_smith': None,
+     'lix': "very easy texts, children's books",
+     'rix': '4th grade',
+     'consensus_grade': 'middle school, grades 6-8 (11-14 years)',
+     'reading_time': None}
+    ```
+
+The methods `to_dataframe` and [`by_parts`](basic_stats.md#by_parts) are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core.
+
+## Scales { #scales }
+
+`describe_level` reads the reading ease by the school levels of Flesch (`anyts.constants.READING_EASE_LEVELS`, How to Write Plain English, 1979), LIX by the text types of Björnsson and RIX by the grades of Anderson; `describe` reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of [`grade_to_age`](#grade_to_age), and the other metrics have no scale.
+
+| Reading ease | Level |
+| :----------- | :---- |
+| `90-100` | 5th grade |
+| `80-90` | 6th grade |
+| `70-80` | 7th grade |
+| `60-70` | 8th and 9th grade |
+| `50-60` | 10th to 12th grade |
+| `30-50` | college |
+| `10-30` | college graduate |
+| `< 10` | professional |
+
+### School stage and age { #grade_to_age }
+
+``` {.python .signature}
+grade_to_age(grade, *, levels=((1, 5, 'elementary school, grades 1-5', '6-11 years'), (6, 8, 'middle school, grades 6-8', '11-14 years'), (9, 12, 'high school, grades 9-12', '14-18 years'), (13, 16, 'college', '18-22 years')), above=('graduate school', 'over 22 years'), messages=None)
+```
+
+--8<-- "stats/readability_stats.md:grade_to_age"
+
+The stages are those of the United States (`anyts.constants.GRADE_AGE_LEVELS` and `POSTGRADUATE_LEVEL`):
+
+| Grade | Stage | Age |
+| :---- | :---- | :-- |
+| 1-5 | elementary school, grades 1-5 | 6-11 years |
+| 6-8 | middle school, grades 6-8 | 11-14 years |
+| 9-12 | high school, grades 9-12 | 14-18 years |
+| 13-16 | college | 18-22 years |
+| above 16 | graduate school | over 22 years |
+
+=== "Code"
+
+    ``` python
+    from ents.readability_stats import grade_to_age
+
+    grade_to_age(6.0), grade_to_age(17)
+    ```
+
+=== "Result"
+
+    ```
+    ('middle school, grades 6-8 (11-14 years)', 'graduate school (over 22 years)')
+    ```
+
+### Band of a scale { #scale_level }
+
+--8<-- "stats/readability_stats.md:scale_level"
