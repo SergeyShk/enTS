@@ -55,6 +55,8 @@ CORE_MODULES = [
     importlib.import_module(info.name) for info in pkgutil.walk_packages(anyts.__path__, "anyts.")
 ]
 CONSTANTS = [ents.constants, anyts.constants, *MODULES, *CORE_MODULES]
+# Pages whose name is not that of their module
+PAGE_MODULES = {"extractors": "ents.extractors"}
 
 
 def default_text(value: object) -> str:
@@ -90,8 +92,18 @@ def signature_text(target: object) -> str:
     return ", ".join(parts)
 
 
-def page_target(name: str) -> object:
-    """The only callable of the name in the modules of enTS"""
+def page_target(page: Path, name: str) -> object:
+    """The callable of a page: from the module of the page or the only one of the name in enTS"""
+    key = page.relative_to(DOCS).with_suffix("").as_posix()
+    module_name = PAGE_MODULES.get(key) or PAGE_MODULES.get(key.split("/")[0])
+    if module_name is None:
+        module_name = "ents." + key.removeprefix("stats/").replace("/", ".")
+    try:
+        module = importlib.import_module(module_name)
+    except ImportError:
+        module = None
+    if module is not None and name in vars(module):
+        return vars(module)[name]
     targets = {id(vars(m)[name]): vars(m)[name] for m in MODULES if name in vars(m)}
     return next(iter(targets.values())) if len(targets) == 1 else None
 
@@ -105,7 +117,7 @@ def test_signatures_match_the_code():
             page.read_text(encoding="utf-8"),
         )
         for name, written in SIGNATURE.findall(text):
-            target = page_target(name)
+            target = page_target(page, name)
             where = page.relative_to(DOCS)
             assert target is not None, f"{where}: no {name} in enTS"
             assert written == signature_text(target), (

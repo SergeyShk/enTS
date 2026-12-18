@@ -39,3 +39,25 @@ def _run(code: str) -> str:
 def test_imports_are_light():
     loaded = _run("import sys\nimport ents\nprint(' '.join(sorted(sys.modules)))").split()
     assert not {"scipy", "pandas", "matplotlib"} & set(loaded)
+
+
+def test_corpus_and_visualizers_are_the_core():
+    """Every name is that of the core, but the functions that read a text with the segmenter"""
+    import anyts.corpus
+    import anyts.visualizers
+
+    import ents.corpus
+    import ents.visualizers
+
+    own = {"kwic", "sentence_lengths", "sentence_lengths_plot"}
+    for package, core in ((ents.corpus, anyts.corpus), (ents.visualizers, anyts.visualizers)):
+        for name in package.__all__:
+            assert (getattr(package, name) is getattr(core, name)) is (name not in own), name
+
+
+def test_kwic_loads_no_pandas():
+    loaded = _run(
+        "import sys\nfrom ents.corpus import kwic\nkwic('The cat sleeps.', 'cat')\n"
+        "print(' '.join(sorted(sys.modules)))"
+    ).split()
+    assert "pandas" not in loaded

@@ -22,6 +22,21 @@ nav:
       - Basic statistics: stats/basic_stats.md
       - Readability metrics: stats/readability_stats.md
       - Formulas of other languages: stats/unadapted_readability_stats.md
+      - Lexical diversity metrics: stats/diversity_stats.md
+    - Corpus measures:
+      - Keywords: corpus/keyness.md
+      - Collocations: corpus/collocations.md
+      - Word dispersion: corpus/dispersion.md
+      - KWIC concordance: corpus/kwic.md
+      - Stylometry: corpus/stylometry.md
+    - Visualizers:
+      - Zipf's law: visualizers/zipf.md
+      - Literature fingerprinting: visualizers/fingerprinting.md
+      - Word tree: visualizers/word_tree.md
+      - Corpus plots: visualizers/corpus.md
+      - Stylometric plots: visualizers/stylometry.md
+      - Vocabulary growth and frequency spectrum: visualizers/vocabulary.md
+      - Sentence lengths: visualizers/sentences.md
 
 theme:
   name: material

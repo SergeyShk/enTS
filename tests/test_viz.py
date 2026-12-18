@@ -1,0 +1,65 @@
+"""enTS without the extra viz: these tests import neither matplotlib nor graphviz and run in an
+environment without them too"""
+
+import inspect
+import subprocess
+import sys
+
+import pytest
+
+import ents.visualizers
+from ents.exceptions import MissingDependencyError
+
+# Functions of the package that draw nothing
+NOT_PLOTS = {"sentence_lengths"}
+
+
+@pytest.fixture
+def no_viz(monkeypatch):
+    for package in ("matplotlib", "graphviz"):
+        monkeypatch.setitem(sys.modules, package, None)
+
+
+def plots():
+    return [
+        name
+        for name in ents.visualizers.__all__
+        if inspect.isfunction(getattr(ents.visualizers, name)) and name not in NOT_PLOTS
+    ]
+
+
+@pytest.mark.parametrize("name", plots())
+def test_plot_without_viz(no_viz, name):
+    plot = getattr(ents.visualizers, name)
+    required = [
+        parameter
+        for parameter in inspect.signature(plot).parameters.values()
+        if parameter.default is inspect.Parameter.empty
+        and parameter.kind is not inspect.Parameter.VAR_KEYWORD
+    ]
+    with pytest.raises(MissingDependencyError, match=r"^Plots need \w+: install the extra viz$"):
+        plot(*[None] * len(required))
+
+
+def test_sentence_lengths_without_viz(no_viz):
+    assert ents.visualizers.sentence_lengths("The cat sleeps. The dog barks.") == [3, 3]
+
+
+def test_every_module_imports_without_viz():
+    """No module imports matplotlib or graphviz when it is imported"""
+    code = (
+        "import importlib, pkgutil, sys\n"
+        "sys.modules.update(matplotlib=None, graphviz=None, mpl_toolkits=None)\n"
+        "import ents, ents.corpus, ents.visualizers\n"
+        "names = [info.name for info in pkgutil.walk_packages(ents.__path__, 'ents.')]\n"
+        "for name in names:\n"
+        "    importlib.import_module(name)\n"
+        "for package in (ents.corpus, ents.visualizers):\n"
+        "    for name in package.__all__:\n"
+        "        getattr(package, name)\n"
+        "print('ents.visualizers.sentences' in names)\n"
+    )
+    found = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, check=True, text=True
+    )
+    assert found.stdout == "True\n"
