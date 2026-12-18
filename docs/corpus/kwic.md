@@ -6,7 +6,7 @@ kwic(source, keyword, *, window=5, by_lemma=False, ignore_case=True)
 
 --8<-- "corpus/kwic.md:kwic"
 
-The function calls the `kwic` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/kwic/) core with the tokens and the sentences of the segmenter [anySeg](https://github.com/SergeyShk/anySeg) (`ents.utils.get_document`), as in the English [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The text and the keyword are split the same way: `$20` finds `20`, `U.S. Army` finds the words of `the U.S. Army base`. A contraction is one word, so `do` does not find `don't`. A period after an abbreviation or an initial does not end a sentence, so `Smith came` finds the words of `Dr. Smith came at 5 p.m.`
+The function calls the `kwic` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/kwic/) core with the tokens and the sentences of the segmenter [anySeg](https://github.com/SergeyShk/anySeg) (`ents.utils.get_document`), as in the English [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The text and the keyword are split the same way: `$20` finds `20`, `U.S. Army` finds the words of `the U.S. Army base`. A contraction is one word, so `do` does not find `don't`; ignoring case, the curly apostrophe is the straight one, so `don't` finds `don’t`. An abbreviation is one word with its period, and a title such as `Dr.` does not end a sentence, so `Dr Smith` finds `Dr. Smith`.
 
 A string has no lemmas, so with `by_lemma` its words match by their forms. A `Document` that carries lemmas, such as one of `read_conllu` of anySeg from a treebank of Universal Dependencies, is searched by them: `cat sleep` finds `cats sleep` and `cat sleeps`.
 

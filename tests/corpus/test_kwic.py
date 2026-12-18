@@ -62,6 +62,14 @@ def test_kwic_contractions():
     assert [line.keyword for line in kwic("I don't know. Do it.", "don't")] == ["don't"]
 
 
+def test_kwic_curly_apostrophe():
+    """Ignoring case, the curly apostrophe is the straight one"""
+    assert [line.keyword for line in kwic("I don’t know.", "don't")] == ["don’t"]
+    assert [line.keyword for line in kwic("It’s Mary’s cat.", "mary's")] == ["Mary’s"]
+    assert [line.keyword for line in kwic("I don't know.", "don’t")] == ["don't"]
+    assert kwic("I don’t know.", "don't", ignore_case=False) == []
+
+
 def test_kwic_by_lemma_of_a_document():
     """A word of a Document is found by the lemma of its token, a string by the word form"""
     document = read_conllu(CONLLU)[0]
@@ -91,7 +99,7 @@ def test_kwic_phrase_stays_within_a_sentence():
     ("text", "keyword", "found"),
     [
         ("He said no... then he left.", "no then", "no... then"),
-        ("Dr. Smith came at 5 p.m. to see Dr. Brown.", "smith came", "Smith came"),
+        ("Dr. Smith came at 5 p.m. to see Dr. Brown.", "dr smith", "Dr. Smith"),
     ],
 )
 def test_kwic_phrase_within_an_english_sentence(text, keyword, found):

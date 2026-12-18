@@ -28,7 +28,8 @@ def kwic(
 
     Description:
         The occurrences of a word or a phrase are looked for among the words of
-        the text by the word form, ignoring case or not, or by the lemma. The text
+        the text by the word form, ignoring case or not, or by the lemma; ignoring
+        case, the curly apostrophe is the straight one (don't finds don’t). The text
         and the keyword are split into the tokens and the sentences of
         get_document; punctuation and symbols are not words, a contraction is one
         word (don't is not found by do), and a word is compared without the period
@@ -73,5 +74,11 @@ def kwic(
         by_lemma=by_lemma,
         ignore_case=ignore_case,
         tokenize=iter_tokens,
+        fold=_fold,
         sentenize=iter_text_sents,
     )
+
+
+def _fold(form: str) -> str:
+    """Lower case with the curly apostrophe as the straight one"""
+    return form.lower().replace("’", "'")

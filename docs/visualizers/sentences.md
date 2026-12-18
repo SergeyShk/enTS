@@ -6,7 +6,7 @@ sentence_lengths_plot(source, *, window=10, inset=True, ax=None, labels=None, se
 
 --8<-- "visualizers/sentences.md:sentence_lengths_plot"
 
-The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/visualizers/sentences/) core; by default enTS reads the sentences of the document of a string or a `Document` (the segmenter [anySeg](https://github.com/SergeyShk/anySeg)) and their words with a letter or a digit; with the `sents_extractor` or `words_extractor` parameter a string is split by the extractors, the English [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md) for the one not given, while a `Document` keeps its own. The default labels are those of `VISUALIZER_LABELS` in `anyts.constants`; `labels` replaces any of them.
+The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/visualizers/sentences/) core; the lengths are those of [`sentence_lengths`](#sentence_lengths). The default labels are those of `VISUALIZER_LABELS` in `anyts.constants`; `labels` replaces any of them.
 
 ``` python
 from ents.visualizers import sentence_lengths_plot
@@ -39,7 +39,7 @@ The source and the extractors raise the errors of `sentence_lengths`, and no sen
 sentence_lengths(source, *, sents_extractor=None, words_extractor=None)
 ```
 
-The lengths of the sentences in words, in order: the sentences of the document of a string or a `Document` and their words with a letter or a digit, or, with an extractor, the sentences of the sentence extractor and their words of the word extractor on a string; a `Document` keeps its own. Sentences without words are skipped. Ready lengths (non-negative integers in a sequence or an iterator) are used as they are. The arguments are those of `sentence_lengths_plot`.
+The lengths of the sentences in words, in order: the sentences of the document of a string or a `Document` (the segmenter [anySeg](https://github.com/SergeyShk/anySeg)) and their words with a letter or a digit; with `sents_extractor` or `words_extractor` a string is split by the extractors, the English [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md) for the one not given, while a `Document` keeps its own. Sentences without words are skipped. Ready lengths (non-negative integers in a sequence or an iterator) are used as they are. The arguments are those of `sentence_lengths_plot`.
 
 Raises:
 
