@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/ents.png" alt="enTS" width="340">
+</p>
+
 <h1 align="center">enTS</h1>
 
 <p align="center">
@@ -6,25 +10,23 @@
 
 <p align="center">
   <a href="https://sergeyshk.github.io/enTS/">Documentation</a> ·
-  <a href="https://github.com/SergeyShk/enTS/issues">Issues</a>
+  <a href="https://pypi.org/project/pyents/">PyPI</a>
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/pyents/"><img src="https://img.shields.io/pypi/v/pyents?logo=pypi&logoColor=FFE873" alt="Version"></a>
+  <a href="https://pypi.org/project/pyents/"><img src="https://img.shields.io/pypi/pyversions/pyents.svg?logo=python&logoColor=FFE873" alt="Supported Python versions"></a>
   <a href="https://github.com/SergeyShk/enTS/actions/workflows/ci.yml"><img src="https://github.com/SergeyShk/enTS/actions/workflows/ci.yml/badge.svg" alt="Build"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
-  <a href="https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/sergeyshk/ents.svg" alt="License"></a>
+  <a href="https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/sergeyshk/enTS.svg" alt="License"></a>
 </p>
 
 ---
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core. Morphology, syntax and cohesion will come with the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core.
 
 > [!WARNING]
 > Work in progress: the first version is not released yet. Versions `0.1.0.devN` are published on TestPyPI.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/pipeline.svg" alt="How enTS computes the statistics" width="760">
-</p>
 
 * **[Object extraction](https://sergeyshk.github.io/enTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the abbreviations, the contractions and the numbers of English, and the paragraphs of a text
 * **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
@@ -34,6 +36,8 @@
 * **[Corpus measures](https://sergeyshk.github.io/enTS/corpus/keyness/)** - keywords and key n-grams against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants and rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve
 * **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
+
+Morphology by the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and syntax by the [enSyntax](https://github.com/SergeyShk/enSyntax) parser come in 0.2, with cohesion, lexical sophistication by a frequency dictionary and the style of plain English; phonostatistics, verse, datasets and the report of enTS in 0.3.
 
 ## Installation
 
@@ -65,7 +69,7 @@ The plots need matplotlib and graphviz of the extra `viz`. The distribution on P
 0.8181818181818182
 ```
 
-All the statistics of a class come as the dictionary `get_stats()` and the table `print_stats()`, those of every sentence, line or paragraph as the table `BasicStats.by_parts(text, kind="sentences")` with a row per part; and so for the other classes.
+All the statistics of a class come as the dictionary `get_stats()` and the table `print_stats()`, those of every sentence, line or paragraph as the table `BasicStats.by_parts(text, kind="sentences")` with a row per part, and so for the readability classes; `DiversityStats` counts a whole text.
 
 The same statistics without Python - with the command `ents` (a table, JSON or CSV, by parts of a text):
 
@@ -301,15 +305,27 @@ More in the [documentation](https://sergeyshk.github.io/enTS/visualizers/zipf/).
 
 </details>
 
-## Planned scope
-
-* **0.2** - morphology by enMorph and syntax by enSyntax: the passive, phrasal verbs, noun chains, the production units of L2SCA; cohesion with English discourse markers; Dale-Chall and Spache; lexical sophistication by a frequency dictionary; style metrics with the markers of plain English
-* **0.3** - phonostatistics by pronunciation, accentual-syllabic verse with the rhyme by pronunciation, datasets and the HTML report of enTS
-
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/SergeyShk/enTS/issues). The development environment, the checks before a pull request and the layout of the repository are in [CONTRIBUTING.md](https://github.com/SergeyShk/enTS/blob/master/CONTRIBUTING.md); the rules of conduct are in the [code of conduct](https://github.com/SergeyShk/enTS/blob/master/CODE_OF_CONDUCT.md).
 
+## Authors
+
+*   Sergey Shkarin (kouki.sergey@gmail.com)
+
 ## License
 
 [MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md)
+
+## Citation
+
+Please use the following BibTeX entry for citing **enTS** if you use it in your research or software. The same metadata is in [CITATION.cff](https://github.com/SergeyShk/enTS/blob/master/CITATION.cff) ("Cite this repository" on GitHub).
+
+```bibtex
+@software{enTS,
+  author = {Sergey Shkarin},
+  title = {{enTS, a library for statistics extraction from texts in English}},
+  year = 2026,
+  url = {https://github.com/SergeyShk/enTS}
+}
+```

@@ -42,6 +42,7 @@ nav:
 theme:
   name: material
   language: en
+  favicon: img/favicon.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -78,6 +79,7 @@ plugins:
       cards_layout_options:
         background_color: "#ffffff"
         color: "#2e7d32"
+        logo: docs/img/favicon.png
         font_family: Source Sans 3
 
 extra:

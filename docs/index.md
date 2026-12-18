@@ -1,13 +1,13 @@
 # English Texts Statistics (enTS)
 
+![enTS](img/ents.svg)
+
 **enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core. Morphology, syntax and cohesion will come with the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 !!! warning "Work in progress"
     The first version is not released yet. Versions `0.1.0.devN` are published on TestPyPI.
-
-![How enTS computes the statistics](img/pipeline.svg)
 
 ## Features
 
