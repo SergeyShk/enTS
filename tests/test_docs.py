@@ -3,6 +3,7 @@ The pages include the sections of the pages of anyTS (--8<-- "page:section"), fe
 docs/core by scripts/core_docs.py, and their signature blocks match the code
 """
 
+import doctest
 import importlib
 import inspect
 import pkgutil
@@ -16,7 +17,8 @@ import pytest
 import ents
 import ents.constants
 
-DOCS = Path(__file__).parent.parent / "docs"
+ROOT = Path(__file__).parent.parent
+DOCS = ROOT / "docs"
 CORE = DOCS / "core"
 PAGES = sorted(path for path in DOCS.rglob("*.md") if not path.is_relative_to(CORE))
 INCLUDE = re.compile(r'^--8<-- "(?P<ref>(?P<page>[\w/.-]+\.md):(?P<name>[\w-]+))"$', re.MULTILINE)
@@ -125,3 +127,33 @@ def test_signatures_match_the_code():
             )
             found += 1
     assert found
+
+
+class FloatChecker(doctest.OutputChecker):
+    """Long floats compared to ten decimals: their last digits differ between versions of numpy"""
+
+    FLOAT = re.compile(r"-?\d+\.\d{11,}")
+
+    def check_output(self, want: str, got: str, optionflags: int) -> bool:
+        def short(text: str) -> str:
+            return self.FLOAT.sub(lambda match: f"{float(match[0]):.10f}", text)
+
+        return super().check_output(short(want), short(got), optionflags)
+
+
+def test_readme_examples():
+    """The examples of the README print what they give"""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    parser = doctest.DocTestParser()
+    runner = doctest.DocTestRunner(
+        FloatChecker(), optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS
+    )
+    globs: dict = {}
+    failures = []
+    for block in re.finditer(r"```python\n(.*?)```", text, re.DOTALL):
+        line = text.count("\n", 0, block.start(1))
+        test = parser.get_doctest(block[1], globs, "README.md", "README.md", line)
+        report: list[str] = []
+        if runner.run(test, out=report.append, clear_globs=False).failed:
+            failures.append("".join(report))
+    assert not failures, "\n".join(failures)

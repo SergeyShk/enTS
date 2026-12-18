@@ -1,16 +1,125 @@
 # English Texts Statistics (enTS)
 
-**enTS** will compute statistics of English texts: basic counts, readability, lexical diversity, morphology, syntax, cohesion, lexical sophistication, style, phonostatistics, verse and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech, the features and the dependencies of [Universal Dependencies](https://universaldependencies.org/).
+![enTS](img/ents.svg)
 
-The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document. The language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core; the morphology will come from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors.
+
+The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core. Morphology, syntax and cohesion will come with the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 !!! warning "Work in progress"
-    Extraction, syllables and stress, basic statistics, readability, lexical diversity, corpus measures and plots are in place, the other statistics are not written yet. Versions `0.1.0.devN` are published on TestPyPI.
+    The first version is not released yet. Versions `0.1.0.devN` are published on TestPyPI.
 
-## Planned scope
+## Features
 
-*   **0.1** - extraction of sentences, words and character N-grams; syllables and stress by the CMU Pronouncing Dictionary with a rule for the words it lacks; basic statistics; the English readability formulas (Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau, ARI, Linsear Write, FORCAST), LIX and RIX with reading time and the formulas of other languages; lexical diversity; corpus measures and stylometry with plots; the command `ents`
-*   **0.2** - morphology by enMorph and syntax by enSyntax: the passive, phrasal verbs, noun chains, the production units of L2SCA; cohesion with English discourse markers; Dale-Chall and Spache; lexical sophistication by a frequency dictionary; style metrics with the markers of plain English
-*   **0.3** - phonostatistics by pronunciation, accentual-syllabic verse with the rhyme by pronunciation, datasets and the HTML report
+<div class="grid cards" markdown>
 
-The library is installed from the repository until its first release: see [Installation](installation.md).
+-   :material-scissors-cutting:{ .lg .middle } __Extraction__
+
+    ---
+
+    Tokenizers of [sentences](extractors/sentences.md), [words](extractors/words.md) and [character N-grams](extractors/char_ngrams.md) that know the abbreviations, the contractions and the numbers of English, and the [paragraphs](extractors/sentences.md#split_paragraphs) of a text
+
+    [:octicons-arrow-right-24: Extraction](extractors/sentences.md)
+
+-   :material-format-letter-case:{ .lg .middle } __Syllables and stress__
+
+    ---
+
+    The syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
+
+    [:octicons-arrow-right-24: Syllables and stress](syllables.md)
+
+-   :material-counter:{ .lg .middle } __Basic statistics__
+
+    ---
+
+    Numbers of sentences, words, letters, syllables and punctuation marks by type, their distributions and the entropies of word lengths
+
+    [:octicons-arrow-right-24: Basic statistics](stats/basic_stats.md)
+
+-   :material-book-open-variant:{ .lg .middle } __Readability__
+
+    ---
+
+    Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write and other formulas of English, LIX and RIX with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
+
+    [:octicons-arrow-right-24: Readability metrics](stats/readability_stats.md)
+
+-   :material-chart-bell-curve:{ .lg .middle } __Lexical diversity__
+
+    ---
+
+    Type-Token Ratio and its variations, MATTR, MSTTR, Measure of Textual Lexical Diversity and its moving average, HD-D, the indices of Simpson and Yule, entropy, Orlov's Z, the burstiness of the lexemes, the laws of Zipf and Heaps, over the whole text or over windows with confidence intervals
+
+    [:octicons-arrow-right-24: Lexical diversity metrics](stats/diversity_stats.md)
+
+-   :material-bookshelf:{ .lg .middle } __Corpus measures__
+
+    ---
+
+    Keywords and key n-grams, collocations, the dispersion of a word, a KWIC concordance and the stylometry of authorship: Burrows's Delta, rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve
+
+    [:octicons-arrow-right-24: Corpus measures](corpus/keyness.md)
+
+-   :material-chart-scatter-plot:{ .lg .middle } __Visualization__
+
+    ---
+
+    Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth and sentence lengths
+
+    [:octicons-arrow-right-24: Visualizers](visualizers/zipf.md)
+
+-   :material-console:{ .lg .middle } __Command line__
+
+    ---
+
+    The command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by parts, and an HTML report
+
+    [:octicons-arrow-right-24: Command line](cli.md)
+
+-   :material-alert-circle-outline:{ .lg .middle } __Exceptions__
+
+    ---
+
+    The exceptions of the core under the names of enTS, with the base class `EntsError`
+
+    [:octicons-arrow-right-24: Exceptions](exceptions.md)
+
+</div>
+
+## Installation
+
+Requires Python 3.11 or newer. The library is not released yet; until the first release it is installed from the repository, as the [Installation](installation.md) page describes.
+
+## Quick start
+
+=== "Code"
+
+    ``` python
+    from ents import BasicStats
+
+    text = "There are three kinds of lies: lies, damned lies, and statistics"
+    BasicStats(text).print_stats()
+    ```
+
+=== "Result"
+
+    ```
+                       Statistic                    |  Value
+    -----------------------------------------------------------
+    Sentences                                       |    1
+    Words                                           |    11
+    Unique words                                    |    9
+    Long words                                      |    1
+    Complex words                                   |    1
+    Simple words                                    |    10
+    Monosyllabic words                              |    10
+    Polysyllabic words                              |    1
+    Characters                                      |    64
+    Letters                                         |    51
+    Spaces                                          |    10
+    Syllables                                       |    13
+    Punctuation marks                               |    3
+    Entropy of the word lengths in letters (bits)   |   2.41
+    Entropy of the word lengths in syllables (bits) |   0.44
+    ```

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/ents.png" alt="enTS" width="340">
+</p>
+
 <h1 align="center">enTS</h1>
 
 <p align="center">
@@ -5,30 +9,323 @@
 </p>
 
 <p align="center">
+  <a href="https://sergeyshk.github.io/enTS/">Documentation</a> ·
+  <a href="https://pypi.org/project/pyents/">PyPI</a>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/pyents/"><img src="https://img.shields.io/pypi/v/pyents?logo=pypi&logoColor=FFE873" alt="Version"></a>
+  <a href="https://pypi.org/project/pyents/"><img src="https://img.shields.io/pypi/pyversions/pyents.svg?logo=python&logoColor=FFE873" alt="Supported Python versions"></a>
   <a href="https://github.com/SergeyShk/enTS/actions/workflows/ci.yml"><img src="https://github.com/SergeyShk/enTS/actions/workflows/ci.yml/badge.svg" alt="Build"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
-  <a href="https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/sergeyshk/ents.svg" alt="License"></a>
+  <a href="https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/sergeyshk/enTS.svg" alt="License"></a>
 </p>
 
 ---
 
-**enTS** will compute statistics of English texts: basic counts, readability, lexical diversity, morphology, syntax, cohesion, lexical sophistication, style, phonostatistics, verse and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech, the features and the dependencies of [Universal Dependencies](https://universaldependencies.org/).
-
-The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document. The language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core; the morphology will come from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core.
 
 > [!WARNING]
-> Work in progress: extraction, syllables and stress, basic statistics, readability, lexical diversity, corpus measures and plots are in place, the other statistics are not written yet. Versions `0.1.0.devN` are published on TestPyPI.
+> Work in progress: the first version is not released yet. Versions `0.1.0.devN` are published on TestPyPI.
 
-## Planned scope
+* **[Object extraction](https://sergeyshk.github.io/enTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the abbreviations, the contractions and the numbers of English, and the paragraphs of a text
+* **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
+* **[Basic statistics](https://sergeyshk.github.io/enTS/stats/basic_stats/)** - counts of sentences, words, letters, syllables and punctuation marks by type, with distributions, normalized shares and the entropies of word lengths
+* **[Readability metrics](https://sergeyshk.github.io/enTS/stats/readability_stats/)** - Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write, Powers-Sumner-Kearl, EFLAW, the Strain index, ELF, Wheeler-Smith, LIX and RIX, with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
+* **[Lexical diversity metrics](https://sergeyshk.github.io/enTS/stats/diversity_stats/)** - 34 metrics: TTR and its variations, MATTR, MSTTR, MTLD and MAMTLD, HD-D, Simpson's and Yule's indices, entropy, Orlov's Z, the burstiness of the lexemes, Zipf's and Heaps' laws
+* **[Corpus measures](https://sergeyshk.github.io/enTS/corpus/keyness/)** - keywords and key n-grams against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants and rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve
+* **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths
+* **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
 
-* **0.1** - extraction of sentences, words and character N-grams; syllables and stress by the CMU Pronouncing Dictionary with a rule for the words it lacks; basic statistics; the English readability formulas (Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau, ARI, Linsear Write, FORCAST), LIX and RIX with reading time and the formulas of other languages; lexical diversity; corpus measures and stylometry with plots; the command `ents`
-* **0.2** - morphology by enMorph and syntax by enSyntax: the passive, phrasal verbs, noun chains, the production units of L2SCA; cohesion with English discourse markers; Dale-Chall and Spache; lexical sophistication by a frequency dictionary; style metrics with the markers of plain English
-* **0.3** - phonostatistics by pronunciation, accentual-syllabic verse with the rhyme by pronunciation, datasets and the HTML report
+Morphology by the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and syntax by the [enSyntax](https://github.com/SergeyShk/enSyntax) parser come in 0.2, with cohesion, lexical sophistication by a frequency dictionary and the style of plain English; phonostatistics, verse, datasets and the report of enTS in 0.3.
+
+## Installation
+
+Requires Python 3.11 or newer. The library is not released yet; until the first release it is installed from the repository:
+
+```bash
+git clone https://github.com/SergeyShk/enTS.git
+cd enTS
+uv sync --all-groups
+```
+
+The plots need matplotlib and graphviz of the extra `viz`. The distribution on PyPI will be `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/).
+
+## Quick start
+
+```python
+>>> from ents import BasicStats, DiversityStats, ReadabilityStats
+
+>>> text = "There are three kinds of lies: lies, damned lies, and statistics"
+
+>>> bs = BasicStats(text)
+>>> bs.n_words, bs.n_syllables, bs.n_complex_words
+(11, 13, 1)
+
+>>> ReadabilityStats(text).flesch_reading_ease
+95.68818181818183
+
+>>> DiversityStats(text).ttr
+0.8181818181818182
+```
+
+All the statistics of a class come as the dictionary `get_stats()` and the table `print_stats()`, those of every sentence, line or paragraph as the table `BasicStats.by_parts(text, kind="sentences")` with a row per part, and so for the readability classes; `DiversityStats` counts a whole text.
+
+The same statistics without Python - with the command `ents` (a table, JSON or CSV, by parts of a text):
+
+```bash
+ents stats text.txt
+ents stats -f json -p sentences text.txt
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/cli/).
+
+## Features
+
+### Object extraction
+
+A contraction is one word; `Dr.` does not end a sentence, `p.m.` before a capital does:
+
+```python
+>>> from ents import CharNgramsExtractor, SentsExtractor, WordsExtractor
+
+>>> SentsExtractor().extract('"Are you coming?" she asked. Dr. Smith said yes at 5 p.m. He left.')
+('"Are you coming?" she asked.', 'Dr. Smith said yes at 5 p.m.', 'He left.')
+
+>>> we = WordsExtractor(lowercase=True, stopwords=["of", "and"], filter_nums=True, ngram_range=(1, 2))
+>>> we.extract("Don't count 3 kinds of lies and statistics")
+("don't", 'count', 'kinds', 'lies', 'statistics', "don't_count", 'count_kinds', 'kinds_lies', 'lies_statistics')
+
+>>> CharNgramsExtractor(n=3, lowercase=True).extract("statistics")[:5]
+('sta', 'tat', 'ati', 'tis', 'ist')
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/extractors/sentences/).
+
+<details>
+<summary><b>Syllables and stress</b></summary>
+
+<br>
+
+The syllables and the stresses come from the CMU Pronouncing Dictionary (`fire` has two syllables there); a word it lacks, as the compound `windowsill`, is divided by a rule:
+
+```python
+>>> from ents.syllables import count_syllables, stress_type, word_stress, word_stresses
+
+>>> count_syllables("statistics"), word_stress("statistics"), stress_type("statistics")
+(3, 1, 'feminine')
+
+>>> count_syllables("fire")
+2
+
+>>> count_syllables("windowsill"), word_stresses("windowsill")
+(3, [0, 2])
+
+>>> word_stress("understand"), word_stresses("understand")
+(2, [0, 2])
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/syllables/).
+
+</details>
+
+<details>
+<summary><b>Basic statistics</b></summary>
+
+<br>
+
+A complex word has three or more syllables, a long word seven or more letters:
+
+```python
+>>> from ents import BasicStats
+
+>>> text = "There are three kinds of lies: lies, damned lies, and statistics"
+>>> BasicStats(text).print_stats()
+                   Statistic                    |  Value
+-----------------------------------------------------------
+Sentences                                       |    1
+Words                                           |    11
+Unique words                                    |    9
+Long words                                      |    1
+Complex words                                   |    1
+Simple words                                    |    10
+Monosyllabic words                              |    10
+Polysyllabic words                              |    1
+Characters                                      |    64
+Letters                                         |    51
+Spaces                                          |    10
+Syllables                                       |    13
+Punctuation marks                               |    3
+Entropy of the word lengths in letters (bits)   |   2.41
+Entropy of the word lengths in syllables (bits) |   0.44
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/stats/basic_stats/).
+
+</details>
+
+<details>
+<summary><b>Readability metrics</b></summary>
+
+<br>
+
+The formulas keep the coefficients of their authors; the grades are those of the United States. The [formulas of other languages](https://sergeyshk.github.io/enTS/stats/unadapted_readability_stats/) (`UnadaptedReadabilityStats`) - Wiener Sachtextformel, Gulpease and others - have no calibration for English: they suit comparing texts, not an English grade.
+
+```python
+>>> from ents import ReadabilityStats
+
+>>> text = "There are three kinds of lies: lies, damned lies, and statistics"
+>>> rs = ReadabilityStats(text)
+
+>>> rs.print_stats()
+           Metric            |  Value
+----------------------------------------
+Flesch reading ease          |  95.69
+Flesch-Kincaid grade         |   2.65
+Coleman-Liau index           |   8.77
+Automated readability index  |   5.91
+SMOG index                   |   8.84
+Gunning fog index            |   8.04
+FORCAST grade                |   6.36
+Linsear Write grade          |   5.50
+Powers-Sumner-Kearl grade    |   4.03
+McAlpine EFLAW score         |  14.00
+Strain index                 |   3.90
+Easy listening formula (ELF) |   2.00
+Wheeler-Smith index          |  10.00
+LIX readability index        |  20.09
+RIX readability index        |   1.00
+Consensus grade              |   6.00
+Reading time (min)           |   0.05
+
+>>> rs.describe_level()
+'5th grade'
+
+>>> rs.describe_grade()
+'middle school, grades 6-8 (11-14 years)'
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/stats/readability_stats/).
+
+</details>
+
+<details>
+<summary><b>Lexical diversity metrics</b></summary>
+
+<br>
+
+Any metric can be computed over windows of equal length, to compare texts of different lengths, with a confidence interval of the mean.
+
+```python
+>>> from ents import DiversityStats
+
+>>> text = "There are three kinds of lies: lies, damned lies, and statistics"
+>>> ds = DiversityStats(text)
+
+>>> ds.ttr, ds.mtld, ds.yule_k
+(0.8181818181818182, 16.940000000000005, 495.8677685950413)
+
+>>> ds.frequency_spectrum
+{1: 8, 3: 1}
+
+>>> DiversityStats("The readability of a text depends on the length of its sentences and of its "
+...                "words. The classic formulas measure these two quantities and combine them into "
+...                "a single number. None of them measures comprehension: they measure the surface "
+...                "of the text.").windowed("ttr", window_len=10)
+WindowStats(mean=0.9, std=0.08164965809277258, lower=0.770077173637489, upper=1.029922826362511, n_windows=4)
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/stats/diversity_stats/).
+
+</details>
+
+<details>
+<summary><b>Corpus measures</b></summary>
+
+<br>
+
+```python
+>>> from ents import WordsExtractor
+>>> from ents.corpus import collocations, keyness, kwic, zeta
+
+>>> we = WordsExtractor(lowercase=True)
+>>> target = we.extract("The cat was at the window and watched the birds. The birds flew away and the cat "
+...                     "fell asleep at the window. Tomorrow the cat will be at the window again and will "
+...                     "watch the birds.")
+>>> reference = we.extract("The dog was on the floor and slept. Then the dog ate and went back to sleep. "
+...                        "Tomorrow the dog will go for a walk.")
+
+>>> [(k.word, round(k.g2, 2)) for k in keyness(target, reference, n=2, top_n=2)]
+[('at_the', 3.13), ('the_birds', 3.13)]
+
+>>> [(c.left, c.right, round(c.score, 1)) for c in collocations(target, window=2, top_n=2)]
+[('at', 'window', 13.0), ('window', 'and', 12.4)]
+
+>>> [line.keyword for line in kwic("I don’t know. Dr Smith said: “Don't go.”", "don't")]
+['don’t', "Don't"]
+
+>>> scores = zeta(target, reference, segment_size=10)
+>>> [z.word for z in scores[:2]], [z.word for z in scores[-2:]]
+(['at', 'cat'], ['went', 'dog'])
+```
+
+Words are compared as they are, so case and stop words are chosen at the extraction.
+
+More in the [documentation](https://sergeyshk.github.io/enTS/corpus/keyness/).
+
+</details>
+
+<details>
+<summary><b>Visualizers</b></summary>
+
+<br>
+
+The matplotlib plots take the axes `ax` and return `Axes`; the network of collocations and the word tree are rendered by the executables of Graphviz:
+
+```python
+import matplotlib.pyplot as plt
+from ents import WordsExtractor
+from ents.corpus import delta
+from ents.visualizers import dendrogram_plot, pca_plot
+
+texts = {
+    "A": "The cat was at the window and watched the birds. The birds flew away.",
+    "B": "The dog was on the floor and slept. Then the dog ate and slept again.",
+    "C": "Tomorrow the cat will go back to the window, but the dog will sleep.",
+}
+we = WordsExtractor(lowercase=True)
+corpus = {name: we.extract(text) for name, text in texts.items()}
+
+fig, (left, right) = plt.subplots(1, 2, figsize=(13, 5))
+dendrogram_plot(delta(corpus, n_mfw=5), ax=left)
+pca_plot(corpus, n_mfw=5, ax=right)
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/visualizers/zipf/).
+
+</details>
 
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/SergeyShk/enTS/issues). The development environment, the checks before a pull request and the layout of the repository are in [CONTRIBUTING.md](https://github.com/SergeyShk/enTS/blob/master/CONTRIBUTING.md); the rules of conduct are in the [code of conduct](https://github.com/SergeyShk/enTS/blob/master/CODE_OF_CONDUCT.md).
 
+## Authors
+
+*   Sergey Shkarin (kouki.sergey@gmail.com)
+
 ## License
 
 [MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md)
+
+## Citation
+
+Please use the following BibTeX entry for citing **enTS** if you use it in your research or software. The same metadata is in [CITATION.cff](https://github.com/SergeyShk/enTS/blob/master/CITATION.cff) ("Cite this repository" on GitHub).
+
+```bibtex
+@software{enTS,
+  author = {Sergey Shkarin},
+  title = {{enTS, a library for statistics extraction from texts in English}},
+  year = 2026,
+  url = {https://github.com/SergeyShk/enTS}
+}
+```

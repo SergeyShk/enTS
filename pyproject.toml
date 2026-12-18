@@ -1,6 +1,6 @@
 [project]
 name = "pyents"
-version = "0.1.0.dev5"
+version = "0.1.0.dev6"
 description = "English Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -41,6 +41,9 @@ classifiers = [
     "Natural Language :: English",
 ]
 dependencies = ["anyseg>=0.7,<0.8", "anyts>=1.0.1,<1.1"]
+
+[project.scripts]
+ents = "ents.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/SergeyShk/enTS"
