@@ -1,3 +1,5 @@
+import anyts.constants
+
 # Word forms that carry no content: the closed classes of the grammar with their contracted
 # forms, the adverbs that point, ask, negate, affirm or focus and the interjections
 _STOPWORDS = {
@@ -49,3 +51,39 @@ _STOPWORDS = {
     "everybody's", "nobody's",
 }  # fmt: skip
 STOPWORDS = frozenset(_STOPWORDS | {word.replace("'", "’") for word in _STOPWORDS})
+
+
+# Readability formulas: those of the core without the Spanish Legibilidad µ and the formulas made
+# for English among its formulas of other languages; the consensus grade adds Linsear Write, as
+# text_standard of textstat
+_READABILITY_FORMULAS = (
+    "flesch_reading_ease",
+    "flesch_kincaid_grade",
+    "coleman_liau_index",
+    "automated_readability_index",
+    "smog_index",
+    "gunning_fog_index",
+    "forcast",
+    "linsear_write",
+    "powers_sumner_kearl",
+    "eflaw",
+    "strain_index",
+    "elf",
+    "wheeler_smith",
+    "lix",
+    "rix",
+)
+_FORMULAS_DESC = {
+    **anyts.constants.READABILITY_STATS_DESC,
+    **anyts.constants.UNADAPTED_READABILITY_STATS_DESC,
+}
+READABILITY_STATS_DESC = {
+    stat: _FORMULAS_DESC[stat]
+    for stat in (*_READABILITY_FORMULAS, "consensus_grade", "reading_time")
+}
+READABILITY_GRADE_STATS = (*anyts.constants.READABILITY_GRADE_STATS, "linsear_write")
+UNADAPTED_READABILITY_STATS_DESC = {
+    stat: desc
+    for stat, desc in anyts.constants.UNADAPTED_READABILITY_STATS_DESC.items()
+    if stat not in _READABILITY_FORMULAS
+}

@@ -1,10 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Iterator
+from typing import TYPE_CHECKING
 
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
+from anyts.document import to_document
 from anyts.utils import is_punctuation
 
 from .exceptions import SourceTypeError
+
+if TYPE_CHECKING:
+    from anyseg import Document
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
@@ -100,6 +107,36 @@ def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
     """
     _check_text(text)
     return ((span.start, span.end, span.text) for span in _SEGMENTER.sentenize(text))
+
+
+def get_document(source: str | Document) -> Document:
+    """
+    Getting the document of a data source in the model of anySeg
+
+    Description:
+        A string is segmented by anySeg (the tokens of iter_tokens, the sentences
+        of iter_text_sents); a Document is returned as it is
+
+    Arguments:
+        source (str|Document): Data source
+
+    Returns:
+        Document: Document of anySeg
+
+    Raises:
+        SourceTypeError: If the source is neither a string nor a Document
+
+    Example:
+        >>> from ents.utils import get_document
+        >>> document = get_document("I don't know. Do you?")
+        >>> [token.text for token in document.tokens]
+        ['I', "don't", 'know', '.', 'Do', 'you', '?']
+        >>> [word.form for word in document.tokens[1].words]
+        ['do', "n't"]
+    """
+    if isinstance(source, str):
+        return _SEGMENTER.segment(source)
+    return to_document(source)
 
 
 def _check_text(text: object) -> None:

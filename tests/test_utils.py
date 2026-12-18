@@ -1,7 +1,7 @@
 import pytest
 
 from ents.exceptions import SourceTypeError
-from ents.utils import iter_text_sents, iter_text_words, iter_tokens
+from ents.utils import get_document, iter_text_sents, iter_text_words, iter_tokens
 
 
 def test_iter_tokens():
@@ -35,3 +35,24 @@ def test_iter_text_sents():
 def test_text_type(function):
     with pytest.raises(SourceTypeError, match="list"):
         function(["Hello"])
+
+
+def test_get_document():
+    document = get_document("I don't know. Do you?")
+    assert [token.text for token in document.tokens] == [
+        "I",
+        "don't",
+        "know",
+        ".",
+        "Do",
+        "you",
+        "?",
+    ]
+    assert [word.form for word in document.tokens[1].words] == ["do", "n't"]
+    assert [sentence.text for sentence in document.sentences] == ["I don't know.", "Do you?"]
+    assert get_document(document) is document
+
+
+def test_get_document_type():
+    with pytest.raises(SourceTypeError, match="int"):
+        get_document(5)
