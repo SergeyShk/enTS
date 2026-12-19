@@ -23,4 +23,6 @@ In enTS anySeg splits a text into sentences and tokens once for all the classes 
 | `unadapted_readability` | [`UnadaptedReadabilityStats`](stats/unadapted_readability_stats.md) |
 | `diversity` | [`DiversityStats`](stats/diversity_stats.md) |
 
+Without `-s` all four are counted; with `-p` all but `diversity`, which counts a whole text.
+
 `ents report` writes the [HTML report](https://sergeyshk.github.io/anyTS/report/) of the core with these classes.

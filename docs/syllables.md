@@ -18,7 +18,7 @@ The number of vowels in the pronunciation of a word. A word missing from the dic
 | a compound of two words of the dictionary, each of at least four letters | the sum of the two | datasheet - 3 |
 | any other word | a spelling rule over the vowel letters | gamification - 5 |
 
-Words missing from the dictionary are counted right in 94% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (`Dvořák`), and a word without a vowel letter, such as the abbreviation `CSS`, has no syllables.
+Words missing from the dictionary are counted right in 94% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (`Dvořák`), the ligatures `æ` and `œ` read as `ae` and `oe` (`Cæsar` - 2), titles in full (`Dr.` - 2, as doctor), and a word without a vowel letter, such as the abbreviation `CSS`, has no syllables.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

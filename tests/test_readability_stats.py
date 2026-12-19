@@ -1,3 +1,5 @@
+import inspect
+
 import anyts.basic_stats
 import anyts.readability_stats
 import anyts.unadapted_readability_stats
@@ -104,8 +106,13 @@ def test_no_words():
 
 
 def test_reexports():
+    core = anyts.readability_stats
+    functions = [
+        name
+        for name, value in vars(core).items()
+        if inspect.isfunction(value) and value.__module__ == core.__name__ and name[0] != "_"
+    ]
+    assert "calc_mu_index" in functions
+    for name in functions:
+        assert getattr(ents.readability_stats, name) is getattr(core, name), name
     assert ents.readability_stats.calc_forcast is anyts.unadapted_readability_stats.calc_forcast
-    assert (
-        ents.readability_stats.calc_flesch_reading_ease
-        is anyts.readability_stats.calc_flesch_reading_ease
-    )
