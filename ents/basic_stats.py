@@ -136,6 +136,9 @@ class BasicStats(anyts.basic_stats.BasicStats):
 
         Returns:
             int: Number of syllables
+
+        Raises:
+            SourceTypeError: If the word is not a string
         """
         return count_syllables(word)
 
@@ -148,6 +151,9 @@ class BasicStats(anyts.basic_stats.BasicStats):
 
         Returns:
             dict[str, int]: Number of marks of each type in the order of PUNCTUATION_TYPES
+
+        Raises:
+            SourceTypeError: If the text is not a string
         """
         return count_punctuations(text)
 

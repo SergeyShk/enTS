@@ -47,6 +47,7 @@ def sentence_lengths_plot(
         Axes: Axes with the plot
 
     Raises:
+        MissingDependencyError: If matplotlib is not installed (the extra viz)
         SourceTypeError: If the data source or an extractor is set incorrectly
         ParameterError: If the window is not an integer or is below one, or the
             labels are set incorrectly or ax is not a matplotlib Axes (check_axes)

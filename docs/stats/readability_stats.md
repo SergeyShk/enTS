@@ -288,7 +288,7 @@ Every word of three or more syllables is complex: the exceptions of Gunning (pro
 
 ### Strain index { #strain_index }
 
-`strain_index` · Nathaniel, 2009
+`strain_index` · [Nirmaldasan 2007](https://strainindex.wordpress.com/2007/09/25/hello-world/)
 { .metric-meta }
 
 --8<-- "stats/unadapted_readability_stats.md:calc_strain_index"

@@ -1,5 +1,6 @@
 import gzip
 import re
+import threading
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -16,7 +17,9 @@ VOWELS = frozenset("aeiouy")
 WORD_PARTS = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*")
 MIN_COMPOUND_PART = 4
 # An e silent before a suffix: lovely, statement, hopeful
-SILENT_E = re.compile(r"(?<=[^aeiouy])e(?:ly|ments?|ness|ful|less|some|man|men)$")
+SILENT_E = re.compile(
+    r"(?<=[^aeiouy])e(?:ly|li(?:er|est|ness)|ments?|ness|ful|less|some|man|men)$"
+)
 # A consonant and l or r before a final e, es or ed form a syllable: table, acre, cycles
 SYLLABIC_E = re.compile(r"[^aeiouylr][lr]$")
 FINAL_STRESS = re.compile(r"(?:ee|eer|ese|ette|esque|ique|oon|aire|eur|ade)s?$")
@@ -25,8 +28,25 @@ PRE_SUFFIX_STRESS = re.compile(
     r"|eous|uous|ual|ually)s?$"
 )
 SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh", "ce", "ge", "se", "ze")
+# Titles read in full: the dictionary has dr as drive
+TITLES = {
+    "dr": "doctor",
+    "dr.": "doctor",
+    "gen.": "general",
+    "col.": "colonel",
+    "capt": "captain",
+    "capt.": "captain",
+    "prof": "professor",
+    "prof.": "professor",
+    "lt": "lieutenant",
+    "lt.": "lieutenant",
+    "rev.": "reverend",
+    "gov.": "governor",
+    "hon.": "honorable",
+}
 
 _DIGITS = str.maketrans("", "", "ABCDEFGHIJKLMNOPQRSTUVWXYZ \n")
+_CMUDICT_LOCK = threading.Lock()
 
 
 def count_syllables(word: str) -> int:
@@ -42,8 +62,9 @@ def count_syllables(word: str) -> int:
         (21st, 1990s) has none, a run missing from the dictionary is the
         compound of two words of it of at least four letters (datasheet) or,
         failing that, the count of a spelling rule over the vowel letters.
-        Diacritics are dropped (Dvořák), a run without a vowel letter has
-        no syllables (CSS)
+        Diacritics are dropped (Dvořák), the ligatures æ and œ read as ae and
+        oe (Cæsar), titles in full (Dr. as doctor), a run without a vowel
+        letter has no syllables (CSS)
 
     References:
         The CMU Pronouncing Dictionary. Carnegie Mellon University.
@@ -141,13 +162,15 @@ def _pattern(word: str) -> str:
     """Stress of every syllable of a word: 1 primary, 2 secondary, 0 none"""
     if not isinstance(word, str):
         raise SourceTypeError(MESSAGES["word_type"].format(type=type(word).__name__))
-    return _analyze(unicodedata.normalize("NFC", word).lower().replace("’", "'"))
+    key = unicodedata.normalize("NFC", word).lower().replace("’", "'")
+    return _analyze(key.replace("æ", "ae").replace("œ", "oe"))
 
 
 @lru_cache(maxsize=CACHE_SIZE)
 def _analyze(key: str) -> str:
     """Stress pattern of a lower-cased word - see count_syllables"""
     cmudict = _cmudict()
+    key = TITLES.get(key, key)
     if key in cmudict:
         return cmudict[key]
     if key.endswith("'s") and len(key) > 2:
@@ -189,9 +212,16 @@ def _part_pattern(part: str) -> str:
     return "".join("1" if index == stress else "0" for index in range(len(nuclei)))
 
 
-@lru_cache(maxsize=1)
 def _cmudict() -> dict[str, str]:
     """Stress patterns of the first pronunciations of the dictionary by word"""
+    # Threads that meet the first use wait for one load instead of reading the file each
+    with _CMUDICT_LOCK:
+        return _load_cmudict()
+
+
+@lru_cache(maxsize=1)
+def _load_cmudict() -> dict[str, str]:
+    """Reading the dictionary - see _cmudict"""
     patterns: dict[str, str] = {}
     words: dict[str, str] = {}
     with gzip.open(CMUDICT_FILE, "rt", encoding="utf-8") as file:
@@ -261,6 +291,9 @@ def _hiatus(word: str, index: int, start: int, end: int, first: bool) -> bool:
         return True
     if index - 1 != start:
         return False
+    # Comparatives and superlatives after a consonant: wittier, loftiest
+    if left == "i" and right == "e" and rest in ("er", "est") and not first:
+        return before not in VOWELS
     if left == "i" and right in "aou":
         return not (palatal and (rest[1:2] in ("n", "l") or rest.startswith("ou") or rest == "a"))
     if left == "e" and right == "o":

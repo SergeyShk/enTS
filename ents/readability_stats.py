@@ -8,6 +8,7 @@ from anyts.readability_stats import (
     calc_flesch_reading_ease as calc_flesch_reading_ease,
     calc_gunning_fog_index as calc_gunning_fog_index,
     calc_lix as calc_lix,
+    calc_mu_index as calc_mu_index,
     calc_reading_time as calc_reading_time,
     calc_rix as calc_rix,
     calc_smog_index as calc_smog_index,

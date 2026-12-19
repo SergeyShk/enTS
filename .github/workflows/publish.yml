@@ -51,10 +51,15 @@ jobs:
                 --index-url https://test.pypi.org/simple/ "$spec"
             done
           ls deps
+      # The dictionary is loaded at the first count: an import alone does not see it missing
       - name: Check wheel install
         run: >-
           uv run --isolated --no-project --find-links deps --with dist/*.whl python -P -c
-          "import ents; assert issubclass(ents.ParameterError, ents.EntsError)"
+          "import ents; assert ents.BasicStats('The cat sleeps on the windowsill.').n_syllables == 8"
+      - name: Check the command of the wheel
+        run: >-
+          echo "The cat sleeps on the windowsill. The dog barks." |
+          uv run --isolated --no-project --find-links deps --with dist/*.whl ents stats -s basic,readability,diversity -f csv
       - name: Publish distribution (test)
         if: github.event_name == 'push'
         run: uv publish --index testpypi --trusted-publishing always

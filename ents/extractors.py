@@ -69,7 +69,7 @@ class WordsExtractor(anyts.WordsExtractor):
         tokenizer (pattern|callable): Tokenizer or regular expression
         filter_punct (bool): Filter punctuation marks
         filter_nums (bool): Filter numbers
-        use_lexemes (bool): Use word lemmas
+        use_lexemes (bool): Use word lemmas; the lemma is the word itself
         stopwords (collection[str]): Stop words, compared case-insensitively
         lowercase (bool): Convert words to lower case
         ngram_range (tuple[int, int]): Lower and upper bound of the N-gram size
