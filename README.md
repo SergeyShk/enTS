@@ -25,9 +25,6 @@
 
 **enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core.
 
-> [!WARNING]
-> Work in progress: the first version is not released yet. Versions `0.1.0.devN` are published on TestPyPI.
-
 * **[Object extraction](https://sergeyshk.github.io/enTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the abbreviations, the contractions and the numbers of English, and the paragraphs of a text
 * **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
 * **[Basic statistics](https://sergeyshk.github.io/enTS/stats/basic_stats/)** - counts of sentences, words, letters, syllables and punctuation marks by type, with distributions, normalized shares and the entropies of word lengths
@@ -41,15 +38,19 @@ Morphology by the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and s
 
 ## Installation
 
-Requires Python 3.11 or newer. The library is not released yet; until the first release it is installed from the repository:
+Requires Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/SergeyShk/enTS.git
-cd enTS
-uv sync --all-groups
+pip install pyents
 ```
 
-The plots need matplotlib and graphviz of the extra `viz`. The distribution on PyPI will be `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/).
+Or with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv add pyents
+```
+
+The plots need matplotlib and graphviz of the extra `viz`: `pip install "pyents[viz]"`. The distribution on PyPI is `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/).
 
 ## Quick start
 

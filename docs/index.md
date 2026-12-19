@@ -6,9 +6,6 @@
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core. Morphology, syntax and cohesion will come with the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
-!!! warning "Work in progress"
-    The first version is not released yet. Versions `0.1.0.devN` are published on TestPyPI.
-
 ## Features
 
 <div class="grid cards" markdown>
@@ -89,7 +86,13 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
 ## Installation
 
-Requires Python 3.11 or newer. The library is not released yet; until the first release it is installed from the repository, as the [Installation](installation.md) page describes.
+Requires Python 3.11 or newer.
+
+``` bash
+pip install pyents
+```
+
+The dependencies, the plots and the name of the module are on the [Installation](installation.md) page.
 
 ## Quick start
 

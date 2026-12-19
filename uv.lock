@@ -1984,7 +1984,7 @@ wheels = [
 
 [[package]]
 name = "pyents"
-version = "0.1.0.dev7"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "anyseg" },
