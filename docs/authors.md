@@ -12,4 +12,14 @@ Bug reports, ideas and pull requests are welcome - [issues](https://github.com/S
 
 ## Citation
 
-The citation metadata is in [CITATION.cff](https://github.com/SergeyShk/enTS/blob/master/CITATION.cff); GitHub shows it under "Cite this repository".
+Please use the following BibTeX entry for citing **enTS** if you use it in your research or software. The same metadata is in [CITATION.cff](https://github.com/SergeyShk/enTS/blob/master/CITATION.cff) ("Cite this repository" on GitHub). The Concept DOI [10.5281/zenodo.25426631](https://doi.org/10.5281/zenodo.25426631) points at every version of the library; the DOI of a single version is on the page of its release.
+
+``` bibtex
+@software{enTS,
+  author = {Sergey Shkarin},
+  title = {{enTS, a library for statistics extraction from texts in English}},
+  year = 2026,
+  doi = {10.5281/zenodo.25426631},
+  url = {https://github.com/SergeyShk/enTS}
+}
+```

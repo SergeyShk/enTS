@@ -19,6 +19,7 @@
   <a href="https://github.com/SergeyShk/enTS/actions/workflows/ci.yml"><img src="https://github.com/SergeyShk/enTS/actions/workflows/ci.yml/badge.svg" alt="Build"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
   <a href="https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/sergeyshk/enTS.svg" alt="License"></a>
+  <a href="https://doi.org/10.5281/zenodo.25426631"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25426631.svg" alt="DOI"></a>
 </p>
 
 ---
@@ -320,13 +321,14 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## Citation
 
-Please use the following BibTeX entry for citing **enTS** if you use it in your research or software. The same metadata is in [CITATION.cff](https://github.com/SergeyShk/enTS/blob/master/CITATION.cff) ("Cite this repository" on GitHub).
+Please use the following BibTeX entry for citing **enTS** if you use it in your research or software. The same metadata is in [CITATION.cff](https://github.com/SergeyShk/enTS/blob/master/CITATION.cff) ("Cite this repository" on GitHub). The Concept DOI [10.5281/zenodo.25426631](https://doi.org/10.5281/zenodo.25426631) points at every version of the library; the DOI of a single version is on the page of its release.
 
 ```bibtex
 @software{enTS,
   author = {Sergey Shkarin},
   title = {{enTS, a library for statistics extraction from texts in English}},
   year = 2026,
+  doi = {10.5281/zenodo.25426631},
   url = {https://github.com/SergeyShk/enTS}
 }
 ```
