@@ -580,6 +580,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#from-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From PyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#from-the-repository" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1514,6 +1525,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#from-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From PyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#from-the-repository" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1553,16 +1575,20 @@
 <li><code>matplotlib</code> and <code>graphviz</code> for the plots, the extra <code>viz</code></li>
 </ul>
 <p>The dependencies are installed with the package, those of the plots with the extra <code>viz</code>. anySeg is written in Rust and comes as wheels for Linux, macOS and Windows on x86-64 and arm64; elsewhere pip builds it from the source, which needs <a href="https://rustup.rs/">Rust</a>.</p>
+<h2 id="from-pypi">From PyPI<a class="headerlink" href="#from-pypi" title="Permanent link">&para;</a></h2>
+<p>The distribution on PyPI is <code>pyents</code>, the package it installs is <code>ents</code>:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pyents
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyents[viz]"</span><span class="w">  </span><span class="c1"># with the plots</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">The name of the module</p>
+<p>The unrelated distribution <code>ents</code> on PyPI installs a module of the same name: the two cannot be used in one environment.</p>
+</div>
 <h2 id="from-the-repository">From the repository<a class="headerlink" href="#from-the-repository" title="Permanent link">&para;</a></h2>
-<p>The library is not released yet; until the first release it is installed from the repository:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/SergeyShk/enTS.git
 <span class="nb">cd</span><span class="w"> </span>enTS
 uv<span class="w"> </span>sync<span class="w"> </span>--all-groups
 </code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">The name of the module</p>
-<p>The distribution on PyPI will be <code>pyents</code>, the package it installs is <code>ents</code>. The unrelated distribution <code>ents</code> on PyPI installs a module of the same name: the two cannot be used in one environment.</p>
-</div>
 
 
 
