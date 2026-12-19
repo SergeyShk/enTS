@@ -60,8 +60,7 @@ class WordsExtractor(anyts.WordsExtractor):
     Description:
         The default tokenizer is the segmenter anySeg (ents.utils.iter_tokens):
         a contraction (don't) is one word. The filters are applied in order:
-        punctuation, numbers, lemmatization (the lemma is the word itself),
-        lower case, stop words, word length.
+        punctuation, numbers, lemmatization, lower case, stop words, word length.
         Numbers include signed numbers, decimals, fractions, dates, times,
         percentages, ordinals, decades and abbreviated years: +7, 1,500.50, .08,
         12/03/2020, 3:30, 10%, 21st, 1990s, '90s, '71

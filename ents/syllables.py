@@ -17,7 +17,9 @@ VOWELS = frozenset("aeiouy")
 WORD_PARTS = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*")
 MIN_COMPOUND_PART = 4
 # An e silent before a suffix: lovely, statement, hopeful
-SILENT_E = re.compile(r"(?<=[^aeiouy])e(?:ly|liness|ments?|ness|ful|less|some|man|men)$")
+SILENT_E = re.compile(
+    r"(?<=[^aeiouy])e(?:ly|li(?:er|est|ness)|ments?|ness|ful|less|some|man|men)$"
+)
 # A consonant and l or r before a final e, es or ed form a syllable: table, acre, cycles
 SYLLABIC_E = re.compile(r"[^aeiouylr][lr]$")
 FINAL_STRESS = re.compile(r"(?:ee|eer|ese|ette|esque|ique|oon|aire|eur|ade)s?$")

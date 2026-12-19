@@ -82,6 +82,7 @@ RULE_WORDS = [
     ("statement", 2),
     ("hopeful", 2),
     ("loneliness", 3),
+    ("loveliest", 3),
     ("happier", 3),
     ("earliest", 3),
     ("lying", 2),
