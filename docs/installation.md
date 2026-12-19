@@ -9,15 +9,22 @@
 
 The dependencies are installed with the package, those of the plots with the extra `viz`. anySeg is written in Rust and comes as wheels for Linux, macOS and Windows on x86-64 and arm64; elsewhere pip builds it from the source, which needs [Rust](https://rustup.rs/).
 
-## From the repository
+## From PyPI
 
-The library is not released yet; until the first release it is installed from the repository:
+The distribution on PyPI is `pyents`, the package it installs is `ents`:
+
+``` bash
+pip install pyents
+pip install "pyents[viz]"  # with the plots
+```
+
+!!! note "The name of the module"
+    The unrelated distribution `ents` on PyPI installs a module of the same name: the two cannot be used in one environment.
+
+## From the repository
 
 ``` bash
 git clone https://github.com/SergeyShk/enTS.git
 cd enTS
 uv sync --all-groups
 ```
-
-!!! note "The name of the module"
-    The distribution on PyPI will be `pyents`, the package it installs is `ents`. The unrelated distribution `ents` on PyPI installs a module of the same name: the two cannot be used in one environment.

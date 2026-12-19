@@ -9,6 +9,8 @@ authors:
 repository-code: "https://github.com/SergeyShk/enTS"
 url: "https://sergeyshk.github.io/enTS/"
 license: MIT
+version: 0.1.0
+date-released: 2026-12-19
 keywords:
   - english
   - nlp
@@ -18,4 +20,4 @@ keywords:
   - syllables
   - stylometry
   - corpus linguistics
-abstract: "enTS will compute text statistics for English: extraction of sentences, words and character N-grams, syllables and stress by a pronouncing dictionary, basic counts, readability formulas with the scales of their authors, lexical diversity measures and corpus measures, on the language-independent core anyTS. Work in progress."
+abstract: "enTS computes text statistics for English: extraction of sentences, words and character N-grams, syllables and stress by a pronouncing dictionary, basic counts, readability formulas with the scales of their authors, lexical diversity measures and corpus measures, on the language-independent core anyTS."
