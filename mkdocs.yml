@@ -27,6 +27,7 @@ nav:
       - Lexical diversity metrics: stats/diversity_stats.md
       - Morphological statistics: stats/morph_stats.md
       - Syntactic statistics: stats/syntax_stats.md
+      - Cohesion statistics: stats/cohesion_stats.md
     - Corpus measures:
       - Keywords: corpus/keyness.md
       - Collocations: corpus/collocations.md

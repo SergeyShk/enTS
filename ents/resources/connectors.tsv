@@ -1,0 +1,294 @@
+connector	class	type
+because	causal	primary
+since	causal	primary
+so	causal	primary
+so that	causal	primary
+such that	causal	primary
+in order that	causal	primary
+now that	causal	primary
+therefore	causal	primary
+thus	causal	primary
+hence	causal	primary
+thereby	causal	primary
+consequently	causal	primary
+accordingly	causal	primary
+cause	causal	primary
+'cause	causal	primary
+cuz	causal	primary
+'cuz	causal	primary
+coz	causal	primary
+given that	causal	primary
+seeing that	causal	primary
+considering that	causal	primary
+inasmuch as	causal	primary
+insofar as	causal	primary
+for fear that	causal	primary
+on the grounds that	causal	primary
+because of	causal	secondary
+because of this	causal	secondary
+because of that	causal	secondary
+due to	causal	secondary
+due to this	causal	secondary
+due to that	causal	secondary
+owing to	causal	secondary
+thanks to	causal	secondary
+thanks to this	causal	secondary
+thanks to that	causal	secondary
+on account of	causal	secondary
+by virtue of	causal	secondary
+in view of	causal	secondary
+in view of this	causal	secondary
+in light of	causal	secondary
+in light of this	causal	secondary
+as a result	causal	secondary
+as a result of	causal	secondary
+as a result of this	causal	secondary
+as a consequence	causal	secondary
+as a consequence of	causal	secondary
+in consequence	causal	secondary
+in consequence of	causal	secondary
+for this reason	causal	secondary
+for that reason	causal	secondary
+for these reasons	causal	secondary
+for those reasons	causal	secondary
+that is why	causal	secondary
+that's why	causal	secondary
+this is why	causal	secondary
+which is why	causal	secondary
+in order to	causal	secondary
+so as to	causal	secondary
+to this end	causal	secondary
+to that end	causal	secondary
+after all	causal	secondary
+but	adversative	primary
+however	adversative	primary
+yet	adversative	primary
+whereas	adversative	primary
+instead	adversative	primary
+rather	adversative	primary
+conversely	adversative	primary
+alternatively	adversative	primary
+except that	adversative	primary
+instead of	adversative	secondary
+rather than	adversative	secondary
+on the contrary	adversative	secondary
+to the contrary	adversative	secondary
+contrary to	adversative	secondary
+by contrast	adversative	secondary
+in contrast	adversative	secondary
+in contrast to	adversative	secondary
+in contrast with	adversative	secondary
+as opposed to	adversative	secondary
+on the other hand	adversative	secondary
+on the one hand	adversative	secondary
+on one hand	adversative	secondary
+then again	adversative	secondary
+but rather	adversative	secondary
+but instead	adversative	secondary
+although	concessive	primary
+though	concessive	primary
+even though	concessive	primary
+altho	concessive	primary
+tho	concessive	primary
+albeit	concessive	primary
+even if	concessive	primary
+even when	concessive	primary
+no matter	concessive	primary
+despite	concessive	primary
+notwithstanding	concessive	primary
+nevertheless	concessive	primary
+nonetheless	concessive	primary
+still	concessive	primary
+regardless	concessive	primary
+much as	concessive	primary
+granted that	concessive	primary
+in spite of	concessive	secondary
+despite this	concessive	secondary
+despite that	concessive	secondary
+in spite of this	concessive	secondary
+in spite of that	concessive	secondary
+despite the fact that	concessive	secondary
+in spite of the fact that	concessive	secondary
+regardless of	concessive	secondary
+irrespective of	concessive	secondary
+even so	concessive	secondary
+all the same	concessive	secondary
+for all that	concessive	secondary
+that said	concessive	secondary
+that being said	concessive	secondary
+having said that	concessive	secondary
+be that as it may	concessive	secondary
+in any case	concessive	secondary
+in any event	concessive	secondary
+at any rate	concessive	secondary
+when	temporal	primary
+whenever	temporal	primary
+while	temporal	primary
+whilst	temporal	primary
+after	temporal	primary
+before	temporal	primary
+until	temporal	primary
+till	temporal	primary
+once	temporal	primary
+as soon as	temporal	primary
+so soon as	temporal	primary
+by the time	temporal	primary
+ever since	temporal	primary
+every time	temporal	primary
+each time	temporal	primary
+whereupon	temporal	primary
+then	temporal	primary
+thereupon	temporal	primary
+thereafter	temporal	primary
+afterwards	temporal	primary
+afterward	temporal	primary
+later	temporal	primary
+subsequently	temporal	primary
+previously	temporal	primary
+meanwhile	temporal	primary
+simultaneously	temporal	primary
+finally	temporal	primary
+next	temporal	primary
+at the same time	temporal	secondary
+in the meantime	temporal	secondary
+in the meanwhile	temporal	secondary
+after that	temporal	secondary
+after this	temporal	secondary
+before that	temporal	secondary
+before this	temporal	secondary
+until then	temporal	secondary
+till then	temporal	secondary
+since then	temporal	secondary
+by then	temporal	secondary
+from then on	temporal	secondary
+later on	temporal	secondary
+soon after	temporal	secondary
+soon afterwards	temporal	secondary
+shortly after	temporal	secondary
+shortly afterwards	temporal	secondary
+shortly thereafter	temporal	secondary
+at first	temporal	secondary
+at last	temporal	secondary
+in the end	temporal	secondary
+in the beginning	temporal	secondary
+at that point	temporal	secondary
+and	additive	primary
+nor	additive	primary
+plus	additive	primary
+also	additive	primary
+too	additive	primary
+moreover	additive	primary
+furthermore	additive	primary
+additionally	additive	primary
+besides	additive	primary
+further	additive	primary
+likewise	additive	primary
+similarly	additive	primary
+firstly	additive	primary
+secondly	additive	primary
+thirdly	additive	primary
+fourthly	additive	primary
+lastly	additive	primary
+and also	additive	primary
+but also	additive	primary
+in addition	additive	secondary
+in addition to	additive	secondary
+in addition to this	additive	secondary
+in addition to that	additive	secondary
+besides this	additive	secondary
+besides that	additive	secondary
+as well	additive	secondary
+as well as	additive	secondary
+what is more	additive	secondary
+what's more	additive	secondary
+on top of that	additive	secondary
+on top of this	additive	secondary
+along with	additive	secondary
+together with	additive	secondary
+apart from	additive	secondary
+aside from	additive	secondary
+let alone	additive	secondary
+not to mention	additive	secondary
+by the same token	additive	secondary
+in the same way	additive	secondary
+in the same vein	additive	secondary
+in turn	additive	secondary
+first of all	additive	secondary
+in the first place	additive	secondary
+in the second place	additive	secondary
+to begin with	additive	secondary
+to start with	additive	secondary
+last but not least	additive	secondary
+for one thing	additive	secondary
+if	conditional	primary
+unless	conditional	primary
+provided that	conditional	primary
+providing that	conditional	primary
+as long as	conditional	primary
+so long as	conditional	primary
+in case	conditional	primary
+in the event that	conditional	primary
+on condition that	conditional	primary
+on the condition that	conditional	primary
+assuming that	conditional	primary
+supposing that	conditional	primary
+lest	conditional	primary
+otherwise	conditional	primary
+only if	conditional	primary
+if so	conditional	secondary
+if not	conditional	secondary
+or else	conditional	secondary
+in that case	conditional	secondary
+in which case	conditional	secondary
+in case of	conditional	secondary
+in the event of	conditional	secondary
+namely	reformulative	primary
+specifically	reformulative	primary
+particularly	reformulative	primary
+especially	reformulative	primary
+notably	reformulative	primary
+indeed	reformulative	primary
+that is	reformulative	secondary
+that is to say	reformulative	secondary
+i.e.	reformulative	secondary
+e.g.	reformulative	secondary
+viz.	reformulative	secondary
+to wit	reformulative	secondary
+in other words	reformulative	secondary
+put another way	reformulative	secondary
+put differently	reformulative	secondary
+to put it another way	reformulative	secondary
+to put it differently	reformulative	secondary
+to put it simply	reformulative	secondary
+to put it bluntly	reformulative	secondary
+simply put	reformulative	secondary
+or rather	reformulative	secondary
+more precisely	reformulative	secondary
+more specifically	reformulative	secondary
+more exactly	reformulative	secondary
+to be precise	reformulative	secondary
+to be exact	reformulative	secondary
+to be specific	reformulative	secondary
+for example	reformulative	secondary
+for instance	reformulative	secondary
+as an example	reformulative	secondary
+by way of example	reformulative	secondary
+such as	reformulative	secondary
+in particular	reformulative	secondary
+above all	reformulative	secondary
+in fact	reformulative	secondary
+in actual fact	reformulative	secondary
+as a matter of fact	reformulative	secondary
+in short	reformulative	secondary
+in brief	reformulative	secondary
+in sum	reformulative	secondary
+in summary	reformulative	secondary
+in conclusion	reformulative	secondary
+in essence	reformulative	secondary
+in a word	reformulative	secondary
+in a nutshell	reformulative	secondary
+to sum up	reformulative	secondary
+to summarize	reformulative	secondary
+to conclude	reformulative	secondary
+all in all	reformulative	secondary
+on the whole	reformulative	secondary

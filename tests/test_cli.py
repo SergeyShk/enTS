@@ -50,6 +50,7 @@ def test_json_is_the_flat_statistics(capsys, text_file):
         "diversity",
         "morph",
         "syntax",
+        "cohesion",
     ]
     for name, cls in command.stats_classes.items():
         assert found[name] == finite(cls(parse_document(TEXT)).get_stats(flat=True)), name
@@ -57,7 +58,12 @@ def test_json_is_the_flat_statistics(capsys, text_file):
 
 @pytest.mark.parametrize(
     ("name", "expected"),
-    [("basic", []), ("morph", ["_annotated"]), ("syntax", ["parse_document"])],
+    [
+        ("basic", []),
+        ("morph", ["_annotated"]),
+        ("syntax", ["parse_document"]),
+        ("cohesion", ["parse_document"]),
+    ],
 )
 def test_analyzed_when_read(capsys, monkeypatch, text_file, name, expected):
     """A text is analyzed by enMorph and parsed by enSyntax only for the classes that read it"""
@@ -76,7 +82,7 @@ def test_default_classes(capsys):
     assert Command().run(["stats", "--help"]) == 0
     help_text = " ".join(capsys.readouterr().out.split())
     assert (
-        "basic, readability, unadapted_readability, diversity, morph, syntax; all by default"
+        "basic, readability, unadapted_readability, diversity, morph, syntax, cohesion; all by default"
         in help_text
     )
 

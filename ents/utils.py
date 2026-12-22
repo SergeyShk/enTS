@@ -18,6 +18,7 @@ from .exceptions import SourceTypeError
 
 if TYPE_CHECKING:
     from anyseg import Document
+    from anyts.document import TreeWord
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
@@ -50,6 +51,15 @@ def _takes_words(function: F) -> F:
 
     checked.__unchecked__ = function  # type: ignore[attr-defined]
     return cast(F, checked)
+
+
+def _first_conjunct(word: TreeWord) -> TreeWord:
+    """The first of the coordinated words, the word itself without coordination"""
+    seen = set()
+    while word.deprel == "conj" and word.head is not None and word.index not in seen:
+        seen.add(word.index)
+        word = word.head
+    return word
 
 
 def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:

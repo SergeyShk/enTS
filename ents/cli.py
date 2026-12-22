@@ -9,6 +9,7 @@ from anyts.constants import CLI_TEXTS
 
 from . import __version__
 from .basic_stats import BasicStats
+from .cohesion_stats import CohesionStats
 from .diversity_stats import DiversityStats
 from .morph_stats import MorphStats
 from .readability_stats import ReadabilityStats
@@ -30,7 +31,7 @@ class Command(anyts.cli.Command):
         input as tables, JSON or CSV, by parts with --parts; ents report writes
         the HTML report of a text. A text is segmented by anySeg, analyzed by
         enMorph when the morphology is counted and parsed by enSyntax when the
-        syntax is, once for all the classes
+        syntax or the cohesion is, once for all the classes
 
     Methods:
         run: Running the command with arguments, those of the command line by default
@@ -53,6 +54,7 @@ class Command(anyts.cli.Command):
         "diversity": DiversityStats,
         "morph": MorphStats,
         "syntax": SyntaxStats,
+        "cohesion": CohesionStats,
     }
     texts: ClassVar[Mapping[str, str]] = {
         **CLI_TEXTS,
@@ -64,7 +66,7 @@ class Command(anyts.cli.Command):
     def parse(self, text: str) -> Document:
         """The document of anySeg, with the analyses of enMorph and the tree of enSyntax when a
         class reads them"""
-        if "syntax" in self.names:
+        if not {"syntax", "cohesion"}.isdisjoint(self.names):
             return parse_document(text)
         return _annotated(text) if "morph" in self.names else get_document(text)
 

@@ -45,7 +45,7 @@ from .constants import (
     SUBORDINATING_MARKS,
     SYNTAX_STATS_DESC,
 )
-from .utils import _takes_word, _takes_words, is_verbal_noun, parse_document
+from .utils import _first_conjunct, _takes_word, _takes_words, is_verbal_noun, parse_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -616,15 +616,6 @@ def is_gerund_clause(word: TreeWord) -> bool:
         _base_dep(child) not in VALENCY_IGNORED_DEPS | NOMINAL_FUNCTION_DEPS | {"mark"}
         for child in word.children
     )
-
-
-def _first_conjunct(word: TreeWord) -> TreeWord:
-    """The first of the coordinated words, the word itself without coordination"""
-    seen = set()
-    while word.deprel == "conj" and word.head is not None and word.index not in seen:
-        seen.add(word.index)
-        word = word.head
-    return word
 
 
 def _valency(word: TreeWord) -> int:
