@@ -9,15 +9,15 @@ from anyts.corpus.kwic import (
     print_kwic as print_kwic,
 )
 
-from ..utils import _analyses, _annotated, iter_text_sents, iter_tokens
+from ..utils import _annotated, _first_word, _get_morph_analyzer, iter_text_sents, iter_tokens
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from anyseg import Document, Word
 
-# Rarer analyses of a word of the keyword are left out, such as the lemma have of the word of
-_MIN_KEYWORD_PROB = 0.01
+# Rarer analyses of a word of the keyword are left out: willing is hardly ever will
+_MIN_KEYWORD_PROB = 0.05
 
 
 def kwic(
@@ -97,7 +97,11 @@ def _lemmas(form: str, words: Sequence[Word]) -> list[str]:
     with the lemmas of its analyses"""
     if words:
         return [form, *(word.lemma for word in words if word.lemma)]
-    return [form, *(a.lemma for a in _analyses(form) if a.prob >= _MIN_KEYWORD_PROB)]
+    first = _first_word(form)
+    if first:
+        return [form, first.lemma or form]
+    analyses = _get_morph_analyzer().analyze(form)
+    return [form, *(analysis.lemma for analysis in analyses if analysis.prob >= _MIN_KEYWORD_PROB)]
 
 
 def _fold(form: str) -> str:

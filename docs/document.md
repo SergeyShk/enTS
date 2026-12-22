@@ -8,7 +8,7 @@ The classes read a text through a document of [anySeg](https://sergeyshk.github.
 parse_document(source)
 ```
 
-The document of a text with the lemmas, the parts of speech and the features of [enMorph](https://sergeyshk.github.io/enMorph/) in the context of the sentence and the dependency tree of [enSyntax](https://sergeyshk.github.io/enSyntax/), in the annotation of [Universal Dependencies](https://universaldependencies.org/). A contraction is one token of several words (`didn't` - `did`, `n't`), and every word has an analysis of its own. A `Document` with a dependency parse, such as one of a treebank read by `anyseg.read_conllu`, is returned as it is; one without it is parsed as a copy, and the copy of the last such `Document` is kept, so that one document is parsed once.
+The document of a text with the lemmas, the parts of speech and the features of [enMorph](https://sergeyshk.github.io/enMorph/) in the context of the sentence and the dependency tree of [enSyntax](https://sergeyshk.github.io/enSyntax/), in the annotation of [Universal Dependencies](https://universaldependencies.org/). A contraction is one token of several words (`didn't` - `did`, `n't`), and every word has an analysis of its own. A `Document` with a dependency parse, such as one of a treebank read by `anyseg.read_conllu`, is returned as it is; one without it is parsed as a copy, whose lemmas, parts of speech and features are those of enMorph too, and the copy of the last such `Document` is kept, so that one document is parsed once.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

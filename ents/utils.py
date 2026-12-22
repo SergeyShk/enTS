@@ -15,7 +15,7 @@ from anyts.utils import check_word, is_punctuation
 from .exceptions import SourceTypeError
 
 if TYPE_CHECKING:
-    from anyseg import Document
+    from anyseg import Document, Word
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
@@ -151,8 +151,9 @@ def parse_document(source: str | Document) -> Document:
         The document of get_document with the lemmas, the parts of speech and the
         features of enMorph in the context of its sentences and the dependency tree
         of enSyntax. A Document with a dependency parse is returned as it is, one
-        without it is parsed as a copy; the copy of the last such document is kept,
-        so that one document is parsed once
+        without it is parsed as a copy, whose lemmas, parts of speech and features
+        are those of enMorph too; the copy of the last such document is kept, so
+        that one document is parsed once
 
     Arguments:
         source (str|Document): Data source
@@ -169,22 +170,18 @@ def parse_document(source: str | Document) -> Document:
         >>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
         [('She', 'she', 'PRON', 4, 'nsubj'), ('did', 'do', 'AUX', 4, 'aux'), ("n't", 'not', 'PART', 4, 'advmod'), ('sleep', 'sleep', 'VERB', 0, 'root'), ('.', '.', 'PUNCT', 4, 'punct')]
     """
-    global _last_parse
     document = get_document(source)
     if isinstance(source, str):
         return _parsed(document)
     if any(head is not None for head in document.column("head")):
         return document
-    last = _last_parse
-    if last is not None and last[0] is document:
-        return last[1]
-    parsed = _parsed(copy.copy(document))
-    _last_parse = (document, parsed)
-    return parsed
+    return _parsed_copy(document)
 
 
-# A document without a dependency parse and its parsed copy from the last call of parse_document
-_last_parse: tuple[Document, Document] | None = None
+@lru_cache(maxsize=1)
+def _parsed_copy(document: Document) -> Document:
+    """The parsed copy of a document, that of the last one kept"""
+    return _parsed(copy.copy(document))
 
 
 def _parsed(document: Document) -> Document:
@@ -199,11 +196,17 @@ def _annotated(source: str | Document) -> Document:
     features of enMorph in the context of its sentences: a Document with lemmas as it is, a copy
     of one without them"""
     document = get_document(source)
+    if isinstance(source, str):
+        return _get_morph_analyzer().annotate(document)
     if any(document.column("lemma")):
         return document
-    if not isinstance(source, str):
-        document = copy.copy(document)
-    return _get_morph_analyzer().annotate(document)
+    return _annotated_copy(document)
+
+
+@lru_cache(maxsize=1)
+def _annotated_copy(document: Document) -> Document:
+    """The copy of a document with the analyses of enMorph, that of the last one kept"""
+    return _get_morph_analyzer().annotate(copy.copy(document))
 
 
 def lemmatize(word: str, *, pos: str = "") -> str:
@@ -239,19 +242,23 @@ def lemmatize(word: str, *, pos: str = "") -> str:
 @lru_cache(maxsize=131072)
 def _lemma(word: str, pos: str) -> str:
     """The lemma of lemmatize"""
-    analyses = _analyses(word)
-    if not analyses:
-        return word
-    return next((analysis for analysis in analyses if analysis.pos == pos), analyses[0]).lemma
+    first = _first_word(word)
+    analyses = _get_morph_analyzer().analyze(first.form if first else word)
+    for analysis in analyses:
+        if analysis.pos == pos:
+            return analysis.lemma
+    if first:
+        return first.lemma or word
+    return analyses[0].lemma if analyses else word
 
 
-def _analyses(word: str) -> list[enmorph.Analysis]:
-    """The analyses of a word form by enMorph, those of the first word of a contraction or a
-    possessive (do of don't)"""
-    tokens = _SEGMENTER.segment(word).tokens
-    if len(tokens) == 1:
-        word = tokens[0].words[0].form
-    return _get_morph_analyzer().analyze(word)
+def _first_word(word: str) -> Word | None:
+    """The first word of a contraction or a possessive with the analysis enMorph gives it in the
+    token (can of CAN'T, not CA), None for any other word"""
+    document = _SEGMENTER.segment(word)
+    if len(document.tokens) != 1 or len(document.words) == 1:
+        return None
+    return _get_morph_analyzer().annotate(document, context=False).words[0]
 
 
 @lru_cache(maxsize=1)

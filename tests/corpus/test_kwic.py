@@ -3,7 +3,7 @@ from anyseg import read_conllu
 
 from ents.corpus import Concordance, format_kwic, kwic, print_kwic
 from ents.exceptions import ParameterError, SourceTypeError
-from ents.utils import get_document, parse_document
+from ents.utils import _get_morph_analyzer, get_document, parse_document
 
 text = (
     "The cat was at the window. They called the cat Tom, and the cats wanted the window. "
@@ -87,6 +87,24 @@ def test_kwic_by_lemma_leaves_the_document():
     assert not any(document.column("lemma"))
 
 
+def test_kwic_by_lemma_annotates_a_document_once(monkeypatch):
+    analyzer = _get_morph_analyzer()
+    calls = []
+
+    class Counting:
+        analyze = analyzer.analyze
+
+        def annotate(self, document, **params):
+            calls.append(document)
+            return analyzer.annotate(document, **params)
+
+    monkeypatch.setattr("ents.utils._get_morph_analyzer", Counting)
+    document = get_document(text)
+    for keyword in ("cat", "window", "sleep"):
+        assert kwic(document, keyword, by_lemma=True)
+    assert len(calls) == 1
+
+
 def test_kwic_by_lemma_of_a_treebank():
     """The lemmas of a Document are those it has"""
     document = read_conllu(CONLLU.replace("\tcat\tNOUN", "\tfeline\tNOUN"))[0]
@@ -105,11 +123,11 @@ def test_kwic_by_lemma_of_a_keyword_in_any_form():
     assert kwic(text, "the leaves", by_lemma=True)[0].keyword == "The leaf"
 
 
-def test_kwic_by_lemma_without_the_rare_analyses():
-    """Of is hardly ever have, and does hardly ever the plural of doe"""
-    text = "They have a doe. She does most of it."
-    assert [line.keyword for line in kwic(text, "of", by_lemma=True)] == ["of"]
-    assert [line.keyword for line in kwic(text, "does", by_lemma=True)] == ["does"]
+@pytest.mark.parametrize("keyword", ["of", "willing", "news", "US"])
+def test_kwic_by_lemma_without_the_rare_analyses(keyword):
+    """Of is hardly ever have, willing will, news new and US we"""
+    text = "We have a new plan. She will hear of the news. They are willing to leave the US."
+    assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == [keyword]
 
 
 @pytest.mark.parametrize(
@@ -119,13 +137,14 @@ def test_kwic_by_lemma_without_the_rare_analyses():
         ("not", ["aren’t", "Don't"]),
         ("do", ["Don't", "did"]),
         ("don't", ["Don't", "did"]),
+        ("can't", ["can"]),
         ("dog", ["dog's"]),
         ("dog's", ["dog's"]),
     ],
 )
 def test_kwic_by_lemma_of_a_contraction(keyword, found):
     """A contraction of the text is found by any of its words, one of the keyword is its first"""
-    text = "It's late. They aren’t here. Don't ask. It was the dog's bone, and he did it."
+    text = "It's late. They aren’t here. Don't ask. It was the dog's bone, and he did it. The CA office can."
     assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == found
 
 

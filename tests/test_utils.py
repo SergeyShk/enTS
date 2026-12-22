@@ -92,6 +92,8 @@ def test_lemmatize(word, expected):
         ("don't", "do"),
         ("Don’t", "do"),
         ("won't", "will"),
+        ("CAN'T", "can"),
+        ("AIN'T", "be"),
         ("can't", "can"),
         ("cannot", "can"),
         ("isn't", "be"),
@@ -108,7 +110,12 @@ def test_lemmatize_contractions(word, expected):
 
 @pytest.mark.parametrize(
     ("word", "pos", "expected"),
-    [("leaves", "VERB", "leave"), ("leaves", "NOUN", "leaf"), ("leaves", "ADV", "leave")],
+    [
+        ("leaves", "VERB", "leave"),
+        ("leaves", "NOUN", "leaf"),
+        ("leaves", "ADV", "leave"),
+        ("leaves'", "NOUN", "leaf"),
+    ],
 )
 def test_lemmatize_pos(word, pos, expected):
     """The lemma of the first analysis with the part of speech, of the first one without it"""
@@ -170,6 +177,14 @@ def test_parse_document_keeps_a_foreign_parse():
     """The parse of a treebank is not replaced"""
     document = read_conllu("1\tCats\tCAT\tX\t_\t_\t0\troot\t_\t_\n\n")[0]
     assert parse_document(document) is document
+    assert document.words[0].lemma == "CAT"
+
+
+def test_parse_document_replaces_the_morphology():
+    """The tree needs the parts of speech of enMorph; the Document keeps its own"""
+    document = read_conllu("1\tCats\tCAT\tX\t_\t_\t_\t_\t_\t_\n\n")[0]
+    word = parse_document(document).words[0]
+    assert (word.lemma, word.upos, word.deprel) == ("cat", "NOUN", "root")
     assert document.words[0].lemma == "CAT"
 
 
