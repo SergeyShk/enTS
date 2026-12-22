@@ -54,6 +54,11 @@ WORDS = [
     # Compounds of two words of the dictionary
     ("datasheet", 3, [0, 2], 0),
     ("hashtags", 2, [0, 1], 0),
+    # Suffixes that are words of the dictionary make no compound
+    ("capering", 3, [0], 0),
+    ("harbours", 2, [0], 0),
+    # A word of the dictionary with -s
+    ("intuitions", 4, [0, 2], 2),
     # The spelling rule
     ("gamification", 5, [3], 3),
     ("brexiteer", 3, [2], 2),
