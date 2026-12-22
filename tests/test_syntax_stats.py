@@ -153,6 +153,8 @@ def test_pickle_and_parts(ss):
         ("She is reading and writing letters.", {"reading": "Part", "writing": "Fin"}),
         ("He said that she is reading a book.", {"said": "Fin", "reading": "Part"}),
         ("He seems to be reading a book.", {"seems": "Fin", "reading": "Part"}),
+        ("He said that the house is being built.", {"said": "Fin", "being": "Part"}),
+        ("The risk of being caught is high.", {"being": "Ger", "is": "Fin"}),
         ("He wants to go and see her.", {"wants": "Fin", "go": "Inf", "see": "Inf"}),
         ("According to the report, he left.", {"According": "", "left": "Fin"}),
     ],

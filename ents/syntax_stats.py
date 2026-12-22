@@ -276,7 +276,7 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         return _is_passive(word)
 
     def find_split_predicates(self, words: Sequence[TreeWord]) -> list[tuple[TreeWord, TreeWord]]:
-        """Split predicates of a light verb and a noun derived from a verb (find_split_predicates)"""
+        """Split predicates of a verb and a noun derived from a verb (find_split_predicates)"""
         return _find_split_predicates(words)
 
 
@@ -311,6 +311,13 @@ def _auxiliary_owner(word: TreeWord) -> TreeWord:
         if _has_auxiliary(owner):
             return owner
     return word
+
+
+def _is_progressive(word: TreeWord) -> bool:
+    """Whether an auxiliary of the same predicate stands before a form with -ing: is reading, is
+    being read, but not having read"""
+    owner = word.head if _base_dep(word) in AUXILIARY_DEPS and word.head is not None else word
+    return any(child.deprel == "aux" and child.index < word.index for child in owner.children)
 
 
 def _is_gerund(word: TreeWord) -> bool:
@@ -352,10 +359,11 @@ def verb_form(word: TreeWord) -> str:
         gerund (Ger) in the place of a noun: a subject, a complement of a verb with
         no object, after a preposition (reading is fun, enjoys reading, thanks for
         reading), and a participle (Part) elsewhere (a man reading a book, saw him
-        reading) and with an auxiliary (is reading). An infinitive or a participle that shares the auxiliary of the
-        conjunct before it (will go and see, was built and sold) has the form of
-        that predicate, Fin. A preposition or a conjunction that comes from a verb
-        (according to, including) has none
+        reading) and after an auxiliary (is reading, is being read). An infinitive
+        or a participle that shares the auxiliary of the conjunct before it (will go
+        and see, was built and sold) has the form of that predicate, Fin. A
+        preposition or a conjunction that comes from a verb (according to,
+        including) has none
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -376,8 +384,7 @@ def verb_form(word: TreeWord) -> str:
     if form != "Fin" and (owner := _auxiliary_owner(word)) is not word:
         return _core_predicate_form(owner, verb_form=_verb_form)
     if form == "Ger":
-        progressive = any(child.deprel == "aux" for child in word.children)
-        return "Ger" if not progressive and _is_gerund(word) else "Part"
+        return "Ger" if not _is_progressive(word) and _is_gerund(word) else "Part"
     return form
 
 
