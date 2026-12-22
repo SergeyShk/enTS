@@ -280,6 +280,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../document/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Document parse
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../syllables/" class="md-tabs__link">
         
   
@@ -736,6 +755,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../document/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../syllables/" class="md-nav__link">
         
   
@@ -801,10 +847,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -822,8 +868,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -975,10 +1021,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -996,8 +1042,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1252,10 +1298,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1273,8 +1319,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1572,12 +1618,11 @@
 <p>A KWIC concordance (keyword in context) - every occurrence of a word or a phrase with its context on both sides. Occurrences are found among the words of the text by the word form, ignoring case or respecting it (<code>ignore_case=False</code>), or by the lemma (<code>by_lemma=True</code>); the keyword is lemmatized as a string, so with a lemmatizer a phrase may be written in any form and without one it is given by lemmas. The words are those of the <a href="https://sergeyshk.github.io/anyTS/document/">document</a> of the text - the tokens of a string by the tokenizer, of a <code>Document</code> its own - and the keyword is split as a string: a tokenizer that splits a string as the document is split finds the same in both. A word has a letter or a digit, so punctuation and symbols are not words; forms are compared in the composed form of Unicode (NFC), without soft hyphens, and forms and lemmas without the final period of a word with a letter: a tokenizer by Universal Dependencies leaves the period of an abbreviation to it inside a sentence and splits it off at the end, so the keyword <code>Sr.</code> finds the word of <code>El Sr. García vino</code> and <code>EE. UU.</code> the words of <code>Viajó a EE. UU. en mayo</code>.</p>
 <p>A phrase does not cross the end of a sentence or a paragraph of the document unless the keyword has a final mark or a sentence start in the same place (<code>U.S. Army</code>). The sentences are those of a <code>Document</code>, or of the sentence splitter for a string and the keyword (by default those of <code>SentsExtractor</code>). The context is <code>window</code> words on each side as written, punctuation included; whitespace collapses into one space, and occurrences do not overlap.</p>
 <p>The function calls the <code>kwic</code> of the <a href="https://sergeyshk.github.io/anyTS/corpus/kwic/">anyTS</a> core with the tokens and the sentences of the segmenter <a href="https://github.com/SergeyShk/anySeg">anySeg</a> (<code>ents.utils.get_document</code>), as in the English <a href="../../extractors/sentences/"><code>SentsExtractor</code></a> and <a href="../../extractors/words/"><code>WordsExtractor</code></a>. The text and the keyword are split the same way: <code>$20</code> finds <code>20</code>, <code>U.S. Army</code> finds the words of <code>the U.S. Army base</code>. A contraction is one word, so <code>do</code> does not find <code>don't</code>; ignoring case, the curly apostrophe is the straight one, so <code>don't</code> finds <code>don’t</code>. An abbreviation is one word with its period, and a title such as <code>Dr.</code> does not end a sentence, so <code>Dr Smith</code> finds <code>Dr. Smith</code>.</p>
-<p>A string has no lemmas, so with <code>by_lemma</code> its words match by their forms. A <code>Document</code> that carries lemmas, such as one of <code>read_conllu</code> of anySeg from a treebank of Universal Dependencies, is searched by them: <code>cat sleep</code> finds <code>cats sleep</code> and <code>cat sleeps</code>.</p>
+<p>With <code>by_lemma</code> a word of the text is found by its lemma in the context of its sentence, given by <a href="https://github.com/SergeyShk/enMorph">enMorph</a>, or by its form; a <code>Document</code> that carries lemmas, such as one of <a href="../../document/#parse_document"><code>parse_document</code></a> or of a treebank, is searched by its own. In <code>He leaves the leaves</code> the first <code>leaves</code> is found by <code>leave</code>, the second by <code>leaf</code>. A contraction is found by the lemma of any of its words: <code>be</code> finds <code>it's</code>, <code>not</code> finds <code>don't</code>. A word of the keyword has no context and stands for the lemmas of all its analyses but the rare ones, so <code>leaves</code> finds both, and a contraction in the keyword stands for its first word.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anyseg</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_conllu</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">kwic</span><span class="p">,</span> <span class="n">print_kwic</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">kwic</span><span class="p">,</span> <span class="n">print_kwic</span>
 
 <span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
     <span class="s2">"The cat was at the window and watched the birds. The birds flew away and the cat "</span>
@@ -1587,18 +1632,7 @@
 <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">print_kwic</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 
-<span class="n">document</span> <span class="o">=</span> <span class="n">read_conllu</span><span class="p">(</span>
-    <span class="s2">"# text = The cats sleep. A cat sleeps.</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"1</span><span class="se">\t</span><span class="s2">The</span><span class="se">\t</span><span class="s2">the</span><span class="se">\t</span><span class="s2">DET</span><span class="se">\t</span><span class="s2">DT</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">2</span><span class="se">\t</span><span class="s2">det</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">_</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"2</span><span class="se">\t</span><span class="s2">cats</span><span class="se">\t</span><span class="s2">cat</span><span class="se">\t</span><span class="s2">NOUN</span><span class="se">\t</span><span class="s2">NNS</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">3</span><span class="se">\t</span><span class="s2">nsubj</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">_</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"3</span><span class="se">\t</span><span class="s2">sleep</span><span class="se">\t</span><span class="s2">sleep</span><span class="se">\t</span><span class="s2">VERB</span><span class="se">\t</span><span class="s2">VBP</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">0</span><span class="se">\t</span><span class="s2">root</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">SpaceAfter=No</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"4</span><span class="se">\t</span><span class="s2">.</span><span class="se">\t</span><span class="s2">.</span><span class="se">\t</span><span class="s2">PUNCT</span><span class="se">\t</span><span class="s2">.</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">3</span><span class="se">\t</span><span class="s2">punct</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">_</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"5</span><span class="se">\t</span><span class="s2">A</span><span class="se">\t</span><span class="s2">a</span><span class="se">\t</span><span class="s2">DET</span><span class="se">\t</span><span class="s2">DT</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">6</span><span class="se">\t</span><span class="s2">det</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">_</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"6</span><span class="se">\t</span><span class="s2">cat</span><span class="se">\t</span><span class="s2">cat</span><span class="se">\t</span><span class="s2">NOUN</span><span class="se">\t</span><span class="s2">NN</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">7</span><span class="se">\t</span><span class="s2">nsubj</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">_</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"7</span><span class="se">\t</span><span class="s2">sleeps</span><span class="se">\t</span><span class="s2">sleep</span><span class="se">\t</span><span class="s2">VERB</span><span class="se">\t</span><span class="s2">VBZ</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">0</span><span class="se">\t</span><span class="s2">root</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">SpaceAfter=No</span><span class="se">\n</span><span class="s2">"</span>
-    <span class="s2">"8</span><span class="se">\t</span><span class="s2">.</span><span class="se">\t</span><span class="s2">.</span><span class="se">\t</span><span class="s2">PUNCT</span><span class="se">\t</span><span class="s2">.</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">7</span><span class="se">\t</span><span class="s2">punct</span><span class="se">\t</span><span class="s2">_</span><span class="se">\t</span><span class="s2">SpaceAfter=No</span><span class="se">\n\n</span><span class="s2">"</span>
-<span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">keyword</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">kwic</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="s2">"cat sleep"</span><span class="p">,</span> <span class="n">by_lemma</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">keyword</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">kwic</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"watch the bird"</span><span class="p">,</span> <span class="n">by_lemma</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1606,7 +1640,7 @@
           was at the  window  and watched the
        asleep at the  window  . Tomorrow the cat
            be at the  window  again and will
-['cats sleep', 'cat sleeps']
+['watched the birds', 'watch the birds']
 </code></pre></div>
 </div>
 </div>

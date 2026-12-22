@@ -282,6 +282,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../document/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Document parse
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../syllables/" class="md-tabs__link">
         
   
@@ -821,6 +840,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../document/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../syllables/" class="md-nav__link">
         
   
@@ -886,10 +932,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -907,8 +953,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1055,10 +1101,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1076,8 +1122,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1252,10 +1298,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1273,8 +1319,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1572,9 +1618,11 @@
 <li><code>python</code> 3.11 or newer</li>
 <li><a href="https://sergeyshk.github.io/anyTS/"><code>anyts</code></a> 1.0.1 or newer within 1.0, the language-independent core of the statistics: the extractors come from it with the hooks of English</li>
 <li><a href="https://github.com/SergeyShk/anySeg"><code>anyseg</code></a> 0.7 or newer within 0.7, the segmenter into tokens and sentences</li>
+<li><a href="https://github.com/SergeyShk/enMorph"><code>enmorph</code></a> 0.1 or newer within 0.1, the morphological analyzer: the lemmas, the parts of speech and the features of a text; its dictionary, built from Wiktionary with a context model of the UD treebanks EWT and GUM, is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://github.com/SergeyShk/enSyntax"><code>ensyntax</code></a> 0.1 or newer within 0.1, the dependency parser; its model, trained on the same treebanks, is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><code>matplotlib</code> and <code>graphviz</code> for the plots, the extra <code>viz</code></li>
 </ul>
-<p>The dependencies are installed with the package, those of the plots with the extra <code>viz</code>. anySeg is written in Rust and comes as wheels for Linux, macOS and Windows on x86-64 and arm64; elsewhere pip builds it from the source, which needs <a href="https://rustup.rs/">Rust</a>.</p>
+<p>The dependencies are installed with the package, those of the plots with the extra <code>viz</code>. anySeg, enMorph and enSyntax are written in Rust and come as wheels for Linux, macOS and Windows on x86-64 and arm64; elsewhere pip builds them from the source, which needs <a href="https://rustup.rs/">Rust</a>.</p>
 <h2 id="from-pypi">From PyPI<a class="headerlink" href="#from-pypi" title="Permanent link">&para;</a></h2>
 <p>The distribution on PyPI is <code>pyents</code>, the package it installs is <code>ents</code>:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pyents
