@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from math import nan
 from statistics import fmean
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 import anyts.syntax_stats
 from anyts.constants import (
@@ -42,6 +42,7 @@ from .constants import (
     PASSIVE_PERIPHRASES,
     SPLIT_PREDICATE_NOUNS,
     SPLIT_PREDICATE_PREPOSITIONS,
+    STYLE_NORMS,
     SUBORDINATING_MARKS,
     SYNTAX_STATS_DESC,
 )
@@ -208,7 +209,7 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         noun_verb_ratio (float): Ratio of the number of nouns to the number of verb forms
 
     Methods:
-        describe: Reading of a statistic by its scale, None for every statistic
+        describe: Reading of p_passive by STYLE_NORMS, None for the other statistics
         get_stats: Getting the computed syntactic statistics of the text
         to_dataframe: Getting the statistics as a table of one row
         by_parts: Getting the statistics of every sentence, line or paragraph
@@ -224,6 +225,9 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
     negation_words = NEGATION_WORDS
     subordinating_marks = SUBORDINATING_MARKS
     stats_desc = SYNTAX_STATS_DESC
+    level_scales: ClassVar[Mapping[str, tuple[tuple[float, str], ...]]] = {
+        "p_passive": STYLE_NORMS["p_passive"]
+    }
 
     def __init__(self, source: str | Document):
         super().__init__(source)

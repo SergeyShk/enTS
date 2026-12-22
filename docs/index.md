@@ -2,9 +2,11 @@
 
 ![enTS](img/ents.svg)
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, morphology, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+
+![How enTS computes the statistics](img/pipeline.svg)
 
 ## Features
 
@@ -57,6 +59,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
     Type-Token Ratio and its variations, MATTR, MSTTR, Measure of Textual Lexical Diversity and its moving average, HD-D, the indices of Simpson and Yule, entropy, Orlov's Z, the burstiness of the lexemes, the laws of Zipf and Heaps, over the whole text or over windows with confidence intervals
 
     [:octicons-arrow-right-24: Lexical diversity metrics](stats/diversity_stats.md)
+
+-   :material-feather:{ .lg .middle } __Style metrics__
+
+    ---
+
+    The SEO indicators of Advego and Text.ru (nausea, water content, spam score, naturalness by Zipf's law, keyword density), the markers of the officialese style by the guides to plain English - verbal nouns, compound prepositions, parenthetical expressions and clichés - and its norms of the sentence length and the passive
+
+    [:octicons-arrow-right-24: Style metrics](stats/style_stats.md)
 
 -   :material-tag-text-outline:{ .lg .middle } __Morphological statistics__
 
