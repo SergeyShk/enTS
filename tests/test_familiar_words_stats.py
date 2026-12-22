@@ -1,6 +1,7 @@
 from math import isnan
 
 import pytest
+from anyseg import read_conllu
 
 from ents import FamiliarWordsStats
 from ents.constants import DALE_LISTS, FAMILIAR_WORDS_STATS_DESC
@@ -78,6 +79,7 @@ def test_stats():
         ("Two glasses, a dress and a compass.", ["compass"]),
         # Other suffixes and two endings
         ("He sharpened the golden, woolly clippings.", ["sharpened", "woolly", "clippings"]),
+        ("They widen the road.", ["widen"]),
         ("She slept soundly and won easily.", ["easily"]),
         ("After the training he was tired.", []),
         ("He has spoken of the frozen river and the stolen car.", []),
@@ -102,6 +104,12 @@ def test_stats():
 )
 def test_rules(text, expected):
     assert unfamiliar(text) == expected
+
+
+def test_name_without_analyses():
+    """A proper noun of a Document that enMorph does not know is a name"""
+    conllu = "1\ta&m\tA&M\tPROPN\t_\t_\t0\troot\t_\t_\n2\twon\twin\tVERB\t_\t_\t1\tdep\t_\t_\n\n"
+    assert find_unfamiliar_words(read_conllu(conllu)[0]) == []
 
 
 def test_words_of_the_user():

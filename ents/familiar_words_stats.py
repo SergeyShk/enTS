@@ -367,8 +367,9 @@ def _is_familiar_word(word: Word, words: Collection[str]) -> bool:
     lemma = _fold(lemma)
     if upos == "ADV" and form.endswith("ly"):
         return form[:-2] in words
-    if upos in ("ADJ", "VERB") and form.endswith("en") and form[:-1] in words:
-        # A participle made of the past tense: spoken, frozen
+    # A participle made of the past tense: spoken, frozen, but not to widen
+    is_participle = upos == "ADJ" or (upos == "VERB" and lemma != form)
+    if is_participle and form.endswith("en") and form[:-1] in words:
         return True
     if lemma != form:
         return lemma in words and lemma in _bases(form)
@@ -386,8 +387,8 @@ def _is_name(form: str) -> bool:
     (Building Association, National Guard)"""
     if {_fold(form), _fold(form).removesuffix("s")} & TITLE_WORDS:
         return False
-    analysis = _get_morph_analyzer().analyze(form)[0]
-    return analysis.pos == "PROPN" or not analysis.lemma.islower()
+    analyses = _get_morph_analyzer().analyze(form)
+    return not analyses or analyses[0].pos == "PROPN" or not analyses[0].lemma.islower()
 
 
 def _bases(form: str) -> set[str]:
