@@ -10,6 +10,7 @@ from ents.constants import (
     INFINITIVE_PERIPHRASES,
     PASSIVE_PERIPHRASES,
     SPLIT_PREDICATE_NOUNS,
+    SPLIT_PREDICATE_PREPOSITIONS,
     SYNTAX_STATS_DESC,
     VERBAL_NOUN_EXCLUDED,
     VERBAL_NOUN_LEMMAS,
@@ -79,6 +80,29 @@ def test_stats(ss):
     assert stats["gerund_clauses_per_sent"] == 0.5
 
 
+def test_counts_by_the_functions():
+    """The class counts the constructions by the functions of the module"""
+    text = (
+        f"{TEXT} Having read the book, he left. They kept reading old books and writing long "
+        "letters. She got fired after asking her boss to give up smoking."
+    )
+    ss, tree = SyntaxStats(text), words(text)
+    for name, check in {
+        "n_clauses": is_clause_head,
+        "n_subordinate_clauses": is_subordinate_clause_head,
+        "n_infinitive_clauses": is_infinitive_clause_head,
+        "n_participle_clauses": is_participle_clause,
+        "n_gerund_clauses": is_gerund_clause,
+        "n_passive": is_passive,
+        "n_agentless_passive": is_agentless,
+        "n_get_passives": is_get_passive,
+        "n_infinitives": is_infinitive,
+        "n_to_infinitives": is_to_infinitive,
+        "n_phrasal_verbs": is_phrasal_verb,
+    }.items():
+        assert getattr(ss, name) == sum(map(check, tree)) > 0, name
+
+
 def test_document_source(ss):
     """A Document without a parse is parsed, one with a parse is read as it is"""
     assert SyntaxStats(get_document(TEXT)).get_stats() == ss.get_stats()
@@ -127,6 +151,10 @@ def test_pickle_and_parts(ss):
         ("She will go and see the doctor.", {"go": "Inf", "see": "Fin"}),
         ("The house was built and sold.", {"built": "Part", "sold": "Fin"}),
         ("She is reading and writing letters.", {"reading": "Part", "writing": "Fin"}),
+        ("He said that she is reading a book.", {"said": "Fin", "reading": "Part"}),
+        ("He seems to be reading a book.", {"seems": "Fin", "reading": "Part"}),
+        ("He said that the house is being built.", {"said": "Fin", "being": "Part"}),
+        ("The risk of being caught is high.", {"being": "Ger", "is": "Fin"}),
         ("He wants to go and see her.", {"wants": "Fin", "go": "Inf", "see": "Inf"}),
         ("According to the report, he left.", {"According": "", "left": "Fin"}),
     ],
@@ -180,6 +208,8 @@ def test_infinitives(text, infinitives, with_to):
         ("He seems to sleep.", ["sleep"]),
         ("He wants to sleep.", []),
         ("They need him to help.", []),
+        ("It turned out to be true.", ["true"]),
+        ("She turned to face him.", []),
     ],
 )
 def test_infinitive_periphrasis(text, expected):
@@ -197,6 +227,7 @@ def test_infinitive_periphrasis(text, expected):
         ),
         ("I want him to go and see the doctor.", ["want", "go", "see"], [], ["go", "see"]),
         ("The man who called said that she left.", ["called", "said", "left"], 2, []),
+        ("She came to help.", ["came", "help"], [], ["help"]),
         ("The wish to leave was strong.", ["strong"], [], []),
         ("She will go and see.", ["go", "see"], [], []),
         ("Reading books, he fell asleep.", ["fell"], [], []),
@@ -220,6 +251,7 @@ def test_clauses(text, clauses, subordinate, infinitive):
         ("Thanks for being patient.", [], ["patient"]),
         ("Thanks for reading.", [], []),
         ("They kept reading old books.", [], []),
+        ("They kept reading old books and writing long letters.", [], []),
         ("According to the report, he left.", [], []),
     ],
 )
@@ -287,6 +319,10 @@ def test_noun_strings(text, strings):
         ("The plane took off.", []),
         ("The meeting took place in May.", [("took", "place")]),
         ("They take the costs into account.", [("take", "account")]),
+        ("We will take your request into account.", [("take", "account")]),
+        ("They came to a decision.", [("came", "decision")]),
+        ("He took her to a nice place.", []),
+        ("We had lunch before the meeting.", []),
         ("We made a cake at the station.", []),
         ("They made it after the decision.", []),
         ("They discussed the decision.", []),
@@ -318,6 +354,7 @@ def test_word_lists():
     assert all(noun.endswith(VERBAL_NOUN_SUFFIXES) for noun in VERBAL_NOUN_EXCLUDED)
     assert not any(noun.endswith(VERBAL_NOUN_SUFFIXES) for noun in VERBAL_NOUN_LEMMAS)
     assert all(verbs for verbs in SPLIT_PREDICATE_NOUNS.values())
+    assert SPLIT_PREDICATE_PREPOSITIONS.keys() <= SPLIT_PREDICATE_NOUNS.keys()
 
 
 def test_word_checks():

@@ -41,6 +41,7 @@ from .constants import (
     PARTICIPLE_MARKS,
     PASSIVE_PERIPHRASES,
     SPLIT_PREDICATE_NOUNS,
+    SPLIT_PREDICATE_PREPOSITIONS,
     SUBORDINATING_MARKS,
     SYNTAX_STATS_DESC,
 )
@@ -53,8 +54,8 @@ if TYPE_CHECKING:
 PARTICLE_DEP = "compound:prt"
 # Relation of the auxiliary of a passive
 PASSIVE_AUX_DEP = "aux:pass"
-# Relations of the noun of a split predicate, in the order of preference
-SPLIT_PREDICATE_DEPS = ("obj", "nsubj:pass", "obl")
+# Relations of the noun of a split predicate
+SPLIT_PREDICATE_DEPS = frozenset({"obj", "nsubj:pass", "obl"})
 # Relations of the words of function, which have no verb form (according to, including)
 FUNCTION_DEPS = frozenset({"case", "cc", "fixed", "mark"})
 # Relations of a word in the place of a noun, where a form with -ing is a gerund
@@ -266,12 +267,16 @@ class SyntaxStats(anyts.syntax_stats.SyntaxStats):
         """Verb form of a word, that of the first conjunct whose auxiliary it shares (verb_form)"""
         return _verb_form(word)
 
+    def is_participle_clause(self, word: TreeWord) -> bool:
+        """Head of a participial clause, one with an auxiliary included (is_participle_clause)"""
+        return _is_participle_clause(word)
+
     def is_passive(self, word: TreeWord) -> bool:
         """Passive with be or with get (is_passive)"""
         return _is_passive(word)
 
     def find_split_predicates(self, words: Sequence[TreeWord]) -> list[tuple[TreeWord, TreeWord]]:
-        """Split predicates of a light verb and a noun derived from a verb (find_split_predicates)"""
+        """Split predicates of a verb and a noun derived from a verb (find_split_predicates)"""
         return _find_split_predicates(words)
 
 
@@ -306,6 +311,13 @@ def _auxiliary_owner(word: TreeWord) -> TreeWord:
         if _has_auxiliary(owner):
             return owner
     return word
+
+
+def _is_progressive(word: TreeWord) -> bool:
+    """Whether an auxiliary of the same predicate stands before a form with -ing: is reading, is
+    being read, but not having read"""
+    owner = word.head if _base_dep(word) in AUXILIARY_DEPS and word.head is not None else word
+    return any(child.deprel == "aux" and child.index < word.index for child in owner.children)
 
 
 def _is_gerund(word: TreeWord) -> bool:
@@ -347,10 +359,11 @@ def verb_form(word: TreeWord) -> str:
         gerund (Ger) in the place of a noun: a subject, a complement of a verb with
         no object, after a preposition (reading is fun, enjoys reading, thanks for
         reading), and a participle (Part) elsewhere (a man reading a book, saw him
-        reading). An infinitive or a participle that shares the auxiliary of the
-        conjunct before it (will go and see, was built and sold) has the form of
-        that predicate, Fin. A preposition or a conjunction that comes from a verb
-        (according to, including) has none
+        reading) and after an auxiliary (is reading, is being read). An infinitive
+        or a participle that shares the auxiliary of the conjunct before it (will go
+        and see, was built and sold) has the form of that predicate, Fin. A
+        preposition or a conjunction that comes from a verb (according to,
+        including) has none
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -371,7 +384,7 @@ def verb_form(word: TreeWord) -> str:
     if form != "Fin" and (owner := _auxiliary_owner(word)) is not word:
         return _core_predicate_form(owner, verb_form=_verb_form)
     if form == "Ger":
-        return "Ger" if _is_gerund(word) else "Part"
+        return "Ger" if not _is_progressive(word) and _is_gerund(word) else "Part"
     return form
 
 
@@ -464,7 +477,7 @@ def is_infinitive_periphrasis(word: TreeWord) -> bool:
     if (
         head is None
         or word.deprel != "xcomp"
-        or head.lemma not in INFINITIVE_PERIPHRASES
+        or _phrasal_lemma(head) not in INFINITIVE_PERIPHRASES
         or not _is_to_infinitive(word)
         or any(_base_dep(child) == "obj" for child in head.children)
     ):
@@ -585,7 +598,7 @@ def is_gerund_clause(word: TreeWord) -> bool:
         A predicate in the form of a gerund (predicate_form) with a dependent of
         its own besides the preposition: reading books is fun, thanks for being
         patient, but not thanks for reading; a gerund after a verb of
-        GERUND_PERIPHRASIS_VERBS (keep reading books) is none
+        GERUND_PERIPHRASIS_VERBS (keep reading books) and its conjuncts are none
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -595,13 +608,23 @@ def is_gerund_clause(word: TreeWord) -> bool:
     """
     if _is_root(word) or _base_dep(word) in AUXILIARY_DEPS or _predicate_form(word) != "Ger":
         return False
-    head = word.head
-    if word.deprel == "xcomp" and head is not None and head.lemma in GERUND_PERIPHRASIS_VERBS:
+    first = _first_conjunct(word)
+    verb = first.head
+    if first.deprel == "xcomp" and verb is not None and verb.lemma in GERUND_PERIPHRASIS_VERBS:
         return False
     return any(
         _base_dep(child) not in VALENCY_IGNORED_DEPS | NOMINAL_FUNCTION_DEPS | {"mark"}
         for child in word.children
     )
+
+
+def _first_conjunct(word: TreeWord) -> TreeWord:
+    """The first of the coordinated words, the word itself without coordination"""
+    seen = set()
+    while word.deprel == "conj" and word.head is not None and word.index not in seen:
+        seen.add(word.index)
+        word = word.head
+    return word
 
 
 def _valency(word: TreeWord) -> int:
@@ -807,10 +830,11 @@ def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord) -> bool:
     Checking whether a noun carries the meaning of the predicate of a verb
 
     Description:
-        An object, a passive subject or, in a fixed expression, a complement with a
-        preposition: a noun of SPLIT_PREDICATE_NOUNS with a verb of its expression
-        (take place), or a noun derived from a verb (is_verbal_noun) with a light
-        verb (is_light_verb: make a decision)
+        An object or a passive subject: a noun of SPLIT_PREDICATE_NOUNS with a verb
+        of its expression (take place), or a noun derived from a verb
+        (is_verbal_noun) with a light verb (is_light_verb: make a decision). A noun
+        of SPLIT_PREDICATE_PREPOSITIONS also counts after its preposition (take
+        into account)
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -821,10 +845,20 @@ def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord) -> bool:
     """
     if word.upos != "NOUN" or word.deprel not in SPLIT_PREDICATE_DEPS:
         return False
-    lemma = word.lemma or ""
-    if _phrasal_lemma(verb) in SPLIT_PREDICATE_NOUNS.get(lemma, ()):
+    if _is_fixed_expression(word, verb):
         return True
-    return word.deprel != "obl" and _is_light_verb(verb) and is_verbal_noun(lemma)
+    return word.deprel != "obl" and _is_light_verb(verb) and is_verbal_noun(word.lemma or "")
+
+
+def _is_fixed_expression(noun: TreeWord, verb: TreeWord) -> bool:
+    """Whether a noun and its verb make an expression of SPLIT_PREDICATE_NOUNS"""
+    lemma = noun.lemma or ""
+    if _phrasal_lemma(verb) not in SPLIT_PREDICATE_NOUNS.get(lemma, ()):
+        return False
+    return noun.deprel != "obl" or any(
+        child.deprel == "case" and child.form.lower() == SPLIT_PREDICATE_PREPOSITIONS.get(lemma)
+        for child in noun.children
+    )
 
 
 @_takes_words
@@ -858,13 +892,10 @@ def find_split_predicates(words: Iterable[TreeWord]) -> list[tuple[TreeWord, Tre
             continue
         nouns = [child for child in word.children if _is_split_predicate_noun(child, verb=word)]
         if nouns:
-            pairs.append((word, min(nouns, key=_noun_rank)))
+            # A noun of a fixed expression goes first: take the request into account
+            fixed = [noun for noun in nouns if _is_fixed_expression(noun, word)]
+            pairs.append((word, (fixed or nouns)[0]))
     return pairs
-
-
-def _noun_rank(noun: TreeWord) -> int:
-    """Rank of the noun of a split predicate: a noun of a fixed expression goes first"""
-    return SPLIT_PREDICATE_DEPS.index(noun.deprel or "")
 
 
 # The functions of the module without the check of the word, for the words of its trees
@@ -872,6 +903,7 @@ _is_infinitive = unchecked(is_infinitive)
 _is_to_infinitive = unchecked(is_to_infinitive)
 _is_infinitive_periphrasis = unchecked(is_infinitive_periphrasis)
 _is_clause_head = unchecked(is_clause_head)
+_is_participle_clause = unchecked(is_participle_clause)
 _is_gerund_clause = unchecked(is_gerund_clause)
 _is_passive = unchecked(is_passive)
 _is_get_passive = unchecked(is_get_passive)
