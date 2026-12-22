@@ -5,7 +5,7 @@ from typing import ClassVar
 import anyts
 from anyts.extractors import split_paragraphs as split_paragraphs
 
-from .utils import iter_text_sents, iter_tokens
+from .utils import iter_text_sents, iter_tokens, lemmatize
 
 NUMBER_PATTERN = re.compile(
     r"[+\-−]?(?:\d+|\.\d+)(?:[.,:/-]\d+)*(?:%|st|nd|rd|th|['’]?s)?|['’]\d+(?:['’]?s)?"
@@ -52,15 +52,16 @@ class WordsExtractor(anyts.WordsExtractor):
     Example:
         >>> from ents import WordsExtractor
         >>> text = "Don't have 100 dollars, have 100 friends"
-        >>> we = WordsExtractor(lowercase=True, stopwords=["don't"],
+        >>> we = WordsExtractor(use_lexemes=True, stopwords=["do"],
         ...                     filter_nums=True, ngram_range=(1, 2))
         >>> we.extract(text)
-        ('have', 'dollars', 'have', 'friends', 'have_dollars', 'dollars_have', 'have_friends')
+        ('have', 'dollar', 'have', 'friend', 'have_dollar', 'dollar_have', 'have_friend')
 
     Description:
         The default tokenizer is the segmenter anySeg (ents.utils.iter_tokens):
-        a contraction (don't) is one word. The filters are applied in order:
-        punctuation, numbers, lemmatization, lower case, stop words, word length.
+        a contraction (don't) is one word. The lemmas come from
+        ents.utils.lemmatize. The filters are applied in order: punctuation,
+        numbers, lemmatization, lower case, stop words, word length.
         Numbers include signed numbers, decimals, fractions, dates, times,
         percentages, ordinals, decades and abbreviated years: +7, 1,500.50, .08,
         12/03/2020, 3:30, 10%, 21st, 1990s, '90s, '71
@@ -69,7 +70,7 @@ class WordsExtractor(anyts.WordsExtractor):
         tokenizer (pattern|callable): Tokenizer or regular expression
         filter_punct (bool): Filter punctuation marks
         filter_nums (bool): Filter numbers
-        use_lexemes (bool): Use word lemmas; the lemma is the word itself
+        use_lexemes (bool): Use word lemmas
         stopwords (collection[str]): Stop words, compared case-insensitively
         lowercase (bool): Convert words to lower case
         ngram_range (tuple[int, int]): Lower and upper bound of the N-gram size
@@ -93,6 +94,10 @@ class WordsExtractor(anyts.WordsExtractor):
     def tokenize(self, text: str) -> Iterable[str]:
         """Splitting a text into tokens of anySeg (ents.utils.iter_tokens)"""
         return (token for *_, token in iter_tokens(text))
+
+    def lemmatize(self, word: str) -> str:
+        """Lemma of a word by ents.utils.lemmatize"""
+        return lemmatize(word)
 
 
 class CharNgramsExtractor(anyts.CharNgramsExtractor):

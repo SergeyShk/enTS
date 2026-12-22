@@ -22,6 +22,7 @@ from .exceptions import (
 from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
 from .readability_stats import ReadabilityStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
+from .utils import parse_document
 
 # The distribution is pyents, the package it installs is ents
 try:
@@ -52,4 +53,5 @@ __all__ = [
     "UnknownStatError",
     "WordsExtractor",
     "__version__",
+    "parse_document",
 ]

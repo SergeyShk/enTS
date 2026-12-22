@@ -3,7 +3,7 @@ from anyseg import read_conllu
 
 from ents.corpus import Concordance, format_kwic, kwic, print_kwic
 from ents.exceptions import ParameterError, SourceTypeError
-from ents.utils import get_document
+from ents.utils import _get_morph_analyzer, get_document, parse_document
 
 text = (
     "The cat was at the window. They called the cat Tom, and the cats wanted the window. "
@@ -70,17 +70,98 @@ def test_kwic_curly_apostrophe():
     assert kwic("I don’t know.", "don't", ignore_case=False) == []
 
 
-def test_kwic_by_lemma_of_a_document():
-    """A word of a Document is found by the lemma of its token, a string by the word form"""
-    document = read_conllu(CONLLU)[0]
-    assert [line.keyword for line in kwic(document, "cat", by_lemma=True)] == ["cats", "cat"]
+def test_kwic_by_lemma():
+    """A string and a Document without lemmas are analyzed in context, a parsed one keeps its own"""
+    text = "The leaves fell. He leaves today, and she left."
+    for source in (text, get_document(text), parse_document(text)):
+        assert [line.start for line in kwic(source, "leaf", by_lemma=True)] == [4]
+        assert [line.keyword for line in kwic(source, "leave", by_lemma=True)] == [
+            "leaves",
+            "left",
+        ]
+
+
+def test_kwic_by_lemma_leaves_the_document():
+    document = get_document(text)
+    kwic(document, "cat", by_lemma=True)
+    assert not any(document.column("lemma"))
+
+
+def test_kwic_by_lemma_annotates_a_document_once(monkeypatch):
+    analyzer = _get_morph_analyzer()
+    calls = []
+
+    class Counting:
+        analyze = analyzer.analyze
+
+        def annotate(self, document, **params):
+            calls.append(document)
+            return analyzer.annotate(document, **params)
+
+    monkeypatch.setattr("ents.utils._get_morph_analyzer", Counting)
+    document = get_document(text)
+    for keyword in ("cat", "window", "sleep"):
+        assert kwic(document, keyword, by_lemma=True)
+    assert len(calls) == 1
+
+
+def test_kwic_by_lemma_of_a_treebank():
+    """The lemmas of a Document are those it has"""
+    document = read_conllu(CONLLU.replace("\tcat\tNOUN", "\tfeline\tNOUN"))[0]
+    assert [line.keyword for line in kwic(document, "feline", by_lemma=True)] == ["cats", "cat"]
     assert [line.keyword for line in kwic(document, "sleep", by_lemma=True)] == [
         "sleep",
         "sleeps",
     ]
-    assert [line.keyword for line in kwic(document, "cat")] == ["cat"]
-    assert [line.keyword for line in kwic(document.text, "cat", by_lemma=True)] == ["cat"]
-    assert kwic(text, "cat", by_lemma=True) == kwic(text, "cat")
+
+
+def test_kwic_by_lemma_of_a_keyword_in_any_form():
+    """A word of the keyword has the lemmas of its analyses and its own form"""
+    text = "The leaf fell. He left the leaves."
+    found = [line.keyword for line in kwic(text, "leaves", by_lemma=True)]
+    assert found == ["leaf", "left", "leaves"]
+    assert kwic(text, "the leaves", by_lemma=True)[0].keyword == "The leaf"
+
+
+@pytest.mark.parametrize("keyword", ["of", "willing", "news", "US"])
+def test_kwic_by_lemma_without_the_rare_analyses(keyword):
+    """Of is hardly ever have, willing will, news new and US we"""
+    text = "We have a new plan. She will hear of the news. They are willing to leave the US."
+    assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == [keyword]
+
+
+@pytest.mark.parametrize(
+    ("keyword", "found"),
+    [
+        ("be", ["It's", "aren’t", "was"]),
+        ("not", ["aren’t", "Don't"]),
+        ("do", ["Don't", "did"]),
+        ("don't", ["Don't", "did"]),
+        ("can't", ["can"]),
+        ("dog", ["dog's"]),
+        ("dog's", ["dog's"]),
+    ],
+)
+def test_kwic_by_lemma_of_a_contraction(keyword, found):
+    """A contraction of the text is found by any of its words, one of the keyword is its first"""
+    text = "It's late. They aren’t here. Don't ask. It was the dog's bone, and he did it. The CA office can."
+    assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == found
+
+
+def test_kwic_by_lemma_of_a_possessive_keyword():
+    """A possessive of the keyword stands for all the analyses of its first word"""
+    text = "Gates left by the gate. A leaf fell, and he leaves."
+    for word, found in (("Gates", ["Gates", "gate"]), ("leaves", ["left", "leaf", "leaves"])):
+        for keyword in (word, word + "'"):
+            assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == found
+
+
+def test_kwic_by_lemma_of_an_abbreviation():
+    text = "Dr. Smith left the U.S. at 5 p.m. today. She came to the U.S."
+    assert [line.keyword for line in kwic(text, "U.S.", by_lemma=True)] == ["U.S.", "U.S"]
+    assert [line.keyword for line in kwic(text, "dr smith leave", by_lemma=True)] == [
+        "Dr. Smith left"
+    ]
 
 
 def test_kwic_of_a_phrase():
@@ -142,9 +223,10 @@ def test_kwic_splits_the_keyword_like_the_text(text, keyword, expected):
     assert [line.keyword for line in kwic(get_document(text), keyword)] == [expected]
 
 
-def test_kwic_of_a_wrong_source():
+@pytest.mark.parametrize("by_lemma", [False, True])
+def test_kwic_of_a_wrong_source(by_lemma):
     with pytest.raises(SourceTypeError):
-        kwic(["cat"], "cat")
+        kwic(["cat"], "cat", by_lemma=by_lemma)
 
 
 @pytest.mark.parametrize(("keyword", "window"), [("  ", 5), ("?!", 5), ("cat", -1)])

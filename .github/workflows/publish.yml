@@ -51,11 +51,12 @@ jobs:
                 --index-url https://test.pypi.org/simple/ "$spec"
             done
           ls deps
-      # The dictionary is loaded at the first count: an import alone does not see it missing
+      # The dictionary and the analyzers are loaded at the first use: an import alone does not see them missing
       - name: Check wheel install
         run: >-
           uv run --isolated --no-project --find-links deps --with dist/*.whl python -P -c
-          "import ents; assert ents.BasicStats('The cat sleeps on the windowsill.').n_syllables == 8"
+          "import ents; assert ents.BasicStats('The cat sleeps on the windowsill.').n_syllables == 8;
+          assert ents.parse_document('The cats sleep.').words[1].deprel == 'nsubj'"
       - name: Check the command of the wheel
         run: >-
           echo "The cat sleeps on the windowsill. The dog barks." |

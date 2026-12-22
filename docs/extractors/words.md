@@ -11,11 +11,14 @@ The class extends the `WordsExtractor` of the [anyTS](https://sergeyshk.github.i
 | Hook | English |
 | :--- | :------ |
 | `tokenize(text)` | the tokens of the segmenter [anySeg](https://github.com/SergeyShk/anySeg), `ents.utils.iter_tokens` |
-| `lemmatize(word)` | the word itself, the default of the core |
+| `lemmatize(word)` | the lemmas of [enMorph](https://github.com/SergeyShk/enMorph), [`ents.utils.lemmatize`](../document.md#lemmatize) |
 | `number_pattern` | signed numbers, decimals, fractions, dates, times, percentages, ordinals, decades and abbreviated years: `-5`, `+7`, `1,500.50`, `.08`, `3/4`, `12/03/2020`, `3:30`, `10%`, `21st`, `1990s`, `'90s`, `'71` |
 
 !!! note "Note"
     The tokens follow the conventions of UD for English (EWT): a contraction (`don't`, `I'm`) and a possessive (`Mary's`) are one word, numbers like `1,500.50` and abbreviations like `Dr.` and `U.S.` are single tokens inside a sentence, and a hyphen between words is a token of its own (`well - known`).
+
+!!! note "Note"
+    The extractor lemmatizes every word apart, without its sentence: `leaves` is always `leave`, and a contraction has the lemma of its first word (`don't` - `do`). The lemmas in context are those of the document of [`parse_document`](../document.md#parse_document).
 
 === "Code"
 
@@ -24,14 +27,14 @@ The class extends the `WordsExtractor` of the [anyTS](https://sergeyshk.github.i
 
     text = "Don't have 100 dollars, have 100 friends"
 
-    we = WordsExtractor(lowercase=True, stopwords=["don't"], filter_nums=True, ngram_range=(1, 2))
+    we = WordsExtractor(use_lexemes=True, stopwords=["do"], filter_nums=True, ngram_range=(1, 2))
     we.extract(text)
     ```
 
 === "Result"
 
     ```
-    ('have', 'dollars', 'have', 'friends', 'have_dollars', 'dollars_have', 'have_friends')
+    ('have', 'dollar', 'have', 'friend', 'have_dollar', 'dollar_have', 'have_friend')
     ```
 
 ## Parameters
@@ -56,5 +59,5 @@ The class extends the `WordsExtractor` of the [anyTS](https://sergeyshk.github.i
 === "Result"
 
     ```
-    [('have', 2), ('dollars', 1), ('friends', 1)]
+    [('have', 2), ('dollar', 1), ('friend', 1)]
     ```

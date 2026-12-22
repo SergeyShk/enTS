@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import copy
 from collections.abc import Iterator
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
+import enmorph
+import ensyntax
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
 from anyts.document import to_document
-from anyts.utils import is_punctuation
+from anyts.utils import check_word, is_punctuation
 
 from .exceptions import SourceTypeError
 
@@ -137,6 +141,145 @@ def get_document(source: str | Document) -> Document:
     if isinstance(source, str):
         return _SEGMENTER.segment(source)
     return to_document(source)
+
+
+def parse_document(source: str | Document) -> Document:
+    """
+    Getting the document of anySeg with its morphology and syntax
+
+    Description:
+        The document of get_document with the lemmas, the parts of speech and the
+        features of enMorph in the context of its sentences and the dependency tree
+        of enSyntax. A Document with a dependency parse is returned as it is, one
+        without it is parsed as a copy, whose lemmas, parts of speech and features
+        are those of enMorph too; the copy of the last such document is kept, so
+        that one document is parsed once
+
+    Arguments:
+        source (str|Document): Data source
+
+    Returns:
+        Document: Parsed document of anySeg
+
+    Raises:
+        SourceTypeError: If the source is neither a string nor a Document
+
+    Example:
+        >>> from ents import parse_document
+        >>> document = parse_document("She didn't sleep.")
+        >>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
+        [('She', 'she', 'PRON', 4, 'nsubj'), ('did', 'do', 'AUX', 4, 'aux'), ("n't", 'not', 'PART', 4, 'advmod'), ('sleep', 'sleep', 'VERB', 0, 'root'), ('.', '.', 'PUNCT', 4, 'punct')]
+    """
+    document = get_document(source)
+    if isinstance(source, str):
+        return _parsed(document)
+    if any(head is not None for head in document.column("head")):
+        return document
+    return _parsed_copy(document)
+
+
+@lru_cache(maxsize=1)
+def _parsed_copy(document: Document) -> Document:
+    """The parsed copy of a document, that of the last one kept"""
+    return _parsed(copy.copy(document))
+
+
+def _parsed(document: Document) -> Document:
+    """The document with the analyses of enMorph and the tree of enSyntax"""
+    document = _get_morph_analyzer().annotate(document)
+    _get_syntax_parser().annotate(document)
+    return document
+
+
+def _annotated(source: str | Document) -> Document:
+    """The document of a source (get_document) with the lemmas, the parts of speech and the
+    features of enMorph in the context of its sentences: a Document with lemmas as it is, a copy
+    of one without them"""
+    document = get_document(source)
+    if isinstance(source, str):
+        return _get_morph_analyzer().annotate(document)
+    if any(document.column("lemma")):
+        return document
+    return _annotated_copy(document)
+
+
+@lru_cache(maxsize=1)
+def _annotated_copy(document: Document) -> Document:
+    """The copy of a document with the analyses of enMorph, that of the last one kept"""
+    return _get_morph_analyzer().annotate(copy.copy(document))
+
+
+def lemmatize(word: str, *, pos: str = "") -> str:
+    """
+    Lemmatizing a word form with enMorph given its part of speech of Universal Dependencies
+
+    Description:
+        The lemma of the first analysis with the part of speech (leaves: NOUN -
+        leaf, VERB - leave), and without the part of speech or such an analysis
+        the lemma of the first analysis; a contraction and a possessive have the
+        lemma of their first word (don't - do, Mary's - Mary), and a word without
+        analyses is its own lemma
+
+    Arguments:
+        word (str): Word form
+        pos (str): Part of speech of UD
+
+    Returns:
+        str: Lemma
+
+    Raises:
+        SourceTypeError: If the word is not a string
+
+    Example:
+        >>> from ents.utils import lemmatize
+        >>> lemmatize("leaves"), lemmatize("leaves", pos="NOUN"), lemmatize("don't")
+        ('leave', 'leaf', 'do')
+    """
+    check_word(word)
+    return _lemma(word, pos)
+
+
+@lru_cache(maxsize=131072)
+def _lemma(word: str, pos: str) -> str:
+    """The lemma of lemmatize"""
+    form, lemma = _first_word(word)
+    analyses = _get_morph_analyzer().analyze(form)
+    for analysis in analyses:
+        if analysis.pos == pos:
+            return analysis.lemma
+    return lemma or (analyses[0].lemma if analyses else word)
+
+
+def _first_word(word: str) -> tuple[str, str | None]:
+    """The form of the first word of a contraction or a possessive, before not with the lemma
+    enMorph gives it in the token (can of CAN'T, not CA); any other word is returned as it is"""
+    document = _SEGMENTER.segment(word)
+    if len(document.tokens) != 1 or len(document.words) == 1:
+        return word, None
+    first, second = _get_morph_analyzer().annotate(document, context=False).words[:2]
+    return first.form, first.lemma if second.lemma == "not" else None
+
+
+@lru_cache(maxsize=1)
+def _get_morph_analyzer() -> enmorph.Analyzer:
+    """
+    Getting the morphological analyzer enMorph
+
+    Returns:
+        Analyzer: Morphological analyzer
+    """
+    return enmorph.Analyzer()
+
+
+@lru_cache(maxsize=1)
+def _get_syntax_parser() -> ensyntax.Parser:
+    """
+    Getting the dependency parser enSyntax
+
+    Returns:
+        Parser: Dependency parser
+    """
+    return ensyntax.Parser()
 
 
 def _check_text(text: object) -> None:
