@@ -253,7 +253,7 @@ The longest path from the head of a sentence to a leaf, in relations between wor
 verb_form(word)
 ```
 
-The form of a word by the rules the constructions below are counted by: `Fin`, `Inf`, `Ger`, `Part` or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in `-ing` by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (`reading is fun`, `enjoys reading`, `thanks for reading`), and any other one is a participle (`a man reading a book`, `saw him reading`, `while reading`). A form that shares the auxiliary of the verb before it is finite with it (`will go and see`, `was built and sold`).
+The form of a word by the rules the constructions below are counted by: `Fin`, `Inf`, `Ger`, `Part` or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in `-ing` by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (`reading is fun`, `enjoys reading`, `thanks for reading`), and any other one is a participle (`a man reading a book`, `saw him reading`, `while reading`), as one with an auxiliary is (`is reading`). A form that shares the auxiliary of the verb before it is finite with it (`will go and see`, `was built and sold`).
 
 ``` {.python .signature}
 predicate_form(word)
@@ -505,7 +505,7 @@ Checks whether a word heads a participial clause: a participle ([`verb_form`](#v
 is_gerund_clause(word)
 ```
 
-Checks whether a word heads a gerund clause: a gerund with words of its own besides the preposition - `reading books is fun`, `thanks for being patient`, but not `thanks for reading`. A gerund after a verb of a phase (`keep reading books`; `GERUND_PERIPHRASIS_VERBS`) makes one predicate with it.
+Checks whether a word heads a gerund clause: a gerund with words of its own besides the preposition - `reading books is fun`, `thanks for being patient`, but not `thanks for reading`. A gerund after a verb of a phase (`keep reading books`; `GERUND_PERIPHRASIS_VERBS`) and those coordinated with it make one predicate with the verb.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -641,7 +641,7 @@ Checks whether a word is a verb of `LIGHT_VERBS` (`make`, `take`, `give`, `condu
 is_split_predicate_noun(word, *, verb)
 ```
 
-Checks whether an object or a passive subject of a light verb is a noun derived from a verb (`is_verbal_noun` of `ents.utils`: `decision`, `use`, but not `station`), or whether a noun makes a fixed expression with its verb (`SPLIT_PREDICATE_NOUNS`: `take place`, `take into account`).
+Checks whether an object or a passive subject of a light verb is a noun derived from a verb (`is_verbal_noun` of `ents.utils`: `decision`, `use`, but not `station`), or whether a noun makes a fixed expression with its verb (`SPLIT_PREDICATE_NOUNS`: `take place`; after a preposition, `SPLIT_PREDICATE_PREPOSITIONS`: `take into account`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -712,17 +712,17 @@ The constructions found on the trees of [enSyntax](https://sergeyshk.github.io/e
 | :----------- | --: | --: |
 | Clauses | 93.9 | 93.9 |
 | Subordinate clauses | 89.0 | 88.2 |
-| Infinitive clauses | 86.8 | 84.7 |
+| Infinitive clauses | 86.8 | 84.8 |
 | Participial clauses | 76.5 | 81.1 |
-| Gerund clauses | 85.7 | 82.2 |
+| Gerund clauses | 85.5 | 82.2 |
 | Passive | 92.5 | 96.5 |
 | Infinitives | 92.4 | 90.9 |
 | Infinitives with `to` | 98.8 | 97.7 |
 | Phrasal verbs | 72.1 | 79.6 |
 | Complements with `of` | 95.1 | 94.9 |
-| Noun strings | 68.5 | 79.4 |
+| Noun strings | 70.7 | 72.1 |
 
-Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+9% and +14%) and the rare constructions: the chains of `of`, the noun strings, the passive with `get` and the objects before their verb.
+Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+9% and +13%) and the rare constructions: the chains of `of`, the noun strings, the passive with `get` and the objects before their verb.
 
 ## Methods
 

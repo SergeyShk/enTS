@@ -166,7 +166,7 @@ INFINITIVE_PERIPHRASES = frozenset(
         "dare", "have", "need", "ought", "use",
         "able", "about", "apt", "bound", "due", "go", "likely", "mean", "oblige", "suppose",
         "unable", "unlikely", "willing",
-        "appear", "come", "fail", "get", "happen", "manage", "seem", "tend", "turn",
+        "appear", "fail", "get", "happen", "manage", "seem", "tend", "turn out",
         "begin", "cease", "continue", "start",
     }
 )  # fmt: skip
@@ -184,8 +184,7 @@ LIGHT_VERBS = frozenset(
         "take", "undertake",
     }
 )  # fmt: skip
-# Nouns of the fixed expressions with their verbs, a preposition before the noun allowed
-# (take into account)
+# Nouns of the fixed expressions with their verbs (take place)
 SPLIT_PREDICATE_NOUNS = {
     "account": ("take",),
     "advantage": ("take",),
@@ -218,6 +217,14 @@ SPLIT_PREDICATE_NOUNS = {
     "talk": ("have",),
     "tendency": ("have",),
     "visit": ("pay",),
+}
+# Those of them that also follow their verb after a preposition (take into account)
+SPLIT_PREDICATE_PREPOSITIONS = {
+    "account": "into",
+    "agreement": "to",
+    "conclusion": "to",
+    "consideration": "into",
+    "decision": "to",
 }
 # Suffixes of the nouns derived from a verb
 VERBAL_NOUN_SUFFIXES = ("tion", "sion", "ment", "ance", "ence")
