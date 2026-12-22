@@ -11,7 +11,7 @@ import pytest
 
 import ents
 from ents.cli import Command
-from ents.utils import parse_document
+from ents.utils import _annotated, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
@@ -46,6 +46,15 @@ def test_json_is_the_flat_statistics(capsys, text_file):
     assert list(found) == ["basic", "readability", "unadapted_readability", "diversity", "morph"]
     for name, cls in command.stats_classes.items():
         assert found[name] == finite(cls(parse_document(TEXT)).get_stats(flat=True)), name
+
+
+@pytest.mark.parametrize(("name", "annotated"), [("basic", False), ("morph", True)])
+def test_morphology_when_read(capsys, monkeypatch, text_file, name, annotated):
+    """A text is analyzed by enMorph only for the classes that read the morphology"""
+    calls = []
+    monkeypatch.setattr("ents.cli._annotated", lambda text: calls.append(text) or _annotated(text))
+    assert Command().run(["stats", "-s", name, text_file]) == 0
+    assert bool(calls) is annotated
 
 
 def test_default_classes(capsys):

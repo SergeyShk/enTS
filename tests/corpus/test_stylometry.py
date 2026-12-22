@@ -38,6 +38,14 @@ def test_function_words_profile_untagged():
     assert function_words_profile([*words[:3], " ", ",", "", *words[3:]]) == profile
 
 
+def test_function_words_profile_possessive():
+    """The 's of a possessive in a list is a particle, as in a text"""
+    text = "Mary's cat is on the table. Tom's dog is under the chair."
+    profile = function_words_profile(WordsExtractor().extract(text))
+    assert profile["PART"] == 2 / 14
+    assert profile == function_words_profile(parse_document(text))
+
+
 @pytest.mark.parametrize("source", [[",", "-"], [], get_document("?!")])
 def test_function_words_profile_without_words(source):
     with pytest.raises(SourceError, match="no words"):

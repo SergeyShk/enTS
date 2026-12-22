@@ -80,7 +80,7 @@ The statistics are the part of speech and the fifteen features of `MORPHOLOGY_FE
 | `person` | Person | `1`, `2`, `3` |
 | `polarity` | Polarity | `Neg`, `Pos` |
 | `poss` | Possessive | `Yes` |
-| `pron_type` | Pronoun type | `Art`, `Prs`, `Dem`, `Ind`, `Int`, `Rel`, `Neg`, `Tot`, `Rcp` |
+| `pron_type` | Pronoun type | `Art`, `Prs`, `Dem`, `Ind`, `Int`, `Rel`, `Neg`, `Tot`, `Rcp`, `Emp` |
 | `reflex` | Reflexive | `Yes` |
 | `tense` | Tense | `Pres`, `Past` |
 | `verb_form` | Verb form | `Fin`, `Inf`, `Part`, `Ger` |
