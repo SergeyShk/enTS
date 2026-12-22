@@ -1130,6 +1130,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="stats/cohesion_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cohesion statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1668,7 +1696,7 @@
 
 <h1 id="english-texts-statistics-ents">English Texts Statistics (enTS)<a class="headerlink" href="#english-texts-statistics-ents" title="Permanent link">&para;</a></h1>
 <p><img alt="enTS" src="img/ents.svg" /></p>
-<p><strong>enTS</strong> computes statistics of English texts: basic statistics, readability, lexical diversity, morphology, syntax and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.</p>
+<p><strong>enTS</strong> computes statistics of English texts: basic statistics, readability, lexical diversity, morphology, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.</p>
 <p>The source is a string or an <a href="https://github.com/SergeyShk/anySeg">anySeg</a> document; the language-independent part comes from the <a href="https://sergeyshk.github.io/anyTS/">anyTS</a> core, the lemmas and the morphology from the <a href="https://github.com/SergeyShk/enMorph">enMorph</a> analyzer, the dependency tree from the <a href="https://github.com/SergeyShk/enSyntax">enSyntax</a> parser.</p>
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -1720,6 +1748,12 @@
 <hr />
 <p>The measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with <code>be</code> and with <code>get</code>, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of <code>of</code>, the noun strings and the split predicates</p>
 <p><a href="stats/syntax_stats/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Syntactic statistics</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></span> <strong>Cohesion statistics</strong></p>
+<hr />
+<p>The overlap of the nouns, the arguments and the content words between the sentences and the paragraphs, the givenness and the temporal cohesion in the manner of Coh-Metrix and TAACO, and 293 connectors by class: causal, adversative, concessive, temporal, additive, conditional and reformulative</p>
+<p><a href="stats/cohesion_stats/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Cohesion statistics</a></p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg></span> <strong>Corpus measures</strong></p>
