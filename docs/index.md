@@ -46,7 +46,7 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     ---
 
-    Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write and other formulas of English, LIX and RIX with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
+    Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write and other formulas of English, LIX and RIX, Dale-Chall and Spache by the lists of familiar words, with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
 
     [:octicons-arrow-right-24: Readability metrics](stats/readability_stats.md)
 

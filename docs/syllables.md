@@ -15,6 +15,7 @@ The number of vowels in the pronunciation of a word. A word missing from the dic
 | a possessive | the base, with a syllable more after a sibilant | Stillman's - 2, Hamas's - 3 |
 | a word with a hyphen or a period | the sum of its runs of letters | COVID-19 - 2, xml-based - 4 |
 | letters glued to a digit | no syllables | 21st, 1990s - 0 |
+| a word of the dictionary with `-s` | the word, with a syllable more after a sibilant | intuitions - 4 |
 | a compound of two words of the dictionary, each of at least four letters | the sum of the two | datasheet - 3 |
 | any other word | a spelling rule over the vowel letters | gamification - 5 |
 

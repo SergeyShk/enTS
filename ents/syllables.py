@@ -16,6 +16,15 @@ VOWELS = frozenset("aeiouy")
 # Runs of letters with the apostrophes inside them: o'clock, rock'n'roll
 WORD_PARTS = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*")
 MIN_COMPOUND_PART = 4
+# Words of the dictionary that end a longer word as a suffix and no part of a compound: capering,
+# intuitions, bakeries
+SUFFIX_WORDS = frozenset(
+    {
+        "ally", "cation", "fier", "ines", "ions", "ling", "ning", "ours", "pier", "rally", "rate",
+        "rated", "rates", "rating", "ration", "rations", "ries", "ring", "rings", "sian", "sting",
+        "tics", "tier", "ting", "ying",
+    }
+)  # fmt: skip
 # An e silent before a suffix: lovely, statement, hopeful
 SILENT_E = re.compile(
     r"(?<=[^aeiouy])e(?:ly|li(?:er|est|ness)|ments?|ness|ful|less|some|man|men)$"
@@ -59,9 +68,10 @@ def count_syllables(word: str) -> int:
         a possessive ('s) is its base with a syllable more after a sibilant
         (Stillman's, Hamas's), a word with a hyphen, a period or a digit is
         the sum of its runs of letters, a run of letters glued to a digit
-        (21st, 1990s) has none, a run missing from the dictionary is the
-        compound of two words of it of at least four letters (datasheet) or,
-        failing that, the count of a spelling rule over the vowel letters.
+        (21st, 1990s) has none, a run missing from the dictionary is a word of
+        it with -s (intuitions), the compound of two words of it of at least
+        four letters (datasheet) or, failing that, the count of a spelling rule
+        over the vowel letters.
         Diacritics are dropped (Dvořák), the ligatures æ and œ read as ae and
         oe (Cæsar), titles in full (Dr. as doctor), a run without a vowel
         letter has no syllables (CSS)
@@ -199,8 +209,15 @@ def _analyze(key: str) -> str:
 def _part_pattern(part: str) -> str:
     """Stress pattern of a run of letters missing from the dictionary"""
     cmudict = _cmudict()
+    # A plural or the third person of a word of the dictionary: intuitions
+    if part.endswith("s") and not part.endswith("ss") and _nuclei(part):
+        base = cmudict.get(part[:-1])
+        if base:
+            return base + "0" * part[:-1].endswith(SIBILANT_ENDINGS)
     best = None
     for split in range(MIN_COMPOUND_PART, len(part) - MIN_COMPOUND_PART + 1):
+        if part[split:] in SUFFIX_WORDS:
+            continue
         head, tail = cmudict.get(part[:split]), cmudict.get(part[split:])
         size = min(split, len(part) - split)
         if head and tail and (best is None or size > best[0]):

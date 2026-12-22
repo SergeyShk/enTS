@@ -21,6 +21,7 @@ from .exceptions import (
     UnknownStatError,
 )
 from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
+from .familiar_words_stats import FamiliarWordsStats
 from .morph_stats import MorphStats
 from .readability_stats import ReadabilityStats
 from .syntax_stats import SyntaxStats
@@ -47,6 +48,7 @@ __all__ = [
     "DiversityStats",
     "DownloadError",
     "EntsError",
+    "FamiliarWordsStats",
     "MissingDependencyError",
     "MorphStats",
     "ParameterError",

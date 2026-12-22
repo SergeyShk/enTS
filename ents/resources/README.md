@@ -45,3 +45,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## connectors.tsv
 
 293 English connectors with their class and kind, compiled for the library; used by `ents.cohesion_stats`. The classes are the causal, adversative, temporal and additive connectives of Coh-Metrix with the concessive, conditional and reformulative ones added.
+
+## dale_3000.txt, dale_769.txt
+
+The lists of familiar words of Edgar Dale; used by `ents.familiar_words_stats`.
+
+- `dale_3000.txt` - the Dale list of 3000 familiar words: Dale, E., Chall, J. S. A formula for predicting readability: Instructions. *Educational Research Bulletin* 27(2), 1948, pp. 45-54. The endings in parentheses are written out (`own (er)` - `own`, `owner`), and the name `United States` is entered as `united`, next to `state`: 2,943 words.
+- `dale_769.txt` - the 769 words common to the list of the International Kindergarten Union and the first thousand of Thorndike's: Dale, E. A comparison of two word lists. *Educational Research Bulletin* 10(18), 1931, pp. 484-487. `tire (d)` is written out, and the name `New York` is left out.
+
+Both were transcribed from the scans of the articles, which are in the public domain in the United States: published there without a renewal of the copyright.

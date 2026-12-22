@@ -23,6 +23,7 @@ nav:
     - Statistics:
       - Basic statistics: stats/basic_stats.md
       - Readability metrics: stats/readability_stats.md
+      - Readability by familiar words: stats/familiar_words_stats.md
       - Formulas of other languages: stats/unadapted_readability_stats.md
       - Lexical diversity metrics: stats/diversity_stats.md
       - Morphological statistics: stats/morph_stats.md
