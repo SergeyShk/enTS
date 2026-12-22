@@ -356,9 +356,10 @@ CONNECTOR_BLOCKED_AFTER_POS = {
 }  # fmt: skip
 # Connectors that link sentences at the start of a clause alone, or after these words
 CONNECTOR_ONLY_AFTER = {
+    "still": frozenset({"and", "but"}),
     **dict.fromkeys(
         (
-            "still", "simply put", "to be exact", "to be precise", "to be specific",
+            "simply put", "to be exact", "to be precise", "to be specific",
             "to begin with", "to conclude", "to put it another way", "to put it bluntly",
             "to put it differently", "to put it simply", "to start with", "to sum up",
             "to summarize",

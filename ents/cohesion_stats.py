@@ -406,7 +406,10 @@ def is_connector_blocked(word: TreeWord) -> bool:
     if form in ("soon", "shortly") and following == "after":
         return word.tree.words[word.index + 1].upos != "ADV"
     if form == "due" and following == "to":
-        return word.tree.words[word.index + 1].upos == "PART"
+        return [near.upos for near in word.tree.words[word.index + 1 : word.index + 3]] in (
+            ["PART", "AUX"],
+            ["PART", "VERB"],
+        )
     if form == "so" and following == "to" and _form_after(word, 2) == "speak":
         return True
     # so as to
@@ -441,16 +444,14 @@ def _is_after_head(word: TreeWord) -> bool:
 def _is_degree_adverb(word: TreeWord) -> bool:
     """Whether an adverb modifies the adjective, the participle or the adverb next to it"""
     head = word.head
-    return (
-        word.deprel == "advmod"
-        and head is not None
-        and head.index == word.index + 1
-        and (head.upos in ("ADJ", "ADV") or _is_past_participle(head))
+    if word.deprel != "advmod" or head is None or head.index != word.index + 1:
+        return False
+    if head.upos in ("ADJ", "ADV"):
+        return True
+    # So heading home now
+    return has_feature(head, "VerbForm", "Part") and (
+        word.form.lower() != "so" or has_feature(head, "Tense", "Past")
     )
-
-
-def _is_past_participle(word: TreeWord) -> bool:
-    return has_feature(word, "VerbForm", "Part") and has_feature(word, "Tense", "Past")
 
 
 def _is_adverb_yet(word: TreeWord) -> bool:
