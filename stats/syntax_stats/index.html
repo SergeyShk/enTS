@@ -1,0 +1,3546 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A library for extracting statistics from texts in English">
+      
+      
+      
+        <link rel="canonical" href="https://sergeyshk.github.io/enTS/stats/syntax_stats/">
+      
+      
+        <link rel="prev" href="../morph_stats/">
+      
+      
+        <link rel="next" href="../../corpus/keyness/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Syntactic statistics - enTS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Syntactic statistics - enTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in English" />
+<meta property="og:image" content="https://sergeyshk.github.io/enTS/assets/images/social/stats/syntax_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/enTS/stats/syntax_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Syntactic statistics - enTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in English" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/enTS/assets/images/social/stats/syntax_stats.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#syntactic-statistics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="enTS" class="md-header__button md-logo" aria-label="enTS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            enTS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Syntactic statistics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SergeyShk/enTS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../extractors/sentences/" class="md-tabs__link">
+          
+  
+  
+  Extraction
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../document/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Document parse
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../syllables/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Syllables and stress
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cli/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Command line
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../basic_stats/" class="md-tabs__link">
+          
+  
+  
+  Statistics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../corpus/keyness/" class="md-tabs__link">
+          
+  
+  
+  Corpus measures
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../visualizers/zipf/" class="md-tabs__link">
+          
+  
+  
+  Visualizers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="enTS" class="md-nav__button md-logo" aria-label="enTS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    enTS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SergeyShk/enTS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extraction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/char_ngrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Character N-gram extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../document/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../syllables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllables and stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basic_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../readability_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readability metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unadapted_readability_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulas of other languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diversity_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical diversity metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../morph_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Morphological statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntactic statistics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntactic statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependency_distances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tree_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree depth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leaves and subtrees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#words_before_root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words before the root
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verb_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verb forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valency of the finite predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordination_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordination chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subordinate_clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subordinate clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infinitive_clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infinitive clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l2sca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production units of L2SCA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noun_modifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifiers of a noun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prep_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepositional chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#of_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chains of of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noun_strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noun strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#participle_clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Participial and gerund clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infinitives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infinitives and phrasal verbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negations and split predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the subjects and the objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#similarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similarity of adjacent sentences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noun_verb_ratio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ratio of the nouns to the verbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus measures
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corpus measures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/keyness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keywords
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/collocations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collocations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/dispersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word dispersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/kwic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KWIC concordance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/stylometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stylometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualizers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visualizers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/zipf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zipf's law
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/fingerprinting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Literature fingerprinting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/word_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/corpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/stylometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stylometric plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulary growth and frequency spectrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence lengths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependency_distances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tree_depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree depth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leaves and subtrees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#words_before_root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words before the root
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verb_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verb forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valency of the finite predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordination_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordination chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subordinate_clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subordinate clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infinitive_clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infinitive clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l2sca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production units of L2SCA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noun_modifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifiers of a noun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prep_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepositional chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#of_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chains of of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noun_strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noun strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#participle_clauses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Participial and gerund clauses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infinitives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infinitives and phrasal verbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negations and split predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word_order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the subjects and the objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#similarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similarity of adjacent sentences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noun_verb_ratio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ratio of the nouns to the verbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="syntactic-statistics">Syntactic statistics<a class="headerlink" href="#syntactic-statistics" title="Permanent link">&para;</a></h1>
+<div class="signature highlight"><pre><span></span><code><span class="n">SyntaxStats</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</code></pre></div>
+<p>The syntactic statistics of a text by its dependency tree: the measures of the tree and of the syntactic constructions. The source is a string or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>: a string and a <code>Document</code> without a dependency parse are parsed by <a href="../../document/#parse_document"><code>parse_document</code></a>, and a <code>Document</code> with a parse is read as it is and must carry the parts of speech and the lemmas. The nodes of the tree are the words of Universal Dependencies with a letter or a digit, so the words of a contraction and of a possessive are counted apart (<code>don't</code> - <code>do</code>, <code>n't</code>), and the distances are counted in positions of words.</p>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a source that is neither a string nor a <code>Document</code>;</li>
+<li><code>SourceError</code> - a source without words; a <code>Document</code> with a dependency parse but without the parts of speech or the lemmas.</li>
+</ul>
+<p>The class extends the <code>SyntaxStats</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/">anyTS</a> core with the English rules of the clauses, the passive, the infinitives and the split predicates, and with metrics of its own: the chains of <code>of</code>, the noun strings, the gerund clauses, the passive with <code>get</code>, the infinitives with <code>to</code> and the phrasal verbs. The <a href="#accuracy">accuracy</a> of the statistics is that of the parse.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">SyntaxStats</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"The review of the accounts of the agency was carried out by the committee. "</span>
+    <span class="s2">"The report, published in 2019, says that the data protection rules got changed "</span>
+    <span class="s2">"without asking the clients, who want to find out why."</span>
+<span class="p">)</span>
+<span class="n">ss</span> <span class="o">=</span> <span class="n">SyntaxStats</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">ss</span><span class="o">.</span><span class="n">print_stats</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>                         Statistic                         |  Value
+----------------------------------------------------------------------
+Mean dependency distance                                   |   2.14
+Standard deviation of the dependency distance              |   1.73
+Mean of the longest dependencies of the sentences          |   7.50
+Share of adjacent dependencies                             |   0.49
+Depth of the dependency tree                               |   5.00
+Leaves per sentence                                        |  10.50
+Subtrees per sentence                                      |   8.00
+Mean of the nodes per leaf of the sentences                |   1.74
+Mean number of words before the root of a sentence         |   7.00
+Valency of the finite verbs                                |   2.50
+Coordination chains per sentence                           |   0.00
+Mean length of a coordination chain                        |   nan
+Clauses per sentence                                       |   2.50
+Mean length of a clause (words)                            |   7.40
+Subordinate clauses per sentence                           |   1.00
+Share of sentences with a subordinate clause               |   0.50
+Infinitive clauses per sentence                            |   0.50
+T-units per sentence                                       |   1.00
+Mean length of a T-unit (words)                            |  18.50
+Clauses per T-unit                                         |   2.00
+Share of T-units with a subordinate clause                 |   0.50
+Verb phrases per T-unit                                    |   3.00
+Coordinate phrases per clause                              |   0.00
+Complex nominals per clause                                |   1.25
+Modifiers per noun phrase                                  |   1.22
+Prepositional chains per sentence                          |   0.50
+Maximum length of a prepositional chain                    |    2
+Chains of of per sentence                                  |   0.50
+Maximum length of a chain of of                            |    2
+Noun strings per sentence                                  |   0.50
+Maximum length of a noun string (nouns)                    |    3
+Participial clauses per sentence                           |   0.50
+Mean length of a participial clause (words)                |   3.00
+Gerund clauses per sentence                                |   0.50
+Mean length of a gerund clause (words)                     |  10.00
+Share of passive forms among the verbs                     |   0.29
+Share of agentless forms among the passive ones            |   0.50
+Passives with get per sentence                             |   0.50
+Infinitives per sentence                                   |   0.50
+Infinitives with to per sentence                           |   0.50
+Phrasal verbs per sentence                                 |   1.00
+Words of negation per sentence                             |   0.00
+Split predicates per sentence                              |   0.50
+Share of nominal subjects before their head                |   1.00
+Share of nominal objects before their head                 |   0.00
+Edit distance of the parts of speech of adjacent sentences |   0.61
+Syntactic similarity of adjacent sentences                 |   0.23
+Ratio of nouns to verbs                                    |   1.29
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>source</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Document</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Data source: a text, or a <code>Document</code> with or without a dependency parse</td>
+</tr>
+</tbody>
+</table>
+<h2 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sents</code></td>
+<td style="text-align: left;"><code>tuple[tuple[TreeWord]]</code></td>
+<td style="text-align: left;">Words of the tree of every sentence with words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_sents</code>, <code>n_words</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the sentences with words and of the words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_leaves</code>, <code>n_subtrees</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the words without and with dependent words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_coordination_chains</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the coordination chains</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_clauses</code>, <code>n_subordinate_clauses</code>, <code>n_complex_sents</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the clauses, of the subordinate clauses and of the sentences with one</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_infinitive_clauses</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the infinitive clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_t_units</code>, <code>n_complex_t_units</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the T-units and of those with a subordinate clause</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_l2sca_clauses</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the clauses of L2SCA, without the predicates sharing a subject and the infinitive clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_verb_phrases</code>, <code>n_coordinate_phrases</code>, <code>n_complex_nominals</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the verb phrases, of the coordinate phrases and of the complex nominals</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_nouns</code>, <code>n_verbs</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the nouns (<code>NOUN</code>, <code>PROPN</code>) and of the verb forms (<code>VERB</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_prep_chains</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the prepositional chains</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_participle_clauses</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the participial clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_passive</code>, <code>n_agentless_passive</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the passive forms and of those with no agent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_infinitives</code>, <code>n_negations</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the infinitives and of the words of negation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_split_predicates</code>, <code>split_predicates</code></td>
+<td style="text-align: left;"><code>int</code>, <code>tuple[str]</code></td>
+<td style="text-align: left;">Number of the split predicates and the predicates, the verb and the noun</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_nominal_subjects</code>, <code>n_preverbal_subjects</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the nominal subjects and of those before their head</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_nominal_objects</code>, <code>n_preverbal_objects</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the nominal direct objects and of those before their head</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c_children</code></td>
+<td style="text-align: left;"><code>dict[int, int]</code></td>
+<td style="text-align: left;">Number of the words by number of dependent words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c_deps</code></td>
+<td style="text-align: left;"><code>dict[str, int]</code></td>
+<td style="text-align: left;">Number of the words by relation</td>
+</tr>
+</tbody>
+</table>
+<p>enTS adds the counts of its constructions:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>n_of_chains</code>, <code>n_noun_strings</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Numbers of the chains of <code>of</code> and of the noun strings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_gerund_clauses</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the gerund clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_get_passives</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the passives with <code>get</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_to_infinitives</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Number of the infinitives with <code>to</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>n_phrasal_verbs</code>, <code>phrasal_verbs</code></td>
+<td style="text-align: left;"><code>int</code>, <code>tuple[str]</code></td>
+<td style="text-align: left;">Number of the phrasal verbs and the verbs, the lemma and the particle</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">ss</span><span class="o">.</span><span class="n">n_clauses</span><span class="p">,</span> <span class="n">ss</span><span class="o">.</span><span class="n">n_nouns</span><span class="p">,</span> <span class="n">ss</span><span class="o">.</span><span class="n">n_verbs</span>
+<span class="n">ss</span><span class="o">.</span><span class="n">phrasal_verbs</span><span class="p">,</span> <span class="n">ss</span><span class="o">.</span><span class="n">split_predicates</span>
+<span class="n">ss</span><span class="o">.</span><span class="n">c_children</span>
+<span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">form</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">ss</span><span class="o">.</span><span class="n">sents</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>(5, 9, 7)
+(('carry out', 'find out'), ('carried review',))
+{0: 21, 1: 3, 2: 9, 3: 2, 4: 2}
+['The',
+ 'review',
+ 'of',
+ 'the',
+ 'accounts',
+ 'of',
+ 'the',
+ 'agency',
+ 'was',
+ 'carried',
+ 'out',
+ 'by',
+ 'the',
+ 'committee']
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>Every metric is an attribute of the object, and <code>get_stats</code> gives the metrics of the table. The measures of a sentence (the longest dependency, the depth, the nodes per leaf) are averaged over the sentences; the constructions are given per sentence.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Measures</th>
+<th style="text-align: left;">Range</th>
+<th style="text-align: left;">Higher means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#dependency_distances"><code>mean_dependency_distance</code></a></td>
+<td style="text-align: left;">Mean distance between a word and its head</td>
+<td style="text-align: left;">1 and above, <code>nan</code> without dependencies</td>
+<td style="text-align: left;">Harder to process</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#dependency_distances"><code>std_dependency_distance</code></a></td>
+<td style="text-align: left;">Standard deviation of the dependency distance</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without dependencies</td>
+<td style="text-align: left;">Less even distances</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#dependency_distances"><code>max_dependency_distance</code></a></td>
+<td style="text-align: left;">Mean of the longest dependencies of the sentences that have dependencies</td>
+<td style="text-align: left;">1 and above, <code>nan</code> without dependencies</td>
+<td style="text-align: left;">Longer longest dependencies</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#dependency_distances"><code>p_adjacent_dependencies</code></a></td>
+<td style="text-align: left;">Share of the dependencies of length 1</td>
+<td style="text-align: left;">0-1, <code>nan</code> without dependencies</td>
+<td style="text-align: left;">More links between neighbours</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#tree_depth"><code>tree_depth</code></a></td>
+<td style="text-align: left;">Mean depth of the tree of a sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">Deeper embedding</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#leaves"><code>leaves_per_sent</code></a></td>
+<td style="text-align: left;">Leaves per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">Longer or flatter sentences</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#leaves"><code>subtrees_per_sent</code></a></td>
+<td style="text-align: left;">Subtrees per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More phrases in a sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#leaves"><code>nodes_per_leaf</code></a></td>
+<td style="text-align: left;">Mean over the sentences of the words per leaf</td>
+<td style="text-align: left;">1 and above, <code>nan</code> for a sentence without leaves</td>
+<td style="text-align: left;">Longer branches</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#words_before_root"><code>words_before_root</code></a></td>
+<td style="text-align: left;">Mean number of the words before the root of a sentence</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without a root among the words</td>
+<td style="text-align: left;">A later main predicate</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#valency"><code>verb_valency</code></a></td>
+<td style="text-align: left;">Mean number of the dependents of a finite predicate</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without finite predicates</td>
+<td style="text-align: left;">More dependents of a verb</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#coordination_chains"><code>coordination_chains_per_sent</code></a></td>
+<td style="text-align: left;">Coordination chains per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More coordination</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#coordination_chains"><code>mean_coordination_chain_len</code></a></td>
+<td style="text-align: left;">Mean length of a coordination chain in words</td>
+<td style="text-align: left;">2 and above, <code>nan</code> without chains</td>
+<td style="text-align: left;">Longer enumerations</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#clauses"><code>clauses_per_sent</code></a></td>
+<td style="text-align: left;">Clauses per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More clauses in a sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#clauses"><code>mean_clause_len</code></a></td>
+<td style="text-align: left;">Mean length of a clause in words</td>
+<td style="text-align: left;">1 and above, <code>nan</code> without clauses</td>
+<td style="text-align: left;">Longer clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#subordinate_clauses"><code>subordinate_clauses_per_sent</code></a></td>
+<td style="text-align: left;">Subordinate clauses per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More subordination</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#subordinate_clauses"><code>p_complex_sents</code></a></td>
+<td style="text-align: left;">Share of the sentences with a subordinate clause</td>
+<td style="text-align: left;">0-1</td>
+<td style="text-align: left;">More complex sentences</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#infinitive_clauses"><code>infinitive_clauses_per_sent</code></a></td>
+<td style="text-align: left;">Infinitive clauses per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More infinitive clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>t_units_per_sent</code></a></td>
+<td style="text-align: left;">T-units per sentence (T/S)</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More main clauses in a sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>mean_t_unit_len</code></a></td>
+<td style="text-align: left;">Mean length of a T-unit in words (MLT)</td>
+<td style="text-align: left;">1 and above, <code>nan</code> without T-units</td>
+<td style="text-align: left;">Longer T-units</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>clauses_per_t_unit</code></a></td>
+<td style="text-align: left;">Clauses per T-unit (C/T)</td>
+<td style="text-align: left;">1 and above, <code>nan</code> without T-units</td>
+<td style="text-align: left;">More subordination</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>p_complex_t_units</code></a></td>
+<td style="text-align: left;">Share of the T-units with a subordinate clause (CT/T)</td>
+<td style="text-align: left;">0-1, <code>nan</code> without T-units</td>
+<td style="text-align: left;">More complex T-units</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>verb_phrases_per_t_unit</code></a></td>
+<td style="text-align: left;">Verb phrases per T-unit (VP/T)</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without T-units</td>
+<td style="text-align: left;">More verb phrases</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>coordinate_phrases_per_clause</code></a></td>
+<td style="text-align: left;">Coordinate phrases per clause (CP/C)</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without clauses</td>
+<td style="text-align: left;">More phrasal coordination</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#l2sca"><code>complex_nominals_per_clause</code></a></td>
+<td style="text-align: left;">Complex nominals per clause (CN/C)</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without clauses</td>
+<td style="text-align: left;">Denser noun phrases</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#noun_modifiers"><code>modifiers_per_noun</code></a></td>
+<td style="text-align: left;">Mean number of the modifiers of a noun</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without nouns</td>
+<td style="text-align: left;">Heavier noun phrases</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prep_chains"><code>prep_chains_per_sent</code></a></td>
+<td style="text-align: left;">Chains of nested complements with a preposition per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More nested complements</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#prep_chains"><code>max_prep_chain_len</code></a></td>
+<td style="text-align: left;">Length of the longest prepositional chain</td>
+<td style="text-align: left;">0, or 2 and above</td>
+<td style="text-align: left;">Longer chains</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#of_chains"><code>of_chains_per_sent</code></a></td>
+<td style="text-align: left;">Chains of <code>of</code> per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More nominal style</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#of_chains"><code>max_of_chain_len</code></a></td>
+<td style="text-align: left;">Length of the longest chain of <code>of</code></td>
+<td style="text-align: left;">0, or 2 and above</td>
+<td style="text-align: left;">A longer chain</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#noun_strings"><code>noun_strings_per_sent</code></a></td>
+<td style="text-align: left;">Noun strings per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More noun strings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#noun_strings"><code>max_noun_string_len</code></a></td>
+<td style="text-align: left;">Number of the nouns in the longest noun string</td>
+<td style="text-align: left;">0, or 3 and above</td>
+<td style="text-align: left;">A longer string</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#participle_clauses"><code>participle_clauses_per_sent</code></a></td>
+<td style="text-align: left;">Participial clauses per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More participial clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#participle_clauses"><code>mean_participle_clause_len</code></a></td>
+<td style="text-align: left;">Mean length of a participial clause in words</td>
+<td style="text-align: left;">1 and above, <code>nan</code> without participial clauses</td>
+<td style="text-align: left;">Longer participial clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#participle_clauses"><code>gerund_clauses_per_sent</code></a></td>
+<td style="text-align: left;">Gerund clauses per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More gerund clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#participle_clauses"><code>mean_gerund_clause_len</code></a></td>
+<td style="text-align: left;">Mean length of a gerund clause in words</td>
+<td style="text-align: left;">2 and above, <code>nan</code> without gerund clauses</td>
+<td style="text-align: left;">Longer gerund clauses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#passive"><code>p_passive</code></a></td>
+<td style="text-align: left;">Share of the passive forms among the verb forms</td>
+<td style="text-align: left;">0-1, <code>nan</code> without verb forms</td>
+<td style="text-align: left;">More passive</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#passive"><code>p_agentless_passive</code></a></td>
+<td style="text-align: left;">Share of the forms with no agent among the passive ones</td>
+<td style="text-align: left;">0-1, <code>nan</code> without passive forms</td>
+<td style="text-align: left;">More passive without an agent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#passive"><code>get_passives_per_sent</code></a></td>
+<td style="text-align: left;">Passives with <code>get</code> per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More informal passive</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#infinitives"><code>infinitives_per_sent</code></a></td>
+<td style="text-align: left;">Infinitives per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More infinitives</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#infinitives"><code>to_infinitives_per_sent</code></a></td>
+<td style="text-align: left;">Infinitives with <code>to</code> per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More infinitives with <code>to</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#infinitives"><code>phrasal_verbs_per_sent</code></a></td>
+<td style="text-align: left;">Phrasal verbs per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More phrasal verbs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#constructions"><code>negations_per_sent</code></a></td>
+<td style="text-align: left;">Words of negation per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More negation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#constructions"><code>split_predicates_per_sent</code></a></td>
+<td style="text-align: left;">Split predicates per sentence</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">More split predicates</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#word_order"><code>p_preverbal_subjects</code></a></td>
+<td style="text-align: left;">Share of the nominal subjects before their head</td>
+<td style="text-align: left;">0-1, <code>nan</code> without nominal subjects</td>
+<td style="text-align: left;">Fewer inverted subjects</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#word_order"><code>p_preverbal_objects</code></a></td>
+<td style="text-align: left;">Share of the nominal direct objects before their head</td>
+<td style="text-align: left;">0-1, <code>nan</code> without nominal objects</td>
+<td style="text-align: left;">More fronted objects</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#similarity"><code>pos_edit_distance</code></a></td>
+<td style="text-align: left;">Mean edit distance of the parts of speech of adjacent sentences over the longer one</td>
+<td style="text-align: left;">0-1, <code>nan</code> for one sentence</td>
+<td style="text-align: left;">Less alike sentences</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#similarity"><code>syntax_similarity</code></a></td>
+<td style="text-align: left;">Mean similarity of the dependency triples of adjacent sentences</td>
+<td style="text-align: left;">0-1, <code>nan</code> for one sentence</td>
+<td style="text-align: left;">More alike sentences</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#noun_verb_ratio"><code>noun_verb_ratio</code></a></td>
+<td style="text-align: left;">Ratio of the nouns to the verb forms</td>
+<td style="text-align: left;">0 and above, <code>nan</code> without verb forms</td>
+<td style="text-align: left;">A more nominal style</td>
+</tr>
+</tbody>
+</table>
+<p>The functions of the cards are imported from <code>ents.syntax_stats</code>; those of the measures of the tree are on the <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/">anyTS page</a>. A word is a <code>TreeWord</code> of <a href="../../document/#get_tree"><code>get_tree</code></a>.</p>
+<p>The medians by genre in the treebank <a href="https://github.com/UniversalDependencies/UD_English-GUM">UD English GUM</a>, by its own annotation:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Genre</th>
+<th style="text-align: right;"><code>mean_dependency_distance</code></th>
+<th style="text-align: right;"><code>mean_t_unit_len</code></th>
+<th style="text-align: right;"><code>clauses_per_t_unit</code></th>
+<th style="text-align: right;"><code>complex_nominals_per_clause</code></th>
+<th style="text-align: right;"><code>p_passive</code></th>
+<th style="text-align: right;"><code>phrasal_verbs_per_sent</code></th>
+<th style="text-align: right;"><code>noun_verb_ratio</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Conversation</td>
+<td style="text-align: right;">2.38</td>
+<td style="text-align: right;">5.84</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.92</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fiction</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">11.27</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">1.51</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interviews</td>
+<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">13.00</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">How-to guides</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">12.35</td>
+<td style="text-align: right;">1.44</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">1.51</td>
+</tr>
+<tr>
+<td style="text-align: left;">News</td>
+<td style="text-align: right;">2.62</td>
+<td style="text-align: right;">18.85</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">3.12</td>
+</tr>
+<tr>
+<td style="text-align: left;">Academic</td>
+<td style="text-align: right;">2.78</td>
+<td style="text-align: right;">21.92</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">2.38</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">3.01</td>
+</tr>
+</tbody>
+</table>
+<div class="metric-card">
+<h3 id="dependency_distances">Dependency distance<a class="headerlink" href="#dependency_distances" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>mean_dependency_distance</code> · <code>std_dependency_distance</code> · <code>max_dependency_distance</code> · <code>p_adjacent_dependencies</code></p>
+<p>The dependency distance (Liu 2008) is the distance between a word and its head in positions of words, punctuation left out; the head of a sentence has none. <code>max_dependency_distance</code> is the mean of the longest distance of every sentence that has one, and <code>p_adjacent_dependencies</code> the share of the distances of 1. One-word sentences enter none of the metrics.</p>
+</div>
+<div class="metric-card">
+<h3 id="tree_depth">Tree depth<a class="headerlink" href="#tree_depth" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>tree_depth</code></p>
+<p>The longest path from the head of a sentence to a leaf, in relations between words, 0 for a sentence of one word; the metric is its mean over the sentences.</p>
+</div>
+<div class="metric-card">
+<h3 id="leaves">Leaves and subtrees<a class="headerlink" href="#leaves" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>leaves_per_sent</code> · <code>subtrees_per_sent</code> · <code>nodes_per_leaf</code></p>
+<p>A leaf is a word without dependent words (<code>count_children</code>), a subtree a word with them. The nodes per leaf are the words of a sentence over its leaves, averaged over the <span class="arithmatex">\(S\)</span> sentences.</p>
+<div class="arithmatex">\[
+\frac{1}{S} \sum_{s=1}^{S} \frac{\textrm{Number of words of } s}{\textrm{Number of leaves of } s}
+\]</div>
+</div>
+<div class="metric-card">
+<h3 id="words_before_root">Words before the root<a class="headerlink" href="#words_before_root" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>words_before_root</code> · <a href="https://doi.org/10.1017/CBO9780511894664">Coh-Metrix</a></p>
+<p>The left embeddedness of Coh-Metrix (SYNLE): the number of the words of a sentence before its root, the main predicate, averaged over the sentences whose root is a word. The root of a sentence with a copula is its nominal part (<em>she <strong>is</strong> a <strong>doctor</strong></em>), as Universal Dependencies has it. In a language with a free word order the measure reads the order as much as the complexity.</p>
+</div>
+<div class="metric-card">
+<h3 id="verb_form">Verb forms<a class="headerlink" href="#verb_form" title="Permanent link">&para;</a></h3>
+<div class="signature highlight"><pre><span></span><code><span class="n">verb_form</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>The form of a word by the rules the constructions below are counted by: <code>Fin</code>, <code>Inf</code>, <code>Ger</code>, <code>Part</code> or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in <code>-ing</code> by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (<code>reading is fun</code>, <code>enjoys reading</code>, <code>thanks for reading</code>), and any other one is a participle (<code>a man reading a book</code>, <code>saw him reading</code>, <code>while reading</code>), as one with an auxiliary is (<code>is reading</code>). A form that shares the auxiliary of the verb before it is finite with it (<code>will go and see</code>, <code>was built and sold</code>).</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">predicate_form</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>The form of a predicate, that of its auxiliaries or its copula if there are any: <code>will go</code>, <code>has gone</code>, <code>doesn't know</code> and <code>is tall</code> are finite, <code>to have gone</code> is an infinitive, <code>being tall</code> a gerund or a participle.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_document</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">predicate_form</span><span class="p">,</span> <span class="n">verb_form</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tree</span>
+
+<span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">parse_document</span><span class="p">(</span><span class="s2">"He will sit and read books about people living there."</span><span class="p">))</span><span class="o">.</span><span class="n">words</span>
+<span class="p">[(</span><span class="n">word</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">verb_form</span><span class="p">(</span><span class="n">word</span><span class="p">),</span> <span class="n">predicate_form</span><span class="p">(</span><span class="n">word</span><span class="p">))</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">verb_form</span><span class="p">(</span><span class="n">word</span><span class="p">)]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>[('will', 'Fin', 'Fin'),
+ ('sit', 'Inf', 'Fin'),
+ ('read', 'Fin', 'Fin'),
+ ('living', 'Part', 'Part')]
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="valency">Valency of the finite predicates<a class="headerlink" href="#valency" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>verb_valency</code></p>
+<p>The mean number of the dependents of a verb whose predicate is finite (<code>predicate_form</code>), without its auxiliaries, its conjuncts and punctuation: <code>She has never seen the sea</code> gives 3.</p>
+</div>
+<div class="metric-card">
+<h3 id="coordination_chains">Coordination chains<a class="headerlink" href="#coordination_chains" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>coordination_chains_per_sent</code> · <code>mean_coordination_chain_len</code></p>
+<p>A coordination chain is a group of words linked by <code>conj</code>: <code>apples, pears and plums</code> is one chain of three. A nested coordination is one chain too; the length of a chain is the number of its words.</p>
+</div>
+<div class="metric-card">
+<h3 id="clauses">Clauses<a class="headerlink" href="#clauses" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>clauses_per_sent</code> · <code>mean_clause_len</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word heads a clause: the head of the sentence, a finite predicate of a complement, adverbial, relative or parenthetical clause, a coordinated predicate, or an infinitive with a clause of its own (<code>wants to go</code>, <code>asked him to go</code>). A participial and a gerund clause are counted apart, and an infinitive that modifies a noun (<code>the wish to go</code>) or makes one predicate with the word before it (<code>is_infinitive_periphrasis</code>) heads none.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_periphrasis</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether an infinitive with <code>to</code> makes one predicate with its head, a word of <code>INFINITIVE_PERIPHRASES</code>: the marginal modals (<code>has to go</code>, <code>needs to go</code>, <code>used to go</code>), the semi-auxiliaries (<code>is going to go</code>, <code>is able to go</code>, <code>is supposed to go</code>) and the catenative verbs of <em>A Comprehensive Grammar of the English Language</em> (Quirk et al. 1985; <code>seems to go</code>, <code>failed to go</code>), and the verbs of a phase (<code>began to go</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+<p>The mean length of a clause is the number of the words over the number of the clauses.</p>
+</div>
+<div class="metric-card">
+<h3 id="subordinate_clauses">Subordinate clauses<a class="headerlink" href="#subordinate_clauses" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>subordinate_clauses_per_sent</code> · <code>p_complex_sents</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_subordinate_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word heads a subordinate clause: a clause head whose predicate is no infinitive, of a complement, adverbial, relative or subject clause, or of a clause with a conjunction of <code>SUBORDINATING_MARKS</code> (<code>because</code>, <code>although</code>, <code>so that</code>). <code>p_complex_sents</code> is the share of the sentences with at least one subordinate clause.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_clause_head</span><span class="p">,</span> <span class="n">is_subordinate_clause_head</span>
+
+<span class="n">document</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span><span class="s2">"He wants to leave, but he has to stay because it is late."</span><span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
+<span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">form</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">is_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)]</span>
+<span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">form</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">is_subordinate_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>['wants', 'leave', 'has', 'late']
+['late']
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="infinitive_clauses">Infinitive clauses<a class="headerlink" href="#infinitive_clauses" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>infinitive_clauses_per_sent</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word heads an infinitive clause: a clause head whose own predicate is an infinitive (<code>wants to go</code>, <code>made him laugh</code>, <code>came to help</code>, <code>it is hard to say</code>). These clauses are among the clauses, but not among the subordinate ones.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="metric-card">
+<h3 id="l2sca">Production units of L2SCA<a class="headerlink" href="#l2sca" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>t_units_per_sent</code> · <code>mean_t_unit_len</code> · <code>clauses_per_t_unit</code> · <code>p_complex_t_units</code> · <code>verb_phrases_per_t_unit</code> · <code>coordinate_phrases_per_clause</code> · <code>complex_nominals_per_clause</code> · <a href="https://doi.org/10.1075/ijcl.15.4.02lu">Lu 2010</a></p>
+<p>The indices of the L2 Syntactic Complexity Analyzer (L2SCA) that the other metrics do not give, on Universal Dependencies. MLC and C/S are <code>mean_clause_len</code> and <code>clauses_per_sent</code>; MLS and DC/C come from the counts, <code>n_words / n_sents</code> and <code>n_subordinate_clauses / n_clauses</code>.</p>
+<ul>
+<li>A T-unit is a main clause with the clauses that depend on it: the head of a sentence and every clause head joined to it through <code>conj</code> or <code>parataxis</code> (<code>anyts.constants.MAIN_CLAUSE_DEPS</code>), so <em>I came, and he left</em> holds two; a conjunct of a subordinate clause is none. A conjunct without a subject of its own (<em>I came and left</em>) is a predicate sharing the T-unit of the clause it is coordinated to, as in L2SCA, unless its person, number or gender - those of its auxiliary or copula, its own without one - differ from those of that clause: in a language that drops its subjects the ending names another one (<em>llegamos al puerto y nos esperabas</em>). An existential <em>there</em> (<code>expl</code>) is a subject. A conjunct or a parataxis with a subordinating mark (<code>is_subordinating_mark</code>) heads a subordinate or an infinitive clause, which is no T-unit, nor is a clause under it. A finite conjunct with a subject of its own of an infinitive clause, a predicate a model attaches to the infinitive, joins the clause of the first word above the infinitives that is none (<em>he came to help and she stayed</em>: two T-units); one of a marked clause without a coordinating conjunction of its own joins the clause the marked one hangs on (<em>he left, for he was tired, she slept</em>: two T-units), and one with a subject of its own on the infinitive of a periphrasis joins the clause of the periphrasis (<em>he must leave and she stayed</em>: two T-units). A T-unit is complex with a subordinate clause (<code>is_subordinate_clause_head</code>) whose nearest T-unit above is it.</li>
+<li>A verb phrase is a predicate (<code>is_predicate</code>) that is no auxiliary or copula: a verb, an auxiliary used as a predicate (<em>there <strong>is</strong> trouble</em>), a word with a subject or a copula; an infinitive that makes one predicate with its head (<code>is_infinitive_periphrasis</code>), and its infinitive conjunct, is part of the verb phrase of the head. A participle or another non-finite form under <code>amod</code> or <code>acl</code>, or coordinated to one, without an auxiliary, a copula or a subject of its own is an attribute of its noun (<em>the house built by workers</em>), as in L2SCA, not a verb phrase.</li>
+<li>A coordinate phrase is a coordination with a conjunct that is no clause head (<em>the man and the woman</em>, <em>is big and nice</em>) or a predicate without a subject of its own (<em>came and left</em>), counted once by its first conjunct; a coordination of clauses with their own subjects counts as clauses. An infinitive that makes one predicate with its head (<code>is_infinitive_periphrasis</code>) is no conjunct when a model attaches it as <code>conj</code> (<em>he must leave</em>).</li>
+<li>The clauses of C/T, CP/C and CN/C are those of L2SCA (<code>n_l2sca_clauses</code>): the clauses of <code>is_clause_head</code> without the predicates sharing a subject (<em>came and left</em>) and the infinitive clauses, as L2SCA counts finite clauses with a subject; a conjunct or a parataxis with a subordinating mark of its own is a subordinate clause, and counts with or without a subject. The head of a sentence heads a clause and a T-unit whatever its relation and even without a predicate (<em>Yes.</em>, a heading, the name of a speaker), as a fragment does in L2SCA. C/S and MLC keep the clauses of the other metrics, so C/S runs higher and MLC lower than in L2SCA.</li>
+<li>A complex nominal is a noun with a modifier of <code>anyts.constants.COMPLEX_NOMINAL_DEPS</code> (an adjective, a complement, a relative or participial clause, an apposition, a possessive), or a nominal clause, a clause head of <code>anyts.constants.NOMINAL_CLAUSE_DEPS</code>, a conjunct of one or a conjunct that joins one, as for the T-units.</li>
+</ul>
+<div class="arithmatex">\[
+\textrm{MLT} = \frac{\textrm{Words}}{\textrm{T-units}}, \quad
+\textrm{C/T} = \frac{\textrm{Clauses of L2SCA}}{\textrm{T-units}}, \quad
+\textrm{CT/T} = \frac{\textrm{Complex T-units}}{\textrm{T-units}}, \quad
+\textrm{CN/C} = \frac{\textrm{Complex nominals}}{\textrm{Clauses of L2SCA}}
+\]</div>
+</div>
+<div class="metric-card">
+<h3 id="noun_modifiers">Modifiers of a noun<a class="headerlink" href="#noun_modifiers" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>modifiers_per_noun</code></p>
+<p>The mean number of the determiners, adjectives, numerals, complements and clauses that depend on a noun (<code>count_noun_modifiers</code> of the <a href="https://sergeyshk.github.io/anyTS/stats/syntax_stats/#noun_modifiers">core</a>): <code>the new house of my father</code> gives <code>house</code> three, <code>the</code>, <code>new</code> and <code>father</code>. A noun before a noun (<code>data protection</code>) is no modifier here; such nouns are counted by the <a href="#noun_strings">noun strings</a>.</p>
+</div>
+<div class="metric-card">
+<h3 id="prep_chains">Prepositional chains<a class="headerlink" href="#prep_chains" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>prep_chains_per_sent</code> · <code>max_prep_chain_len</code> · <a href="https://aclanthology.org/2020.lrec-1.883/">Profiling-UD</a></p>
+<p>A prepositional chain is two or more nested complements with a preposition, each hanging on the previous one: <em>on the mat of the house of the mayor</em> (length 3). The links are the words of the hook <code>is_prep_complement</code>, and the chains and their lengths are those of <code>calc_modifier_chains</code>; a chain may start at a complement of a verb (<code>obl</code>) or at a prepositional predicate with a copula (<em>was in the house of the mayor</em>), but not at a conjunct of a complement (<em>in Madrid and in the centre of the city</em>), and a predicate of a relative clause (<em>the house that was by the river</em>) is no link of the chain of its noun.</p>
+</div>
+<div class="metric-card">
+<h3 id="of_chains">Chains of of<a class="headerlink" href="#of_chains" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>of_chains_per_sent</code> · <code>max_of_chain_len</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_of_chains</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</code></pre></div>
+<p>The lengths of the chains of two or more nested complements with <code>of</code>, a mark of the nominal style: <code>the review of the accounts of the agency</code> is a chain of 2, and a single complement (<code>the use of water</code>) is none.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_of_modifier</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a complement of a noun introduced by <code>of</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>words</code></td>
+<td style="text-align: left;"><code>list[TreeWord]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the tree (<code>calc_of_chains</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree (<code>is_of_modifier</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="metric-card">
+<h3 id="noun_strings">Noun strings<a class="headerlink" href="#noun_strings" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>noun_strings_per_sent</code> · <code>max_noun_string_len</code> · <a href="https://digital.gov/guides/plain-language/writing/style#avoid-noun-strings">Plain language guide</a></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_noun_strings</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</code></pre></div>
+<p>The lengths of the noun strings: a common noun with two or more nouns before it that modify it or each other, which the guides to plain language advise to take apart (<code>mine worker safety procedures</code>). The length is the number of the nouns.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>words</code></td>
+<td style="text-align: left;"><code>list[TreeWord]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the tree</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Code</label><label for="__tabbed_5_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_noun_strings</span><span class="p">,</span> <span class="n">calc_of_chains</span>
+
+<span class="n">document</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span>
+    <span class="s2">"The growth of the efficiency of the use of resources changed the mine worker safety procedures."</span>
+<span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
+<span class="n">calc_of_chains</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="n">calc_noun_strings</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>([3], [4])
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="participle_clauses">Participial and gerund clauses<a class="headerlink" href="#participle_clauses" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>participle_clauses_per_sent</code> · <code>mean_participle_clause_len</code> · <code>gerund_clauses_per_sent</code> · <code>mean_gerund_clause_len</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_participle_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word heads a participial clause: a participle (<a href="#verb_form"><code>verb_form</code></a>) with words of its own that is no part of a finite predicate - <code>the house built by the workers</code>, <code>a man reading a book</code>, <code>having read the book, he left</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_gerund_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word heads a gerund clause: a gerund with words of its own besides the preposition - <code>reading books is fun</code>, <code>thanks for being patient</code>, but not <code>thanks for reading</code>. A gerund after a verb of a phase (<code>keep reading books</code>; <code>GERUND_PERIPHRASIS_VERBS</code>) and those coordinated with it make one predicate with the verb.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+<p>The length of a clause is the number of the words of the phrase of its head (<code>phrase_len</code>), so each of the coordinated clauses counts alone.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Code</label><label for="__tabbed_6_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_gerund_clause</span><span class="p">,</span> <span class="n">is_participle_clause</span><span class="p">,</span> <span class="n">phrase_len</span>
+
+<span class="n">document</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span>
+    <span class="s2">"Having eaten his lunch, he thanked the man sitting next to him. "</span>
+    <span class="s2">"Keeping old books takes a lot of space."</span>
+<span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
+<span class="p">[(</span><span class="n">word</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">phrase_len</span><span class="p">(</span><span class="n">word</span><span class="p">))</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">is_participle_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)]</span>
+<span class="p">[(</span><span class="n">word</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">phrase_len</span><span class="p">(</span><span class="n">word</span><span class="p">))</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">is_gerund_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>[('eaten', 4), ('sitting', 4)]
+[('Keeping', 3)]
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="passive">Passive<a class="headerlink" href="#passive" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>p_passive</code> · <code>p_agentless_passive</code> · <code>get_passives_per_sent</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a passive verb form: a verb with the auxiliary <code>be</code> or <code>get</code> of the passive, its own or that of the verb it is coordinated to (<code>was built and sold</code>, <code>got fired</code>). A participle that modifies a noun (<code>the house built by the workers</code>) is a participial clause instead, and one tagged as an adjective (<code>I was tired</code>) is a nominal predicate.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_agentless</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a passive form with no agent: <code>the house was built</code>, but not <code>the house was built by the workers</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_get_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a passive form with <code>get</code>, which belongs to the informal register.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+<p>The verb forms of <code>p_passive</code> are the words tagged <code>VERB</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Code</label><label for="__tabbed_7_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_agentless</span><span class="p">,</span> <span class="n">is_get_passive</span><span class="p">,</span> <span class="n">is_passive</span>
+
+<span class="n">document</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span><span class="s2">"The house was built by the workers and sold in 1900. He got fired."</span><span class="p">)</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">)</span><span class="o">.</span><span class="n">words</span>
+<span class="p">[(</span><span class="n">word</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">is_agentless</span><span class="p">(</span><span class="n">word</span><span class="p">),</span> <span class="n">is_get_passive</span><span class="p">(</span><span class="n">word</span><span class="p">))</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">is_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>[('built', False, False), ('sold', True, False), ('fired', True, True)]
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="infinitives">Infinitives and phrasal verbs<a class="headerlink" href="#infinitives" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>infinitives_per_sent</code> · <code>to_infinitives_per_sent</code> · <code>phrasal_verbs_per_sent</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a predicate in the form of an infinitive (<code>wants to go</code>, <code>let him go</code>, <code>to have gone</code>). An infinitive after a modal verb or <code>do</code> (<code>will go</code>, <code>doesn't know</code>) is a part of a finite predicate.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_to_infinitive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether an infinitive has the particle <code>to</code> of its own: <code>wants to go</code>, but not <code>let him go</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_phrasal_verb</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a verb with a particle: <code>gave up</code>, <code>picked it up</code>. A verb with a preposition (<code>looked after the cat</code>) is none.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="metric-card">
+<h3 id="constructions">Negations and split predicates<a class="headerlink" href="#constructions" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>negations_per_sent</code> · <code>split_predicates_per_sent</code> · <a href="https://digital.gov/guides/plain-language/writing#avoid-hidden-verbs">Plain language guide</a></p>
+<p>A word of negation is <code>not</code> with its contracted form or a word of <code>NEGATION_WORDS</code> (<code>no</code>, <code>never</code>, <code>nobody</code>, <code>nothing</code>, <code>none</code>, <code>nowhere</code>, <code>neither</code>).</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_split_predicates</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</code></pre></div>
+<p>The split predicates, pairs of a verb and a noun in the order of the words: the hidden verbs of the guides to plain language, <code>make a decision</code> instead of <code>decide</code>. A verb has one noun at most.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a verb of <code>LIGHT_VERBS</code> (<code>make</code>, <code>take</code>, <code>give</code>, <code>conduct</code>, <code>carry out</code>).</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verb</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether an object or a passive subject of a light verb is a noun derived from a verb (<code>is_verbal_noun</code> of <code>ents.utils</code>: <code>decision</code>, <code>use</code>, but not <code>station</code>), or whether a noun makes a fixed expression with its verb (<code>SPLIT_PREDICATE_NOUNS</code>: <code>take place</code>; after a preposition, <code>SPLIT_PREDICATE_PREPOSITIONS</code>: <code>take into account</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>words</code></td>
+<td style="text-align: left;"><code>list[TreeWord]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the tree (<code>find_split_predicates</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>verb</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Verb the noun depends on (<code>is_split_predicate_noun</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Code</label><label for="__tabbed_8_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syntax_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_split_predicates</span>
+
+<span class="n">document</span> <span class="o">=</span> <span class="n">parse_document</span><span class="p">(</span>
+    <span class="s2">"We made a decision to take the costs into account, and an inspection was carried out."</span>
+<span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">find_split_predicates</span><span class="p">(</span><span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">)</span><span class="o">.</span><span class="n">words</span><span class="p">)</span>
+<span class="p">[(</span><span class="n">verb</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">noun</span><span class="o">.</span><span class="n">form</span><span class="p">)</span> <span class="k">for</span> <span class="n">verb</span><span class="p">,</span> <span class="n">noun</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>[('made', 'decision'), ('take', 'account'), ('carried', 'inspection')]
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="word_order">Order of the subjects and the objects<a class="headerlink" href="#word_order" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>p_preverbal_subjects</code> · <code>p_preverbal_objects</code> · <a href="https://aclanthology.org/2020.lrec-1.883/">Profiling-UD</a></p>
+<p>The order of the subjects and of the direct objects in the manner of Profiling-UD: the shares of those before their head, the predicate. Only the nominal ones (<code>NOUN</code>, <code>PROPN</code>) count: the place of a pronoun, such as a clitic object, is set by the grammar. A subject is a word of <code>nsubj</code> (<code>anyts.constants.NOMINAL_SUBJECT_DEPS</code>), an object one of <code>obj</code> (<code>anyts.constants.OBJECT_DEPS</code>), with their subtypes.</p>
+<div class="arithmatex">\[
+\frac{\textrm{Nominal subjects before their head}}{\textrm{Nominal subjects}}, \quad
+\frac{\textrm{Nominal objects before their head}}{\textrm{Nominal objects}}
+\]</div>
+<p>The order of English is fixed, so the shares are near 1 and 0; the subjects after their head are mostly those of <code>there is</code>.</p>
+</div>
+<div class="metric-card">
+<h3 id="similarity">Similarity of adjacent sentences<a class="headerlink" href="#similarity" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>pos_edit_distance</code> · <code>syntax_similarity</code> · <a href="https://doi.org/10.1017/CBO9780511894664">Coh-Metrix</a></p>
+<p>How alike the structures of two adjacent sentences are, averaged over the <span class="arithmatex">\(S - 1\)</span> pairs. <code>pos_edit_distance</code> is the edit distance of the parts of speech <span class="arithmatex">\(P_s\)</span> of the words of the sentences (SYNMEDpos of Coh-Metrix) over the length <span class="arithmatex">\(n\)</span> of the longer sentence of the pair, <code>calc_edit_distance</code>. <code>syntax_similarity</code> is the similarity of the multisets of the dependency triples <span class="arithmatex">\(T\)</span> of the two sentences (<code>dependency_triples</code>, <code>calc_multiset_similarity</code>), in the manner of SYNSTRUT of Coh-Metrix, which compares the nodes of phrase-structure trees. The edit distance reads only the order of the parts of speech: a sentence with its object first and one with its subject first are alike when that order is the same (a distance of 0). The triples read no order of the words at all: any order of the words of one tree gives a similarity of 1. The order of the subject and the object is read by <a href="#word_order"><code>p_preverbal_subjects</code> and <code>p_preverbal_objects</code></a>. The similarity of the triples grows with the length of the sentences.</p>
+<div class="arithmatex">\[
+\frac{1}{S - 1} \sum_{s=1}^{S-1} \frac{\textrm{lev}(P_s, P_{s+1})}{\max(n_s, n_{s+1})}, \quad
+\frac{1}{S - 1} \sum_{s=1}^{S-1} \frac{|T_s \cap T_{s+1}|}{|T_s \cup T_{s+1}|}
+\]</div>
+</div>
+<div class="metric-card">
+<h3 id="noun_verb_ratio">Ratio of the nouns to the verbs<a class="headerlink" href="#noun_verb_ratio" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>noun_verb_ratio</code></p>
+<p>The number of the nouns <code>n_nouns</code> to the number of the verb forms <code>n_verbs</code>.</p>
+<div class="arithmatex">\[
+\frac{\textrm{Number of nouns}}{\textrm{Number of verb forms}}
+\]</div>
+</div>
+<h2 id="accuracy">Accuracy<a class="headerlink" href="#accuracy" title="Permanent link">&para;</a></h2>
+<p>The constructions found on the trees of <a href="https://sergeyshk.github.io/enSyntax/">enSyntax</a> against those found by the same rules on the gold trees of the test sets of <a href="https://github.com/UniversalDependencies/UD_English-EWT">EWT</a> (web texts) and <a href="https://github.com/UniversalDependencies/UD_English-GUM">GUM</a> (texts of many genres) of UD 2.19, with the tokens and the sentences of the treebanks, F-measure in percent:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Construction</th>
+<th style="text-align: right;">EWT</th>
+<th style="text-align: right;">GUM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Clauses</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">93.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Subordinate clauses</td>
+<td style="text-align: right;">89.0</td>
+<td style="text-align: right;">88.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Infinitive clauses</td>
+<td style="text-align: right;">86.8</td>
+<td style="text-align: right;">84.8</td>
+</tr>
+<tr>
+<td style="text-align: left;">Participial clauses</td>
+<td style="text-align: right;">76.5</td>
+<td style="text-align: right;">81.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gerund clauses</td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">82.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Passive</td>
+<td style="text-align: right;">92.5</td>
+<td style="text-align: right;">96.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Infinitives</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">90.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Infinitives with <code>to</code></td>
+<td style="text-align: right;">98.8</td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phrasal verbs</td>
+<td style="text-align: right;">72.1</td>
+<td style="text-align: right;">79.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Complements with <code>of</code></td>
+<td style="text-align: right;">95.1</td>
+<td style="text-align: right;">94.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Noun strings</td>
+<td style="text-align: right;">70.7</td>
+<td style="text-align: right;">72.1</td>
+</tr>
+</tbody>
+</table>
+<p>Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+9% and +13%) and the rare constructions: the chains of <code>of</code>, the noun strings, the passive with <code>get</code> and the objects before their verb.</p>
+<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<p><code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> and <code>describe</code> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core; the syntactic statistics have no scales, so <code>describe</code> gives <code>None</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Code</label><label for="__tabbed_9_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">stats</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
+<span class="n">stats</span><span class="p">[</span><span class="s2">"tree_depth"</span><span class="p">],</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"p_passive"</span><span class="p">],</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"max_noun_string_len"</span><span class="p">]</span>
+<span class="n">SyntaxStats</span><span class="o">.</span><span class="n">by_parts</span><span class="p">(</span><span class="n">text</span><span class="p">)[[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"clauses_per_sent"</span><span class="p">,</span> <span class="s2">"p_passive"</span><span class="p">]]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>(5.0, 0.2857142857142857, 3)
+          start  end  clauses_per_sent  p_passive
+sentence
+0             0   74               1.0   1.000000
+1            75  207               4.0   0.166667
+</code></pre></div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SergeyShk" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+      
+    
+  </body>
+</html>
