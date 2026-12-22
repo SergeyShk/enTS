@@ -58,16 +58,16 @@ The statistics of `get_stats` are attributes too.
 
 ## Metrics
 
-The medians by genre in the treebank [UD English GUM](https://github.com/UniversalDependencies/UD_English-GUM):
+The medians by genre in the treebank [UD English GUM](https://github.com/UniversalDependencies/UD_English-GUM), by its own annotation:
 
 | Genre | `p_unfamiliar_3000` | `dale_chall` | `p_unfamiliar_769` | `spache` |
 | :---- | -----: | -----: | -----: | -----: |
 | Conversation | 0.11 | 5.74 | 0.19 | 3.31 |
-| Fiction | 0.12 | 6.20 | 0.23 | 5.00 |
-| How-to guides | 0.17 | 7.04 | 0.28 | 5.19 |
-| Interviews | 0.20 | 7.59 | 0.25 | 5.30 |
-| News | 0.23 | 8.24 | 0.31 | 6.42 |
-| Academic | 0.35 | 10.23 | 0.42 | 7.81 |
+| Fiction | 0.12 | 6.20 | 0.23 | 5.06 |
+| How-to guides | 0.17 | 7.06 | 0.28 | 5.19 |
+| Interviews | 0.20 | 7.61 | 0.26 | 5.37 |
+| News | 0.24 | 8.30 | 0.33 | 6.52 |
+| Academic | 0.35 | 10.21 | 0.42 | 7.86 |
 
 <div class="metric-card" markdown>
 
@@ -161,9 +161,9 @@ Finds the words outside a list of familiar words by the rules of Dale and Chall,
 
 | Word | Familiar | Unfamiliar |
 | :--- | :------- | :--------- |
-| a form of a word of the list | `armies`, `boy's`, `dropped`, `shown`, `bravest` | an irregular plural: `oxen` |
+| a form of a word of the list | `armies`, `boy's`, `dropped`, `shown`, `spoken`, `bravest` | an irregular plural: `oxen` |
 | a derived word | an adverb with `-ly`: `soundly` | any other suffix: `burner`, `woolly`, `treatment`; two endings: `clippings`, `easily` |
-| a name | persons, places and the adjectives of them: `Smith`, `Japan`, `Austrian` | a common word in the name of an organization or a title: `Association` |
+| a name | persons, places and the adjectives of them: `Smith`, `Japan`, `Austrian` | a common word in the name of an organization or in a title: `Association`, `Council`, `National`, `President` |
 | an abbreviation | of a familiar word: `Nov.`, `Dr.`, `U.S.`, `p.m.` | `Y.M.C.A.`, `TV` |
 | a number | `1947`, `3rd` | |
 | a word with a hyphen | both parts are in the list | |
@@ -179,7 +179,8 @@ Returns a list of the start, the end and the text of each word.
 
 Raises:
 
-- `SourceTypeError` - a source that is neither a string nor a `Document`, words that are not a collection of strings.
+- `SourceTypeError` - a source that is neither a string nor a `Document`, words that are not a collection of strings;
+- `SourceError` - a `Document` without the parts of speech or the lemmas.
 
 === "Code"
 
@@ -224,7 +225,7 @@ Raises:
 === "Result"
 
     ```
-    (2942, 769, True)
+    (2943, 769, True)
     ```
 
 ## References

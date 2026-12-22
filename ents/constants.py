@@ -314,6 +314,25 @@ DALE_CHALL_LEVELS = (
 )
 # Abbreviations of familiar words, without their periods: U.S., p.m., St. John
 FAMILIAR_ABBREVIATIONS = frozenset({"am", "pm", "st", "uk", "us", "usa"})
+# Common words of the names of organizations, documents and offices, no names by themselves,
+# that enMorph knows best with a capital: Security Council, President, Central
+TITLE_WORDS = frozenset(
+    {
+        "academy", "administrator", "admiral", "agency", "alliance", "assembly", "bishop", "bureau",
+        "cardinal", "caucus", "census", "central", "chamber", "championship", "chancellor",
+        "charter", "chronicle", "circuit", "civic", "coalition", "colonel", "commander",
+        "commissioner", "commons", "confederation", "conference", "congress", "congressional",
+        "congressman", "congressmen", "conservative", "constable", "constitution", "continental",
+        "corp", "corporation", "corps", "council", "democratic", "emperor", "enterprise",
+        "federation", "force", "gazette", "governor", "guardian", "guild", "herald", "imperial",
+        "inc", "independence", "institute", "international", "justice", "league", "legion",
+        "liberal", "lieutenant", "ltd", "marine", "metropolitan", "museum", "nation", "pope",
+        "presidential", "president", "press", "prime", "professor", "progressive", "prophet",
+        "register", "regiment", "renaissance", "revolution", "secretary", "senate", "senator",
+        "sergeant", "sheriff", "sultan", "superior", "treasury", "tribune", "union", "urban",
+        "vice",
+    }
+)  # fmt: skip
 
 COHESION_STATS_DESC = anyts.constants.COHESION_STATS_DESC
 

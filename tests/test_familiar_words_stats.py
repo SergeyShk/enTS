@@ -80,16 +80,24 @@ def test_stats():
         ("He sharpened the golden, woolly clippings.", ["sharpened", "woolly", "clippings"]),
         ("She slept soundly and won easily.", ["easily"]),
         ("After the training he was tired.", []),
+        ("He has spoken of the frozen river and the stolen car.", []),
         # Names, the adjectives made of them and the words of titles
         ("John F. Smith of Japan met an Austrian boy.", []),
         ("The Chicago Building Association is old.", ["Association"]),
+        ("The Security Council of the United States met.", ["Security", "Council"]),
+        (
+            "The National Guard and two Senators met the President of Greek ships.",
+            ["National", "Senators", "President"],
+        ),
+        ("Mr Brown lives in Los Angeles, not in Las Vegas.", []),
         # Abbreviations and numerals
         ("In Nov. Dr. Smith left the U.S. at 5 p.m.", []),
-        ("The Y.M.C.A. and NASA have a TV.", ["Y.M.C.A.", "NASA", "TV"]),
+        ("The Y.M.C.A. and NASA have a TV and two APIs.", ["Y.M.C.A.", "NASA", "TV", "APIs"]),
         ("In 1947 Henry VIII came 3rd.", []),
         # Words with a hyphen that stay one token
         ("The cross-eyed boy sent an e-mail.", ["e-mail"]),
         ("They’d go if he’ll go.", []),
+        ("I wanna go, I'm gonna go.", []),
     ],
 )
 def test_rules(text, expected):
@@ -108,7 +116,7 @@ def test_words_of_the_user():
 
 
 def test_lists():
-    assert [len(load_dale_list(size)) for size in DALE_LISTS] == [2942, 769]
+    assert [len(load_dale_list(size)) for size in DALE_LISTS] == [2943, 769]
     assert load_dale_list() is load_dale_list(3000)
     for size in DALE_LISTS:
         assert all(word == word.lower().strip() for word in load_dale_list(size))
@@ -136,5 +144,7 @@ def test_errors():
         FamiliarWordsStats(5)
     with pytest.raises(SourceError):
         FamiliarWordsStats("...")
-    with pytest.raises(SourceError, match="parts of speech"):
-        FamiliarWordsStats(get_document("The cat sleeps."))
+    for function in (FamiliarWordsStats, find_unfamiliar_words):
+        with pytest.raises(SourceError, match="parts of speech"):
+            function(get_document("The cat sleeps."))
+    assert find_unfamiliar_words(get_document("...")) == []

@@ -210,8 +210,10 @@ def _part_pattern(part: str) -> str:
     """Stress pattern of a run of letters missing from the dictionary"""
     cmudict = _cmudict()
     # A plural or the third person of a word of the dictionary: intuitions
-    if part.endswith("s") and (base := cmudict.get(part[:-1])):
-        return base + "0" * part[:-1].endswith(SIBILANT_ENDINGS)
+    if part.endswith("s") and not part.endswith("ss") and _nuclei(part):
+        base = cmudict.get(part[:-1])
+        if base:
+            return base + "0" * part[:-1].endswith(SIBILANT_ENDINGS)
     best = None
     for split in range(MIN_COMPOUND_PART, len(part) - MIN_COMPOUND_PART + 1):
         if part[split:] in SUFFIX_WORDS:

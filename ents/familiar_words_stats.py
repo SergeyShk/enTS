@@ -23,6 +23,7 @@ from .constants import (
     DALE_LISTS,
     FAMILIAR_ABBREVIATIONS,
     FAMILIAR_WORDS_STATS_DESC,
+    TITLE_WORDS,
 )
 from .exceptions import ParameterError, SourceError
 from .extractors import NUMBER_PATTERN
@@ -109,9 +110,7 @@ class FamiliarWordsStats(Stats):
         tokens = list(_iter_words(document))
         if not tokens:
             raise SourceError(self.messages["no_words"])
-        for column in ("upos", "lemma"):
-            if not any(document.column(column)):
-                raise SourceError(self.messages["no_pos" if column == "upos" else "no_lemmas"])
+        _check_annotation(document, self.messages)
         unfamiliar = {
             size: [token for token in tokens if not _is_familiar(token, load_dale_list(size))]
             for size in DALE_LISTS
@@ -129,7 +128,7 @@ class FamiliarWordsStats(Stats):
     def parse(self, source: str | Document) -> Document:
         """The document of anySeg: a string with the analyses of enMorph, a Document as it is
         (get_document)"""
-        return _annotated(source) if isinstance(source, str) else get_document(source)
+        return _document(source)
 
 
 @lru_cache(maxsize=len(DALE_LISTS))
@@ -159,7 +158,7 @@ def load_dale_list(size: int = 3000) -> frozenset[str]:
     Example:
         >>> from ents.familiar_words_stats import load_dale_list
         >>> len(load_dale_list()), len(load_dale_list(769))
-        (2942, 769)
+        (2943, 769)
     """
     check_integer(size, "size")
     if size not in DALE_LISTS:
@@ -197,6 +196,7 @@ def find_unfamiliar_words(
     Raises:
         SourceTypeError: If the source is neither a string nor a Document, or the words are
             not a collection of strings
+        SourceError: If a Document has no parts of speech or no lemmas
 
     Example:
         >>> from ents.familiar_words_stats import find_unfamiliar_words
@@ -210,10 +210,12 @@ def find_unfamiliar_words(
     else:
         check_words(words, "familiar words", ordered=False)
         words = frozenset(map(_fold, words))
+    document = _document(source)
+    tokens = list(_iter_words(document))
+    if tokens:
+        _check_annotation(document)
     return [
-        (token.start, token.end, token.text)
-        for token in _iter_words(_annotated(source))
-        if not _is_familiar(token, words)
+        (token.start, token.end, token.text) for token in tokens if not _is_familiar(token, words)
     ]
 
 
@@ -313,6 +315,17 @@ def calc_spache(
     return calc_dale_chall(n_unfamiliar_words, n_words, n_sents, a=a, b=b, c=c)
 
 
+def _document(source: str | Document) -> Document:
+    """A string with the analyses of enMorph, a Document as it is"""
+    return _annotated(source) if isinstance(source, str) else get_document(source)
+
+
+def _check_annotation(document: Document, messages: Mapping[str, str] = MESSAGES) -> None:
+    for column, message in (("upos", "no_pos"), ("lemma", "no_lemmas")):
+        if not any(document.column(column)):
+            raise SourceError(messages[message])
+
+
 def _iter_words(document: Document) -> Iterator[Token]:
     return (token for token in document.tokens if not is_punctuation(token.text))
 
@@ -337,15 +350,26 @@ def _is_familiar_word(word: Word, words: Collection[str]) -> bool:
     form, lemma, upos = _fold(word.form), word.lemma or word.form, word.upos
     if form in words or form.replace(".", "") in FAMILIAR_ABBREVIATIONS:
         return True
-    if "." in form or (len(lemma) > 1 and lemma.isupper()):
-        # An initial (John F. Smith), Nov. of November, Dr. of doctor
+    if "Abbr=Yes" in (word.feats or "") and _fold(lemma) in words:
+        # Nov. of November, wan of wanna
+        return True
+    if "." in form or (
+        len(lemma) > 1 and lemma.isupper() and word.form.removesuffix("s").isupper()
+    ):
+        # An initial (John F. Smith), Dr. of doctor
         is_initial = upos == "PROPN" and form[1:] == "."
         return is_initial or _fold(lemma) in words or TITLES.get(form) in words
-    if lemma[0].isupper() and (upos == "ADJ" or (upos == "PROPN" and _is_name(word.form))):
+    if lemma[0].isupper() and (
+        (upos == "PROPN" and _is_name(word.form))
+        or (upos == "ADJ" and _is_name(word.form.capitalize()))
+    ):
         return True
     lemma = _fold(lemma)
     if upos == "ADV" and form.endswith("ly"):
         return form[:-2] in words
+    if upos in ("ADJ", "VERB") and form.endswith("en") and form[:-1] in words:
+        # A participle made of the past tense: spoken, frozen
+        return True
     if lemma != form:
         return lemma in words and lemma in _bases(form)
     # A form with a lemma of its own: training, tired, stairs
@@ -358,7 +382,10 @@ def _is_familiar_word(word: Word, words: Collection[str]) -> bool:
 
 @lru_cache(maxsize=1 << 16)
 def _is_name(form: str) -> bool:
-    """Whether a proper noun is a name and no common word of a title (Building Association)"""
+    """Whether a word is a name or an adjective made of one and no common word of a title
+    (Building Association, National Guard)"""
+    if {_fold(form), _fold(form).removesuffix("s")} & TITLE_WORDS:
+        return False
     analysis = _get_morph_analyzer().analyze(form)[0]
     return analysis.pos == "PROPN" or not analysis.lemma.islower()
 
