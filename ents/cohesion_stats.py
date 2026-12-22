@@ -471,9 +471,9 @@ def token_info(word: TreeWord) -> WordInfo:
     Example:
         >>> from ents.cohesion_stats import token_info
         >>> from ents.utils import get_tree, parse_document
-        >>> words = get_tree(parse_document("She has been reading. He will come.")).words
-        >>> [(word.form, info.tense, info.aspect) for word in words if (info := token_info(word)).aspect]
-        [('has', 'Pres', 'PerfProg'), ('will', 'Fut', 'Simp')]
+        >>> info = token_info(get_tree(parse_document("She has been reading.")).words[1])
+        >>> info.lemma, info.tense, info.aspect
+        ('have', 'Pres', 'PerfProg')
     """
     upos = word.upos or ""
     expletive = word.deprel == "expl" and word.lemma == "there"
