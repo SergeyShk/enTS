@@ -375,7 +375,8 @@ def is_connector_blocked(word: TreeWord) -> bool:
         after its verb (I think so), then after a preposition (before then). The parts
         of speech alone rule out once, since, before and after as adverbs (once a day),
         yet of time (not yet), soon after and shortly after before a phrase or a clause
-        (soon after the war), given that and the like before a noun (given that book),
+        (soon after the war), due to before an infinitive (due to arrive), so to speak,
+        given that and the like before a noun (given that book),
         and that is, that said without a mark after them (that is a dog)
 
     Arguments:
@@ -404,6 +405,10 @@ def is_connector_blocked(word: TreeWord) -> bool:
         return word.tree.words[word.index + 1].upos != "SCONJ"
     if form in ("soon", "shortly") and following == "after":
         return word.tree.words[word.index + 1].upos != "ADV"
+    if form == "due" and following == "to":
+        return word.tree.words[word.index + 1].upos == "PART"
+    if form == "so" and following == "to" and _form_after(word, 2) == "speak":
+        return True
     # so as to
     if not relation or (following == "as" and _form_after(word, 2) == "to"):
         return False
@@ -440,8 +445,12 @@ def _is_degree_adverb(word: TreeWord) -> bool:
         word.deprel == "advmod"
         and head is not None
         and head.index == word.index + 1
-        and (head.upos in ("ADJ", "ADV") or has_feature(head, "VerbForm", "Part"))
+        and (head.upos in ("ADJ", "ADV") or _is_past_participle(head))
     )
+
+
+def _is_past_participle(word: TreeWord) -> bool:
+    return has_feature(word, "VerbForm", "Part") and has_feature(word, "Tense", "Past")
 
 
 def _is_adverb_yet(word: TreeWord) -> bool:

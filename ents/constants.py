@@ -309,11 +309,15 @@ CONNECTOR_POS_EXTRA = {
 }
 # A connector of a phrase of its own: and so on, so far, next to the door
 CONNECTOR_BLOCKED_AFTER = {
-    "so": frozenset({"on", "forth", "far", "called", "much", "many", "to"}),
+    "so": frozenset({"on", "forth", "far", "called", "much", "many"}),
     "thus": frozenset({"far"}),
     "next": frozenset({"to"}),
     "yet": frozenset({"again", "another"}),
-    "after all": frozenset({"her", "his", "its", "my", "our", "their", "your"}),
+    "after all": frozenset(
+        {"her", "his", "its", "my", "of", "our", "that", "their", "this", "your"}
+    ),
+    "at first": frozenset({"base", "blush", "glance", "hand", "instance", "light", "sight"}),
+    "at last": frozenset({"count"}),
 }
 CONNECTOR_BLOCKED_BEFORE = {
     # What if it rains?, as if it rained, as much as
@@ -328,7 +332,7 @@ CONNECTOR_BLOCKED_BEFORE = {
     ),
 }
 # This and that before a noun are no reference to the sentence before (because of that rain),
-# and the words of a phrase are its own: at first glance, in short sentences, due to arrive
+# and the words of a phrase are its own: after all these years, in short sentences
 CONNECTOR_BLOCKED_AFTER_POS = {
     **dict.fromkeys(
         (
@@ -341,10 +345,8 @@ CONNECTOR_BLOCKED_AFTER_POS = {
         frozenset({"ADJ", "NOUN", "NUM"}),
     ),
     "after all": frozenset({"ADJ", "DET", "NOUN", "NUM"}),
-    **dict.fromkeys(("at first", "at last"), frozenset({"NOUN"})),
     **dict.fromkeys(("in short", "in brief"), frozenset({"ADJ", "NOUN"})),
     **dict.fromkeys(("what's more", "what is more"), frozenset({"ADJ", "ADV"})),
-    "due to": frozenset({"AUX", "VERB"}),
     # So that is why, Now that was fun
     "so that": frozenset({"AUX", "VERB"}),
     "now that": frozenset({"AUX", "VERB"}),
@@ -361,7 +363,7 @@ CONNECTOR_ONLY_AFTER = {
             "to put it differently", "to put it simply", "to start with", "to sum up",
             "to summarize",
         ),
-        frozenset({"and", "but"}),
+        frozenset({"and", "but", "so"}),
     ),
     **dict.fromkeys(("further", "much as", "rather", "similarly"), frozenset({"and"})),
 }  # fmt: skip

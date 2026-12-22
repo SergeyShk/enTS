@@ -374,7 +374,7 @@ The connectors of a sentence by the `find` of `EnglishConnectorMatcher` over the
 is_connector_blocked(word)
 ```
 
-Checks whether a word of the tree opens no connector by its place in the tree: `if` of an indirect question (`I wonder if he came`), `when` of a direct question or a relative clause (`the day when he came`), an adverb that modifies the next word (`so good`, `too late`, `however hard`), `so` after its verb (`I think so`), `then` after a preposition (`before then`). The rules of the parts of speech work in a `Document` without a tree too: `once`, `since`, `before` and `after` as adverbs (`once a day`), `yet` of time (`not yet`), `soon after` and `shortly after` before a phrase or a clause (`soon after the war`), `given that` and the like before a noun (`given that book`), `that is` that opens a clause (`that is a dog`).
+Checks whether a word of the tree opens no connector by its place in the tree: `if` of an indirect question (`I wonder if he came`), `when` of a direct question or a relative clause (`the day when he came`), an adverb that modifies the next word (`so good`, `too late`, `however hard`), `so` after its verb (`I think so`), `then` after a preposition (`before then`). The rules of the parts of speech work in a `Document` without a tree too: `once`, `since`, `before` and `after` as adverbs (`once a day`), `yet` of time (`not yet`), `soon after` and `shortly after` before a phrase or a clause (`soon after the war`), `due to` before an infinitive (`due to arrive`), `so to speak`, `given that` and the like before a noun (`given that book`), `that is` that opens a clause (`that is a dog`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
