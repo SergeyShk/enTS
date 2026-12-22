@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import copy
 import functools
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -10,9 +10,10 @@ import enmorph
 import ensyntax
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
-from anyts.document import to_document
-from anyts.utils import check_tree_word, check_word, is_punctuation
+from anyts.document import get_tree as get_tree, to_document
+from anyts.utils import check_tree_word, check_word, fold_form, is_punctuation
 
+from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
 from .exceptions import SourceTypeError
 
 if TYPE_CHECKING:
@@ -32,6 +33,20 @@ def _takes_word(function: F) -> F:
     def checked(word: object, *args: Any, **kwargs: Any) -> Any:
         check_tree_word(word)
         return function(word, *args, **kwargs)
+
+    checked.__unchecked__ = function  # type: ignore[attr-defined]
+    return cast(F, checked)
+
+
+def _takes_words(function: F) -> F:
+    """A function of words of the tree, each of them checked as in _takes_word"""
+
+    @functools.wraps(function)
+    def checked(words: Iterable[object], *args: Any, **kwargs: Any) -> Any:
+        words = list(words)
+        for word in words:
+            check_tree_word(word)
+        return function(words, *args, **kwargs)
 
     checked.__unchecked__ = function  # type: ignore[attr-defined]
     return cast(F, checked)
@@ -274,6 +289,36 @@ def _first_word(word: str) -> tuple[str, str | None]:
         return word, None
     first, second = _get_morph_analyzer().annotate(document, context=False).words[:2]
     return first.form, first.lemma if second.lemma == "not" else None
+
+
+def is_verbal_noun(lemma: str) -> bool:
+    """
+    Checking whether a lemma is a noun derived from a verb
+
+    Description:
+        A noun with a suffix of VERBAL_NOUN_SUFFIXES (-tion, -ment, -ance...) but
+        for the frequent nouns of VERBAL_NOUN_EXCLUDED that name no action
+        (station, moment), or a lemma of VERBAL_NOUN_LEMMAS (analysis, use)
+
+    Arguments:
+        lemma (str): Lemma of a noun
+
+    Returns:
+        bool: Result of the check
+
+    Raises:
+        SourceTypeError: If the lemma is not a string
+
+    Example:
+        >>> from ents.utils import is_verbal_noun
+        >>> is_verbal_noun("decision"), is_verbal_noun("use"), is_verbal_noun("station")
+        (True, True, False)
+    """
+    check_word(lemma, "lemma")
+    lemma = fold_form(lemma)
+    return lemma in VERBAL_NOUN_LEMMAS or (
+        lemma.endswith(VERBAL_NOUN_SUFFIXES) and lemma not in VERBAL_NOUN_EXCLUDED
+    )
 
 
 @lru_cache(maxsize=1)

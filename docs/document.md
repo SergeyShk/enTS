@@ -39,6 +39,31 @@ Raises:
     ['She', "didn't", 'sleep', '.']
     ```
 
+## Dependency tree { #get_tree }
+
+--8<-- "document.md:get_tree"
+
+In enTS `get_tree` is imported from `ents.utils`, and `parse_document` gives the parsed document.
+
+=== "Code"
+
+    ``` python
+    from ents.utils import get_tree
+
+    tree = get_tree(document)
+    [(word.form, word.head and word.head.form, len(word.children)) for word in tree.words]
+    ```
+
+=== "Result"
+
+    ```
+    [('She', 'sleep', 0),
+     ('did', 'sleep', 0),
+     ("n't", 'sleep', 0),
+     ('sleep', None, 4),
+     ('.', 'sleep', 0)]
+    ```
+
 ## Lemma of a word { #lemmatize }
 
 ``` {.python .signature}
