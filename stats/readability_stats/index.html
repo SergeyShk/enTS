@@ -16,7 +16,7 @@
         <link rel="prev" href="../basic_stats/">
       
       
-        <link rel="next" href="../unadapted_readability_stats/">
+        <link rel="next" href="../familiar_words_stats/">
       
       
         
@@ -1247,6 +1247,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../familiar_words_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readability by familiar words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3240,7 +3268,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 <h3 id="consensus_grade">Consensus grade<a class="headerlink" href="#consensus_grade" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>consensus_grade</code></p>
 <p>The <code>consensus_grade</code> attribute is the median of the values of the grade formulas (<code>grade_stats</code>) rounded half up, together with the reading ease in years of schooling (<code>reading_ease_to_grade</code>), not rounded. A library aligns the bounds of <code>reading_ease_grades</code>, and of each scale of <code>preset_reading_ease_grades</code>, with its scale of the reading ease, so that the consensus grade and <code>describe</code> read the value alike.</p>
-<p>The grade formulas of enTS (<code>ents.constants.READABILITY_GRADE_STATS</code>) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in <code>text_standard</code> of <a href="https://github.com/textstat/textstat">textstat</a> without Dale-Chall.</p>
+<p>The grade formulas of enTS (<code>ents.constants.READABILITY_GRADE_STATS</code>) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in <code>text_standard</code> of <a href="https://github.com/textstat/textstat">textstat</a> without Dale-Chall, which is on the page of the <a href="../familiar_words_stats/#dale_chall">familiar words</a>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">calc_consensus_grade</span><span class="p">(</span><span class="n">grades</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">flesch_reading_ease</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">to_grade</span><span class="o">=</span><span class="n">flesch_reading_ease_to_grade</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The median of the values of the grade formulas rounded half up, together with the reading ease in years of schooling by <code>to_grade</code>, not rounded - so a band of 8.5 votes for 8.5.</p>
