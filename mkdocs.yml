@@ -25,6 +25,7 @@ nav:
       - Readability metrics: stats/readability_stats.md
       - Formulas of other languages: stats/unadapted_readability_stats.md
       - Lexical diversity metrics: stats/diversity_stats.md
+      - Morphological statistics: stats/morph_stats.md
     - Corpus measures:
       - Keywords: corpus/keyness.md
       - Collocations: corpus/collocations.md

@@ -85,3 +85,57 @@ UNADAPTED_READABILITY_STATS_DESC = {
     for stat, desc in anyts.constants.UNADAPTED_READABILITY_STATS_DESC.items()
     if stat not in _READABILITY_FORMULAS
 }
+
+# Morphological features of the statistics, by the name of the statistic: the features of the
+# core that the UD treebanks of English annotate
+MORPHOLOGY_FEATURES = {
+    stat: feature
+    for stat, feature in anyts.constants.MORPH_FEATURES.items()
+    if stat not in ("animacy", "aspect", "polite")
+}
+MORPHOLOGY_STATS_DESC: dict[str, dict[str, object]] = {
+    stat: {"name": name, "values": anyts.constants.MORPH_VALUES_DESC[stat]}
+    for stat, name in anyts.constants.MORPH_STATS_DESC.items()
+    if stat == "pos" or stat in MORPHOLOGY_FEATURES
+}
+# English markers computed on top of the features, each a share of its own base
+MORPHOLOGY_MARKERS_DESC = {
+    "p_indicative": "Indicative among the finite forms",
+    "p_imperative": "Imperative among the finite forms",
+    "p_modal": "Modal verbs among the finite forms",
+    "p_infinitive": "Infinitive among the verb forms",
+    "p_gerund": "Gerund among the verb forms",
+    "p_participle": "Participle among the verb forms",
+    "p_passive_participles": "Passive participles among the verb forms",
+    "p_be": "Forms of be among the verb forms",
+    "p_contracted": "Contracted forms among the verb forms",
+    "p_ly_adverbs": "Adverbs in -ly among the adverbs",
+}
+# Base of the share of every marker, the key of the words it is counted among
+MORPHOLOGY_MARKERS_BASE = {
+    "p_indicative": "finite_forms",
+    "p_imperative": "finite_forms",
+    "p_modal": "finite_forms",
+    "p_infinitive": "verb_forms",
+    "p_gerund": "verb_forms",
+    "p_participle": "verb_forms",
+    "p_passive_participles": "verb_forms",
+    "p_be": "verb_forms",
+    "p_contracted": "verb_forms",
+    "p_ly_adverbs": "adverbs",
+}
+# The modal verbs, by lemma
+MODAL_VERBS = frozenset(
+    {"can", "could", "may", "might", "must", "ought", "shall", "should", "will", "would"}
+)
+# Adverbs in -ly that have the form of their adjective
+FLAT_LY_ADVERBS = frozenset(
+    {
+        "only", "early", "likely", "unlikely", "hourly", "daily", "nightly", "weekly",
+        "fortnightly", "monthly", "quarterly", "yearly",
+    }
+)  # fmt: skip
+
+# Parts of speech of the function words: adpositions, conjunctions, particles, pronouns,
+# determiners and interjections
+FUNCTION_UD_POS = ("ADP", "CCONJ", "SCONJ", "PART", "PRON", "DET", "INTJ")

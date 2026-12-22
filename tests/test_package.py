@@ -50,8 +50,9 @@ def test_corpus_and_visualizers_are_the_core():
     import ents.visualizers
 
     own = {"kwic", "sentence_lengths", "sentence_lengths_plot"}
+    english = {"function_words_profile"}
     for package, core in ((ents.corpus, anyts.corpus), (ents.visualizers, anyts.visualizers)):
-        for name in package.__all__:
+        for name in set(package.__all__) - english:
             assert (getattr(package, name) is getattr(core, name)) is (name not in own), name
 
 

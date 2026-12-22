@@ -2,7 +2,7 @@
 
 --8<-- "corpus/stylometry.md:stylometry"
 
-The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/stylometry/) core, re-exported by `ents.corpus`. The units of a text come from [`WordsExtractor`](../extractors/words.md) and [`CharNgramsExtractor`](../extractors/char_ngrams.md).
+The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/stylometry/) core, with the [profile of the function words](#function_words_profile) added as a feature of an author. The units of a text come from [`WordsExtractor`](../extractors/words.md) and [`CharNgramsExtractor`](../extractors/char_ngrams.md).
 
 ## Burrows's Delta { #delta }
 
@@ -180,4 +180,37 @@ The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/
     ```
     {2: 0.095, 3: 0.524, 4: 0.095, 5: 0.143, 6: 0.095, 7: 0.048}
     0.303
+    ```
+
+## Function word profile { #function_words_profile }
+
+``` {.python .signature}
+function_words_profile(source)
+```
+
+The shares of the adpositions, the coordinating and subordinating conjunctions, the particles, the pronouns, the determiners and the interjections (`ents.constants.FUNCTION_UD_POS`: `ADP`, `CCONJ`, `SCONJ`, `PART`, `PRON`, `DET`, `INTJ`) among the words of the text. Function words do not depend on the topic, so their profile is a classic feature of authorship since Mosteller and Wallace (1964).
+
+The parts of speech are those of the annotation of a `Document` that carries them. The words of a list and a `Document` without parts of speech get those of [enMorph](https://sergeyshk.github.io/enMorph/) in their context, so the words are to be passed in the order of the text; the punctuation of the list helps the analysis and is not counted. The words of a contraction are counted apart (`don't` - `do`, `n't`); the particles are the negation `not`, the `to` of an infinitive and the `'s` of a possessive.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `source` | `list[str]` / `Document` | - | Words of the text or Document |
+
+Raises:
+
+- `SourceTypeError` - words that are not a list of strings;
+- `SourceError` - a source without words.
+
+=== "Code"
+
+    ``` python
+    from ents.corpus import function_words_profile
+
+    {pos: round(share, 3) for pos, share in function_words_profile(corpus["A"]).items()}
+    ```
+
+=== "Result"
+
+    ```
+    {'ADP': 0.095, 'CCONJ': 0.095, 'SCONJ': 0.0, 'PART': 0.0, 'PRON': 0.0, 'DET': 0.286, 'INTJ': 0.0}
     ```

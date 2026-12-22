@@ -1,16 +1,17 @@
 from __future__ import annotations
 
 import copy
-from collections.abc import Iterator
+import functools
+from collections.abc import Callable, Iterator
 from functools import lru_cache
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 import enmorph
 import ensyntax
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
 from anyts.document import to_document
-from anyts.utils import check_word, is_punctuation
+from anyts.utils import check_tree_word, check_word, is_punctuation
 
 from .exceptions import SourceTypeError
 
@@ -19,6 +20,21 @@ if TYPE_CHECKING:
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
+
+F = TypeVar("F", bound=Callable[..., Any])
+
+
+def _takes_word(function: F) -> F:
+    """A function of a word of the tree: a value that is not a TreeWord raises SourceTypeError;
+    the package calls the version without the check (unchecked of the core)"""
+
+    @functools.wraps(function)
+    def checked(word: object, *args: Any, **kwargs: Any) -> Any:
+        check_tree_word(word)
+        return function(word, *args, **kwargs)
+
+    checked.__unchecked__ = function  # type: ignore[attr-defined]
+    return cast(F, checked)
 
 
 def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:

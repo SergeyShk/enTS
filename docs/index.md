@@ -2,7 +2,7 @@
 
 ![enTS](img/ents.svg)
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, morphology and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
@@ -58,11 +58,19 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     [:octicons-arrow-right-24: Lexical diversity metrics](stats/diversity_stats.md)
 
+-   :material-tag-text-outline:{ .lg .middle } __Morphological statistics__
+
+    ---
+
+    The parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of `be`, the contractions, the adverbs in `-ly`
+
+    [:octicons-arrow-right-24: Morphological statistics](stats/morph_stats.md)
+
 -   :material-bookshelf:{ .lg .middle } __Corpus measures__
 
     ---
 
-    Keywords and key n-grams, collocations, the dispersion of a word, a KWIC concordance and the stylometry of authorship: Burrows's Delta, rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve
+    Keywords and key n-grams, collocations, the dispersion of a word, a KWIC concordance and the stylometry of authorship: Burrows's Delta, rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words
 
     [:octicons-arrow-right-24: Corpus measures](corpus/keyness.md)
 
