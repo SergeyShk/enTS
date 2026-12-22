@@ -139,3 +139,157 @@ FLAT_LY_ADVERBS = frozenset(
 # Parts of speech of the function words: adpositions, conjunctions, particles, pronouns,
 # determiners and interjections
 FUNCTION_UD_POS = ("ADP", "CCONJ", "SCONJ", "PART", "PRON", "DET", "INTJ")
+
+# Words of negation besides not (Polarity=Neg), recognized by their form
+NEGATION_WORDS = frozenset(
+    {"no", "never", "nobody", "nothing", "none", "noone", "nowhere", "neither"}
+)
+# Subordinating conjunctions that make a clause a parser attaches as coordinate a subordinate one
+SUBORDINATING_MARKS = frozenset(
+    {
+        "after", "although", "as", "as if", "as though", "because", "before", "if", "in case",
+        "in order that", "lest", "once", "since", "so that", "such that", "that", "though",
+        "till", "unless", "until", "whereas", "whether", "while", "whilst",
+    }
+)  # fmt: skip
+# Conjunctions before a participle: a form with -ing after another mark is a gerund
+PARTICIPLE_MARKS = frozenset(
+    {
+        "although", "as if", "as though", "even if", "even though", "if", "once", "though",
+        "unless", "until", "when", "whenever", "where", "whether", "while", "whilst",
+    }
+)  # fmt: skip
+# Words that make one predicate with a to-infinitive, by lemma: the marginal modals, the
+# semi-auxiliaries and the catenative verbs of Quirk et al. (1985), the verbs of a phase
+INFINITIVE_PERIPHRASES = frozenset(
+    {
+        "dare", "have", "need", "ought", "use",
+        "able", "about", "apt", "bound", "due", "go", "likely", "mean", "oblige", "suppose",
+        "unable", "unlikely", "willing",
+        "appear", "fail", "get", "happen", "manage", "seem", "tend", "turn out",
+        "begin", "cease", "continue", "start",
+    }
+)  # fmt: skip
+# Those of them that do so only in the passive (is meant to work)
+PASSIVE_PERIPHRASES = frozenset({"mean", "oblige", "suppose"})
+# Verbs of a phase, which make one predicate with a gerund (keep working)
+GERUND_PERIPHRASIS_VERBS = frozenset(
+    {"begin", "cease", "continue", "finish", "go", "keep", "quit", "resume", "start", "stop"}
+)
+# Verbs with little meaning of their own before a noun derived from a verb, by lemma, a phrasal
+# verb with its particle (carry out an inspection)
+LIGHT_VERBS = frozenset(
+    {
+        "carry out", "conduct", "do", "effect", "give", "make", "perform", "provide", "reach",
+        "take", "undertake",
+    }
+)  # fmt: skip
+# Nouns of the fixed expressions with their verbs (take place)
+SPLIT_PREDICATE_NOUNS = {
+    "account": ("take",),
+    "advantage": ("take",),
+    "agreement": ("come",),
+    "attention": ("draw", "pay"),
+    "birth": ("give",),
+    "care": ("take",),
+    "conclusion": ("come", "draw"),
+    "consideration": ("take",),
+    "conversation": ("have", "hold"),
+    "decision": ("come",),
+    "discussion": ("have", "hold"),
+    "doubt": ("have",),
+    "effect": ("have", "take"),
+    "effort": ("make",),
+    "emphasis": ("place", "put"),
+    "end": ("put",),
+    "impact": ("have",),
+    "influence": ("exert", "have"),
+    "knowledge": ("have",),
+    "look": ("have",),
+    "meeting": ("have", "hold"),
+    "need": ("have",),
+    "note": ("take",),
+    "notice": ("take",),
+    "part": ("take",),
+    "place": ("take",),
+    "preference": ("have",),
+    "rise": ("give",),
+    "talk": ("have",),
+    "tendency": ("have",),
+    "visit": ("pay",),
+}
+# Those of them that also follow their verb after a preposition (take into account)
+SPLIT_PREDICATE_PREPOSITIONS = {
+    "account": "into",
+    "agreement": "to",
+    "conclusion": "to",
+    "consideration": "into",
+    "decision": "to",
+}
+# Suffixes of the nouns derived from a verb
+VERBAL_NOUN_SUFFIXES = ("tion", "sion", "ment", "ance", "ence")
+# Nouns derived from a verb with another suffix or without one
+VERBAL_NOUN_LEMMAS = frozenset(
+    {
+        "advice", "analysis", "answer", "appraisal", "approval", "arrival", "attack", "attempt",
+        "belief", "betrayal", "call", "change", "check", "choice", "claim", "closure",
+        "comparison", "complaint", "control", "copy", "damage", "delivery", "denial", "departure",
+        "disclosure", "discovery", "dismissal", "disposal", "entry", "estimate", "failure",
+        "growth", "guess", "harm", "help", "inquiry", "interview", "look", "loss", "meeting",
+        "notice", "offer", "plan", "progress", "promise", "proof", "proposal", "purchase",
+        "recovery", "referral", "refusal", "removal", "renewal", "reply", "request", "research",
+        "response", "reversal", "review", "sale", "search", "seizure", "study", "summary",
+        "support", "survey", "survival", "talk", "test", "transfer", "trial", "try",
+        "understanding", "update", "use", "visit", "vote", "walk", "warning", "withdrawal", "work",
+    }
+)  # fmt: skip
+# Frequent nouns with those suffixes that name no action
+VERBAL_NOUN_EXCLUDED = frozenset(
+    {
+        "ambition", "ammunition", "aviation", "caution", "civilization", "coalition",
+        "commission", "education", "intersection", "organization", "profession",
+        "condition", "constitution", "convention", "corporation", "destination", "discretion",
+        "duration", "edition", "emotion", "equation", "exception", "faction", "fiction",
+        "fraction", "function", "institution", "intuition", "jurisdiction", "lotion",
+        "medication", "motion", "nation", "nutrition", "notion", "option", "petition",
+        "population", "portion", "position", "potion", "proportion", "question", "reputation",
+        "revolution", "section", "sensation", "situation", "station", "tradition", "vacation",
+        "dimension", "mansion", "mission", "occasion", "passion", "pension", "session",
+        "television", "tension", "version",
+        "apartment", "basement", "cement", "department", "document", "element", "environment",
+        "equipment", "garment", "government", "instrument", "ligament", "moment", "monument",
+        "ornament", "parliament", "segment", "sentiment", "testament", "tournament",
+        "abundance", "ambulance", "arrogance", "balance", "chance", "circumstance", "dance",
+        "distance", "elegance", "finance", "fragrance", "ignorance", "importance", "instance",
+        "insurance", "relevance", "romance", "significance", "substance",
+        "absence", "audience", "coincidence", "conference", "confidence", "conscience",
+        "consequence", "convenience", "credence", "difference", "essence", "evidence", "excellence",
+        "experience", "fence", "independence", "innocence", "intelligence", "patience",
+        "presence", "prominence", "residence", "science", "sentence", "sequence", "silence", "violence",
+    }
+)  # fmt: skip
+
+_SYNTAX_STATS_DESC = anyts.constants.SYNTAX_STATS_DESC
+# The statistics of the core with those of the English constructions after the related ones
+_ENGLISH_SYNTAX_STATS_DESC = {
+    "max_prep_chain_len": {
+        "of_chains_per_sent": "Chains of of per sentence",
+        "max_of_chain_len": "Maximum length of a chain of of",
+        "noun_strings_per_sent": "Noun strings per sentence",
+        "max_noun_string_len": "Maximum length of a noun string (nouns)",
+    },
+    "mean_participle_clause_len": {
+        "gerund_clauses_per_sent": "Gerund clauses per sentence",
+        "mean_gerund_clause_len": "Mean length of a gerund clause (words)",
+    },
+    "p_agentless_passive": {"get_passives_per_sent": "Passives with get per sentence"},
+    "infinitives_per_sent": {
+        "to_infinitives_per_sent": "Infinitives with to per sentence",
+        "phrasal_verbs_per_sent": "Phrasal verbs per sentence",
+    },
+}
+SYNTAX_STATS_DESC = {
+    key: name
+    for stat, desc in _SYNTAX_STATS_DESC.items()
+    for key, name in ({stat: desc} | _ENGLISH_SYNTAX_STATS_DESC.get(stat, {})).items()
+}
