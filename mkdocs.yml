@@ -17,6 +17,7 @@ nav:
       - Sentence extraction: extractors/sentences.md
       - Word extraction: extractors/words.md
       - Character N-gram extraction: extractors/char_ngrams.md
+    - Document parse: document.md
     - Syllables and stress: syllables.md
     - Command line: cli.md
     - Statistics:

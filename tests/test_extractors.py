@@ -27,7 +27,7 @@ def test_hooks():
         "Did he?",
     ]
     assert list(WordsExtractor().tokenize("I don't know!")) == ["I", "don't", "know", "!"]
-    assert WordsExtractor().lemmatize("children") == "children"
+    assert WordsExtractor().lemmatize("children") == "child"
     assert list(CharNgramsExtractor().tokenize("Mary's?")) == ["Mary's", "?"]
 
 
@@ -133,6 +133,26 @@ class TestWordsExtractor:
             "seen",
             "past",
         )
+
+    def test_use_lexemes(self):
+        """The lemmas come before the lower case and the stop words"""
+        text = "The children weren't in London, but they'd seen 3 mice."
+        assert WordsExtractor(use_lexemes=True).extract(text) == (
+            "the",
+            "child",
+            "be",
+            "in",
+            "London",
+            "but",
+            "they",
+            "see",
+            "3",
+            "mouse",
+        )
+        extractor = WordsExtractor(
+            use_lexemes=True, lowercase=True, filter_nums=True, stopwords=STOPWORDS
+        )
+        assert extractor.extract(text) == ("child", "london", "see", "mouse")
 
 
 class TestCharNgramsExtractor:

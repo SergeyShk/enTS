@@ -4,7 +4,7 @@
 
 **enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors.
 
-The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core. Morphology, syntax and cohesion will come with the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 ## Features
 
@@ -17,6 +17,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
     Tokenizers of [sentences](extractors/sentences.md), [words](extractors/words.md) and [character N-grams](extractors/char_ngrams.md) that know the abbreviations, the contractions and the numbers of English, and the [paragraphs](extractors/sentences.md#split_paragraphs) of a text
 
     [:octicons-arrow-right-24: Extraction](extractors/sentences.md)
+
+-   :material-file-tree:{ .lg .middle } __Document parse__
+
+    ---
+
+    The lemmas, the parts of speech and the features of the words in the context of the sentence and the dependency tree, in the annotation of Universal Dependencies
+
+    [:octicons-arrow-right-24: Document parse](document.md)
 
 -   :material-format-letter-case:{ .lg .middle } __Syllables and stress__
 

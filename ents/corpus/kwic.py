@@ -9,10 +9,15 @@ from anyts.corpus.kwic import (
     print_kwic as print_kwic,
 )
 
-from ..utils import iter_text_sents, iter_tokens
+from ..utils import _analyses, _annotated, iter_text_sents, iter_tokens
 
 if TYPE_CHECKING:
-    from anyseg import Document
+    from collections.abc import Sequence
+
+    from anyseg import Document, Word
+
+# Rarer analyses of a word of the keyword are left out, such as the lemma have of the word of
+_MIN_KEYWORD_PROB = 0.01
 
 
 def kwic(
@@ -28,15 +33,18 @@ def kwic(
 
     Description:
         The occurrences of a word or a phrase are looked for among the words of
-        the text by the word form, ignoring case or not, or by the lemma; ignoring
-        case, the curly apostrophe is the straight one (don't finds don’t). The text
-        and the keyword are split into the tokens and the sentences of
-        get_document; punctuation and symbols are not words, a contraction is one
-        word (don't is not found by do), and a word is compared without the period
-        of an abbreviation, which the end of a sentence splits off (U.S. and U.S).
-        By lemma, a word of a Document with the lemma of its token of one word
-        (read_conllu of anySeg) matches by that lemma or by its form; a string has
-        no lemmas, so its words match by their forms.
+        the text by the word form, ignoring case or not, or by the lemma (cats
+        is found by cat); ignoring case, the curly apostrophe is the straight one
+        (don't finds don’t). The text and the keyword are split into the tokens
+        and the sentences of get_document; punctuation and symbols are not words,
+        a contraction is one word (don't is not found by do), and a word is
+        compared without the period of an abbreviation, which the end of a
+        sentence splits off (U.S. and U.S).
+        By lemma, a word of the text matches by its form and its lemma in the
+        context of the sentence - of a Document with lemmas by those -, a
+        contraction by the lemmas of all its words (don't is found by do and by
+        not), and a word of the keyword, which has no context, by its form and
+        the lemmas of its analyses, those of the first word of a contraction.
         A phrase does not run across the end of a paragraph or of a sentence
         unless the keyword has one in the same place.
         The context is window words on each side as written, with the
@@ -66,7 +74,11 @@ def kwic(
         ['cat', 'cat']
         >>> kwic(text, "the cats", window=2)[0]
         Concordance(start=16, end=24, left='cat sleeps.', keyword='The cats', right='play in')
+        >>> [line.keyword for line in kwic(text, "cat", by_lemma=True)]
+        ['cat', 'cats', 'cat']
     """
+    if by_lemma is True:
+        source = _annotated(source)
     return anyts.corpus.kwic(
         source,
         keyword,
@@ -74,9 +86,18 @@ def kwic(
         by_lemma=by_lemma,
         ignore_case=ignore_case,
         tokenize=iter_tokens,
+        lemmatize=_lemmas,
         fold=_fold,
         sentenize=iter_text_sents,
     )
+
+
+def _lemmas(form: str, words: Sequence[Word]) -> list[str]:
+    """The form of a word with the lemmas of its words in the text, and for a word of the keyword
+    with the lemmas of its analyses"""
+    if words:
+        return [form, *(word.lemma for word in words if word.lemma)]
+    return [form, *(a.lemma for a in _analyses(form) if a.prob >= _MIN_KEYWORD_PROB)]
 
 
 def _fold(form: str) -> str:

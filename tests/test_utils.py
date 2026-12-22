@@ -1,7 +1,15 @@
 import pytest
+from anyseg import read_conllu
 
+from ents import BasicStats, parse_document
 from ents.exceptions import SourceTypeError
-from ents.utils import get_document, iter_text_sents, iter_text_words, iter_tokens
+from ents.utils import (
+    get_document,
+    iter_text_sents,
+    iter_text_words,
+    iter_tokens,
+    lemmatize,
+)
 
 
 def test_iter_tokens():
@@ -56,3 +64,137 @@ def test_get_document():
 def test_get_document_type():
     with pytest.raises(SourceTypeError, match="int"):
         get_document(5)
+
+
+@pytest.mark.parametrize(
+    ("word", "expected"),
+    [
+        ("children", "child"),
+        ("Geese", "goose"),
+        ("WENT", "go"),
+        ("better", "good"),
+        ("me", "I"),
+        ("London", "London"),
+        ("Sept.", "September"),
+        ("1990s", "1990s"),
+        ("3rd", "3rd"),
+        ("qzxw", "qzxw"),
+        ("", ""),
+    ],
+)
+def test_lemmatize(word, expected):
+    assert lemmatize(word) == expected
+
+
+@pytest.mark.parametrize(
+    ("word", "expected"),
+    [
+        ("don't", "do"),
+        ("Don’t", "do"),
+        ("won't", "will"),
+        ("can't", "can"),
+        ("cannot", "can"),
+        ("isn't", "be"),
+        ("I'm", "I"),
+        ("gonna", "go"),
+        ("Mary's", "Mary"),
+        ("cats'", "cat"),
+    ],
+)
+def test_lemmatize_contractions(word, expected):
+    """A contraction and a possessive have the lemma of their first word"""
+    assert lemmatize(word) == expected
+
+
+@pytest.mark.parametrize(
+    ("word", "pos", "expected"),
+    [("leaves", "VERB", "leave"), ("leaves", "NOUN", "leaf"), ("leaves", "ADV", "leave")],
+)
+def test_lemmatize_pos(word, pos, expected):
+    """The lemma of the first analysis with the part of speech, of the first one without it"""
+    assert lemmatize(word, pos=pos) == expected
+
+
+def test_lemmatize_part_of_speech_by_name():
+    with pytest.raises(TypeError):
+        lemmatize("leaves", "NOUN")
+
+
+@pytest.mark.parametrize("word", [["cat"], 5, None])
+def test_lemmatize_not_a_word(word):
+    with pytest.raises(SourceTypeError, match=r"^The word must be a string, not "):
+        lemmatize(word)
+
+
+def test_parse_document():
+    """A string gets the analyses of enMorph and the tree of enSyntax, those of the words of a
+    contraction apart"""
+    document = parse_document("The leaves didn't fall.")
+    assert [
+        (word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words
+    ] == [
+        ("The", "the", "DET", 2, "det"),
+        ("leaves", "leaf", "NOUN", 5, "nsubj"),
+        ("did", "do", "AUX", 5, "aux"),
+        ("n't", "not", "PART", 5, "advmod"),
+        ("fall", "fall", "VERB", 0, "root"),
+        (".", ".", "PUNCT", 5, "punct"),
+    ]
+    assert document.words[1].feats == "Number=Plur"
+    assert [token.text for token in document.tokens] == ["The", "leaves", "didn't", "fall", "."]
+
+
+def test_parse_document_in_context():
+    """A form has the lemma of its sentence"""
+    document = parse_document("She lay down. They lay bricks.")
+    assert [word.lemma for word in document.words if word.form == "lay"] == ["lie", "lay"]
+
+
+def test_parse_document_of_a_document():
+    """A Document with a parse is returned as it is, one without it is parsed as a copy, the
+    copy of the last one once"""
+    text = "  The cat didn't sleep.\n\nThe dog barked."
+    parsed = parse_document(text)
+    assert parse_document(parsed) is parsed
+    plain = get_document(text)
+    copy = parse_document(plain)
+    assert copy is not plain and parse_document(plain) is copy
+    for name in ("lemma", "upos", "head", "deprel"):
+        assert not any(plain.column(name))
+        assert copy.column(name) == parsed.column(name)
+    assert copy.text == text
+    assert copy.tokens.starts == plain.tokens.starts
+
+
+def test_parse_document_keeps_a_foreign_parse():
+    """The parse of a treebank is not replaced"""
+    document = read_conllu("1\tCats\tCAT\tX\t_\t_\t0\troot\t_\t_\n\n")[0]
+    assert parse_document(document) is document
+    assert document.words[0].lemma == "CAT"
+
+
+@pytest.mark.parametrize("text", ["", "  \n"])
+def test_parse_document_without_words(text):
+    assert len(parse_document(text).words) == 0
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Dr. Smith's cat doesn't sleep at 5 p.m. He left the U.S.\n\nChapter I\nIt rained.",
+        "“I’m gonna go,” she said... “Aren’t you?” It cost $1,500.50 in the '90s.",
+    ],
+)
+def test_parse_document_segments_like_a_string(text):
+    """The tokens and the sentences of a parsed Document are those of the string"""
+    document = parse_document(text)
+    assert [token.text for token in document.tokens] == [token for *_, token in iter_tokens(text)]
+    assert [sentence.text for sentence in document.sentences] == [
+        sent for *_, sent in iter_text_sents(text)
+    ]
+    assert BasicStats(document).get_stats() == BasicStats(text).get_stats()
+
+
+def test_parse_document_type():
+    with pytest.raises(SourceTypeError, match="list"):
+        parse_document(["The", "cat"])

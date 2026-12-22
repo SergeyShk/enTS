@@ -24,9 +24,10 @@
 
 ---
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity and corpus measures - by published formulas with the coefficients and the scales of their authors. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
-* **[Object extraction](https://sergeyshk.github.io/enTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the abbreviations, the contractions and the numbers of English, and the paragraphs of a text
+* **[Object extraction](https://sergeyshk.github.io/enTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the abbreviations, the contractions and the numbers of English, the lemmas of the words and the paragraphs of a text
+* **[Document parse](https://sergeyshk.github.io/enTS/document/)** - the lemmas, the parts of speech and the features of the words in the context of the sentence and the dependency tree, in the annotation of Universal Dependencies
 * **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
 * **[Basic statistics](https://sergeyshk.github.io/enTS/stats/basic_stats/)** - counts of sentences, words, letters, syllables and punctuation marks by type, with distributions, normalized shares and the entropies of word lengths
 * **[Readability metrics](https://sergeyshk.github.io/enTS/stats/readability_stats/)** - Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write, Powers-Sumner-Kearl, EFLAW, the Strain index, ELF, Wheeler-Smith, LIX and RIX, with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
@@ -35,7 +36,7 @@
 * **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
 
-Morphology by the [enMorph](https://github.com/SergeyShk/enMorph) analyzer and syntax by the [enSyntax](https://github.com/SergeyShk/enSyntax) parser come in 0.2, with cohesion, lexical sophistication by a frequency dictionary and the style of plain English; phonostatistics, verse, datasets and the report of enTS in 0.3.
+The statistics of morphology, syntax and cohesion, lexical sophistication by a frequency dictionary and the style of plain English come in 0.2; phonostatistics, verse, datasets and the report of enTS in 0.3.
 
 ## Installation
 
@@ -98,11 +99,37 @@ A contraction is one word; `Dr.` does not end a sentence, `p.m.` before a capita
 >>> we.extract("Don't count 3 kinds of lies and statistics")
 ("don't", 'count', 'kinds', 'lies', 'statistics', "don't_count", 'count_kinds', 'kinds_lies', 'lies_statistics')
 
+>>> WordsExtractor(use_lexemes=True).extract("The children didn't sleep")
+('the', 'child', 'do', 'sleep')
+
 >>> CharNgramsExtractor(n=3, lowercase=True).extract("statistics")[:5]
 ('sta', 'tat', 'ati', 'tis', 'ist')
 ```
 
 More in the [documentation](https://sergeyshk.github.io/enTS/extractors/sentences/).
+
+<details>
+<summary><b>Document parse</b></summary>
+
+<br>
+
+`parse_document` gives the document of a text with the analyses of enMorph in the context of the sentence and the dependency tree of enSyntax; the words of a contraction are analyzed apart:
+
+```python
+>>> from ents import parse_document
+
+>>> document = parse_document("She didn't sleep.")
+>>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
+[('She', 'she', 'PRON', 4, 'nsubj'),
+ ('did', 'do', 'AUX', 4, 'aux'),
+ ("n't", 'not', 'PART', 4, 'advmod'),
+ ('sleep', 'sleep', 'VERB', 0, 'root'),
+ ('.', '.', 'PUNCT', 4, 'punct')]
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/document/).
+
+</details>
 
 <details>
 <summary><b>Syllables and stress</b></summary>
@@ -265,6 +292,9 @@ More in the [documentation](https://sergeyshk.github.io/enTS/stats/diversity_sta
 
 >>> [line.keyword for line in kwic("I don’t know. Dr Smith said: “Don't go.”", "don't")]
 ['don’t', "Don't"]
+
+>>> [line.keyword for line in kwic("She left early. The leaves fell.", "leave", by_lemma=True)]
+['left']
 
 >>> scores = zeta(target, reference, segment_size=10)
 >>> [z.word for z in scores[:2]], [z.word for z in scores[-2:]]

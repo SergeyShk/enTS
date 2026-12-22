@@ -8,12 +8,11 @@ kwic(source, keyword, *, window=5, by_lemma=False, ignore_case=True)
 
 The function calls the `kwic` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/kwic/) core with the tokens and the sentences of the segmenter [anySeg](https://github.com/SergeyShk/anySeg) (`ents.utils.get_document`), as in the English [`SentsExtractor`](../extractors/sentences.md) and [`WordsExtractor`](../extractors/words.md). The text and the keyword are split the same way: `$20` finds `20`, `U.S. Army` finds the words of `the U.S. Army base`. A contraction is one word, so `do` does not find `don't`; ignoring case, the curly apostrophe is the straight one, so `don't` finds `don’t`. An abbreviation is one word with its period, and a title such as `Dr.` does not end a sentence, so `Dr Smith` finds `Dr. Smith`.
 
-A string has no lemmas, so with `by_lemma` its words match by their forms. A `Document` that carries lemmas, such as one of `read_conllu` of anySeg from a treebank of Universal Dependencies, is searched by them: `cat sleep` finds `cats sleep` and `cat sleeps`.
+With `by_lemma` a word of the text is found by its lemma in the context of its sentence, given by [enMorph](https://github.com/SergeyShk/enMorph), or by its form; a `Document` that carries lemmas, such as one of [`parse_document`](../document.md#parse_document) or of a treebank, is searched by its own. In `He leaves the leaves` the first `leaves` is found by `leave`, the second by `leaf`. A contraction is found by the lemma of any of its words: `be` finds `it's`, `not` finds `don't`. A word of the keyword has no context and stands for the lemmas of all its analyses but the rare ones, so `leaves` finds both, and a contraction in the keyword stands for its first word.
 
 === "Code"
 
     ``` python
-    from anyseg import read_conllu
     from ents.corpus import kwic, print_kwic
 
     text = (
@@ -24,18 +23,7 @@ A string has no lemmas, so with `by_lemma` its words match by their forms. A `Do
     lines[0]
     print_kwic(lines, width=20)
 
-    document = read_conllu(
-        "# text = The cats sleep. A cat sleeps.\n"
-        "1\tThe\tthe\tDET\tDT\t_\t2\tdet\t_\t_\n"
-        "2\tcats\tcat\tNOUN\tNNS\t_\t3\tnsubj\t_\t_\n"
-        "3\tsleep\tsleep\tVERB\tVBP\t_\t0\troot\t_\tSpaceAfter=No\n"
-        "4\t.\t.\tPUNCT\t.\t_\t3\tpunct\t_\t_\n"
-        "5\tA\ta\tDET\tDT\t_\t6\tdet\t_\t_\n"
-        "6\tcat\tcat\tNOUN\tNN\t_\t7\tnsubj\t_\t_\n"
-        "7\tsleeps\tsleep\tVERB\tVBZ\t_\t0\troot\t_\tSpaceAfter=No\n"
-        "8\t.\t.\tPUNCT\t.\t_\t7\tpunct\t_\tSpaceAfter=No\n\n"
-    )[0]
-    [line.keyword for line in kwic(document, "cat sleep", by_lemma=True)]
+    [line.keyword for line in kwic(text, "watch the bird", by_lemma=True)]
     ```
 
 === "Result"
@@ -45,7 +33,7 @@ A string has no lemmas, so with `by_lemma` its words match by their forms. A `Do
               was at the  window  and watched the
            asleep at the  window  . Tomorrow the cat
                be at the  window  again and will
-    ['cats sleep', 'cat sleeps']
+    ['watched the birds', 'watch the birds']
     ```
 
 ## Parameters
