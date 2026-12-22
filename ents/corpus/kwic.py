@@ -97,10 +97,10 @@ def _lemmas(form: str, words: Sequence[Word]) -> list[str]:
     with the lemmas of its analyses"""
     if words:
         return [form, *(word.lemma for word in words if word.lemma)]
-    first = _first_word(form)
-    if first:
-        return [form, first.lemma or form]
-    analyses = _get_morph_analyzer().analyze(form)
+    first, lemma = _first_word(form)
+    if lemma:
+        return [form, lemma]
+    analyses = _get_morph_analyzer().analyze(first)
     return [form, *(analysis.lemma for analysis in analyses if analysis.prob >= _MIN_KEYWORD_PROB)]
 
 

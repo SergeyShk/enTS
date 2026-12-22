@@ -15,7 +15,7 @@ from anyts.utils import check_word, is_punctuation
 from .exceptions import SourceTypeError
 
 if TYPE_CHECKING:
-    from anyseg import Document, Word
+    from anyseg import Document
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
@@ -242,23 +242,22 @@ def lemmatize(word: str, *, pos: str = "") -> str:
 @lru_cache(maxsize=131072)
 def _lemma(word: str, pos: str) -> str:
     """The lemma of lemmatize"""
-    first = _first_word(word)
-    analyses = _get_morph_analyzer().analyze(first.form if first else word)
+    form, lemma = _first_word(word)
+    analyses = _get_morph_analyzer().analyze(form)
     for analysis in analyses:
         if analysis.pos == pos:
             return analysis.lemma
-    if first:
-        return first.lemma or word
-    return analyses[0].lemma if analyses else word
+    return lemma or (analyses[0].lemma if analyses else word)
 
 
-def _first_word(word: str) -> Word | None:
-    """The first word of a contraction or a possessive with the analysis enMorph gives it in the
-    token (can of CAN'T, not CA), None for any other word"""
+def _first_word(word: str) -> tuple[str, str | None]:
+    """The form of the first word of a contraction or a possessive, before not with the lemma
+    enMorph gives it in the token (can of CAN'T, not CA); any other word is returned as it is"""
     document = _SEGMENTER.segment(word)
     if len(document.tokens) != 1 or len(document.words) == 1:
-        return None
-    return _get_morph_analyzer().annotate(document, context=False).words[0]
+        return word, None
+    first, second = _get_morph_analyzer().annotate(document, context=False).words[:2]
+    return first.form, first.lemma if second.lemma == "not" else None
 
 
 @lru_cache(maxsize=1)

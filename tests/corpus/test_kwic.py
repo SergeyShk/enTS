@@ -148,6 +148,14 @@ def test_kwic_by_lemma_of_a_contraction(keyword, found):
     assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == found
 
 
+def test_kwic_by_lemma_of_a_possessive_keyword():
+    """A possessive of the keyword stands for all the analyses of its first word"""
+    text = "Gates left by the gate. A leaf fell, and he leaves."
+    for word, found in (("Gates", ["Gates", "gate"]), ("leaves", ["left", "leaf", "leaves"])):
+        for keyword in (word, word + "'"):
+            assert [line.keyword for line in kwic(text, keyword, by_lemma=True)] == found
+
+
 def test_kwic_by_lemma_of_an_abbreviation():
     text = "Dr. Smith left the U.S. at 5 p.m. today. She came to the U.S."
     assert [line.keyword for line in kwic(text, "U.S.", by_lemma=True)] == ["U.S.", "U.S"]
