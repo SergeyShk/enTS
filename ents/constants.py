@@ -286,3 +286,93 @@ SYNTAX_STATS_DESC = {
     for stat, desc in _SYNTAX_STATS_DESC.items()
     for key, name in ({stat: desc} | _ENGLISH_SYNTAX_STATS_DESC.get(stat, {})).items()
 }
+
+COHESION_STATS_DESC = anyts.constants.COHESION_STATS_DESC
+
+# Classes and kinds of the connectors: the primary ones are conjunctions, conjunctive
+# phrases and adverbs, the secondary ones the other phrases
+CONNECTOR_CLASSES = anyts.constants.CONNECTOR_CLASSES
+CONNECTOR_KINDS = anyts.constants.CONNECTOR_KINDS
+# A preposition is no connector (after the meeting) but for those of CONNECTOR_POS_EXTRA
+CONNECTOR_POS = anyts.constants.CONNECTOR_POS - {"ADP"}
+CONNECTOR_POS_EXTRA = dict.fromkeys(("besides", "despite", "notwithstanding"), frozenset({"ADP"}))
+# A connector of a phrase of its own: and so on, so far, next to the door
+CONNECTOR_BLOCKED_AFTER = {
+    "so": frozenset({"on", "forth", "far", "called", "much", "many"}),
+    "thus": frozenset({"far"}),
+    "next": frozenset({"to"}),
+}
+CONNECTOR_BLOCKED_BEFORE = {
+    # What if it rains?, as if it rained, as much as
+    "if": frozenset({"as", "what"}),
+    "much as": frozenset({"as", "so", "how", "too", "very", "pretty", "that"}),
+    "then": frozenset({"back"}),
+    "later": frozenset({"or", "till", "until", "for"}),
+    "as well": frozenset({"might", "may", "just"}),
+}
+# This and that before a noun are no reference to the sentence before (because of that rain)
+CONNECTOR_BLOCKED_AFTER_POS = {
+    **dict.fromkeys(
+        (
+            "because of this", "because of that", "due to this", "due to that", "thanks to this",
+            "thanks to that", "in view of this", "in light of this", "as a result of this",
+            "despite this", "despite that", "in spite of this", "in spite of that", "after this",
+            "after that", "before this", "before that", "besides this", "besides that",
+            "in addition to this", "in addition to that", "on top of this", "on top of that",
+        ),
+        frozenset({"ADJ", "NOUN", "NUM"}),
+    ),
+    # So that is why, Now that was fun
+    "so that": frozenset({"AUX", "VERB"}),
+    "now that": frozenset({"AUX", "VERB"}),
+    "if not": frozenset(
+        {"ADJ", "ADP", "ADV", "AUX", "DET", "NOUN", "NUM", "PART", "PRON", "PROPN", "VERB"}
+    ),
+}  # fmt: skip
+# Adverbs that link sentences at the start of a clause alone, or after these words
+CONNECTOR_ONLY_AFTER = {
+    **dict.fromkeys(("still", "yet"), frozenset({"and", "but"})),
+    **dict.fromkeys(("further", "much as", "rather", "similarly"), frozenset({"and"})),
+}
+# Adverbs that modify the next word instead of linking clauses (so good, however hard)
+CONNECTOR_DEGREE_ADVERBS = frozenset(
+    {"especially", "however", "notably", "particularly", "rather", "so", "still"}
+)
+# Words with another reading as adverbs (once a day, ever since)
+CONNECTOR_CONJUNCTIONS = frozenset({"after", "before", "once", "since"})
+# Relations of a clause with if that make it a question (I wonder if he came)
+CONNECTOR_QUESTION_RELATIONS = frozenset({"ccomp", "csubj"})
+# Relations of a relative clause, in which when is no connector (the day when he came)
+CONNECTOR_RELATIVES = frozenset({"acl:relcl", "advcl:relcl"})
+# Marks after a connector that is a comment (that is, ...)
+CONNECTOR_COMMENT_MARKS = frozenset(",:;-–—")
+# Connectors of several words that open a clause or a phrase of their own sentence, and when,
+# an adverb of UD; the one-word ones tagged SCONJ or ADP are subordinators without a list
+CONNECTOR_SUBORDINATORS = frozenset(
+    {
+        "apart from", "as a consequence of", "as a result of", "as long as", "as opposed to",
+        "as soon as", "as well as", "along with", "aside from", "assuming that", "because of",
+        "by the time", "by virtue of", "considering that", "contrary to",
+        "despite the fact that", "due to", "each time", "even if", "even though", "even when",
+        "ever since", "every time", "except that", "for fear that", "given that", "granted that",
+        "in addition to", "in case", "in case of", "in consequence of", "in contrast to",
+        "in contrast with", "in light of", "in order that", "in order to", "in spite of",
+        "in spite of the fact that", "in the event of", "in the event that", "in view of",
+        "inasmuch as", "insofar as", "instead of", "irrespective of", "let alone", "much as",
+        "no matter", "not to mention", "now that", "on account of", "on condition that",
+        "on the condition that", "on the grounds that", "only if", "owing to", "provided that",
+        "providing that", "rather than", "regardless of", "seeing that", "so as to",
+        "so long as", "so soon as", "so that", "such as", "such that", "supposing that",
+        "thanks to", "together with", "when", "whenever",
+    }
+)  # fmt: skip
+# Conjunctions that open a sentence of their own more often than a clause before the main one
+CONNECTOR_PARCELLATION = frozenset({"'cause", "'cuz", "because", "cause", "coz", "cuz", "so"})
+# Connectors that a punctuation mark between their words splits (It was so, that I know)
+CONNECTOR_SPLIT_BY_MARKS = frozenset(
+    {
+        "and also", "but also", "but instead", "but rather", "even if", "even though", "even when",
+        "except that", "given that", "now that", "only if", "so that", "such as", "such that",
+        "then again",
+    }
+)  # fmt: skip

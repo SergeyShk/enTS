@@ -2,7 +2,7 @@
 
 ![enTS](img/ents.svg)
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, morphology, syntax and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, morphology, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
@@ -73,6 +73,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
     The measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with `be` and with `get`, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of `of`, the noun strings and the split predicates
 
     [:octicons-arrow-right-24: Syntactic statistics](stats/syntax_stats.md)
+
+-   :material-link-variant:{ .lg .middle } __Cohesion statistics__
+
+    ---
+
+    The overlap of the nouns, the arguments and the content words between the sentences and the paragraphs, the givenness and the temporal cohesion in the manner of Coh-Metrix and TAACO, and 293 connectors by class: causal, adversative, concessive, temporal, additive, conditional and reformulative
+
+    [:octicons-arrow-right-24: Cohesion statistics](stats/cohesion_stats.md)
 
 -   :material-bookshelf:{ .lg .middle } __Corpus measures__
 
