@@ -30,7 +30,7 @@
 * **[Document parse](https://sergeyshk.github.io/enTS/document/)** - the lemmas, the parts of speech and the features of the words in the context of the sentence and the dependency tree, in the annotation of Universal Dependencies
 * **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
 * **[Basic statistics](https://sergeyshk.github.io/enTS/stats/basic_stats/)** - counts of sentences, words, letters, syllables and punctuation marks by type, with distributions, normalized shares and the entropies of word lengths
-* **[Readability metrics](https://sergeyshk.github.io/enTS/stats/readability_stats/)** - Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write, Powers-Sumner-Kearl, EFLAW, the Strain index, ELF, Wheeler-Smith, LIX and RIX, with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
+* **[Readability metrics](https://sergeyshk.github.io/enTS/stats/readability_stats/)** - Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write, Powers-Sumner-Kearl, EFLAW, the Strain index, ELF, Wheeler-Smith, LIX and RIX, Dale-Chall and Spache by the lists of familiar words, with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
 * **[Lexical diversity metrics](https://sergeyshk.github.io/enTS/stats/diversity_stats/)** - 34 metrics: TTR and its variations, MATTR, MSTTR, MTLD and MAMTLD, HD-D, Simpson's and Yule's indices, entropy, Orlov's Z, the burstiness of the lexemes, Zipf's and Heaps' laws
 * **[Morphological statistics](https://sergeyshk.github.io/enTS/stats/morph_stats/)** - the parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of `be`, the contractions, the adverbs in `-ly`
 * **[Syntactic statistics](https://sergeyshk.github.io/enTS/stats/syntax_stats/)** - the measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with `be` and with `get`, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of `of`, the noun strings and the split predicates
@@ -237,6 +237,20 @@ Reading time (min)           |   0.05
 'middle school, grades 6-8 (11-14 years)'
 ```
 
+The formulas of Dale-Chall and Spache look the words up in the [lists of familiar words](https://sergeyshk.github.io/enTS/stats/familiar_words_stats/):
+
+```python
+>>> from ents import FamiliarWordsStats
+
+>>> fw = FamiliarWordsStats("Physicians usually give injections of toxoid when a baby is six months old.")
+
+>>> round(fw.dale_chall, 2), fw.describe("dale_chall")
+(9.14, 'grades 13-15, college')
+
+>>> list(fw.c_unfamiliar_words)
+['injections', 'physicians', 'toxoid', 'usually']
+```
+
 More in the [documentation](https://sergeyshk.github.io/enTS/stats/readability_stats/).
 
 </details>
@@ -435,7 +449,7 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## License
 
-[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md)
+[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain
 
 ## Citation
 

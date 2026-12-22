@@ -294,6 +294,27 @@ SYNTAX_STATS_DESC = {
     for key, name in ({stat: desc} | _ENGLISH_SYNTAX_STATS_DESC.get(stat, {})).items()
 }
 
+FAMILIAR_WORDS_STATS_DESC = {
+    "p_unfamiliar_3000": "Share of words outside the Dale list of 3000 words",
+    "dale_chall": "Dale-Chall score",
+    "p_unfamiliar_769": "Share of words outside the Dale list of 769 words",
+    "spache": "Spache grade",
+}
+# Lists of familiar words by their size
+DALE_LISTS = (3000, 769)
+# Grades of the school by the score of the Dale-Chall formula
+DALE_CHALL_LEVELS = (
+    (10, "grade 16 and above, college graduate"),
+    (9, "grades 13-15, college"),
+    (8, "grades 11-12"),
+    (7, "grades 9-10"),
+    (6, "grades 7-8"),
+    (5, "grades 5-6"),
+    (0, "grade 4 and below"),
+)
+# Abbreviations of familiar words, without their periods: U.S., p.m., St. John
+FAMILIAR_ABBREVIATIONS = frozenset({"am", "pm", "st", "uk", "us", "usa"})
+
 COHESION_STATS_DESC = anyts.constants.COHESION_STATS_DESC
 
 # Classes and kinds of the connectors: the primary ones are conjunctions, conjunctive

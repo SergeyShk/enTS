@@ -352,7 +352,7 @@ These bands, `anyts.constants.RIX_LEVELS`, are the scale of `describe_level` and
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-consensus"
 
-The grade formulas of enTS (`ents.constants.READABILITY_GRADE_STATS`) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in `text_standard` of [textstat](https://github.com/textstat/textstat) without Dale-Chall.
+The grade formulas of enTS (`ents.constants.READABILITY_GRADE_STATS`) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in `text_standard` of [textstat](https://github.com/textstat/textstat) without Dale-Chall, which is on the page of the [familiar words](familiar_words_stats.md#dale_chall).
 
 --8<-- "stats/readability_stats.md:calc_consensus_grade"
 
