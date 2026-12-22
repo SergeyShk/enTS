@@ -991,6 +991,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/morph_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Morphological statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1280,6 +1308,17 @@
     <span class="md-ellipsis">
       
         Mendenhall curve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function_words_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function word profile
       
     </span>
   </a>
@@ -1636,6 +1675,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#function_words_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function word profile
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1658,7 +1708,7 @@
 
 <h1 id="stylometry">Stylometry<a class="headerlink" href="#stylometry" title="Permanent link">&para;</a></h1>
 <p>Measures of stylometry and authorship attribution: distances between texts by the frequencies of the most frequent words (Burrows's Delta and its variants, as in <a href="https://github.com/computationalstylistics/stylo">stylo</a>) and along a text by its windows (rolling Delta), markers of preferred and avoided words (Zeta) and their shares in the segments of corpora, Kilgarriff's chi-square distance between corpora and the Mendenhall curve. The functions work on lists of units of a text: lower-case word forms (the usual choice for Delta), lemmas or character N-grams - case and lemmatization belong to the extractors.</p>
-<p>The functions are those of the <a href="https://sergeyshk.github.io/anyTS/corpus/stylometry/">anyTS</a> core, re-exported by <code>ents.corpus</code>. The units of a text come from <a href="../../extractors/words/"><code>WordsExtractor</code></a> and <a href="../../extractors/char_ngrams/"><code>CharNgramsExtractor</code></a>.</p>
+<p>The functions are those of the <a href="https://sergeyshk.github.io/anyTS/corpus/stylometry/">anyTS</a> core, with the <a href="#function_words_profile">profile of the function words</a> added as a feature of an author. The units of a text come from <a href="../../extractors/words/"><code>WordsExtractor</code></a> and <a href="../../extractors/char_ngrams/"><code>CharNgramsExtractor</code></a>.</p>
 <h2 id="delta">Burrows's Delta<a class="headerlink" href="#delta" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">frequency_table</span><span class="p">(</span><span class="n">corpus</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n_mfw</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">culling</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
@@ -2282,6 +2332,48 @@ ZetaScore(word='on', share_target=0.0, share_comparison=0.5, zeta=-0.5, log_zeta
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>{2: 0.095, 3: 0.524, 4: 0.095, 5: 0.143, 6: 0.095, 7: 0.048}
 0.303
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="function_words_profile">Function word profile<a class="headerlink" href="#function_words_profile" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">function_words_profile</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</code></pre></div>
+<p>The shares of the adpositions, the coordinating and subordinating conjunctions, the particles, the pronouns, the determiners and the interjections (<code>ents.constants.FUNCTION_UD_POS</code>: <code>ADP</code>, <code>CCONJ</code>, <code>SCONJ</code>, <code>PART</code>, <code>PRON</code>, <code>DET</code>, <code>INTJ</code>) among the words of the text. Function words do not depend on the topic, so their profile is a classic feature of authorship since Mosteller and Wallace (1964).</p>
+<p>The parts of speech are those of the annotation of a <code>Document</code> that carries them. The words of a list and a <code>Document</code> without parts of speech get those of <a href="https://sergeyshk.github.io/enMorph/">enMorph</a> in their context, so the words are to be passed in the order of the text; the punctuation of the list helps the analysis and is not counted. The words of a contraction are counted apart (<code>don't</code> - <code>do</code>, <code>n't</code>); the particles are the negation <code>not</code>, the <code>to</code> of an infinitive and the <code>'s</code> of a possessive.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>source</code></td>
+<td style="text-align: left;"><code>list[str]</code> / <code>Document</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the text or Document</td>
+</tr>
+</tbody>
+</table>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - words that are not a list of strings;</li>
+<li><code>SourceError</code> - a source without words.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Code</label><label for="__tabbed_7_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_words_profile</span>
+
+<span class="p">{</span><span class="n">pos</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">pos</span><span class="p">,</span> <span class="n">share</span> <span class="ow">in</span> <span class="n">function_words_profile</span><span class="p">(</span><span class="n">corpus</span><span class="p">[</span><span class="s2">"A"</span><span class="p">])</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>{'ADP': 0.095, 'CCONJ': 0.095, 'SCONJ': 0.0, 'PART': 0.0, 'PRON': 0.0, 'DET': 0.286, 'INTJ': 0.0}
 </code></pre></div>
 </div>
 </div>
