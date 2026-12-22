@@ -11,7 +11,7 @@ import pytest
 
 import ents
 from ents.cli import Command
-from ents.utils import get_document
+from ents.utils import _annotated, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
@@ -43,22 +43,33 @@ def test_json_is_the_flat_statistics(capsys, text_file):
     command = Command()
     assert command.run(["stats", "-f", "json", text_file]) == 0
     found = by_source(capsys.readouterr().out)[text_file]
-    assert list(found) == ["basic", "readability", "unadapted_readability", "diversity"]
+    assert list(found) == ["basic", "readability", "unadapted_readability", "diversity", "morph"]
     for name, cls in command.stats_classes.items():
-        assert found[name] == finite(cls(get_document(TEXT)).get_stats(flat=True)), name
+        assert found[name] == finite(cls(parse_document(TEXT)).get_stats(flat=True)), name
+
+
+@pytest.mark.parametrize(("name", "annotated"), [("basic", False), ("morph", True)])
+def test_morphology_when_read(capsys, monkeypatch, text_file, name, annotated):
+    """A text is analyzed by enMorph only for the classes that read the morphology"""
+    calls = []
+    monkeypatch.setattr("ents.cli._annotated", lambda text: calls.append(text) or _annotated(text))
+    assert Command().run(["stats", "-s", name, text_file]) == 0
+    assert bool(calls) is annotated
 
 
 def test_default_classes(capsys):
     assert Command().run(["stats", "--help"]) == 0
     help_text = " ".join(capsys.readouterr().out.split())
-    assert "basic, readability, unadapted_readability, diversity; all by default" in help_text
+    assert (
+        "basic, readability, unadapted_readability, diversity, morph; all by default" in help_text
+    )
 
 
 def test_parts(capsys, text_file):
     """Parts without --stats: the classes that count them"""
     assert Command().run(["stats", "-p", "sentences", "-f", "json", text_file]) == 0
     found = by_source(capsys.readouterr().out)[text_file]
-    assert list(found) == ["basic", "readability", "unadapted_readability"]
+    assert list(found) == ["basic", "readability", "unadapted_readability", "morph"]
     assert [record["n_words"] for record in found["basic"]] == [6, 6, 6, 4]
 
 
@@ -74,10 +85,11 @@ def test_report(tmp_path, text_file):
 
 
 def test_version_and_file_errors(capsys, tmp_path):
-    """--version names the versions of enTS, of the core and of anySeg"""
+    """--version names the versions of enTS, of the core, of anySeg and of enMorph"""
     assert Command().run(["--version"]) == 0
     assert capsys.readouterr().out == (
-        f"ents {ents.__version__} (anyTS {anyts.__version__}, anySeg {version('anyseg')})\n"
+        f"ents {ents.__version__} (anyTS {anyts.__version__}, anySeg {version('anyseg')}, "
+        f"enMorph {version('enmorph')})\n"
     )
     missing = str(tmp_path / "no.txt")
     assert Command().run(["stats", missing, str(tmp_path)]) == 1

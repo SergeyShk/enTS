@@ -20,6 +20,7 @@ from .exceptions import (
     UnknownStatError,
 )
 from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
+from .morph_stats import MorphStats
 from .readability_stats import ReadabilityStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
 from .utils import parse_document
@@ -44,6 +45,7 @@ __all__ = [
     "DownloadError",
     "EntsError",
     "MissingDependencyError",
+    "MorphStats",
     "ParameterError",
     "ReadabilityStats",
     "SentsExtractor",

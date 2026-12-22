@@ -14,7 +14,7 @@ ents report text.txt -t "My text" -o report.html
 
 --8<-- "cli.md:Command"
 
-In enTS anySeg splits a text into sentences and tokens once for all the classes (`ents.utils.get_document`). The classes of `-s` are:
+In enTS a text is split into sentences and tokens by anySeg once for all the classes, and analyzed by enMorph when `morph` is among them. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |
@@ -22,7 +22,8 @@ In enTS anySeg splits a text into sentences and tokens once for all the classes 
 | `readability` | [`ReadabilityStats`](stats/readability_stats.md) |
 | `unadapted_readability` | [`UnadaptedReadabilityStats`](stats/unadapted_readability_stats.md) |
 | `diversity` | [`DiversityStats`](stats/diversity_stats.md) |
+| `morph` | [`MorphStats`](stats/morph_stats.md) |
 
-Without `-s` all four are counted; with `-p` all but `diversity`, which counts a whole text.
+Without `-s` all five are counted; with `-p` all but `diversity`, which counts a whole text.
 
 `ents report` writes the [HTML report](https://sergeyshk.github.io/anyTS/report/) of the core with these classes.
