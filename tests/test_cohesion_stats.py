@@ -25,6 +25,7 @@ from ents.constants import (
     CONNECTOR_POS_EXTRA,
     CONNECTOR_SPLIT_BY_MARKS,
     CONNECTOR_SUBORDINATORS,
+    CONNECTOR_THAT_WORDS,
 )
 from ents.exceptions import ParameterError, SourceError, SourceTypeError
 from ents.utils import _annotated, get_document, get_tree, parse_document
@@ -136,6 +137,7 @@ def test_rules_are_of_the_dictionary():
         CONNECTOR_SUBORDINATORS,
     ):
         assert set(rule) <= set(load_connectors())
+    assert {f"{word} that" for word in CONNECTOR_THAT_WORDS} <= set(load_connectors())
 
 
 @pytest.mark.parametrize(
@@ -145,23 +147,43 @@ def test_rules_are_of_the_dictionary():
         ("After that, we slept. After that meeting we slept.", ["after that"]),
         ("Because of this, he left. Because of this rain, he left.", ["because of this", "because of"]),
         ("Despite the rain, he left.", ["despite"]),
-        ("That's why he left.", ["that's why"]),
+        ("That's why he left. That’s why he left.", ["that's why", "that's why"]),
+        ("After all, he left. After all these years, he left. After all his work, he left.", ["after all"]),
+        ("At first, he slept. At first glance, it is easy.", ["at first"]),
+        ("In short, he left. He writes in short sentences.", ["in short"]),
+        ("Given that he left, we ate. He was given that book.", ["given that"]),
+        ("He left due to the rain. The train is due to arrive.", ["due to"]),
+        ("To start with, he is late. I want to start with a question.", ["to start with"]),
+        ("What's more, he left. What's more important?", ["what's more"]),
+        ("He came along with her. He gets along with her.", ["along with"]),
+        ("Shortly after, he left. Shortly after the war he left.", ["shortly after"]),
+        ("Soon after he left, she came.", ["after"]),
+        ("I cried cuz he left. I cried coz he left.", ["cuz", "coz"]),
         ("I don't know if he came. If he comes, call me.", ["if"]),
         ("I asked if he came and if he ate.", ["and"]),
-        ("What if it rains? He ran as if he were mad.", []),
+        ("What if it rains? He ran as if he were mad. He looks as though he slept.", []),
         ("If not, call me. If not today, call me tomorrow.", ["if not", "if"]),
         ("When did he come? When he came, we left.", ["when"]),
+        ("When he came, did you leave?", ["when"]),
+        ("“When did he come?” she asked. When will it end?!", []),
+        ("When did he come and when did he leave?", ["and"]),
+        ("I know how and when he left.", ["and"]),
         ("The day when he came was cold.", []),
         ("He was so tired. So he left. I think so.", ["so"]),
+        ("He is not so good as she is. It was, so to speak, a disaster.", []),
+        ("He left early so as to catch the train.", ["so as to"]),
         ("They sell books, pens and so on.", ["and"]),
         ("He may stay so long as he works.", ["so long as"]),
-        ("He came too. It is too late.", ["too"]),
+        ("He came too. It is too late. He is too tired.", ["too"]),
+        ("I, too, think so. They too agree.", ["too", "too"]),
         ("He left, however. However hard he tries, he fails.", ["however"]),
         ("He is still here. Still, he left.", ["still"]),
-        ("It is cold, yet he swims. He has not come yet.", ["yet"]),
+        ("It is cold, yet he swims. He has not come yet. He has yet to come.", ["yet"]),
+        ("It is simple yet effective. He tried yet failed. Yet another case.", ["yet", "yet"]),
         ("Then he left. He had left before then. Back then he sang.", ["then"]),
         ("He once lived here. Once he came, we ate.", ["once"]),
         ("That is, he left. That is a dog. I know what that is.", ["that is"]),
+        ("That is to be expected.", []),
         ("That is to say, he left. That is why he left.", ["that is to say", "that is why"]),
         ("That said, he left. That being said, he came.", ["that said", "that being said"]),
         ("They sat next to the door. Next, they left.", ["next"]),

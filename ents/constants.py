@@ -302,22 +302,33 @@ CONNECTOR_CLASSES = anyts.constants.CONNECTOR_CLASSES
 CONNECTOR_KINDS = anyts.constants.CONNECTOR_KINDS
 # A preposition is no connector (after the meeting) but for those of CONNECTOR_POS_EXTRA
 CONNECTOR_POS = anyts.constants.CONNECTOR_POS - {"ADP"}
-CONNECTOR_POS_EXTRA = dict.fromkeys(("besides", "despite", "notwithstanding"), frozenset({"ADP"}))
+CONNECTOR_POS_EXTRA = {
+    **dict.fromkeys(("besides", "despite", "notwithstanding"), frozenset({"ADP"})),
+    # enMorph has the spellings of because as nouns
+    **dict.fromkeys(("coz", "cuz"), frozenset({"NOUN"})),
+}
 # A connector of a phrase of its own: and so on, so far, next to the door
 CONNECTOR_BLOCKED_AFTER = {
-    "so": frozenset({"on", "forth", "far", "called", "much", "many"}),
+    "so": frozenset({"on", "forth", "far", "called", "much", "many", "to"}),
     "thus": frozenset({"far"}),
     "next": frozenset({"to"}),
+    "yet": frozenset({"again", "another"}),
+    "after all": frozenset({"her", "his", "its", "my", "our", "their", "your"}),
 }
 CONNECTOR_BLOCKED_BEFORE = {
     # What if it rains?, as if it rained, as much as
     "if": frozenset({"as", "what"}),
+    "though": frozenset({"as"}),
     "much as": frozenset({"as", "so", "how", "too", "very", "pretty", "that"}),
     "then": frozenset({"back"}),
     "later": frozenset({"or", "till", "until", "for"}),
     "as well": frozenset({"might", "may", "just"}),
+    "along with": frozenset(
+        {"get", "gets", "getting", "go", "goes", "going", "gone", "got", "gotten", "went"}
+    ),
 }
-# This and that before a noun are no reference to the sentence before (because of that rain)
+# This and that before a noun are no reference to the sentence before (because of that rain),
+# and the words of a phrase are its own: at first glance, in short sentences, due to arrive
 CONNECTOR_BLOCKED_AFTER_POS = {
     **dict.fromkeys(
         (
@@ -329,6 +340,11 @@ CONNECTOR_BLOCKED_AFTER_POS = {
         ),
         frozenset({"ADJ", "NOUN", "NUM"}),
     ),
+    "after all": frozenset({"ADJ", "DET", "NOUN", "NUM"}),
+    **dict.fromkeys(("at first", "at last"), frozenset({"NOUN"})),
+    **dict.fromkeys(("in short", "in brief"), frozenset({"ADJ", "NOUN"})),
+    **dict.fromkeys(("what's more", "what is more"), frozenset({"ADJ", "ADV"})),
+    "due to": frozenset({"AUX", "VERB"}),
     # So that is why, Now that was fun
     "so that": frozenset({"AUX", "VERB"}),
     "now that": frozenset({"AUX", "VERB"}),
@@ -336,18 +352,30 @@ CONNECTOR_BLOCKED_AFTER_POS = {
         {"ADJ", "ADP", "ADV", "AUX", "DET", "NOUN", "NUM", "PART", "PRON", "PROPN", "VERB"}
     ),
 }  # fmt: skip
-# Adverbs that link sentences at the start of a clause alone, or after these words
+# Connectors that link sentences at the start of a clause alone, or after these words
 CONNECTOR_ONLY_AFTER = {
-    **dict.fromkeys(("still", "yet"), frozenset({"and", "but"})),
+    **dict.fromkeys(
+        (
+            "still", "simply put", "to be exact", "to be precise", "to be specific",
+            "to begin with", "to conclude", "to put it another way", "to put it bluntly",
+            "to put it differently", "to put it simply", "to start with", "to sum up",
+            "to summarize",
+        ),
+        frozenset({"and", "but"}),
+    ),
     **dict.fromkeys(("further", "much as", "rather", "similarly"), frozenset({"and"})),
-}
-# Adverbs that modify the next word instead of linking clauses (so good, however hard)
+}  # fmt: skip
+# Adverbs that modify the next word instead of linking clauses (so good, however hard, too late)
 CONNECTOR_DEGREE_ADVERBS = frozenset(
-    {"especially", "however", "notably", "particularly", "rather", "so", "still"}
+    {"especially", "however", "notably", "particularly", "rather", "so", "still", "too"}
 )
 # Words with another reading as adverbs (once a day, ever since)
 CONNECTOR_CONJUNCTIONS = frozenset({"after", "before", "once", "since"})
-# Relations of a clause with if that make it a question (I wonder if he came)
+# Words that make a conjunction with that, but not before its other readings (given that book)
+CONNECTOR_THAT_WORDS = frozenset(
+    {"assuming", "considering", "given", "granted", "provided", "providing", "seeing", "supposing"}
+)
+# Relations of a clause with if or when that make it a question (I wonder if he came)
 CONNECTOR_QUESTION_RELATIONS = frozenset({"ccomp", "csubj"})
 # Relations of a relative clause, in which when is no connector (the day when he came)
 CONNECTOR_RELATIVES = frozenset({"acl:relcl", "advcl:relcl"})

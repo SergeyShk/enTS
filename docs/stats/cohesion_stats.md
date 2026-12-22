@@ -113,15 +113,15 @@ The class extends the `CohesionStats` of the [anyTS](https://sergeyshk.github.io
 
 The functions of the overlaps, the givenness and the repetitions are on the [page of the core](https://sergeyshk.github.io/anyTS/stats/cohesion_stats/) and in `anyts.cohesion_stats`; `calc_forward_overlap` is in `ents.cohesion_stats` too.
 
-The medians by genre in the treebank [UD English GUM](https://github.com/UniversalDependencies/UD_English-GUM), texts of about a thousand words, by its own annotation:
+The medians by genre in the treebank [UD English GUM](https://github.com/UniversalDependencies/UD_English-GUM), by its own annotation; the median text of a genre has from 550 words (news) to 920 (conversation):
 
 | Genre | `content_overlap_adjacent` | `p_given` | `p_pronouns` | `temporal_cohesion` | `connectors` | `connectors_inter` | `connectors_causal` |
 | :---- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
 | Conversation | 0.14 | 0.54 | 0.20 | 0.80 | 53.69 | 17.76 | 8.70 |
-| Fiction | 0.25 | 0.30 | 0.14 | 0.82 | 57.63 | 6.19 | 2.24 |
-| Interviews | 0.38 | 0.42 | 0.11 | 0.79 | 51.07 | 4.37 | 5.16 |
-| How-to guides | 0.51 | 0.47 | 0.10 | 0.88 | 59.23 | 3.19 | 3.51 |
-| News | 0.60 | 0.39 | 0.04 | 0.75 | 38.65 | 0.54 | 2.12 |
+| Fiction | 0.25 | 0.30 | 0.14 | 0.82 | 56.47 | 6.19 | 2.24 |
+| Interviews | 0.38 | 0.42 | 0.11 | 0.79 | 51.08 | 4.37 | 5.16 |
+| How-to guides | 0.51 | 0.47 | 0.10 | 0.88 | 57.49 | 3.19 | 3.51 |
+| News | 0.60 | 0.39 | 0.04 | 0.75 | 38.65 | 0.54 | 2.09 |
 | Academic | 0.64 | 0.43 | 0.04 | 0.82 | 53.44 | 7.20 | 3.53 |
 
 <div class="metric-card" markdown>
@@ -278,15 +278,15 @@ The primary connectors are conjunctions, conjunctive phrases and adverbs (`becau
 
 ## Accuracy of the connectors { #accuracy }
 
-The connectors of the texts of the test part of GUM, given as plain strings, against its 925 explicit connectives annotated in the manner of the Penn Discourse Treebank:
+The connectors of the texts of the test part of GUM, given as plain strings, against its 909 explicit connectives annotated in the manner of the Penn Discourse Treebank:
 
 | Measure | % |
 | :------ | --: |
-| Connectives found | 87 |
+| Connectives found | 88 |
 | Connectors that are connectives there, without `and` | 81 |
 | The same class, adversative and concessive taken together, without `and` | 92 |
 
-Most of the connectives missed are `as`, `or` and prepositions before a form in `-ing`; most of the other connectors join phrases (`such as`, `due to`, `as well as`) or are adverbs like `too`, which the annotation leaves out.
+Most of the connectives missed are `as`, `or` and prepositions before a form in `-ing`; most of the other connectors are `so` that opens a turn of a conversation, join phrases (`such as`, `due to`, `as well as`) or are adverbs like `too`, which the annotation leaves out.
 
 ## Methods
 
@@ -374,7 +374,7 @@ The connectors of a sentence by the `find` of `EnglishConnectorMatcher` over the
 is_connector_blocked(word)
 ```
 
-Checks whether a word of the tree opens no connector by its place in the tree: `if` of an indirect question (`I wonder if he came`), `when` of a question or a relative clause (`the day when he came`), an adverb that modifies the next word (`so good`, `too late`, `however hard`), `so` after its verb (`I think so`), `then` after a preposition (`before then`), `once` and `since` as adverbs (`once a day`), `that is` that opens a clause (`that is a dog`). In a `Document` without a tree only the rules of `once`, `since` and `that is` work.
+Checks whether a word of the tree opens no connector by its place in the tree: `if` of an indirect question (`I wonder if he came`), `when` of a direct question or a relative clause (`the day when he came`), an adverb that modifies the next word (`so good`, `too late`, `however hard`), `so` after its verb (`I think so`), `then` after a preposition (`before then`). The rules of the parts of speech work in a `Document` without a tree too: `once`, `since`, `before` and `after` as adverbs (`once a day`), `yet` of time (`not yet`), `soon after` and `shortly after` before a phrase or a clause (`soon after the war`), `given that` and the like before a noun (`given that book`), `that is` that opens a clause (`that is a dog`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

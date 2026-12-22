@@ -32,8 +32,9 @@ from .constants import (
     CONNECTOR_RELATIVES,
     CONNECTOR_SPLIT_BY_MARKS,
     CONNECTOR_SUBORDINATORS,
+    CONNECTOR_THAT_WORDS,
 )
-from .utils import _takes_word, get_document, parse_document
+from .utils import _first_conjunct, _takes_word, get_document, parse_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -102,6 +103,10 @@ class EnglishConnectorMatcher(ConnectorMatcher):
     split_by_marks = CONNECTOR_SPLIT_BY_MARKS
     subordinators = CONNECTOR_SUBORDINATORS
     parcellation = CONNECTOR_PARCELLATION
+
+    def normalize(self, text: str, /) -> str:
+        """Folded form of a word with the straight apostrophe for the curly one (that’s why)"""
+        return fold_form(text).replace("’", "'")
 
 
 class CohesionStats(anyts.cohesion_stats.CohesionStats):
@@ -366,10 +371,12 @@ def is_connector_blocked(word: TreeWord) -> bool:
         if opens no condition in an indirect question (I wonder if he came), and when
         no time in a question or a relative clause (When did he come?); so, too,
         however, still and the other words of CONNECTOR_DEGREE_ADVERBS link nothing
-        before the adjective or the adverb they modify (so good), so after its verb
-        (I think so), then after a preposition (before then), once, since, before and
-        after as adverbs (once a day), and that is, that said without a mark after
-        them (that is a dog)
+        before the adjective, the participle or the adverb they modify (so good), so
+        after its verb (I think so), then after a preposition (before then). The parts
+        of speech alone rule out once, since, before and after as adverbs (once a day),
+        yet of time (not yet), soon after and shortly after before a phrase or a clause
+        (soon after the war), given that and the like before a noun (given that book),
+        and that is, that said without a mark after them (that is a dog)
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -385,30 +392,34 @@ def is_connector_blocked(word: TreeWord) -> bool:
         [True, False]
     """
     form = word.form.lower()
-    relation = (word.deprel or "").split(":")[0]
+    relation = _relation(word)
+    following = _form_after(word, 1)
     if form == "that":
         return _is_that_of_clause(word)
     if form in CONNECTOR_CONJUNCTIONS:
         return word.upos == "ADV"
-    if not relation:
+    if form == "yet":
+        return _is_adverb_yet(word)
+    if form in CONNECTOR_THAT_WORDS and following == "that":
+        return word.tree.words[word.index + 1].upos != "SCONJ"
+    if form in ("soon", "shortly") and following == "after":
+        return word.tree.words[word.index + 1].upos != "ADV"
+    # so as to
+    if not relation or (following == "as" and _form_after(word, 2) == "to"):
         return False
     if form in CONNECTOR_DEGREE_ADVERBS and _is_degree_adverb(word):
         # so long as, so soon as
-        return _form_after(word, 2) != "as"
+        return not (following in ("long", "soon") and _form_after(word, 2) == "as")
     if form == "so":
         return relation not in ("advmod", "mark", "cc", "discourse") or _is_after_head(word)
-    if form == "too":
-        return relation == "advmod" and not _is_after_head(word)
     if form == "then":
         return relation in ("obl", "nmod")
-    clause = word.head
-    if form == "when":
-        return clause is None or _is_question(clause) or clause.deprel in CONNECTOR_RELATIVES
-    if form == "if" and clause is not None:
-        if clause.deprel == "conj" and clause.head is not None:
-            clause = clause.head
-        return clause.deprel in CONNECTOR_QUESTION_RELATIONS
-    return False
+    return form in ("if", "when") and _is_question_word(word)
+
+
+def _relation(word: TreeWord) -> str:
+    """Relation of a word without its subtype, an empty string without a tree"""
+    return (word.deprel or "").split(":")[0]
 
 
 def _form_after(word: TreeWord, distance: int) -> str:
@@ -423,30 +434,59 @@ def _is_after_head(word: TreeWord) -> bool:
 
 
 def _is_degree_adverb(word: TreeWord) -> bool:
-    """Whether an adverb modifies the adjective or the adverb next to it"""
+    """Whether an adverb modifies the adjective, the participle or the adverb next to it"""
     head = word.head
     return (
         word.deprel == "advmod"
         and head is not None
         and head.index == word.index + 1
-        and head.upos in ("ADJ", "ADV")
+        and (head.upos in ("ADJ", "ADV") or has_feature(head, "VerbForm", "Part"))
+    )
+
+
+def _is_adverb_yet(word: TreeWord) -> bool:
+    """Whether yet is the adverb of time (not yet) and no conjunction: it opens no clause and
+    joins no two words of one part of speech (simple yet effective)"""
+    sentence = word.tree.sentences[word.sentence]
+    position = word.index - sentence[0].index
+    if word.upos == "CCONJ" or position == 0:
+        return False
+    before = sentence[position - 1]
+    after = sentence[position + 1].upos if position + 1 < len(sentence) else None
+    return not (
+        before.upos == "PUNCT"
+        or before.form.lower() in ("and", "but")
+        or before.upos == after != "PUNCT"
     )
 
 
 def _is_that_of_clause(word: TreeWord) -> bool:
     """Whether that is, that said and that being said open a clause and no comment"""
     following = [_form_after(word, distance) for distance in (1, 2, 3)]
-    if following[:2] in (["is", "to"], ["is", "why"]):
+    if following == ["is", "to", "say"] or following[:2] == ["is", "why"]:
         return False
     if following[:2] == ["being", "said"]:
         return following[2] not in CONNECTOR_COMMENT_MARKS
     return following[0] in ("is", "said") and following[1] not in CONNECTOR_COMMENT_MARKS
 
 
+def _is_question_word(word: TreeWord) -> bool:
+    """Whether if or when opens a question or a relative clause and no condition or time"""
+    clause = word.head
+    if word.form.lower() == "when" and (
+        clause is None
+        # How and when, the time of when he came
+        or _relation(word) not in ("advmod", "mark")
+        or _is_question(clause)
+        or clause.deprel in CONNECTOR_RELATIVES
+    ):
+        return True
+    return clause is not None and _first_conjunct(clause).deprel in CONNECTOR_QUESTION_RELATIONS
+
+
 def _is_question(clause: TreeWord) -> bool:
     """Whether a clause is a direct question"""
-    sentence = clause.tree.sentences[clause.sentence]
-    return clause.deprel == "root" and sentence[-1].form == "?"
+    return any("?" in child.form for child in _first_conjunct(clause).children)
 
 
 @_takes_word
