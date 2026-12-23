@@ -144,7 +144,7 @@ def keyness(
         if lemmatize and not isinstance(target, Mapping):
             tags_of = context if context is not None else _target_tags(_target_texts(target))
             keys = _dictionary_keys(tags_of)
-        reference = _frequency_reference(reference, lemma_key if lemmatize else fold_form, keys)
+        reference = _frequency_reference(reference, keys, lemmatize=lemmatize)
     return anyts.corpus.keyness(
         target,
         reference,
@@ -207,16 +207,21 @@ def _dictionary_keys(
 
 def _frequency_reference(
     freq_dict: FreqDict,
-    key: Callable[[str], str],
     keys: Callable[[Sequence[str]], list[str]] | None,
+    *,
+    lemmatize: bool,
 ) -> FrequencyReference:
     """The reference corpus of the frequency dictionary, as the docstring of keyness describes it"""
     size = float(CORPUS_SIZE)
+    if lemmatize:
+        ipms = freq_dict.word_ipm
+    else:
+        ipms = {lemma: entry.ipm for lemma, entry in freq_dict.entries.items()}
     return FrequencyReference(
-        {lemma: ipm * size / 1e6 for lemma, ipm in freq_dict.word_ipm.items()},
+        {lemma: ipm * size / 1e6 for lemma, ipm in ipms.items()},
         size,
         freq_dict.min_ipm * size / 1e6,
-        key,
+        lemma_key if lemmatize else _dictionary_form,
         _is_dictionary_word,
         keys,
     )
@@ -224,5 +229,9 @@ def _frequency_reference(
 
 def _is_dictionary_word(word: str) -> bool:
     """Whether a word is made of the letters of the forms the frequency dictionary counts"""
-    form = _without_period(fold_form(word).replace("’", "'"))
-    return WORD_PATTERN.fullmatch(form) is not None
+    return WORD_PATTERN.fullmatch(_dictionary_form(word)) is not None
+
+
+def _dictionary_form(word: str) -> str:
+    """A form or a lemma as the frequency dictionary writes it (Mr. - mr)"""
+    return _without_period(fold_form(word).replace("’", "'"))

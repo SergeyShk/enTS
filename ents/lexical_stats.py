@@ -106,7 +106,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         >>> ls.lemmas
         ('the', 'cat', 'be', 'sit', 'at', 'the', 'window', 'and', 'watch', 'the', 'bird')
         >>> round(ls.p_top1000, 3), round(ls.mean_log_ipm_content, 3), round(ls.surprisal, 3)
-        (0.818, 2.018, 8.745)
+        (0.818, 2.018, 8.746)
         >>> ls.band_coverage(unique=True)
         {1000: 0.7777777777777778, 2000: 0.8888888888888888, 5000: 1.0, 10000: 1.0}
 
@@ -311,7 +311,7 @@ def get_rank(lemma: str) -> int | None:
     Example:
         >>> from ents.lexical_stats import get_rank
         >>> get_rank("the"), get_rank("cat"), get_rank("felinologist")
-        (1, 2214, None)
+        (1, 2220, None)
     """
     check_word(lemma, "lemma")
     return load_top_lemmas().get(fold_form(lemma))

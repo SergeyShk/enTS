@@ -363,7 +363,7 @@ More in the [documentation](https://sergeyshk.github.io/enTS/stats/morph_stats/)
 
 <br>
 
-The words are compared with a frequency dictionary of 90,835 English lemmas from the books of Google Books Ngram of 1980-2019:
+The words are compared with a frequency dictionary of 90,468 English lemmas from the books of Google Books Ngram of 1980-2019:
 
 ```python
 >>> from ents import LexicalStats

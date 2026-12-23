@@ -11,7 +11,13 @@ import anyts.datasets
 import pytest
 
 from ents.datasets import FreqDict, freq_dict as module
-from ents.datasets.freq_dict import Entry, lemma_key, load_entries, load_word_ipm
+from ents.datasets.freq_dict import (
+    Entry,
+    lemma_key,
+    load_entries,
+    load_min_ipm,
+    load_word_ipm,
+)
 from ents.exceptions import DatasetNotFoundError, DownloadError, ParameterError, SourceTypeError
 
 BUNDLED_ARCHIVE = Path(__file__).parents[2] / "ents" / "datasets" / "data" / module.ARCHIVE
@@ -72,7 +78,7 @@ def test_download(tmp_path):
     dictionary.download()
     assert dictionary.filepath == str((tmp_path / FILE).resolve())
     assert not (tmp_path / module.ARCHIVE).exists()
-    assert len(dictionary) == 90835
+    assert len(dictionary) == 90468
 
 
 def test_download_as_ents(tmp_path, monkeypatch):
@@ -96,8 +102,10 @@ def test_download_extracts_again(tmp_path):
         dictionary.download()
         # A new download reads the dictionary anew
         assert load_entries.cache_info().currsize == 0
+        assert load_min_ipm.cache_info().currsize == 0
         assert load_word_ipm.cache_info().currsize == 0
-        assert dictionary.ipm("cat") == 46.62
+        assert dictionary.ipm("cat") == 46.59
+        assert dictionary.min_ipm == 0.1
         assert not (tmp_path / module.ARCHIVE).exists()
         readme = Path(dictionary.filepath).with_name("README.txt").read_text(encoding="utf-8")
         assert "Creative Commons Attribution 3.0" in readme
@@ -106,11 +114,11 @@ def test_download_extracts_again(tmp_path):
 
 def test_lookup(freq_dict):
     entry = freq_dict.lookup("cat")
-    assert entry == Entry("cat", ("NOUN",), 46.62, 40, 97, 1318315)
+    assert entry == Entry("cat", ("NOUN",), 46.59, 40, 97, 1318315)
     assert freq_dict.lookup("Cat") == entry
     assert freq_dict.lookup("london").pos[0] == "PROPN"
     assert freq_dict.lookup("university").pos[0] == "NOUN"
-    assert (freq_dict.ipm("color"), freq_dict.ipm("colour")) == (155.27, 13.32)
+    assert (freq_dict.ipm("color"), freq_dict.ipm("colour")) == (155.16, 12.3)
     assert freq_dict.ipm("felinologist") == 0
     assert freq_dict.lookup("mice") is None
     assert freq_dict.ipm(lemma_key("mice")) == freq_dict.ipm("mouse") > 50
@@ -122,6 +130,18 @@ def test_lookup(freq_dict):
         freq_dict.lookup(5)
 
 
+def test_interjections_and_participles(freq_dict):
+    """The words Google tags as X and the participles UD takes for adjectives"""
+    for lemma in ("oh", "yeah", "hello", "alas"):
+        assert "INTJ" in freq_dict.lookup(lemma).pos, lemma
+    assert freq_dict.ipm("hello") > 10
+    for lemma in ("pleased", "involved", "worried"):
+        assert freq_dict.lookup(lemma).pos[0] == "ADJ", lemma
+        assert freq_dict.ipm(lemma) > 15
+    assert freq_dict.lookup("open").pos[:2] == ("ADJ", "VERB")
+    assert "roads" not in freq_dict
+
+
 def test_word_ipm(freq_dict, records):
     """The row of the name Rogers goes to roger, the key the word reaches without a tag"""
     word_ipm = freq_dict.word_ipm
@@ -131,7 +151,7 @@ def test_word_ipm(freq_dict, records):
 
 
 def test_entries(freq_dict, records):
-    assert len(freq_dict) == 90835
+    assert len(freq_dict) == 90468
     assert freq_dict.min_ipm == 0.1
     rows = [record for record in records if record["lemma"] == "run"]
     entry = freq_dict.lookup("run")
@@ -141,8 +161,8 @@ def test_entries(freq_dict, records):
 
 
 def test_records(records):
-    assert len(records) == 109161
-    assert list(records[0].values()) == ["the", "DET", 60951.99, 40, 100, 4535685]
+    assert len(records) == 108821
+    assert list(records[0].values()) == ["the", "DET", 60911.65, 40, 100, 4535685]
     ipms = [record["ipm"] for record in records]
     assert ipms == sorted(ipms, reverse=True)
     assert set(Counter(record["pos"] for record in records)) == set(module.POS_TAGS)
@@ -188,6 +208,8 @@ def test_bad_filters(freq_dict, bad_filter):
         ("III", "NUM", "iii"),
         ("Rogers", "", "roger"),
         ("Rogers", "PROPN", "rogers"),
+        ("O’Brien", "PROPN", "o'brien"),
+        ("roads", "NOUN", "road"),
     ],
 )
 def test_lemma_key(freq_dict, word, pos, key):

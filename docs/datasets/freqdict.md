@@ -4,11 +4,11 @@
 FreqDict(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
-A frequency dictionary of English lemmas built from the American books of [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (version 20200217): 90,835 lemmas (109,161 rows of a lemma and a part of speech) of the books of 1980-2019, 414 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinating and subordinating together), `PART` (with the adverbs of the phrasal verbs) and `NUM`.
+A frequency dictionary of English lemmas built from the American books of [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (version 20200217): 90,468 lemmas (108,821 rows of a lemma and a part of speech) of the books of 1980-2019, 415 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinating and subordinating together), `PART` (with the adverbs of the phrasal verbs), `NUM` and `INTJ`.
 
-The dictionary is built by `scripts/build_freq_dict.py` from the 1-grams: only the forms tagged with a part of speech and made of letters are counted (numbers in figures, punctuation and the tag `X` are dropped), and every form goes to its key by [`lemma_key`](#lemma_key). Google splits the contractions, and so does enTS: `they're` is `they` and `be`, `don't` is `do` and `not`, and the possessive `'s` is a lemma of its own. Google has no tag for proper nouns, so a noun form capitalized in at least 90% of its occurrences is `PROPN` and keeps its form, but for some usual nouns and acronyms (`university`, `internet`, `TV`). The rows below 0.1 ipm or found in fewer than 5 years are left out. The dispersion is computed on the relative frequency of every year; the number of books is a lower bound, as a book with several forms of the lemma is counted once.
+The dictionary is built by `scripts/build_freq_dict.py` from the 1-grams: only the forms tagged with a part of speech and made of letters are counted (numbers in figures, punctuation and the tag `X` are dropped, but for the interjections: `oh`, `yeah`), and every form goes to its key by [`lemma_key`](#lemma_key). Google splits the contractions, and so does enTS: `they're` is `they` and `be`, `don't` is `do` and `not`, and the possessive `'s` is a lemma of its own. Google has no tag for proper nouns, so a noun form capitalized in at least 90% of its occurrences is `PROPN` and keeps its form, but for some usual nouns and acronyms (`university`, `internet`, `TV`). A participle that is more often an adjective in the treebanks of Universal Dependencies (`pleased`, `involved`), a verb to Google, is `ADJ` and a lemma of its own. The rows below 0.1 ipm or found in fewer than 5 years are left out. The dispersion is computed on the relative frequency of every year; the number of books is a lower bound, as a book with several forms of the lemma is counted once.
 
-For a lookup the parts of speech of a lemma are merged: the frequencies are summed, the range, the dispersion and the number of books are the greatest ones. The dictionary is read once per process, so a `FreqDict()` for every text is cheap. It is the source of the frequencies of [`LexicalStats`](../stats/lexical_stats.md), and the embedded list of the [frequency bands](../stats/lexical_stats.md#bands) holds its 10,000 most frequent lemmas, without the proper nouns and the lemmas that are not words. The dictionary size is `CORPUS_SIZE`, 414,389,827,584 words.
+For a lookup the parts of speech of a lemma are merged: the frequencies are summed, the range, the dispersion and the number of books are the greatest ones. The dictionary is read once per process, so a `FreqDict()` for every text is cheap. It is the source of the frequencies of [`LexicalStats`](../stats/lexical_stats.md), and the embedded list of the [frequency bands](../stats/lexical_stats.md#bands) holds its 10,000 most frequent lemmas, without the proper nouns and the lemmas that are not words. The dictionary size is `CORPUS_SIZE`, 414,664,252,877 words.
 
 The archive (0.9 MB) is kept in the repository of the library and downloaded once into the data directory, by `download()` or by the command [`ents download`](../cli.md).
 
@@ -69,7 +69,7 @@ An entry of the dictionary: a named tuple.
 | `dispersion` | `int` | Juilland's D over the years, from 0 to 100 |
 | `docs` | `int` | Number of books with the most widespread form of the lemma |
 
-The dictionary iterates over its records as `get_records()` without filters: `for record in fd` goes over the 109,161 rows of a lemma and a part of speech, while `len(fd)` counts the 90,835 lemmas with their parts of speech merged, as `lookup` and `in` see them.
+The dictionary iterates over its records as `get_records()` without filters: `for record in fd` goes over the 108,821 rows of a lemma and a part of speech, while `len(fd)` counts the 90,468 lemmas with their parts of speech merged, as `lookup` and `in` see them.
 
 ## Methods
 
@@ -106,18 +106,18 @@ A lemma that is not a string raises `SourceTypeError`.
 === "Result"
 
     ```
-    Entry(lemma='cat', pos=('NOUN',), ipm=46.62, range=40, dispersion=97, docs=1318315)
-    Entry(lemma='god', pos=('PROPN', 'NOUN', 'ADJ'), ipm=357.39, range=40, dispersion=95, docs=2076337)
-    (None, 51.17)
-    (155.27, 13.32)
-    (True, 90835, 109161)
+    Entry(lemma='cat', pos=('NOUN',), ipm=46.59, range=40, dispersion=97, docs=1318315)
+    Entry(lemma='god', pos=('PROPN', 'NOUN', 'ADJ'), ipm=357.15, range=40, dispersion=95, docs=2076337)
+    (None, 51.13)
+    (155.16, 12.3)
+    (True, 90468, 108821)
     ```
 
 `get_records(pos=None, min_ipm=None, limit=None)` returns the records of the dictionary - a row for every lemma and part of speech, by frequency - filtered by the part of speech and the minimum frequency; `get_texts` with the same parameters returns the lemmas.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `pos` | `str` | `None` | Part of speech: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ`, `PART` or `NUM` |
+| `pos` | `str` | `None` | Part of speech: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ`, `PART`, `NUM` or `INTJ` |
 | `min_ipm` | `float` | `None` | Minimum frequency |
 | `limit` | `int` | `None` | Number of records |
 
@@ -134,9 +134,9 @@ An unknown part of speech, a minimum frequency that is not a number and a `limit
 === "Result"
 
     ```
-    {'lemma': 'new', 'pos': 'PROPN', 'ipm': 785.69, 'range': 40, 'dispersion': 98, 'docs': 4025454}
-    {'lemma': 'u.s', 'pos': 'PROPN', 'ipm': 644.83, 'range': 40, 'dispersion': 94, 'docs': 3196247}
-    {'lemma': 'united', 'pos': 'PROPN', 'ipm': 590.72, 'range': 40, 'dispersion': 96, 'docs': 3826843}
+    {'lemma': 'new', 'pos': 'PROPN', 'ipm': 785.17, 'range': 40, 'dispersion': 98, 'docs': 4025454}
+    {'lemma': 'u.s', 'pos': 'PROPN', 'ipm': 644.41, 'range': 40, 'dispersion': 94, 'docs': 3196247}
+    {'lemma': 'united', 'pos': 'PROPN', 'ipm': 590.33, 'range': 40, 'dispersion': 96, 'docs': 3826843}
     ['not', 'when', 'also', 'only', 'so']
     ```
 

@@ -83,11 +83,11 @@ Against the dictionary a passage of *Alice's Adventures in Wonderland* gives its
 === "Result"
 
     ```
-    alice 2 18.02 26.3 10.93
-    conversation 2 62.72 21.3 9.13
-    sister 2 76.05 20.5 8.85
-    picture 2 127.12 18.5 8.11
-    peep 1 2.35 15.8 12.87
+    alice 2 18.0 26.3 10.93
+    conversation 2 62.68 21.3 9.13
+    sister 2 76.0 20.5 8.85
+    picture 2 127.03 18.5 8.11
+    peep 1 2.49 15.7 12.78
     ```
 
 ## Result

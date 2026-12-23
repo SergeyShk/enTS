@@ -1,4 +1,5 @@
 import unicodedata
+from collections import Counter
 from math import isnan, log2, log10
 
 import pytest
@@ -32,7 +33,7 @@ def test_words_and_lemmas(ls):
     assert (ls.n_words, ls.n_content_words) == (11, 5)
     assert ls.lexical_density == pytest.approx(5 / 11)
     assert ls.ranks == tuple(get_rank(lemma) for lemma in LEMMAS)
-    assert ls.ranks[:2] == (1, 2214)
+    assert ls.ranks[:2] == (1, 2220)
 
 
 def test_frequency(ls, freq_dict):
@@ -52,7 +53,7 @@ def test_surprisal(ls, freq_dict):
     expected = sum(-log2(freq_dict.ipm(lemma) / 1_000_000) for lemma in LEMMAS) / 11
     assert ls.surprisal == pytest.approx(expected)
     assert ls.perplexity == pytest.approx(2**expected)
-    assert calc_surprisal(["cat"], freq_dict) == pytest.approx(-log2(46.62 / 1_000_000))
+    assert calc_surprisal(["cat"], freq_dict) == pytest.approx(-log2(46.59 / 1_000_000))
     floor = freq_dict.min_ipm
     assert calc_surprisal(["felinologist"], freq_dict) == pytest.approx(-log2(floor / 1_000_000))
     assert isnan(calc_surprisal([], freq_dict))
@@ -103,6 +104,9 @@ def test_abbreviations(freq_dict):
     keys = dict(zip(ls.words, ls.keys, strict=True))
     assert [keys[word] for word in ("Mr.", "J.", "U.S.", "p.m.")] == ["mr", "j.", "u.s", "p.m"]
     assert not is_abbreviation(get_tree(parse_document("...")).words[0])
+    # Without a period next to it, etc is no abbreviation
+    tree = get_tree(parse_document("Lt. Lee left, etc . We left, etc! They left, etc"))
+    assert [word.form for word in tree.words if is_abbreviation(word)] == ["Lt."]
     with pytest.raises(SourceTypeError):
         is_abbreviation("Mr.")
 
@@ -158,7 +162,7 @@ def test_bands(ls):
         expected = sum(1 for rank in ranks if rank and rank <= band) / 11
         assert getattr(ls, f"p_top{band}") == pytest.approx(expected)
     assert ls.p_beyond_top10000 == pytest.approx(1 - ls.p_top10000)
-    assert ls.band_coverage(bands=iter((1, 2214))) == {1: 3 / 11, 2214: 1}
+    assert ls.band_coverage(bands=iter((1, 2220))) == {1: 3 / 11, 2220: 1}
     assert ls.band_coverage(unique=True)[1000] == pytest.approx(7 / 9)
     for bands in ((0,), (10_001,), 100, None, (100.5,)):
         with pytest.raises(ParameterError):
@@ -176,6 +180,16 @@ def test_top_lemmas():
         assert get_rank(lemma) is not None, lemma
     with pytest.raises(SourceTypeError):
         get_rank(5)
+
+
+def test_top_lemmas_follow_the_dictionary(freq_dict):
+    """The list is built with the archive: its lemmas go by the frequency without the names"""
+    ipm = Counter()
+    for record in freq_dict:
+        if record["pos"] != "PROPN":
+            ipm[record["lemma"]] += record["ipm"]
+    frequencies = [round(ipm[lemma], 2) for lemma in load_top_lemmas()]
+    assert frequencies == sorted(frequencies, reverse=True)
 
 
 def test_get_stats(ls, capsys):

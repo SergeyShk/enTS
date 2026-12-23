@@ -30,11 +30,11 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "2542ec84ce3b20379ed1c57fbfc266bbb199ae77"
+COMMIT = "5f26759ad6c19dcfd563fc414f4903d4df3365dc"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "4b996e763179e41a492700066eaa6c470993f91085f7e50d4ef3a7d21f820269"
+ARCHIVE_SHA256 = "13d3f1fb623ebba9ee26e40a582aa4d609aed2f5c0ab01b5cd354f571565d727"
 FILENAME = "freq_dict.tsv"
-CORPUS_SIZE = 414_389_827_584
+CORPUS_SIZE = 414_664_252_877
 POS_TAGS = (
     "NOUN",
     "PROPN",
@@ -47,6 +47,7 @@ POS_TAGS = (
     "CONJ",
     "PART",
     "NUM",
+    "INTJ",
 )
 # Forms the dictionary and CORPUS_SIZE count: words of letters, also with an apostrophe ('s,
 # o'clock), and letters with periods between them (u.s, ph.d); lemma_key cuts the last period
@@ -141,15 +142,16 @@ class FreqDict(Dataset):
     Frequency dictionary of English lemmas by Google Books Ngram
 
     Description:
-        90,835 lemmas (109,161 rows of a lemma and a part of speech) of the
-        American books of Google Books Ngram of 1980-2019, 414 billion words, with
+        90,468 lemmas (108,821 rows of a lemma and a part of speech) of the
+        American books of Google Books Ngram of 1980-2019, 415 billion words, with
         the frequency per million words, the range (the number of years out of
         40 in which the lemma occurs), Juilland's D over the years and the
         number of books. The forms are lower-cased and lemmatized by enMorph
         with their part of speech, so a word is looked up by its lemma_key; a
         noun form written with a capital letter in 90% of its occurrences is a
         proper noun (PROPN), as Google tags none, but for some usual nouns and
-        acronyms (university, TV). The rows below 0.1 ipm or
+        acronyms (university, TV), and a participle that Universal Dependencies mostly
+        take for an adjective is one (pleased). The rows below 0.1 ipm or
         found in fewer than 5 years are left out. The dictionary is derived
         from Google Books Ngram under CC BY 3.0 and is distributed under the
         same licence. For a lookup the parts of speech of a lemma are merged:
@@ -170,15 +172,15 @@ class FreqDict(Dataset):
 
     Looking up a lemma:
         >>> fd.lookup("cat")
-        Entry(lemma='cat', pos=('NOUN',), ipm=46.62, range=40, dispersion=97, docs=1318315)
+        Entry(lemma='cat', pos=('NOUN',), ipm=46.59, range=40, dispersion=97, docs=1318315)
         >>> fd.ipm("dog"), fd.ipm("color"), fd.ipm("colour")
-        (80.86, 155.27, 13.32)
+        (80.81, 155.16, 12.3)
 
     Iterating over the dictionary:
         >>> for record in fd.get_records(pos="NOUN", limit=2):
         ...     print(record)
-        {'lemma': 'state', 'pos': 'NOUN', 'ipm': 1772.06, 'range': 40, 'dispersion': 96, 'docs': 3818560}
-        {'lemma': 'time', 'pos': 'NOUN', 'ipm': 1710.75, 'range': 40, 'dispersion': 99, 'docs': 4328701}
+        {'lemma': 'state', 'pos': 'NOUN', 'ipm': 1770.88, 'range': 40, 'dispersion': 96, 'docs': 3818560}
+        {'lemma': 'time', 'pos': 'NOUN', 'ipm': 1709.62, 'range': 40, 'dispersion': 99, 'docs': 4328701}
 
     Arguments:
         data_dir (str|Path): Directory of the dictionary
@@ -420,7 +422,7 @@ class FreqDict(Dataset):
             >>> from ents.datasets.freq_dict import lemma_key
             >>> fd = FreqDict()
             >>> fd.lookup("mice"), fd.ipm(lemma_key("mice"))
-            (None, 51.17)
+            (None, 51.13)
         """
         if not isinstance(lemma, str):
             raise SourceTypeError(f"The lemma must be a string, not {type(lemma).__name__}")

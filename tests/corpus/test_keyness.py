@@ -70,9 +70,15 @@ def test_proper_nouns(freq_dict):
 
 
 def test_lemmas(freq_dict):
-    """A target of lemmas is looked up as it is"""
+    """A target of lemmas is looked up as it is, a name and an abbreviation by their own rows"""
     assert counts({"leaves": 1}, freq_dict) == {"leave": 1}
     assert counts(["Leaf", "2020"], freq_dict, lemmatize=False) == {"leaf": 1}
+    lemmas = ["Mr.", "U.S.", "Rogers", "O’Brien", "leave"]
+    found = keyness(lemmas, freq_dict, lemmatize=False)
+    assert {keyword.word: keyword.freq_reference for keyword in found} == {
+        lemma: pytest.approx(freq_dict.ipm(lemma) * CORPUS_SIZE / 1e6)
+        for lemma in ("mr", "u.s", "rogers", "o'brien", "leave")
+    }
     assert keyness("The cat.", freq_dict, lemmatize=False) == keyness(
         ["The", "cat"], freq_dict, lemmatize=False
     )

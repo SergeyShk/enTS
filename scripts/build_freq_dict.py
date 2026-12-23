@@ -5,7 +5,7 @@ The source is the American English corpus of Google Books Ngram, version 2020021
 (14 files, 8.2 GB), licensed under CC BY 3.0. Only the forms tagged with a part
 of speech are counted (the untagged lines repeat their sums), only the years
 FIRST_YEAR-LAST_YEAR, and only the forms of WORD_PATTERN: numbers in figures, punctuation
-and the tag X go. The corpus splits the contractions (they 're, do not for don't). The forms
+and the tag X go, but for the INTERJECTIONS. The corpus splits the contractions (they 're, do not for don't). The forms
 go to their keys by lemma_key, the function by which the library looks a word up: lower case,
 then the lemma of enMorph with the part of speech of Google in the tags of Universal
 Dependencies (UD_TAGS); Google tags the auxiliaries and the copulas as verbs, and lemma_key
@@ -22,7 +22,9 @@ For every lemma and part of speech the dictionary gives:
 A noun form that is written with a capital letter in at least PROPER_SHARE of its
 occurrences is a proper noun (PROPN) as a whole, the lower-case occurrences
 included, since the case variants are merged in the first pass: the tagset of
-Google has no such tag. The nouns of COMMON_NOUNS are the exceptions.
+Google has no such tag. The nouns of COMMON_NOUNS are the exceptions. A participle that UD
+takes for an adjective (pleased, concerned), a verb to Google, is counted as an adjective
+(is_participial_adjective).
 
 Usage:
     uv run python scripts/build_freq_dict.py NGRAMS_DIR OUTPUT_DIR
@@ -62,7 +64,7 @@ N_YEARS = LAST_YEAR - FIRST_YEAR + 1
 FILES = [f"1-{number:05}-of-00014.gz" for number in range(14)]
 WORKERS = 8
 FORMS = "forms.tsv.gz"
-# Tags of the words; X and the punctuation . go
+# Tags of the words; the punctuation . goes, and X keeps the words of INTERJECTIONS
 TAGS = {
     "NOUN": "NOUN",
     "VERB": "VERB",
@@ -74,11 +76,26 @@ TAGS = {
     "CONJ": "CONJ",
     "PRT": "PART",
     "NUM": "NUM",
+    "X": "INTJ",
 }
 # Parts of speech of UD for the lemmas of enMorph: Google does not tell a coordinating
 # from a subordinating conjunction, and its particles are also the adverbs of the phrasal
 # verbs, so the first analysis of these forms is taken
 UD_TAGS = {tag: "" if tag in ("CONJ", "PART") else tag for tag in TAGS.values()}
+# The interjections: Google has no tag for them, and its X is mostly foreign words, letters
+# and abbreviations
+INTERJECTIONS = frozenset(
+    {
+        "adieu", "ah", "aha", "ahem", "alas", "amen", "aw", "ay", "aye", "bah", "blah", "boo",
+        "bye", "damn", "dammit", "dear", "duh", "eh", "er", "gee", "goddamn", "goddammit",
+        "golly", "goodbye", "goody", "gosh", "gotcha", "ha", "hah", "hallelujah", "hee", "hell",
+        "hello", "hey", "hi", "hm", "hmm", "hmmm", "ho", "howdy", "huh", "hullo", "humph",
+        "hurrah", "jeez", "lo", "mmm", "nah", "naw", "no", "nope", "oh", "ok", "okay", "ooh",
+        "oops", "ouch", "ow", "please", "shh", "shhh", "shucks", "sorry", "sure", "ugh", "uh",
+        "um", "umm", "well", "whew", "whoa", "wow", "yah", "yay", "yea", "yeah", "yeh", "yep",
+        "yes", "yo",
+    }
+)  # fmt: skip
 # A form below this count in the period is not kept: it adds less than 0.002 ipm
 MIN_FORM_COUNT = 100
 PROPER_SHARE = 0.9
@@ -124,7 +141,9 @@ the Creative Commons Attribution 3.0 Unported License
 Changes: the forms tagged with a part of speech of the years 1980-2019 were
 lower-cased, lemmatized by enMorph {enmorph} with their part of speech and summed by
 lemma and part of speech; nouns written with a capital letter in 90% of their
-occurrences are proper nouns (PROPN) and keep their forms.
+occurrences are proper nouns (PROPN) and keep their forms; the interjections were taken
+from the forms tagged X, and the participles that are mostly adjectives (pleased) were
+counted as adjectives.
 {size} words; {rows} rows with at least 0.1 occurrences per million words found in
 at least 5 of the 40 years.
 
@@ -165,7 +184,8 @@ def count_file(path: Path) -> tuple[dict[tuple[str, str], list[int]], np.ndarray
             count = sum(years)
             if not count:
                 continue
-            totals += years
+            if tag != "X":
+                totals += years
             if count < MIN_FORM_COUNT:
                 continue
             key = (form, TAGS[tag])
@@ -221,6 +241,13 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
         totals = np.array(file.readline().rstrip("\n").split("\t")[2:], dtype=np.int64)
         for line in file:
             form, tag, count, books, capitals, *years = line.rstrip("\n").split("\t")
+            counts = np.array(years, dtype=np.int64)
+            if tag == "INTJ":
+                if form not in INTERJECTIONS:
+                    continue
+                totals += counts
+            elif tag == "VERB" and is_participial_adjective(form):
+                tag = "ADJ"
             # A proper noun keeps its form: a lemma would read Morales as moral
             proper = (
                 tag == "NOUN"
@@ -231,7 +258,6 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
                 lemma_key(form, pos="PROPN" if proper else UD_TAGS[tag]),
                 "PROPN" if proper else tag,
             )
-            counts = np.array(years, dtype=np.int64)
             stored = lemmas.get(key)
             if stored is None:
                 lemmas[key] = [int(count), int(books), counts]
@@ -240,6 +266,17 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
                 stored[1] = max(stored[1], int(books))
                 stored[2] = stored[2] + counts
     return totals, lemmas
+
+
+def is_participial_adjective(form: str) -> bool:
+    """Whether a participle, which Google tags as a verb, is more often an adjective in UD by
+    enMorph (pleased, concerned)"""
+    if not form.endswith(("ed", "en", "ing")):
+        return False
+    analyses = _get_morph_analyzer().analyze(form)
+    return sum(item.prob for item in analyses if item.pos == "ADJ") > 0.5 and not any(
+        item.pos == "VERB" and item.lemma == form for item in analyses
+    )
 
 
 def juilland(counts: np.ndarray, totals: np.ndarray) -> float:
