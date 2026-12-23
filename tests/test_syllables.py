@@ -197,7 +197,10 @@ def test_dictionary():
         ("dangerous", "dan ger ous"),
         ("pious", "pi ous"),
         ("director", "di rec tor"),
-        ("firearm", "fi r earm"),
+        ("firearm", "fi re arm"),
+        ("graveyard", "grave yard"),
+        ("employee", "em ploy ee"),
+        ("diarrhea", "di ar rhe a"),
         # The vowel of er and ur belongs to a letter before an r
         ("around", "a round"),
         ("powered", "pow ered"),

@@ -17,8 +17,8 @@ NEIGHBOURS = (1, -1, 2, -2, 3, -3, 4, -4)
 # Marks of a letter in the rules: no syllable, an unstressed and a stressed syllable
 SILENT, UNSTRESSED, STRESSED = "-", "0", "1"
 # Costs of the sounds of a letter that the training has not met, and of those that no letter has
-RARE_COST = 12.0
-ODD_COST = 25.0
+RARE_COST = 1200
+ODD_COST = 2500
 MAX_PHONES = 3
 
 Phones = tuple[str, ...]
@@ -29,20 +29,20 @@ class LetterSounds(NamedTuple):
     Sounds of the letters of English words
 
     Attributes:
-        costs (dict[str, dict[tuple[str], float]]): Cost of the sounds of every letter, the
+        costs (dict[str, dict[tuple[str], int]]): Cost of the sounds of every letter, the
             negative logarithm of their share
         rules (dict[str, tuple[str]]): Sounds of a letter by its context: the letter, its mark
             and its neighbours in the order of NEIGHBOURS
     """
 
-    costs: Mapping[str, Mapping[Phones, float]]
+    costs: Mapping[str, Mapping[Phones, int]]
     rules: Mapping[str, Phones]
 
 
 @_load_once
 def load_letter_sounds() -> LetterSounds:
     """The table of the letters and their sounds, built by scripts/build_letter_sounds.py"""
-    costs: dict[str, dict[Phones, float]] = {}
+    costs: dict[str, dict[Phones, int]] = {}
     rules: dict[str, Phones] = {}
     sounds: dict[str, Phones] = {}
     with gzip.open(LETTER_SOUNDS_FILE, "rt", encoding="utf-8") as file:
@@ -50,7 +50,7 @@ def load_letter_sounds() -> LetterSounds:
             context, phones, *cost = line.rstrip("\n").split("\t")
             value = sounds.setdefault(phones, tuple(phones.split()))
             if cost:
-                costs.setdefault(context, {})[value] = float(cost[0])
+                costs.setdefault(context, {})[value] = int(cost[0])
             else:
                 rules[context] = value
     return LetterSounds(costs, rules)
@@ -104,7 +104,7 @@ def read_letters(word: str, nuclei: Sequence[int], stress: int) -> list[str]:
 def align(
     word: str,
     phones: Sequence[str],
-    costs: Mapping[str, Mapping[Phones, float]] | None = None,
+    costs: Mapping[str, Mapping[Phones, int]] | None = None,
     nuclei: frozenset[int] | None = None,
 ) -> list[Phones] | None:
     """
@@ -117,7 +117,7 @@ def align(
     Arguments:
         word (str): Word of the letters a-z
         phones (list[str]): Sounds in ARPAbet without stress
-        costs (dict[str, dict[tuple[str], float]]|None): Costs of the sounds by letter,
+        costs (dict[str, dict[tuple[str], int]]|None): Costs of the sounds by letter,
             those of load_letter_sounds by default
         nuclei (frozenset[int]|None): Positions of the only letters that may have a vowel,
             and must have one
@@ -128,10 +128,10 @@ def align(
     """
     costs = load_letter_sounds().costs if costs is None else costs
     n_phones = len(phones)
-    best = {0: 0.0}
+    best = {0: 0}
     steps: list[dict[int, int]] = []
     for index, letter in enumerate(word):
-        current: dict[int, float] = {}
+        current: dict[int, int] = {}
         step: dict[int, int] = {}
         letter_costs = costs.get(letter, {})
         least = n_phones - MAX_PHONES * (len(word) - index - 1)

@@ -427,7 +427,7 @@ def _cut_sounds(sounds: list[str], word: str, letters: list[tuple[str, ...]] | N
                 # A silent e between the consonants: hope-less, but re-view
                 if (
                     owners
-                    and sounds[cut] != "Y"
+                    and (sounds[cut] != "Y" or word[owners[cut]] == "y")
                     and "e" in word[owners[cut - 1] + 1 : owners[cut]]
                 ):
                     break
@@ -458,7 +458,9 @@ def _cut_letters(
         if owners[cut - 1] == begin:
             # The x of two syllables: ex-tra
             begin += 1
-        elif sound == "Y" or (word[begin] in VOWELS and sound != "W"):
+        elif (sound == "Y" and word[begin] != "y") or (
+            word[begin] in VOWELS and sound not in ("W", "Y")
+        ):
             begin = _first_vowel_letter(word, letters, begin, start)
             if begin == owners[cut] and not letters[begin - 1]:
                 # bot-tle, fi-re
@@ -466,8 +468,11 @@ def _cut_letters(
             elif before in ("SH", "ZH") and word[begin] in "iu" and word[begin - 1] in "tcs":
                 # na-tion, mea-sure
                 begin -= 1
+            if before[:2] == "ER" and word[begin - 2 : begin] == "rh":
+                # diar-rhe-a
+                begin -= 1
             if before[:2] == "ER" and sound[-1] != "0" and word[begin - 1] == "r":
-                # di-rec-tor, but fi-r-earm
+                # di-rec-tor
                 begin -= begin - 1 > start
             elif before[:2] == "AW" and word[begin - 1 : begin + 1] == "ou":
                 # hou-r
@@ -499,11 +504,16 @@ def _cut_letters(
 def _first_vowel_letter(word: str, letters: list[tuple[str, ...]], begin: int, start: int) -> int:
     """The first of the vowel letters that spell one vowel: cof-fee, dan-ger-ous, pi-ous"""
     first = begin
-    while first - 1 > start and word[first - 1] in VOWELS and not letters[first - 1]:
+    while (
+        first - 1 > start
+        and word[first - 1] in VOWELS
+        and not letters[first - 1]
+        and letters[first - 2] != ("ER",)
+    ):
         first -= 1
     if word[first - 1] not in VOWELS:
         return first
-    return begin - (first < begin and word[begin - 1 : begin + 1] in ("ou", "io"))
+    return begin - (first < begin and word[begin - 1 : begin + 1] in ("ou", "io", "ee"))
 
 
 @_load_once

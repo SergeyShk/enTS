@@ -17,6 +17,7 @@ def read(word):
         ("mansplaining", "M AE1 N S P L EY0 N IH0 NG"),
         # A doubled consonant is one sound
         ("blogger", "B L AO1 G ER0"),
+        ("counselling", "K AW1 N S AH0 L IH0 NG"),
         # An r after ER adds no sound
         ("porosity", "P ER0 OW1 S AH0 T IY0"),
     ],

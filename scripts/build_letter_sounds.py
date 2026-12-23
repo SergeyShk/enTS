@@ -44,18 +44,19 @@ FIRST_SOUNDS = {
     "k": "K", "l": "L", "m": "M", "n": "N NG", "p": "P F", "q": "K", "r": "R", "s": "S SH Z ZH",
     "t": "T SH CH TH DH", "v": "V", "w": "W V", "y": "Y", "z": "Z ZH",
 }  # fmt: skip
-Costs = Mapping[str, Mapping[Phones, float]]
+# In hundredths: the sums of whole numbers are exact, and equal paths stay equal
+Costs = Mapping[str, Mapping[Phones, int]]
 
 
 def first_costs() -> Costs:
     """The costs of the first alignment"""
-    costs: dict[str, dict[Phones, float]] = {letter: {(): 1.5} for letter in ascii_lowercase}
+    costs: dict[str, dict[Phones, int]] = {letter: {(): 150} for letter in ascii_lowercase}
     for letter in "aeiouy":
-        costs[letter].update({(vowel,): 1.0 for vowel in VOWEL_PHONES})
+        costs[letter].update({(vowel,): 100 for vowel in VOWEL_PHONES})
     for letter, sounds in FIRST_SOUNDS.items():
         for number, sound in enumerate(sounds.split()):
-            costs[letter][(sound,)] = 1.0 if number else 0.1
-    costs["x"].update({("K", "S"): 0.5, ("G", "Z"): 0.5})
+            costs[letter][(sound,)] = 100 if number else 10
+    costs["x"].update({("K", "S"): 50, ("G", "Z"): 50})
     return costs
 
 
@@ -76,7 +77,7 @@ def train_costs(words: Mapping[str, Phones], nuclei: Mapping[str, list[int]] | N
                 counts[letter][sounds] += 1
         costs = {
             letter: {
-                sounds: -log(count / total)
+                sounds: round(-100 * log(count / total))
                 for sounds, count in counter.items()
                 if count > MIN_COUNT
             }
@@ -125,7 +126,7 @@ def build(words: Mapping[str, str]) -> str:
     }
     _, aligned = train_costs(regular, nuclei)
     lines = [
-        f"{letter}\t{' '.join(phones)}\t{cost:.2f}"
+        f"{letter}\t{' '.join(phones)}\t{cost}"
         for letter, letter_costs in sorted(costs.items())
         for phones, cost in sorted(letter_costs.items(), key=lambda item: (item[1], item[0]))
     ]

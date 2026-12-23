@@ -188,10 +188,10 @@ def _syllable_sounds(key: str) -> tuple[tuple[str, ...], ...]:
     """Sounds of every syllable of a lower-cased word - see syllable_sounds"""
     syllables: list[list[str]] = []
     last = ""
-    for _, phones in _divide(key):
+    for written, phones in _divide(key):
         sounds = [sound for phone in phones for sound in _sounds(phone)]
-        # The r of ER begins a syllable with a stressed vowel: di-rec-tor
-        if last.startswith("ER") and phones[0][-1] in "12":
+        # The r of ER begins a syllable with a stressed vowel: di-rec-tor, but cov-er-up
+        if last.startswith("ER") and phones[0][-1] in "12" and written[:1] in ("r", ""):
             sounds.insert(0, syllables[-1].pop())
         syllables.append(sounds)
         last = phones[-1]

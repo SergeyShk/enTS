@@ -108,6 +108,8 @@ def test_transcribe_is_case_insensitive():
         ("country", "kʌn tri"),
         # The r of er begins a syllable with a stressed vowel and no other
         ("director", "də rɛk tər"),
+        ("cover-up", "kʌv ər ʌp"),
+        ("diarrhea", "daɪ ə ri ə"),
         ("general", "dʒɛn ər əl"),
         ("narrate", "nɛr eɪt"),
         # A word that is not read by its letters
