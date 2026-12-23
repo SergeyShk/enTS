@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/claude-501/s/137283755198/scratchpad/wt-verse
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0
+collected 299 items
+
+tests/test_basic_stats.py ......................                         [  7%]
+tests/test_cli.py .................                                      [ 13%]
+tests/test_cohesion_stats.py ........................................... [ 27%]
+......................................                                   [ 40%]
+tests/test_constants.py .                                                [ 40%]
+tests/test_diversity_stats.py .............................              [ 50%]
+tests/test_docs.py ......................................                [ 62%]
+tests/test_exceptions.py .........                                       [ 65%]
+tests/test_extractors.py ...........................................     [ 80%]
+tests/test_familiar_words.py .........................                   [ 88%]
+tests/test_letter_sounds.py ...............                              [ 93%]
+tests/test_lexical_stats.py ...................                          [100%]
+
+============================= 299 passed in 4.31s ==============================

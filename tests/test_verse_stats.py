@@ -59,12 +59,12 @@ DACTYL = """Just for a handful of silver he left us,
 Just for a riband to stick in his coat—
 Found the one gift of which fortune bereft us,
 Lost all the others she lets us devote;"""
-# Edward Lear, A Book of Nonsense
 # Janet Little, From Snipe, a Favourite Dog, to His Master
 AMPHIBRACH = """O best of good masters, your mild disposition
 Perhaps may induce you to read my petition:
 Believe me in earnest, though acting the poet,
 My breast feels the smart, and mine actions do shew it."""
+# Edward Lear, A Book of Nonsense
 LIMERICK = """There was an Old Man with a beard,
 Who said, 'It is just as I feared!
 Two Owls and a Hen,

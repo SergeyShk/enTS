@@ -26,8 +26,7 @@ MIN_COMPOUND_PART = 4
 SUFFIX_WORDS = frozenset(
     {
         "ally", "cation", "fier", "ines", "ions", "ling", "ning", "ours", "pier", "rally", "rate",
-        "rated", "rates", "rating", "ration", "rations", "ries", "ring", "rings", "shed", "sian",
-        "sting",
+        "rated", "rates", "rating", "ration", "rations", "ries", "ring", "rings", "sian", "sting",
         "tics", "tier", "ting", "ying",
     }
 )  # fmt: skip
@@ -344,10 +343,12 @@ def _pronounce_run(run: str, start: int) -> list[Part]:
         return [Part(start, end, _add_s(base))]
     if phones := _look_up_variant(word):
         return [Part(start, end, phones)]
-    if run.endswith(("'d", "ed")) and (base := _look_up(run[:-2])):
+    if run.endswith(("'d", "ed")) and (base := _past_base(run)):
         return [Part(start, end, _add_ed(base))]
     best = None
-    for split in range(MIN_COMPOUND_PART, len(word) - MIN_COMPOUND_PART + 1):
+    # The ending of a verb in -ish is no shed: ravished
+    splits = 0 if word.endswith("ished") else len(word) - MIN_COMPOUND_PART + 1
+    for split in range(MIN_COMPOUND_PART, splits):
         if word[split:] in SUFFIX_WORDS:
             continue
         head, tail = _look_up(word[:split]), _look_up(word[split:])
@@ -406,11 +407,28 @@ def _restore(run: str) -> str | None:
             continue
         first = sum(map(len, letters[:place]))
         own = sounds[first : first + len(letters[place])]
-        left = [
-            "R" if sound == "ER0" else sound for sound in own if sound[-1] != "0" or sound == "ER0"
-        ]
-        return " ".join([*sounds[:first], *left, *sounds[first + len(own) :]])
+        # A vowel that is left out has no stress: more'n is no moreen
+        if any(sound[-1] == "1" for sound in own):
+            continue
+        before, after = sounds[:first], sounds[first + len(own) :]
+        left = [sound for sound in own if not sound[-1].isdigit()]
+        if own and own[-1].startswith("ER"):
+            is_near_vowel = any(sound[-1].isdigit() for sound in before[-1:] + after[:1])
+            left.append("R" if is_near_vowel else own[-1])
+        return " ".join([*before, *left, *after])
     return None
+
+
+def _past_base(run: str) -> str | None:
+    """The sounds of the word of the dictionary under a past form: reveng(e)d, mason(ed)"""
+    if run.endswith("eed"):
+        return None
+    stem = run[:-2]
+    base, silent = _look_up(stem), _look_up(f"{stem}e")
+    if stem[-1:] == stem[-2:-1]:
+        return base or _look_up(stem[:-1]) or silent
+    # An unstressed vowel before the ending belongs to a base without -e
+    return base if base and base.translate(_NO_PHONES).endswith("0") else silent or base
 
 
 def _past_stem(run: str) -> str:
