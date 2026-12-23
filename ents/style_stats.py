@@ -37,7 +37,7 @@ from .constants import (
     STYLE_STATS_DESC,
 )
 from .exceptions import SourceError, SourceTypeError
-from .utils import _annotated, _get_morph_analyzer, get_document, is_verbal_noun
+from .utils import _annotated, _get_morph_analyzer, _verb_lemmas, get_document, is_verbal_noun
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -397,13 +397,6 @@ def calc_verbal_nouns(nouns: Sequence[str]) -> float:
     check_words(nouns, "nouns")
     verbal = sum(1 for lemma in nouns if is_verbal_noun(lemma))
     return safe_divide(verbal, len(nouns), default=nan) * 100
-
-
-@lru_cache(maxsize=131072)
-def _verb_lemmas(form: str) -> tuple[str, ...]:
-    """The lemmas of a form as a verb or an auxiliary, the most probable first"""
-    analyses = _get_morph_analyzer().analyze(form)
-    return tuple(dict.fromkeys(item.lemma for item in analyses if item.pos in ("VERB", "AUX")))
 
 
 def _is_verb(word: str, alone: bool) -> bool:

@@ -1,12 +1,12 @@
 # Keywords
 
 ``` {.python .signature}
-keyness(target, reference, *, measure='log_likelihood', min_freq=1, positive=True, top_n=None, n=1, messages=None)
+keyness(target, reference, *, measure='log_likelihood', min_freq=1, positive=True, top_n=None, n=1, lemmatize=True, messages=None)
 ```
 
 --8<-- "corpus/keyness.md:keyness"
 
-`ents.corpus` re-exports the function of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) core. Words are extracted with [`WordsExtractor`](../extractors/words.md), the same way for both corpora.
+The function wraps `keyness` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) core and also takes the [frequency dictionary](../datasets/freqdict.md) `FreqDict` as the reference; `FrequencyReference` is in `ents.corpus` next to it. Words are extracted with [`WordsExtractor`](../extractors/words.md), the same way for both corpora.
 
 === "Code"
 
@@ -41,11 +41,54 @@ keyness(target, reference, *, measure='log_likelihood', min_freq=1, positive=Tru
 
 --8<-- "corpus/keyness.md:keyness-parameters"
 
+`target` may also be a text, split into the words of `WordsExtractor`; `reference` is not, so a reference text is passed as its words (`WordsExtractor().extract(text)`). `reference` may also be `FreqDict`, against which `target` is word forms, or lemmas looked up as they are with `lemmatize=False`. A frequency dictionary that is not downloaded raises `DatasetNotFoundError`; it holds words, so `n` above 1 with it raises `ParameterError`.
+
 --8<-- "corpus/keyness.md:check_keyness_params"
 
 ## Reference by frequencies
 
 --8<-- "corpus/keyness.md:FrequencyReference"
+
+The frequency dictionary `FreqDict` of Google Books Ngram passed as `reference` is turned into such a reference:
+
+| Field | `FreqDict` |
+| :---- | :--------- |
+| `counts` | the ipm of `FreqDict.word_ipm`, the proper nouns included, converted to occurrences in the corpus of the dictionary |
+| `size` | `CORPUS_SIZE`, 414 billion words of the books of 1980-2019 |
+| `missing` | the least frequency of the dictionary `FreqDict.min_ipm`, 0.1 ipm (about 41,000 occurrences) |
+| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): a keyword may carry the label of another lemma, *Rogers* is counted under `roger` |
+| `keep` | the forms made of the letters of `WORD_PATTERN`; numbers in figures, words with a hyphen and initials are left out |
+| `keys` | the key of `lemma_key` by the part of speech of enMorph in the context of the text, or of every list of words: *raked the leaves* - `leaf`, *he leaves* - `leave`; a proper noun takes the key of the word alone, under which `word_ipm` counts the rows of the proper nouns. The frequencies of a target have no context and take `key` |
+
+The target has to be counted the way the dictionary was: word forms in their case with the stop words kept. A contraction is two words in a text (*don't* - `do` and `not`), as in the dictionary, and only its first word in a list of words. The dictionary describes the register of the books, so the negative keywords of a text are the words of official and scholarly prose (`state`, `system`).
+
+Against the dictionary a passage of *Alice's Adventures in Wonderland* gives its topic:
+
+=== "Code"
+
+    ``` python
+    from ents.corpus import keyness
+    from ents.datasets import FreqDict
+
+    text = (
+        "Alice was beginning to get very tired of sitting by her sister on the bank, and of having "
+        "nothing to do: once or twice she had peeped into the book her sister was reading, but it had "
+        "no pictures or conversations in it, “and what is the use of a book,” thought Alice “without "
+        "pictures or conversations?”"
+    )
+    for k in keyness(text, FreqDict(), top_n=5):
+        print(k.word, k.freq_target, round(k.ipm_reference, 2), round(k.g2, 1), round(k.log_ratio, 2))
+    ```
+
+=== "Result"
+
+    ```
+    alice 2 18.02 26.3 10.93
+    conversation 2 62.72 21.3 9.13
+    sister 2 76.05 20.5 8.85
+    picture 2 127.12 18.5 8.11
+    peep 1 2.35 15.8 12.87
+    ```
 
 ## Result
 

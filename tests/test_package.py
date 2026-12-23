@@ -49,7 +49,7 @@ def test_corpus_and_visualizers_are_the_core():
     import ents.corpus
     import ents.visualizers
 
-    own = {"kwic", "sentence_lengths", "sentence_lengths_plot"}
+    own = {"keyness", "kwic", "sentence_lengths", "sentence_lengths_plot"}
     english = {"function_words_profile"}
     for package, core in ((ents.corpus, anyts.corpus), (ents.visualizers, anyts.visualizers)):
         for name in set(package.__all__) - english:

@@ -1,6 +1,18 @@
+import os
 from math import inf, nextafter
+from pathlib import Path
 
 import anyts.constants
+
+# Default directory of the datasets: ENTS_DATA_DIR or ents_data next to the package
+DEFAULT_DATA_DIR = (
+    Path(os.environ["ENTS_DATA_DIR"]).expanduser()
+    if os.environ.get("ENTS_DATA_DIR")
+    else Path(__file__).parent.parent.resolve() / "ents_data"
+)
+
+# User-Agent header of the downloads of the datasets
+USER_AGENT = "enTS"
 
 # Word forms that carry no content: the closed classes of the grammar with their contracted
 # forms, the adverbs that point, ask, negate, affirm or focus and the interjections
@@ -337,6 +349,28 @@ TITLE_WORDS = frozenset(
         "vice",
     }
 )  # fmt: skip
+
+# Lexical sophistication: the statistics by the frequency dictionary and by the list of the most
+# frequent lemmas, in the manner of TAALES
+LEXICAL_STATS_DESC = {
+    "coverage": "Share of words found in the frequency dictionary",
+    "mean_ipm": "Mean frequency (ipm)",
+    "mean_ipm_content": "Mean frequency of content words (ipm)",
+    "mean_log_ipm": "Mean log frequency (lg ipm)",
+    "mean_log_ipm_content": "Mean log frequency of content words",
+    "mean_range": "Mean range (years out of 40)",
+    "mean_dispersion": "Mean dispersion (D)",
+    "surprisal": "Mean surprisal (bits)",
+    "perplexity": "Unigram perplexity",
+    "p_top1000": "Share of words in the top 1000",
+    "p_top2000": "Share of words in the top 2000",
+    "p_top5000": "Share of words in the top 5000",
+    "p_top10000": "Share of words in the top 10000",
+    "p_beyond_top10000": "Share of words beyond the top 10000",
+    "lexical_density": "Lexical density",
+    "p_proper_nouns": "Share of proper nouns",
+    "p_abbreviations": "Share of abbreviations",
+}
 
 # Norms of plain English by the statistic, in the scales of describe: the average length of a
 # sentence of 15-20 words and 80-90% of the verbs in the active, by the Plain English Campaign

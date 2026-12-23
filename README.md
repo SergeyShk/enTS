@@ -24,7 +24,7 @@
 
 ---
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/pipeline.svg" alt="How enTS computes the statistics" width="760">
@@ -38,13 +38,14 @@
 * **[Lexical diversity metrics](https://sergeyshk.github.io/enTS/stats/diversity_stats/)** - 34 metrics: TTR and its variations, MATTR, MSTTR, MTLD and MAMTLD, HD-D, Simpson's and Yule's indices, entropy, Orlov's Z, the burstiness of the lexemes, Zipf's and Heaps' laws
 * **[Style metrics](https://sergeyshk.github.io/enTS/stats/style_stats/)** - the SEO indicators of Advego and Text.ru (nausea, water content, spam score, naturalness by Zipf's law, keyword density), the markers of the officialese style by the guides to plain English - verbal nouns, compound prepositions, parenthetical expressions and clichés - and its norms of the sentence length and the passive
 * **[Morphological statistics](https://sergeyshk.github.io/enTS/stats/morph_stats/)** - the parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of `be`, the contractions, the adverbs in `-ly`
+* **[Lexical sophistication statistics](https://sergeyshk.github.io/enTS/stats/lexical_stats/)** - how rare the words of a text are in the language, in the manner of TAALES: the frequency, the range and the dispersion of the lemmas by a dictionary of Google Books Ngram, the surprisal, the frequency bands from the top 1000 to the top 10000, the lexical density, the shares of the proper nouns and the abbreviations
 * **[Syntactic statistics](https://sergeyshk.github.io/enTS/stats/syntax_stats/)** - the measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with `be` and with `get`, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of `of`, the noun strings and the split predicates
 * **[Cohesion statistics](https://sergeyshk.github.io/enTS/stats/cohesion_stats/)** - the overlap of the nouns, the arguments and the content words between the sentences and the paragraphs, the givenness and the temporal cohesion in the manner of Coh-Metrix and TAACO, and 293 connectors by class: causal, adversative, concessive, temporal, additive, conditional and reformulative
 * **[Corpus measures](https://sergeyshk.github.io/enTS/corpus/keyness/)** - keywords and key n-grams against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants and rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words
 * **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
 
-Lexical sophistication by a frequency dictionary comes in 0.2; phonostatistics, verse, datasets and the report of enTS in 0.3.
+Phonostatistics, verse, the corpora of texts and the report of enTS come in 0.3.
 
 ## Installation
 
@@ -61,6 +62,8 @@ uv add pyents
 ```
 
 The plots need matplotlib and graphviz of the extra `viz`: `pip install "pyents[viz]"`. The distribution on PyPI is `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/).
+
+The statistics by the [frequency dictionary](https://sergeyshk.github.io/enTS/datasets/freqdict/) need it downloaded once with `ents download` or `FreqDict().download()`.
 
 ## Quick start
 
@@ -356,6 +359,27 @@ More in the [documentation](https://sergeyshk.github.io/enTS/stats/morph_stats/)
 </details>
 
 <details>
+<summary><b>Lexical sophistication statistics</b></summary>
+
+<br>
+
+The words are compared with a frequency dictionary of 90,835 English lemmas from the books of Google Books Ngram of 1980-2019:
+
+```python
+>>> from ents import LexicalStats
+>>> from ents.datasets import FreqDict
+
+>>> FreqDict().download()
+>>> ls = LexicalStats("The felinologist examined the tabby with equanimity")
+>>> round(ls.coverage, 2), round(ls.p_top1000, 2), round(ls.surprisal, 2)
+(0.86, 0.57, 13.28)
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/stats/lexical_stats/).
+
+</details>
+
+<details>
 <summary><b>Syntactic statistics</b></summary>
 
 <br>
@@ -482,7 +506,7 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## License
 
-[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain
+[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain, the frequency dictionary of Google Books Ngram and its list of lemmas - [CC BY 3.0](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md)
 
 ## Citation
 

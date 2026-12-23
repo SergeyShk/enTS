@@ -56,6 +56,7 @@ jobs:
         run: >-
           uv run --isolated --no-project --find-links deps --with dist/*.whl python -P -c
           "import ents; assert ents.BasicStats('The cat sleeps on the windowsill.').n_syllables == 8;
+          from ents.lexical_stats import get_rank; assert get_rank('the') == 1;
           assert ents.parse_document('The cats sleep.').words[1].deprel == 'nsubj'"
       - name: Check the command of the wheel
         run: >-

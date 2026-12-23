@@ -1,10 +1,10 @@
 [project]
 name = "pyents"
-version = "0.2.0.dev7"
+version = "0.2.0.dev8"
 description = "English Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT AND BSD-2-Clause"
+license = "MIT AND BSD-2-Clause AND CC-BY-3.0"
 license-files = ["LICENSE.txt", "ents/resources/README.md"]
 authors = [{ name = "Sergey Shkarin", email = "kouki.sergey@gmail.com" }]
 maintainers = [{ name = "Sergey Shkarin", email = "kouki.sergey@gmail.com" }]
@@ -62,9 +62,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["ents"]
+exclude = ["ents/datasets/data"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/ents", "/README.md", "/LICENSE.txt"]
+exclude = ["ents/datasets/data"]
 
 [project.optional-dependencies]
 viz = ["anyts[viz]"]

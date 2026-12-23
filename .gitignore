@@ -16,6 +16,9 @@ coverage.xml
 .pytest_cache
 .ruff_cache
 
+# Datasets
+ents_data
+
 # Documentation
 .cache
 site/

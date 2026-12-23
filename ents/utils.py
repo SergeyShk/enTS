@@ -291,6 +291,13 @@ def _lemma(word: str, pos: str) -> str:
     return lemma or (analyses[0].lemma if analyses else word)
 
 
+@lru_cache(maxsize=131072)
+def _verb_lemmas(form: str) -> tuple[str, ...]:
+    """The lemmas of a form as a verb or an auxiliary, the most probable first"""
+    analyses = _get_morph_analyzer().analyze(form)
+    return tuple(dict.fromkeys(item.lemma for item in analyses if item.pos in ("VERB", "AUX")))
+
+
 def _first_word(word: str) -> tuple[str, str | None]:
     """The form of the first word of a contraction or a possessive, before not with the lemma
     enMorph gives it in the token (can of CAN'T, not CA); any other word is returned as it is"""

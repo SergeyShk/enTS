@@ -58,7 +58,10 @@ CORE_MODULES = [
 ]
 CONSTANTS = [ents.constants, anyts.constants, *MODULES, *CORE_MODULES]
 # Pages whose name is not that of their module
-PAGE_MODULES = {"extractors": "ents.extractors"}
+PAGE_MODULES = {
+    "extractors": "ents.extractors",
+    "datasets/freqdict": "ents.datasets.freq_dict",
+}
 
 
 def default_text(value: object) -> str:
@@ -141,6 +144,7 @@ class FloatChecker(doctest.OutputChecker):
         return super().check_output(short(want), short(got), optionflags)
 
 
+@pytest.mark.usefixtures("default_dictionary")
 def test_readme_examples():
     """The examples of the README print what they give"""
     text = (ROOT / "README.md").read_text(encoding="utf-8")
