@@ -208,6 +208,8 @@ def test_words_with_a_hyphen():
     ss = StyleStats("A state-of-the-art design, a win-win: e-mail us.", cliches=phrases)
     assert ss.markers()["cliches"] == ("state of the art", "win win", "e-mail")
     assert ss.keyword_density(*phrases) == dict.fromkeys(phrases, 100 / len(ss.words))
+    ss = StyleStats("She bought in bulk after the buy-in.", cliches=["buy-in"])
+    assert ss.markers()["cliches"] == ("buy in",)
 
 
 def test_stopwords_with_an_apostrophe():

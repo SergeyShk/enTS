@@ -466,6 +466,9 @@ def expand_phrases(text: Sequence[str], phrases: Collection[str]) -> dict[str, s
             if lemma in heads:
                 forms.setdefault(lemma, []).append(form)
     for phrase, words in split:
+        # The first part of a noun with a hyphen is no verb of the text (buy-in - bought in)
+        if words[0] != _normalize(phrase).split()[0]:
+            continue
         if words[0] in forms and _is_verb(words[0], alone=len(words) == 1):
             for form in forms[words[0]]:
                 expanded.setdefault(" ".join([form, *words[1:]]), phrase)
