@@ -377,7 +377,14 @@ def test_scheme_letters_of_a_stanza():
 
 
 @pytest.mark.parametrize(
-    ("first", "second"), [("betray'd", "maid"), ("pow'r", "hour"), ("fire", "lyre")]
+    ("first", "second"),
+    [
+        ("betray'd", "maid"),
+        ("pow'r", "hour"),
+        ("fire", "lyre"),
+        ("cares", "pray'rs"),
+        ("cold", "soul'd"),
+    ],
 )
 def test_rhyme_of_other_spellings(first, second):
     vs = VerseStats(f"I see the {first}\nI see the {second}")

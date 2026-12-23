@@ -36,6 +36,8 @@ SILENT_E = re.compile(
 )
 # A consonant and l or r before a final e, es or ed form a syllable: table, acre, cycles
 SYLLABIC_E = re.compile(r"[^aeiouylr][lr]$")
+# A vowel of two letters before a consonant, long without a final e: soul, spear
+LONG_VOWEL = re.compile(r"[aeiouy]{2}[^aeiouy]$")
 FINAL_STRESS = re.compile(r"(?:ee|eer|ese|ette|esque|ique|oon|aire|eur|ade)s?$")
 PRE_SUFFIX_STRESS = re.compile(
     r"(?:[tscgx]i?on|ic|ical|ically|ity|ities|i(?:al|an|ous|ent|ence|ency|a)"
@@ -401,16 +403,19 @@ def _restore(run: str) -> str | None:
         return phones
     for vowel in "eio":
         word = run.replace("'", vowel, 1).replace("'", "")
-        sounds = (_look_up(word) or "").split()
+        phones = _look_up(word) or ""
+        sounds = phones.split()
         letters = align(word, [_BARE.get(sound, sound) for sound in sounds]) if sounds else None
         if letters is None:
             continue
         first = sum(map(len, letters[:place]))
         own = sounds[first : first + len(letters[place])]
-        # A vowel that is left out has no stress: more'n is no moreen
-        if any(sound[-1] == "1" for sound in own):
-            continue
         before, after = sounds[:first], sounds[first + len(own) :]
+        if any(sound[-1] == "1" for sound in own):
+            # A vowel that is left out has no stress: more'n is no moreen, but pray'r is prayer
+            if run[place - 1] in VOWELS and "0" not in phones and "2" not in phones:
+                return phones
+            continue
         left = [sound for sound in own if not sound[-1].isdigit()]
         if own and own[-1].startswith("ER"):
             is_near_vowel = any(sound[-1].isdigit() for sound in before[-1:] + after[:1])
@@ -427,8 +432,10 @@ def _past_base(run: str) -> str | None:
     base, silent = _look_up(stem), _look_up(f"{stem}e")
     if stem[-1:] == stem[-2:-1]:
         return base or _look_up(stem[:-1]) or silent
-    # An unstressed vowel before the ending belongs to a base without -e
-    return base if base and base.translate(_NO_PHONES).endswith("0") else silent or base
+    # An unstressed vowel or two letters of a vowel before the ending go with a base without -e
+    if base and (base.translate(_NO_PHONES).endswith("0") or LONG_VOWEL.search(stem)):
+        return base
+    return silent or base
 
 
 def _past_stem(run: str) -> str:
