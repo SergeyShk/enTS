@@ -43,6 +43,9 @@ def test_words_without_context(freq_dict):
     assert set(counts({"gamer": 1, "volunteering": 1, "Tori": 1}, freq_dict)) == {
         *("gamer", "volunteering", "tori"),
     }
+    # In any case, and as a proper noun of a text
+    assert counts({"Shorter": 1, "shorter": 2}, freq_dict) == {"short": 3}
+    assert counts("We eat at Thanksgiving.", freq_dict)["thanksgiving"] == 1
 
 
 def test_participles_and_pronouns(freq_dict):

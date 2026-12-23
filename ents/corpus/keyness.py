@@ -145,11 +145,9 @@ def keyness(
                 "The frequency dictionary holds words: the n-grams need the words of both "
                 f"corpora, not n={n}"
             )
-        keys = None
-        if lemmatize and not isinstance(target, Mapping):
-            tags_of = context if context is not None else _target_tags(_target_texts(target))
-            keys = _dictionary_keys(tags_of)
-        reference = _frequency_reference(reference, keys, lemmatize=lemmatize)
+        if context is None and lemmatize and not isinstance(target, Mapping):
+            context = _target_tags(_target_texts(target))
+        reference = _frequency_reference(reference, context, lemmatize=lemmatize)
     return anyts.corpus.keyness(
         target,
         reference,
@@ -196,14 +194,14 @@ def _target_tags(texts: tuple[tuple[str, ...], ...]) -> dict[tuple[str, ...], tu
 
 
 def _dictionary_keys(
-    tags_of: Mapping[tuple[str, ...], tuple[str, ...]],
+    tags_of: Mapping[tuple[str, ...], tuple[str, ...]], word_key: Callable[[str], str]
 ) -> Callable[[Sequence[str]], list[str]]:
     """Keys of the words of a text of the target by their parts of speech in context; a proper
     noun takes the key of the word alone, to which word_ipm brings the rows of proper nouns"""
 
     def keys(words: Sequence[str]) -> list[str]:
         return [
-            _dictionary_lemma(word, "" if tag == "PROPN" else tag)
+            word_key(word) if tag == "PROPN" else _dictionary_lemma(word, tag)
             for word, tag in zip(words, tags_of[tuple(words)], strict=True)
         ]
 
@@ -212,21 +210,26 @@ def _dictionary_keys(
 
 def _frequency_reference(
     freq_dict: FreqDict,
-    keys: Callable[[Sequence[str]], list[str]] | None,
+    tags_of: Mapping[tuple[str, ...], tuple[str, ...]] | None,
     *,
     lemmatize: bool,
 ) -> FrequencyReference:
     """The reference corpus of the frequency dictionary, as the docstring of keyness describes it"""
     size = float(CORPUS_SIZE)
+    keys = None
     if lemmatize:
         ipms = freq_dict.word_ipm
+        key = _word_key(ipms)
+        if tags_of is not None:
+            keys = _dictionary_keys(tags_of, key)
     else:
         ipms = {lemma: entry.ipm for lemma, entry in freq_dict.entries.items()}
+        key = _dictionary_form
     return FrequencyReference(
         {lemma: ipm * size / 1e6 for lemma, ipm in ipms.items()},
         size,
         freq_dict.min_ipm * size / 1e6,
-        _word_key(ipms) if lemmatize else _dictionary_form,
+        key,
         _is_dictionary_word,
         keys,
     )
@@ -242,7 +245,7 @@ def _word_key(ipms: Mapping[str, float]) -> Callable[[str], str]:
         ipm = ipms.get(lemma, 0)
         if ipm >= _RARE_IPM or (ipm and lemma.endswith(("er", "ing"))):
             return lemma
-        analyses = _get_morph_analyzer().analyze(word)
+        analyses = _get_morph_analyzer().analyze(_dictionary_form(word))
         if analyses and analyses[0].pos == "PROPN":
             return lemma
         lemmas = {lemma_key(word, pos=item.pos): None for item in analyses if item.pos != "PROPN"}
