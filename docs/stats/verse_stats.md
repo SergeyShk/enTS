@@ -127,7 +127,7 @@ The meter that fits the lines of the text best (`VERSE_METERS`):
 | `trochaic` | `+-` | Once upon a midnight dreary, while I pondered, weak and weary |
 | `anapestic` | `--+` | Not a creature was stirring, not even a mouse |
 | `dactylic` | `+--` | Just for a handful of silver he left us |
-| `amphibrachic` | `-+-` | Who said, 'It is just as I feared! |
+| `amphibrachic` | `-+-` | Perhaps may induce you to read my petition |
 
 `n_feet` is the most common number of feet: an iambic meter of 5 feet is the iambic pentameter. `c_feet` is the distribution of the lines, two numbers in a ballad stanza. `p_deviations` is the share of the feet that depart from the meter: an inverted foot inside a line, a missing or an extra syllable; an inverted foot at the start of an iambic line or after a pause is regular.
 
@@ -209,7 +209,7 @@ $$
 rhyme_scheme(text)
 ```
 
-The rhyme scheme of a poem: the schemes of the stanzas separated by spaces, `-` for an unrhymed line. The letters go in the order of the rhymes of the whole poem; when the 26 letters run out, the letter of a rhyme that no line can join any more is taken again.
+The rhyme scheme of a poem: the schemes of the stanzas separated by spaces, `-` for an unrhymed line. The letters go in the order of the rhymes of the whole poem; when the 26 letters run out, the letter of the rhyme that ended first is taken again.
 
 A line rhymes from the vowel of its last ictus on with a line at most `RHYME_WINDOW` (4) lines away, across the stanzas too. The kind of the rhyme is in `c_rhymes`:
 
@@ -310,7 +310,7 @@ The form of a poem is a sonnet of 14 lines of iambic pentameter - `Shakespearean
     ```
     'Shakespearean sonnet'
     (('ballad stanza',), 'ballad stanza')
-    ('amphibrachic', {2: 2, 3: 3}, 'limerick')
+    ('anapestic', {2: 2, 3: 3}, 'limerick')
     ```
 
 </div>
@@ -389,9 +389,11 @@ The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts) (
 3.  **Fitting.** Every line is fitted to each meter: the ictuses are the syllables that make the sum of the costs the smallest - of a stressed syllable off an ictus, an unstressed one on it, a missing and an extra syllable, an inverted foot, an ending unusual for the meter, two syllables read as one (*ev‿ery*, *many‿a*).
 4.  **The meter.** The meter with the smallest sum over the text wins. A line that differs in the number of feet from more than two thirds of the lines of its place in the stanzas is fitted again, a line of another number of feet at an extra cost.
 
-On the 1,057 lines of 73 poems of [For Better For Verse](https://prosody.lib.virginia.edu/) with the scansion of its editors, the number of feet is right for 94% of the lines, the stress for 92% of the syllables, and the meter for 86% of the poems. [prosodic](https://github.com/quadrismegistus/prosodic) 3.10.0 without eSpeak reads 775 of these lines: its number of feet is right for 82% of them and its stress for 91% of the syllables, ours for 95% and 93%.
+On the 1,057 lines of 73 poems of [For Better For Verse](https://prosody.lib.virginia.edu/) with the scansion of its editors, the number of feet is right for 94% of the lines, the stress for 92% of the syllables, and the meter for 86% of the poems. [prosodic](https://github.com/quadrismegistus/prosodic) 3.10.0 without eSpeak reads 775 of these lines: its number of feet is right for 82% of them and its stress for 91% of the syllables, ours for 94% and 93%.
 
-On the 93,031 lines of 1,320 English poems of the [Chicago Rhyming Poetry Corpus](https://github.com/sravanareddy/rhymedata), 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 66% of the stanzas. 92% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 23 have one, all of them texts of one to five lines. The costs and the near vowels were chosen on the same two corpora.
+On the 93,031 lines of 1,320 English poems of the [Chicago Rhyming Poetry Corpus](https://github.com/sravanareddy/rhymedata), 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 92% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 23 have one, all of them texts of one to five lines.
+
+On the 3,702 poems of the [Eighteenth-Century Poetry Archive](https://www.eighteenthcenturypoetry.org/) with one kind of foot in the annotation of its editor, the meter is the same for 97% of the poems, and we find 90% of its 114,281 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.
 
 ## Accentuation { #accentuate }
 

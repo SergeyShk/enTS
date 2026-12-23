@@ -60,6 +60,11 @@ Just for a riband to stick in his coat—
 Found the one gift of which fortune bereft us,
 Lost all the others she lets us devote;"""
 # Edward Lear, A Book of Nonsense
+# Janet Little, From Snipe, a Favourite Dog, to His Master
+AMPHIBRACH = """O best of good masters, your mild disposition
+Perhaps may induce you to read my petition:
+Believe me in earnest, though acting the poet,
+My breast feels the smart, and mine actions do shew it."""
 LIMERICK = """There was an Old Man with a beard,
 Who said, 'It is just as I feared!
 Two Owls and a Hen,
@@ -224,7 +229,11 @@ def test_syllables(sonnet):
             DACTYL, "dactylic", 4,
             ("+--++-+--+-", "+--+--+--+", "+--+--+--+-", "++-+--+--+"),
         ),
-        (LIMERICK, "amphibrachic", 3, ("-+-++--+", "-+--+--+", "++--+", "++--+", "-++-+--+")),
+        (LIMERICK, "anapestic", 3, ("-+-++--+", "-+--+--+", "++--+", "++--+", "-++-+--+")),
+        (
+            AMPHIBRACH, "amphibrachic", 4,
+            ("++-++--++-+-", "-+-++--+--+-", "-+--+--+--+-", "-++-+--+--+-"),
+        ),
     ],
 )  # fmt: skip
 def test_meters(text, meter, n_feet, patterns):
@@ -353,6 +362,28 @@ def test_scheme_letters():
     assert scheme.endswith("ZZAA")
 
 
+def test_scheme_letters_of_a_stanza():
+    """Two rhymes of a stanza have two letters after Z too"""
+    words = (
+        "day light sea|so hat dog|sun car sing|red book house|soon deep ship|wine cake bell|"
+        "bird joy land|game rope moss|cup sick page|mud beach fact"
+    )
+    stanzas = [
+        "\n".join(f"I see the {(a, b, c)[index]}" for index in (0, 1, 0, 1, 1, 2, 1, 2, 2))
+        for a, b, c in (stanza.split() for stanza in words.split("|"))
+    ]
+    schemes = VerseStats("\n\n".join(stanzas)).rhyme_schemes
+    assert [len(set(scheme)) for scheme in schemes] == [3] * 10
+
+
+@pytest.mark.parametrize(
+    ("first", "second"), [("betray'd", "maid"), ("pow'r", "hour"), ("fire", "lyre")]
+)
+def test_rhyme_of_other_spellings(first, second):
+    vs = VerseStats(f"I see the {first}\nI see the {second}")
+    assert vs.c_rhymes == {"perfect": 2}
+
+
 @pytest.mark.parametrize(("strophe", "text"), list(STROPHES.items()))
 def test_strophes(strophe, text):
     vs = VerseStats(text)
@@ -450,7 +481,7 @@ def test_by_parts():
     """The stanzas are the paragraphs of a document"""
     parts = VerseStats.by_parts(f"{BALLAD}\n\n{LIMERICK}", kind="paragraphs")
     assert list(parts["n_lines"]) == [4, 5]
-    assert list(parts["meter"]) == ["iambic", "amphibrachic"]
+    assert list(parts["meter"]) == ["iambic", "anapestic"]
     with pytest.raises(ParameterError):
         VerseStats.by_parts(BALLAD, kind="sentences")
 

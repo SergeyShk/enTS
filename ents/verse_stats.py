@@ -71,7 +71,7 @@ WEAK_COSTS = (0.0, 0.0, 0.0, 1.0, 4.0, 2.0, 1.0, 0.0, 0.0)
 UPBEAT_COSTS = {
     "iambic": {1: 0.0, 0: 2.5, 2: 2.5},
     "trochaic": {0: 0.0, 1: 2.5},
-    "anapestic": {2: 0.0, 1: 1.0, 0: 1.5, 3: 5.0},
+    "anapestic": {2: 0.0, 1: 0.4, 0: 1.5, 3: 5.0},
     "dactylic": {0: 0.0, 1: 1.0, 2: 1.5},
     "amphibrachic": {1: 0.0, 0: 1.0, 2: 1.0},
 }
@@ -84,7 +84,7 @@ ENDING_COSTS = {
     "trochaic": {0: 0.0, 1: 0.0, 2: 2.2},
     "anapestic": {0: 0.0, 1: 0.5, 2: 2.4},
     "dactylic": {2: 0.0, 1: 0.5, 0: 0.5},
-    "amphibrachic": {1: 0.0, 0: 0.5, 2: 2.4},
+    "amphibrachic": {1: 0.0, 0: 1.5, 2: 2.4},
 }
 # A stressed syllable after the last ictus
 LATE_STRESS_COST = 4.0
@@ -681,6 +681,9 @@ def _ending(line: _Line, scansion: _Scansion) -> _Ending:
     last = scansion.ictuses[-1]
     sounds = [sound for own in line.sounds[last:] for sound in own]
     place = next(index for index, sound in enumerate(sounds) if sound in VOWEL_SOUNDS)
+    if sounds[place] in ("aɪ", "aʊ", "ɔɪ") and sounds[place + 1 : place + 3] == ["ə", "r"]:
+        # The dictionary has fire in two syllables and lyre in one
+        del sounds[place + 1]
     letters = "".join(char for own in line.written[last:] for char in own if char.isalpha())
     start = next((index for index, letter in enumerate(letters) if letter in VOWELS), 0)
     return _Ending(
@@ -800,21 +803,20 @@ def _scheme_labels(groups: Sequence[int | None]) -> list[str]:
     Letters of the rhyme groups in the order of appearance, - for an unrhymed line
 
     Description:
-        When the 26 letters run out, the letter of a closed group is taken
-        again - of a group that no line in the window can join any more
+        When the 26 letters run out, the letter of the group that ended first
+        is taken again
     """
     last_lines = {group: number for number, group in enumerate(groups) if group is not None}
     letters: dict[int, str] = {}
     used: dict[str, int] = {}
     labels = []
-    for number, group in enumerate(groups):
+    for group in groups:
         if group is None:
             labels.append("-")
             continue
         if group not in letters:
             free = [letter for letter in string.ascii_uppercase if letter not in used]
-            closed = [letter for letter, other in used.items() if last_lines[other] < number]
-            letters[group] = free[0] if free else min(closed, default="Z")
+            letters[group] = free[0] if free else min(used, key=lambda key: last_lines[used[key]])
             used[letters[group]] = group
         labels.append(letters[group])
     return labels

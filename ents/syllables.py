@@ -372,7 +372,9 @@ def _restore(run: str) -> str | None:
     if place < 0:
         return None
     if run.endswith("y'd"):
-        return _look_up(f"{run[:-3]}ied")
+        return _look_up(f"{run[:-3]}ied") or _look_up(f"{run[:-3]}yed")
+    if run.startswith("o'er") and (rest := _look_up(run[4:])):
+        return f"AO2 R {rest}"
     if run.endswith("e'er"):
         head = _look_up(f"{run[:-4]}e") or _look_up(run[:-4]) if len(run) > 4 else None
         return f"{head.replace('1', '0')} EH1 R" if head else "EH1 R"

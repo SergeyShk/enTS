@@ -252,6 +252,8 @@ def test_syllabify(word, expected):
         # An apostrophe for a vowel
         ("confin'd", 2, 1),
         ("ally'd", 2, 1),
+        ("betray'd", 2, 1),
+        ("o'erthrown", 2, 1),
         ("heav'n", 1, 0),
         ("pow'r", 1, 0),
         ("ev'ry", 2, 0),
