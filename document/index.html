@@ -400,6 +400,26 @@
     
     
       <li class="md-tabs__item">
+        <a href="../datasets/freqdict/" class="md-tabs__link">
+          
+  
+  
+  Datasets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../visualizers/zipf/" class="md-tabs__link">
           
   
@@ -1180,6 +1200,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../stats/lexical_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical sophistication statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stats/syntax_stats/" class="md-nav__link">
         
   
@@ -1461,7 +1509,7 @@
   <span class="md-ellipsis">
     
   
-    Visualizers
+    Datasets
   
 
     
@@ -1474,6 +1522,91 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/freqdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequency dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualizers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1867,7 +2000,7 @@
 <h2 id="lemmatize">Lemma of a word<a class="headerlink" href="#lemmatize" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">lemmatize</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 </code></pre></div>
-<p>The lemma of a word taken apart from its sentence, by the first analysis of enMorph with the given part of speech, or by the first one of all without the part of speech or such an analysis. A contraction and a possessive have the lemma of their first word: <code>don't</code> - <code>do</code>, <code>I'm</code> - <code>I</code>, <code>Mary's</code> - <code>Mary</code>. A proper noun keeps its capital, and a word without analyses is its own lemma. The function is imported from <code>ents.utils</code>.</p>
+<p>The lemma of a word taken apart from its sentence, by the first analysis of enMorph with the given part of speech, or by the first one of all without the part of speech or such an analysis; a noun in -s that enMorph reads as a plural and as a lemma alike takes the singular (<code>roads</code> - <code>road</code>). A contraction and a possessive have the lemma of their first word: <code>don't</code> - <code>do</code>, <code>I'm</code> - <code>I</code>, <code>Mary's</code> - <code>Mary</code>. A proper noun keeps its capital, and a word without analyses is its own lemma. The function is imported from <code>ents.utils</code>.</p>
 <table>
 <thead>
 <tr>

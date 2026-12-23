@@ -400,6 +400,26 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../datasets/freqdict/" class="md-tabs__link">
+          
+  
+  
+  Datasets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../visualizers/zipf/" class="md-tabs__link">
           
   
@@ -1100,6 +1120,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../stats/lexical_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical sophistication statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../stats/syntax_stats/" class="md-nav__link">
         
   
@@ -1560,7 +1608,7 @@
   <span class="md-ellipsis">
     
   
-    Visualizers
+    Datasets
   
 
     
@@ -1573,6 +1621,91 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/freqdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequency dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualizers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1959,12 +2092,12 @@
 
 
 <h1 id="keywords">Keywords<a class="headerlink" href="#keywords" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">keyness</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s1">'log_likelihood'</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">keyness</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s1">'log_likelihood'</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lemmatize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Keyword extraction (keyness) for a target corpus against a reference one: the words that occur significantly more often in the target corpus than in the reference.</p>
 <p>Every word gets two values that <a href="http://eprints.lancs.ac.uk/51449/4/Gabrielatos_Marchi_Keyness.pdf">Gabrielatos and Marchi</a> and <a href="http://cass.lancs.ac.uk/log-ratio-an-informal-introduction/">Hardie</a> recommend reading together: the log-likelihood <span class="arithmatex">\(G^2\)</span> with its p-value (whether there is a difference) and Log Ratio (how large it is), plus the chosen measure <code>score</code>, which sorts the list. The measures of significance (<span class="arithmatex">\(G^2\)</span>, chi-square, BIC) and ELL, the effect size of <span class="arithmatex">\(G^2\)</span>, are negative when the word is more frequent in the reference; %DIFF, Log Ratio and the odds ratio are directional by construction.</p>
 <p>The reference may be a list of words, a mapping of frequencies (its size is the sum of the counts) or a <code>FrequencyReference</code>. Words are compared as they are: case, lemmatization and stop words belong to the word extractor, and both corpora have to be extracted the same way. A corpus of several texts is given as a list of their lists of words. With <code>n</code> above 1 the keywords are the n-grams of the words of every text, joined by underscores as the n-grams of <code>WordsExtractor</code> (<em>black_cat</em>), so an n-gram never runs across two texts; the counts and the sizes are those of the n-grams, and the frequencies per million are per million n-grams. Frequencies of n-grams - a sum of the <code>Counter</code> of the n-grams of every text, or a frequency dictionary of n-grams - go with <code>n=1</code>: a mapping and a <code>FrequencyReference</code> are refused with <code>n</code> above 1.</p>
-<p><code>ents.corpus</code> re-exports the function of the <a href="https://sergeyshk.github.io/anyTS/corpus/keyness/">anyTS</a> core. Words are extracted with <a href="../../extractors/words/"><code>WordsExtractor</code></a>, the same way for both corpora.</p>
+<p>The function wraps <code>keyness</code> of the <a href="https://sergeyshk.github.io/anyTS/corpus/keyness/">anyTS</a> core and also takes the <a href="../../datasets/freqdict/">frequency dictionary</a> <code>FreqDict</code> as the reference; <code>FrequencyReference</code> is in <code>ents.corpus</code> next to it. Words are extracted with <a href="../../extractors/words/"><code>WordsExtractor</code></a>, the same way for both corpora.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2056,6 +2189,7 @@
 </tbody>
 </table>
 <p>The parameters and the target corpus are checked by <code>check_keyness_params</code>; an <code>n</code> above 1 with frequencies or a <code>FrequencyReference</code> raises <code>ParameterError</code>. A reference that is not a list of strings, a list of such lists, a counter or a <code>FrequencyReference</code> raises <code>SourceTypeError</code>, and so does a corpus most of whose words, or of the words of one of its texts, hold a space: such words are texts, as the sentences of a text with a sentence of one word among them, not their words, while a phrase of several words among them passes. A negative, <code>nan</code> or infinite frequency of a counter and a corpus without words, or shorter than <code>n</code> words, raise <code>SourceError</code>.</p>
+<p><code>target</code> may also be a text, split into the words of <code>WordsExtractor</code>; <code>reference</code> is not, so a reference text is passed as its words (<code>WordsExtractor().extract(text)</code>). <code>reference</code> may also be <code>FreqDict</code>, against which <code>target</code> is word forms, or lemmas looked up as they are with <code>lemmatize=False</code>. A frequency dictionary that is not downloaded raises <code>DatasetNotFoundError</code>; it holds words, so <code>n</code> above 1 with it raises <code>ParameterError</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">check_keyness_params</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s1">'log_likelihood'</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks the parameters of <code>keyness</code> before a frequency dictionary is read: it raises <code>ParameterError</code> unless the measure is one of <code>KEYNESS_MEASURES</code>, the minimum frequency is an integer, the number of keywords is <code>None</code> or an integer of at least one, the length of the n-grams <code>n</code> is an integer of at least one and <code>positive</code> is a <code>bool</code>. With <code>target</code> it also raises <code>SourceTypeError</code> unless the target corpus is a list of strings, a list of such lists or a mapping of strings to whole frequencies, or if most of its words or of the words of one of its texts hold a space, and <code>SourceError</code> for a negative, nan or infinite frequency.</p>
@@ -2112,6 +2246,69 @@
 </tbody>
 </table>
 <p>Only the words of the target that <code>keep</code> passes are counted, under their key, in the frequencies and in the size alike. The keys of a list of words come from <code>keys</code> when it is given: it gets the words of every text in their order and returns a key for each, so a lemmatizer in context tells the homonyms apart where <code>key</code>, which sees a word alone, takes one analysis for all its occurrences. A target of the words of every sentence as a text of its own gives <code>keys</code> the bounds of the sentences, which a lemmatizer in context reads; the frequencies of words are the same, since a <code>FrequencyReference</code> counts single words. <code>key</code> keys a target given by its frequencies and the words without <code>keys</code>. A key missing from <code>counts</code> has the frequency <code>missing</code>, such as the least frequency of a dictionary: an upper bound, so its word may be a positive keyword but never a negative one. Negative keywords come only from the keys of <code>counts</code> that <code>keep</code> passes. A frequency is checked as it is read, so a large dictionary is not gone through for positive keywords: one that is not a number raises <code>SourceTypeError</code>, and a negative, <code>nan</code> or infinite one <code>SourceError</code>. A <code>size</code> or a <code>missing</code> that is not a finite number or is negative raises <code>ParameterError</code>, and a <code>key</code>, a <code>keep</code> or a <code>keys</code> that cannot be called <code>SourceTypeError</code>, as do keys that are not a string for every word of a text.</p>
+<p>The frequency dictionary <code>FreqDict</code> of Google Books Ngram passed as <code>reference</code> is turned into such a reference:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;"><code>FreqDict</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>counts</code></td>
+<td style="text-align: left;">the ipm of <code>FreqDict.word_ipm</code>, the proper nouns included, or of <code>FreqDict.entries</code> for a target of lemmas (<code>lemmatize=False</code>), converted to occurrences in the corpus of the dictionary</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>size</code></td>
+<td style="text-align: left;"><code>CORPUS_SIZE</code>, 415 billion words of the books of 1980-2019</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>missing</code></td>
+<td style="text-align: left;">the least frequency of the dictionary <code>FreqDict.min_ipm</code>, 0.1 ipm (about 41,000 occurrences)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;"><a href="../../datasets/freqdict/#lemma_key"><code>lemma_key</code></a>: a keyword may carry the label of another lemma, <em>Rogers</em> is counted under <code>roger</code>; a lemma goes to lower case without its last period</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>keep</code></td>
+<td style="text-align: left;">the forms made of the letters of <code>WORD_PATTERN</code>; numbers in figures, words with a hyphen and initials are left out</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>keys</code></td>
+<td style="text-align: left;">the key of <code>lemma_key</code> by the part of speech of enMorph in the context of the text, or of every list of words: <em>raked the leaves</em> - <code>leaf</code>, <em>he leaves</em> - <code>leave</code>; a proper noun takes the key of the word alone, under which <code>word_ipm</code> counts the rows of the proper nouns. The frequencies of a target have no context and take <code>key</code></td>
+</tr>
+</tbody>
+</table>
+<p>The target has to be counted the way the dictionary was: word forms in their case with the stop words kept. A contraction is two words in a text (<em>don't</em> - <code>do</code> and <code>not</code>), as in the dictionary, and only its first word in a list of words. The dictionary describes the register of the books, so the negative keywords of a text are the words of official and scholarly prose (<code>state</code>, <code>system</code>).</p>
+<p>Against the dictionary a passage of <em>Alice's Adventures in Wonderland</em> gives its topic:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">keyness</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FreqDict</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Alice was beginning to get very tired of sitting by her sister on the bank, and of having "</span>
+    <span class="s2">"nothing to do: once or twice she had peeped into the book her sister was reading, but it had "</span>
+    <span class="s2">"no pictures or conversations in it, “and what is the use of a book,” thought Alice “without "</span>
+    <span class="s2">"pictures or conversations?”"</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keyness</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">FreqDict</span><span class="p">(),</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">word</span><span class="p">,</span> <span class="n">k</span><span class="o">.</span><span class="n">freq_target</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">ipm_reference</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">g2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">log_ratio</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>alice 2 18.0 26.3 10.93
+conversation 2 62.68 21.3 9.13
+sister 2 76.0 20.5 8.85
+picture 2 127.03 18.5 8.11
+peep 1 2.49 15.7 12.78
+</code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">Keyword</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">freq_target</span><span class="p">,</span> <span class="n">freq_reference</span><span class="p">,</span> <span class="n">ipm_target</span><span class="p">,</span> <span class="n">ipm_reference</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">p_value</span><span class="p">,</span> <span class="n">log_ratio</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
 </code></pre></div>
