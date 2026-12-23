@@ -1515,6 +1515,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words of the tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calc_modifier_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chains of modifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency_triples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison of two trees
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2423,6 +2456,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words of the tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calc_modifier_chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chains of modifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency_triples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison of two trees
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3123,10 +3189,16 @@ Ratio of nouns to verbs                                    |   1.29
 <h3 id="verb_form">Verb forms<a class="headerlink" href="#verb_form" title="Permanent link">&para;</a></h3>
 <div class="signature highlight"><pre><span></span><code><span class="n">verb_form</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>The form of a word by the rules the constructions below are counted by: <code>Fin</code>, <code>Inf</code>, <code>Ger</code>, <code>Part</code> or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in <code>-ing</code> by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (<code>reading is fun</code>, <code>enjoys reading</code>, <code>thanks for reading</code>), and any other one is a participle (<code>a man reading a book</code>, <code>saw him reading</code>, <code>while reading</code>), as one with an auxiliary is (<code>is reading</code>). A form that shares the auxiliary of the verb before it is finite with it (<code>will go and see</code>, <code>was built and sold</code>).</p>
+<p>The form of a word by the rules the constructions below are counted by: <code>Fin</code>, <code>Inf</code>, <code>Ger</code>, <code>Part</code> or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in <code>-ing</code> by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (<code>reading books is fun</code>, <code>enjoys reading books</code>, <code>thanks for reading it</code>), and any other one is a participle (<code>a man reading a book</code>, <code>saw him reading it</code>, <code>while reading it</code>), as one with an auxiliary is (<code>is reading</code>). A form that shares the auxiliary of the verb before it is finite with it (<code>will go and see</code>, <code>was built and sold</code>).</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">predicate_form</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>The form of a predicate, that of its auxiliaries or its copula if there are any: <code>will go</code>, <code>has gone</code>, <code>doesn't know</code> and <code>is tall</code> are finite, <code>to have gone</code> is an infinitive, <code>being tall</code> a gerund or a participle.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_predicate</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word can be the predicate of its clause: a verb, an auxiliary, or a word with a subject or a copula of its own.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_participle</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word has the feature <code>VerbForm=Part</code>; a participle that the annotation takes for an adjective (<code>a broken window</code>) has none.</p>
 <table>
 <thead>
 <tr>
@@ -3169,7 +3241,34 @@ Ratio of nouns to verbs                                    |   1.29
 <div class="metric-card">
 <h3 id="valency">Valency of the finite predicates<a class="headerlink" href="#valency" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>verb_valency</code></p>
-<p>The mean number of the dependents of a verb whose predicate is finite (<code>predicate_form</code>), without its auxiliaries, its conjuncts and punctuation: <code>She has never seen the sea</code> gives 3.</p>
+<p>The mean valency (<code>calc_valency</code>) of the verbs whose predicate is finite (<code>predicate_form</code>), without their auxiliaries: <code>She has never seen the sea</code> gives 3.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_valency</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The valency of a word: the number of its dependent words (<code>get_children</code>), the relations <code>cc</code>, <code>conj</code>, <code>parataxis</code> and <code>punct</code> and their subtypes (<code>parataxis:discourse</code>) left out (<code>anyts.constants.VALENCY_IGNORED_DEPS</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="metric-card">
 <h3 id="coordination_chains">Coordination chains<a class="headerlink" href="#coordination_chains" title="Permanent link">&para;</a></h3>
@@ -3182,6 +3281,9 @@ Ratio of nouns to verbs                                    |   1.29
 <div class="signature highlight"><pre><span></span><code><span class="n">is_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a word heads a clause: the head of the sentence, a finite predicate of a complement, adverbial, relative or parenthetical clause, a coordinated predicate, or an infinitive with a clause of its own (<code>wants to go</code>, <code>asked him to go</code>). A participial and a gerund clause are counted apart, and an infinitive that modifies a noun (<code>the wish to go</code>) or makes one predicate with the word before it (<code>is_infinitive_periphrasis</code>) heads none.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether an infinitive under <code>xcomp</code> heads a clause of its own: <code>wants to go</code>, but not <code>has to go</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_infinitive_periphrasis</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether an infinitive with <code>to</code> makes one predicate with its head, a word of <code>INFINITIVE_PERIPHRASES</code>: the marginal modals (<code>has to go</code>, <code>needs to go</code>, <code>used to go</code>), the semi-auxiliaries (<code>is going to go</code>, <code>is able to go</code>, <code>is supposed to go</code>) and the catenative verbs of <em>A Comprehensive Grammar of the English Language</em> (Quirk et al. 1985; <code>seems to go</code>, <code>failed to go</code>), and the verbs of a phase (<code>began to go</code>).</p>
@@ -3210,7 +3312,7 @@ Ratio of nouns to verbs                                    |   1.29
 <p class="metric-meta"><code>subordinate_clauses_per_sent</code> · <code>p_complex_sents</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_subordinate_clause_head</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word heads a subordinate clause: a clause head whose predicate is no infinitive, of a complement, adverbial, relative or subject clause, or of a clause with a conjunction of <code>SUBORDINATING_MARKS</code> (<code>because</code>, <code>although</code>, <code>so that</code>). <code>p_complex_sents</code> is the share of the sentences with at least one subordinate clause.</p>
+<p>Checks whether a word heads a subordinate clause: a clause head whose predicate is no infinitive, of a complement, adverbial, relative or subject clause, or of a clause with a conjunction of <code>SUBORDINATING_MARKS</code> (<code>because</code>, <code>although</code>, <code>so that</code>). Direct speech with a verb of speaking (<code>"I am tired," said John</code>) is a complement clause too. <code>p_complex_sents</code> is the share of the sentences with at least one subordinate clause.</p>
 <table>
 <thead>
 <tr>
@@ -3383,7 +3485,7 @@ Ratio of nouns to verbs                                    |   1.29
 <p class="metric-meta"><code>participle_clauses_per_sent</code> · <code>mean_participle_clause_len</code> · <code>gerund_clauses_per_sent</code> · <code>mean_gerund_clause_len</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_participle_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word heads a participial clause: a participle (<a href="#verb_form"><code>verb_form</code></a>) with words of its own that is no part of a finite predicate - <code>the house built by the workers</code>, <code>a man reading a book</code>, <code>having read the book, he left</code>.</p>
+<p>Checks whether a word heads a participial clause: a participle (<a href="#verb_form"><code>verb_form</code></a>) with words of its own that is neither a part of a finite predicate nor an attribute before its noun (<code>a well-known writer</code>) - <code>the house built by the workers</code>, <code>a man reading a book</code>, <code>having read the book, he left</code>.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_gerund_clause</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a word heads a gerund clause: a gerund with words of its own besides the preposition - <code>reading books is fun</code>, <code>thanks for being patient</code>, but not <code>thanks for reading</code>. A gerund after a verb of a phase (<code>keep reading books</code>; <code>GERUND_PERIPHRASIS_VERBS</code>) and those coordinated with it make one predicate with the verb.</p>
@@ -3433,7 +3535,7 @@ Ratio of nouns to verbs                                    |   1.29
 <p class="metric-meta"><code>p_passive</code> · <code>p_agentless_passive</code> · <code>get_passives_per_sent</code></p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_passive</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word is a passive verb form: a verb with the auxiliary <code>be</code> or <code>get</code> of the passive, its own or that of the verb it is coordinated to (<code>was built and sold</code>, <code>got fired</code>). A participle that modifies a noun (<code>the house built by the workers</code>) is a participial clause instead, and one tagged as an adjective (<code>I was tired</code>) is a nominal predicate.</p>
+<p>Checks whether a word is a passive verb form: a verb with the auxiliary <code>be</code> or <code>get</code> of the passive, its own or that of the verb it is coordinated to (<code>was built and sold</code>, <code>got fired</code>), or one with a passive subject alone (<code>suspect arrested</code> in a headline). A participle that modifies a noun (<code>the house built by the workers</code>) is a participial clause instead, and one tagged as an adjective (<code>I was tired</code>) is a nominal predicate.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_agentless</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a word is a passive form with no agent: <code>the house was built</code>, but not <code>the house was built by the workers</code>.</p>
@@ -3510,14 +3612,17 @@ Ratio of nouns to verbs                                    |   1.29
 <div class="metric-card">
 <h3 id="constructions">Negations and split predicates<a class="headerlink" href="#constructions" title="Permanent link">&para;</a></h3>
 <p class="metric-meta"><code>negations_per_sent</code> · <code>split_predicates_per_sent</code> · <a href="https://digital.gov/guides/plain-language/writing#avoid-hidden-verbs">Plain language guide</a></p>
-<p>A word of negation is <code>not</code> with its contracted form or a word of <code>NEGATION_WORDS</code> (<code>no</code>, <code>never</code>, <code>nobody</code>, <code>nothing</code>, <code>none</code>, <code>nowhere</code>, <code>neither</code>).</p>
+<p>A word of negation is <code>not</code> with its contracted form or a word of <code>NEGATION_WORDS</code> (<code>no</code>, <code>never</code>, <code>nobody</code>, <code>nothing</code>, <code>none</code>, <code>nowhere</code>, <code>neither</code>), but not a conjunction (<code>neither... nor</code>).</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_negation</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a word of negation.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">find_split_predicates</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>The split predicates, pairs of a verb and a noun in the order of the words: the hidden verbs of the guides to plain language, <code>make a decision</code> instead of <code>decide</code>. A verb has one noun at most.</p>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_light_verb</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a word is a verb of <code>LIGHT_VERBS</code> (<code>make</code>, <code>take</code>, <code>give</code>, <code>conduct</code>, <code>carry out</code>).</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verb</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_split_predicate_noun</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether an object or a passive subject of a light verb is a noun derived from a verb (<code>is_verbal_noun</code> of <code>ents.utils</code>: <code>decision</code>, <code>use</code>, but not <code>station</code>), or whether a noun makes a fixed expression with its verb (<code>SPLIT_PREDICATE_NOUNS</code>: <code>take place</code>; after a preposition, <code>SPLIT_PREDICATE_PREPOSITIONS</code>: <code>take into account</code>).</p>
 <table>
@@ -3545,8 +3650,8 @@ Ratio of nouns to verbs                                    |   1.29
 <tr>
 <td style="text-align: left;"><code>verb</code></td>
 <td style="text-align: left;"><code>TreeWord</code></td>
-<td style="text-align: left;">-</td>
-<td style="text-align: left;">Verb the noun depends on (<code>is_split_predicate_noun</code>)</td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Verb the noun depends on, its head by default (<code>is_split_predicate_noun</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -3624,8 +3729,8 @@ Ratio of nouns to verbs                                    |   1.29
 </tr>
 <tr>
 <td style="text-align: left;">Participial clauses</td>
-<td style="text-align: right;">76.5</td>
-<td style="text-align: right;">81.1</td>
+<td style="text-align: right;">77.7</td>
+<td style="text-align: right;">81.5</td>
 </tr>
 <tr>
 <td style="text-align: left;">Gerund clauses</td>
@@ -3664,7 +3769,7 @@ Ratio of nouns to verbs                                    |   1.29
 </tr>
 </tbody>
 </table>
-<p>Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+9% and +13%) and the rare constructions: the chains of <code>of</code>, the noun strings, the passive with <code>get</code> and the objects before their verb.</p>
+<p>Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+6% and +12%) and the rare constructions: the chains of <code>of</code>, the noun strings, the passive with <code>get</code> and the objects before their verb.</p>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
 <p><code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a>, <code>print_stats</code> and <code>describe</code> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core; <code>describe</code> reads <code>p_passive</code> by the <a href="../style_stats/#norms">norm of plain English</a> and gives <code>None</code> for the other statistics.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Code</label><label for="__tabbed_9_2">Result</label></div>
@@ -3685,6 +3790,278 @@ sentence
 </div>
 </div>
 </div>
+<h2 id="words">Words of the tree<a class="headerlink" href="#words" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">get_words</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The words of a sequence of words of the tree in their order: those with a letter or a digit, so punctuation marks and symbols are left out.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>words</code></td>
+<td style="text-align: left;"><code>list[TreeWord]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the tree, such as those of a sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<div class="signature highlight"><pre><span></span><code><span class="n">base_dep</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The relation of a word without its subtype, which Universal Dependencies separates by a colon: <code>nsubj:pass</code> gives <code>nsubj</code>, <code>expl:pass</code> gives <code>expl</code>; a word without a relation gives an empty string.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<div class="signature highlight"><pre><span></span><code><span class="n">get_children</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The dependent words of a word, punctuation marks and symbols left out.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<div class="signature highlight"><pre><span></span><code><span class="n">subtree_len</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The number of words in the subtree of a word: the word itself and all of its direct and indirect dependents, punctuation left out; the arguments are those of <code>get_children</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">phrase_len</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The number of words in the phrase of a word (<code>get_phrase</code>), punctuation left out; the arguments are those of <code>get_children</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">get_phrase</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The words of the phrase of a word in the order of the text: its subtree (<code>get_subtree</code>) without its conjuncts and coordinating conjunctions (<code>conj</code>, <code>cc</code>, <code>anyts.constants.PHRASE_SKIPPED_DEPS</code>) with their subtrees, so each of the homogeneous phrases (<em>lifting the sword and starting to wave it</em>) stands alone; the arguments are those of <code>get_children</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_subordinating_mark</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">subordinating_marks</span><span class="o">=</span><span class="p">(),</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a mark is a subordinating conjunction: a word with the relation <code>mark</code> whose form in lower case, with the words of its fixed expression after a space (<em>so that</em>), is one of <code>subordinating_marks</code>. The default of the hook <code>SyntaxStats.is_subordinating_mark</code>, which a library overrides to read the context of a word that is a conjunction and a pronoun.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>subordinating_marks</code></td>
+<td style="text-align: left;"><code>Collection[str]</code></td>
+<td style="text-align: left;"><code>()</code></td>
+<td style="text-align: left;">Subordinating conjunctions in lower case, the words of a fixed expression after a space; none by default</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<p>Marks that are not a collection of strings raise <code>SourceTypeError</code>.</p>
+<h2 id="calc_modifier_chains">Chains of modifiers<a class="headerlink" href="#calc_modifier_chains" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_modifier_chains</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">is_modifier</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The lengths of the chains of nested modifiers, in the order of the words. A chain is two or more modifiers each hanging on the previous one, such as the complements of <code>the increase of the efficiency of the use of resources</code> (length 3); the check <code>is_modifier</code> of a language says what a modifier is (a complement with a preposition, a noun in the genitive). A chain starts at a modifier whose head is none, and its length is the number of modifiers in its longest branch. The links are those of <code>get_children</code>: punctuation is no link.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>words</code></td>
+<td style="text-align: left;"><code>list[TreeWord]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the tree, such as those of a sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_modifier</code></td>
+<td style="text-align: left;"><code>Callable[[TreeWord], bool]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Whether a word is a modifier of the chain</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<p>A check that is not callable raises <code>SourceTypeError</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_prep_complement</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether a word is a complement with a preposition: a word with the relation <code>nmod</code> or <code>obl</code> or a subtype of them (<code>anyts.constants.PREP_COMPLEMENT_DEPS</code>), or a predicate with a copula or a subject of its own out of a relative clause (<code>acl</code>), such as a nominal predicate of a language that drops the copula of the present tense, that has a dependent of the relation <code>case</code> that is an adposition (<code>ADP</code>) or begins one of several words (<code>fixed</code>: <em>in front of</em>). A noun in a case without a preposition and a possessive marker are none.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>TreeWord</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word of the tree</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependency_triples">Comparison of two trees<a class="headerlink" href="#dependency_triples" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">dependency_triples</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The dependency triples of the words of a sentence (<code>get_words</code>), in their order: the part of speech of the head of a word - the nearest word above it through punctuation - its relation without a subtype (<code>base_dep</code>) and its own part of speech, such as <code>("NOUN", "amod", "ADJ")</code> for <em>a red house</em>. The head of the sentence, and a word with no word above it, give an empty head and the relation <code>root</code>, whatever its label.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>words</code></td>
+<td style="text-align: left;"><code>list[TreeWord]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Words of the tree of a sentence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<p>Words that are not a list of <code>TreeWord</code> objects raise <code>SourceTypeError</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_edit_distance</span><span class="p">(</span><span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The mean edit distance of the items of adjacent sentences: the Levenshtein distance of every two - the fewest insertions, deletions and substitutions that turn one into the other - over the number of the items of the longer one, 0 for the same sequences and 1 for ones with no item in common; <code>nan</code> for fewer than two sentences.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sents</code></td>
+<td style="text-align: left;"><code>list[list]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Items of every sentence, such as its parts of speech</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<p>Sentences that are not a list of lists, or items that cannot be hashed, raise <code>SourceTypeError</code>.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">calc_multiset_similarity</span><span class="p">(</span><span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>The mean similarity of the multisets of the items of adjacent sentences: the weighted Jaccard similarity of every two - the items they share, each as many times as the sentence with fewer of them has it, over the items of both, each as many times as the sentence with more of them has it - 1 for the same multisets and for two empty ones, 0 for disjoint ones; <code>nan</code> for fewer than two sentences. A mapping is read by its keys, as a set.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sents</code></td>
+<td style="text-align: left;"><code>list[list]</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Items of every sentence, such as its dependency triples</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messages</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+</tr>
+</tbody>
+</table>
+<p>Sentences that are not a list of collections, or items that cannot be hashed, raise <code>SourceTypeError</code>.</p>
 
 
 

@@ -2205,7 +2205,7 @@ Participle                    |    1
 </tr>
 </tbody>
 </table>
-<p>The key of the base of every marker is in <code>MORPHOLOGY_MARKERS_BASE</code> of <code>ents.constants</code>. The first three markers sum to one but for the rare subjunctive; the verb forms are those of verbs and auxiliaries, without the participles that the annotation tags as adjectives (<code>a broken cup</code>).</p>
+<p>The key of the base of every marker is in <code>MORPHOLOGY_MARKERS_BASE</code> of <code>ents.constants</code>. The first three markers sum to one but for the rare subjunctive; the verb forms are those of verbs and auxiliaries, without the participles that the annotation tags as adjectives (<code>a broken cup</code>). The forms in <code>-ing</code> are gerunds or participles by the annotation of Universal Dependencies; the <a href="../syntax_stats/#participle_clauses">gerund clauses</a> read them by their place in the sentence.</p>
 <ul>
 <li>The modal verbs are <code>can</code>, <code>could</code>, <code>may</code>, <code>might</code>, <code>must</code>, <code>ought</code>, <code>shall</code>, <code>should</code>, <code>will</code> and <code>would</code> with their contracted forms (<code>'ll</code>, <code>won't</code>; <code>ents.morph_stats.is_modal</code>).</li>
 <li>A verb form is contracted when its token holds another word (<code>it's</code>, <code>don't</code>, <code>let's</code>, <code>gonna</code>; <code>ents.morph_stats.is_contracted</code>); <code>cannot</code> is not a contraction, and neither is a possessive (<code>Mary's</code>).</li>
