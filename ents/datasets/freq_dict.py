@@ -30,9 +30,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "45188e2eac2513b2a8622f0e6388e58d8b456edd"
+COMMIT = "cc440e5b5c27a567097b87837392f54315eb355e"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "b23c90f26336d63c3aa9e8e3898c318c9d371719309f6ab3a6a4fb29e94a98aa"
+ARCHIVE_SHA256 = "57d4bf8f3c965456d9b74e2d078d5e9348b3e8930b6efa5a6f76e103d148e250"
 FILENAME = "freq_dict.tsv"
 CORPUS_SIZE = 414_664_252_877
 POS_TAGS = (
@@ -58,9 +58,13 @@ ROMAN_NUMERAL = re.compile(r"m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|
 # The lemmas of enMorph that are one lemma of the dictionary: the possessive her is not told
 # from the her of she
 _SAME_LEMMA = {"her": "she", "hers": "she"}
-# Forms that are their own lemmas: enMorph reads the et of et al. as the dialectal past of eat
-# and ins as the plural of in
-_OWN_LEMMA = frozenset({"et", "ins"})
+# Forms that are their own lemmas, though enMorph reads them first as rare forms of others: the
+# et of et al. as a past of eat, shore of shear, Maria as the plural of mare
+_OWN_LEMMA = frozenset(
+    {
+        "bode", "et", "hans", "heft", "ins", "liter", "lump", "maria", "molt", "shore", "toll",
+    }
+)  # fmt: skip
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("dicts")
 
 

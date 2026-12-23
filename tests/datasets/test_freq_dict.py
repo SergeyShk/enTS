@@ -213,6 +213,9 @@ def test_bad_filters(freq_dict, bad_filter):
         ("roads", "NOUN", "road"),
         ("crises", "NOUN", "crisis"),
         ("et", "CCONJ", "et"),
+        ("shore", "VERB", "shore"),
+        ("liter", "", "liter"),
+        ("Maria", "", "maria"),
     ],
 )
 def test_lemma_key(freq_dict, word, pos, key):

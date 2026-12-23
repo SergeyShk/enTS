@@ -79,6 +79,9 @@ def test_kwic_by_lemma():
             "leaves",
             "left",
         ]
+    # The rare analyses of a keyword: leaf of leaves counts, limp of lamp does not
+    assert len(kwic(text, "leaves", by_lemma=True)) == 3
+    assert kwic("He limped to the table.", "lamp", by_lemma=True) == []
 
 
 def test_kwic_by_lemma_leaves_the_document():
