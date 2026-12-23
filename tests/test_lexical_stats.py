@@ -101,6 +101,7 @@ def test_participles(freq_dict):
     assert None not in ls.ranks
     # The verb is out of the list too
     assert _dictionary_lemma("tousled", "ADJ") == "tousled"
+    assert _dictionary_lemma("inning", "NOUN") == "inning"
 
 
 def test_pronouns(freq_dict):

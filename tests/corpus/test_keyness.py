@@ -39,6 +39,10 @@ def test_words_without_context(freq_dict):
     assert set(counts(dict.fromkeys(words, 1), freq_dict)) == {
         *("short", "sing", "utilize", "handwriting", "as", "ins", "felinologist"),
     }
+    # A form in -er or -ing with a row of its own and a name keep theirs
+    assert set(counts({"gamer": 1, "volunteering": 1, "Tori": 1}, freq_dict)) == {
+        *("gamer", "volunteering", "tori"),
+    }
 
 
 def test_participles_and_pronouns(freq_dict):

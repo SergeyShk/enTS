@@ -38,11 +38,10 @@ def _is_out_of_bands(word: str, rank: int | None) -> bool:
 
 
 def _dictionary_lemma(form: str, pos: str) -> str:
-    """The lemma_key of a word of a text; a participle or a gerund out of the list that enMorph
-    takes for an adjective or a noun (gone, done) has the lemma of the verb, as the dictionary
-    counts it"""
+    """The lemma_key of a word of a text; a participle out of the list that enMorph takes for an
+    adjective (gone, done) has the lemma of the verb, as the dictionary counts it"""
     lemma = lemma_key(form, pos=pos)
-    if pos in ("ADJ", "NOUN") and get_rank(lemma) is None and _is_participle(fold_form(form)):
+    if pos == "ADJ" and get_rank(lemma) is None and _is_participle(fold_form(form)):
         verb = lemma_key(form, pos="VERB")
         if get_rank(verb) is not None:
             return verb
@@ -140,7 +139,9 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         freq_dict (FreqDict): Frequency dictionary
         words (tuple[str]): Tuple of the words
         lemmas (tuple[str]): Tuple of the lemmas of the words by lemma_key, the
-            lower-case form for a proper noun; the bands are counted by them
+            lower-case form for a proper noun and the verb for a participle tagged as
+            an adjective whose form is out of the list (gone - go); the bands are
+            counted by them
         keys (tuple[str]): Tuple of the keys of the words in the frequency
             dictionary: the lemma of a proper noun when its form is not there
         n_words (int): Number of words
@@ -217,10 +218,9 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
 
         Description:
             The words of the tree of the document of parse with a letter or a
-            digit, without the numbers of NUMBER_PATTERN; the lemma of lemma_key by the
-            part of speech of the word, a proper noun in lower case, the content
-            words of token_info, the proper nouns by PROPN, and the abbreviations of
-            is_abbreviation
+            digit, without the numbers of NUMBER_PATTERN, with their lemmas (the
+            attribute lemmas); the content words of token_info, the proper nouns by
+            PROPN, and the abbreviations of is_abbreviation
 
         Arguments:
             source (str|Document): Data source
@@ -275,7 +275,8 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
     def band_coverage(
         self, *, bands: Iterable[int] = FREQUENCY_BANDS, unique: bool = False
     ) -> dict[int, float]:
-        """The shares of the core over the words of the bands, without those _is_out_of_bands"""
+        """The shares of the core over the words of the bands, without the abbreviations with
+        periods and the words of one or two letters out of the list"""
         shares = super().band_coverage(bands=bands, unique=unique)
         kept = [
             (lemma, rank)

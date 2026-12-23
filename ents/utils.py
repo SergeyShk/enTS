@@ -53,19 +53,20 @@ class _Loader(Protocol[P, R]):
 def _load_once(function: Callable[P, R]) -> _Loader[P, R]:
     """A loader of a resource that keeps what it has loaded; threads that meet the first use
     wait for one load instead of loading each"""
-    loaded: dict[tuple[Any, ...], R] = {}
+    loaded: dict[Any, R] = {}
     lock = threading.Lock()
 
     @functools.wraps(function)
-    def load(*args: Any) -> R:
+    def load(*args: P.args, **kwargs: P.kwargs) -> R:
+        key = args, tuple(sorted(kwargs.items()))
         try:
-            return loaded[args]
+            return loaded[key]
         except KeyError:
             pass
         with lock:
-            if args not in loaded:
-                loaded[args] = function(*args)  # type: ignore[call-arg]
-            return loaded[args]
+            if key not in loaded:
+                loaded[key] = function(*args, **kwargs)
+            return loaded[key]
 
     load.cache_clear = loaded.clear  # type: ignore[attr-defined]
     return cast("_Loader[P, R]", load)

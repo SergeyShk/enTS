@@ -35,7 +35,8 @@ def test_load_once_in_threads():
         first, *others = pool.map(first_use, ["a"] * 8)
     assert all(other is first for other in others)
     assert load("b") == ["b"]
-    assert loads == ["a", "b"]
+    assert load(name="b") == load("b")
+    assert loads == ["a", "b", "b"]
     load.cache_clear()
     assert load("a") is not first
 

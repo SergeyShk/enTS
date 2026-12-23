@@ -234,13 +234,17 @@ def _frequency_reference(
 
 def _word_key(ipms: Mapping[str, float]) -> Callable[[str], str]:
     """The key of a word without its part of speech: lemma_key, or, when the dictionary hardly has
-    it (shorter, sang), the most frequent lemma of the other analyses (short, sing)"""
+    it (shorter, sang), the most frequent lemma of the other analyses (short, sing); a name and a
+    form in -er or -ing with a row of its own (gamer) keep theirs"""
 
     def key(word: str) -> str:
         lemma = lemma_key(word)
-        if ipms.get(lemma, 0) >= _RARE_IPM:
+        ipm = ipms.get(lemma, 0)
+        if ipm >= _RARE_IPM or (ipm and lemma.endswith(("er", "ing"))):
             return lemma
-        analyses = _get_morph_analyzer().analyze(_dictionary_form(word))
+        analyses = _get_morph_analyzer().analyze(word)
+        if analyses and analyses[0].pos == "PROPN":
+            return lemma
         lemmas = {lemma_key(word, pos=item.pos): None for item in analyses if item.pos != "PROPN"}
         # A plural in -s of two letters is a word of its own (ins)
         return max(
