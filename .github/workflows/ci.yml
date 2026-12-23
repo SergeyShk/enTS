@@ -64,7 +64,7 @@ jobs:
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run tests
-        run: uv run --no-sync pytest --cov ents
+        run: uv run --no-sync pytest -m "not network" --cov ents
 
   test-lowest:
     name: test (lowest)
@@ -82,7 +82,7 @@ jobs:
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run tests
-        run: uv run --no-sync pytest
+        run: uv run --no-sync pytest -m "not network"
 
   test-no-viz:
     name: test (no viz)
@@ -102,7 +102,22 @@ jobs:
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run the tests without matplotlib and graphviz
-        run: uv run --no-sync pytest
+        run: uv run --no-sync pytest -m "not network"
+
+  network:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.13"
+      - name: Install dependencies
+        run: uv sync --locked --no-default-groups --group test
+      - name: Run the network tests
+        run: uv run --no-sync pytest -m network tests/datasets
 
   docs:
     runs-on: ubuntu-latest

@@ -2,7 +2,7 @@
 
 ![enTS](img/ents.svg)
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
@@ -75,6 +75,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
     The parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of `be`, the contractions, the adverbs in `-ly`
 
     [:octicons-arrow-right-24: Morphological statistics](stats/morph_stats.md)
+
+-   :material-school:{ .lg .middle } __Lexical sophistication__
+
+    ---
+
+    How rare the words of a text are in the language, in the manner of TAALES: the frequency, the range and the dispersion of the lemmas by a [dictionary](datasets/freqdict.md) of Google Books Ngram, the surprisal, the frequency bands from the top 1000 to the top 10000, the lexical density, the shares of the proper nouns and the abbreviations
+
+    [:octicons-arrow-right-24: Lexical sophistication statistics](stats/lexical_stats.md)
 
 -   :material-file-tree:{ .lg .middle } __Syntactic statistics__
 

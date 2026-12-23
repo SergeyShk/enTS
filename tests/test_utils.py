@@ -123,6 +123,24 @@ def test_lemmatize_pos(word, pos, expected):
     assert lemmatize(word, pos=pos) == expected
 
 
+@pytest.mark.parametrize(
+    ("word", "lemma"),
+    [
+        ("roads", "road"),
+        ("readers", "reader"),
+        ("wages", "wage"),
+        ("physics", "physics"),
+        ("measles", "measles"),
+        ("odds", "odds"),
+        ("series", "series"),
+        ("class", "class"),
+    ],
+)
+def test_lemmatize_plurals(word, lemma):
+    """A noun in -s that enMorph reads as a plural and as a lemma alike takes the singular"""
+    assert lemmatize(word, pos="NOUN") == lemmatize(word) == lemma
+
+
 def test_lemmatize_part_of_speech_by_name():
     with pytest.raises(TypeError):
         lemmatize("leaves", "NOUN")

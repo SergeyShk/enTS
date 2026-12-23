@@ -54,3 +54,13 @@ The lists of familiar words of Edgar Dale; used by `ents.familiar_words`.
 - `dale_769.txt` - the 769 words common to the list of the International Kindergarten Union and the first thousand of Thorndike's: Dale, E. A comparison of two word lists. *Educational Research Bulletin* 10(18), 1931, pp. 484-487. `tire (d)` is written out, and the name `New York` is left out.
 
 Both were transcribed from the scans of the articles, which are in the public domain in the United States: published there without a renewal of the copyright.
+
+## google_books_top10000.txt
+
+The 10,000 most frequent English lemmas, one per line in the order of decreasing frequency; used by `ents.lexical_stats` for the frequency bands.
+
+Derived from the American English corpus of Google Books Ngram, version 20200217, 1-grams (https://storage.googleapis.com/books/ngrams/books/datasetsv3.html), licensed under the Creative Commons Attribution 3.0 Unported License (https://creativecommons.org/licenses/by/3.0/); this file is distributed under the same licence.
+
+Changes: the forms tagged with a part of speech of the years 1980-2019 were lower-cased, lemmatized by enMorph 0.1.0 (https://github.com/SergeyShk/enMorph) with their part of speech and summed by lemma over the parts of speech. Left out are the proper nouns (nouns written with a capital letter in 90% of their occurrences, but for the usual nouns and acronyms listed in the script), the lemmas where they outweigh the other parts of speech, but for the adjectives (`national`), `god` and `march`, the lemmas of one and two letters that are no words, the Roman numerals and the lemmas unknown to enMorph. The list is built by `scripts/build_freq_dict.py` together with the frequency dictionary `FreqDict`.
+
+Source: Michel J.-B. et al. Quantitative analysis of culture using millions of digitized books. Science 331 (6014), 2011.

@@ -28,6 +28,7 @@ nav:
       - Lexical diversity metrics: stats/diversity_stats.md
       - Style metrics: stats/style_stats.md
       - Morphological statistics: stats/morph_stats.md
+      - Lexical sophistication statistics: stats/lexical_stats.md
       - Syntactic statistics: stats/syntax_stats.md
       - Cohesion statistics: stats/cohesion_stats.md
     - Corpus measures:
@@ -36,6 +37,8 @@ nav:
       - Word dispersion: corpus/dispersion.md
       - KWIC concordance: corpus/kwic.md
       - Stylometry: corpus/stylometry.md
+    - Datasets:
+      - Frequency dictionary: datasets/freqdict.md
     - Visualizers:
       - Zipf's law: visualizers/zipf.md
       - Literature fingerprinting: visualizers/fingerprinting.md

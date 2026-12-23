@@ -11,12 +11,16 @@ import pytest
 
 import ents
 from ents.cli import Command
+from ents.datasets import FreqDict
 from ents.utils import _annotated, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
     "A bird sings in the garden. No, it doesn't sing!"
 )
+
+
+pytestmark = pytest.mark.usefixtures("default_dictionary")
 
 
 @pytest.fixture
@@ -50,6 +54,7 @@ def test_json_is_the_flat_statistics(capsys, text_file):
         "diversity",
         "style",
         "morph",
+        "lexical",
         "syntax",
         "cohesion",
     ]
@@ -62,6 +67,7 @@ def test_json_is_the_flat_statistics(capsys, text_file):
     [
         ("basic", []),
         ("morph", ["_annotated"]),
+        ("lexical", ["_annotated"]),
         ("readability", ["_annotated"]),
         ("style", ["_annotated"]),
         ("syntax", ["parse_document"]),
@@ -86,7 +92,7 @@ def test_default_classes(capsys):
     help_text = " ".join(capsys.readouterr().out.split())
     assert (
         "basic, readability, unadapted_readability, diversity, style, "
-        "morph, syntax, cohesion; all by default"
+        "morph, lexical, syntax, cohesion; all by default"
     ) in help_text
 
 
@@ -100,6 +106,7 @@ def test_parts(capsys, text_file):
         "unadapted_readability",
         "style",
         "morph",
+        "lexical",
         "syntax",
     ]
     assert [record["n_words"] for record in found["basic"]] == [6, 6, 6, 4]
@@ -114,6 +121,22 @@ def test_report(tmp_path, text_file):
     assert not re.search(r"<script|<link|<img|(src|href)=\"(https?:)?//", page)
     assert ">Example<" in page
     assert "Flesch reading ease" in page
+
+
+def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):
+    """A class without the downloaded dictionary is left out with the command that downloads it"""
+    monkeypatch.setattr(FreqDict.__init__, "__kwdefaults__", {"data_dir": tmp_path})
+    assert Command().run(["stats", "-s", "basic,lexical", "-f", "json", text_file]) == 1
+    out, err = capsys.readouterr()
+    assert list(by_source(out)[text_file]) == ["basic"]
+    assert "lexical: The dataset freq_dict is not found" in err
+    assert "ents download freq_dict" in err
+
+
+def test_datasets():
+    command = Command()
+    assert list(command.datasets) == ["freq_dict"]
+    assert command.run(["download", "freq"]) == 2
 
 
 def test_version_and_file_errors(capsys, tmp_path):

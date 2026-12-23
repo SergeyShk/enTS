@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import copy
 import functools
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -22,6 +22,13 @@ if TYPE_CHECKING:
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
+# Nouns in -s that are no plurals, though enMorph gives them a singular (measle)
+_NOUNS_IN_S = frozenset(
+    {
+        "annals", "arrears", "hastings", "holmes", "measles", "menses", "molasses", "mumps",
+        "pons", "rickets", "summons", "trans", "venus",
+    }
+)  # fmt: skip
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -257,9 +264,10 @@ def lemmatize(word: str, *, pos: str = "") -> str:
     Description:
         The lemma of the first analysis with the part of speech (leaves: NOUN -
         leaf, VERB - leave), and without the part of speech or such an analysis
-        the lemma of the first analysis; a contraction and a possessive have the
-        lemma of their first word (don't - do, Mary's - Mary), and a word without
-        analyses is its own lemma
+        the lemma of the first analysis; a noun in -s that enMorph reads as a plural
+        and as a lemma alike takes the singular (roads - road). A contraction and a
+        possessive have the lemma of their first word (don't - do, Mary's - Mary),
+        and a word without analyses is its own lemma
 
     Arguments:
         word (str): Word form
@@ -285,10 +293,50 @@ def _lemma(word: str, pos: str) -> str:
     """The lemma of lemmatize"""
     form, lemma = _first_word(word)
     analyses = _get_morph_analyzer().analyze(form)
-    for analysis in analyses:
-        if analysis.pos == pos:
-            return analysis.lemma
-    return lemma or (analyses[0].lemma if analyses else word)
+    found = [analysis for analysis in analyses if analysis.pos == pos]
+    if found:
+        return _first_lemma(found)
+    return lemma or (_first_lemma(analyses) if analyses else word)
+
+
+def _first_lemma(analyses: Sequence[enmorph.Analysis]) -> str:
+    """The lemma of the first analysis, but the singular of a noun in -s that enMorph reads with
+    equal probabilities as its own lemma and as a plural (roads - road)"""
+    first = analyses[0]
+    form = first.lemma
+    if (
+        first.pos == "NOUN"
+        and form == first.word
+        and form.endswith("s")
+        and not form.endswith("ics")
+        and form not in _NOUNS_IN_S
+    ):
+        for other in analyses[1:]:
+            if (
+                other.prob == first.prob
+                and other.pos == "NOUN"
+                and other.feats.get("Number") == "Plur"
+                and _is_noun(other.lemma)
+            ):
+                return other.lemma
+    return form
+
+
+def _is_noun(word: str) -> bool:
+    """Whether a word is a noun by enMorph, no abbreviation or rare reading (re of res)"""
+    return (
+        len(word) > 2
+        and word.islower()
+        and sum(item.prob for item in _get_morph_analyzer().analyze(word) if item.pos == "NOUN")
+        >= 0.05
+    )
+
+
+@lru_cache(maxsize=131072)
+def _verb_lemmas(form: str) -> tuple[str, ...]:
+    """The lemmas of a form as a verb or an auxiliary, the most probable first"""
+    analyses = _get_morph_analyzer().analyze(form)
+    return tuple(dict.fromkeys(item.lemma for item in analyses if item.pos in ("VERB", "AUX")))
 
 
 def _first_word(word: str) -> tuple[str, str | None]:

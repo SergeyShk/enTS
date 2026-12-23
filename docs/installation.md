@@ -30,3 +30,11 @@ git clone https://github.com/SergeyShk/enTS.git
 cd enTS
 uv sync --all-groups
 ```
+
+## Datasets { #datasets }
+
+The [frequency dictionary](datasets/freqdict.md) is downloaded once by its `download()` method or by the command [`ents download`](cli.md); the statistics of [`LexicalStats`](stats/lexical_stats.md) by the dictionary and [`keyness`](corpus/keyness.md) against it need it. The archive goes to `dicts` in the directory `ents_data` next to the installed package (`ents.constants.DEFAULT_DATA_DIR`). Where that directory cannot be written, pass another one in `data_dir` (`FreqDict(data_dir="...")`) or set the environment variable `ENTS_DATA_DIR` before the package is imported:
+
+``` bash
+export ENTS_DATA_DIR=~/ents_data
+```
