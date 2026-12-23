@@ -56,9 +56,9 @@ The frequency dictionary `FreqDict` of Google Books Ngram passed as `reference` 
 | `counts` | the ipm of `FreqDict.word_ipm`, the proper nouns included, or of `FreqDict.entries` for a target of lemmas (`lemmatize=False`), converted to occurrences in the corpus of the dictionary |
 | `size` | `CORPUS_SIZE`, 415 billion words of the books of 1980-2019 |
 | `missing` | the least frequency of the dictionary `FreqDict.min_ipm`, 0.1 ipm (about 41,000 occurrences) |
-| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): a keyword may carry the label of another lemma, *Rogers* is counted under `roger`; a lemma goes to lower case without its last period |
+| `key` | [`lemma_key`](../datasets/freqdict.md#lemma_key): a keyword may carry the label of another lemma, *Rogers* is counted under `roger`; a word the dictionary hardly has takes the lemma of another analysis (*shorter* - `short`); a lemma goes to lower case without its last period |
 | `keep` | the forms made of the letters of `WORD_PATTERN`; numbers in figures, words with a hyphen and initials are left out |
-| `keys` | the key of `lemma_key` by the part of speech of enMorph in the context of the text, or of every list of words: *raked the leaves* - `leaf`, *he leaves* - `leave`; a proper noun takes the key of the word alone, under which `word_ipm` counts the rows of the proper nouns. The frequencies of a target have no context and take `key` |
+| `keys` | the lemma of [`LexicalStats`](../stats/lexical_stats.md) by the part of speech of enMorph in the context of the text, or of every list of words: *raked the leaves* - `leaf`, *he leaves* - `leave`; a proper noun takes the key of the word alone, under which `word_ipm` counts the rows of the proper nouns. The frequencies of a target have no context and take `key` |
 
 The target has to be counted the way the dictionary was: word forms in their case with the stop words kept. A contraction is two words in a text (*don't* - `do` and `not`), as in the dictionary, and only its first word in a list of words. The dictionary describes the register of the books, so the negative keywords of a text are the words of official and scholarly prose (`state`, `system`).
 

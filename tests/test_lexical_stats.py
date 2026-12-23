@@ -10,6 +10,7 @@ from ents.datasets import FreqDict
 from ents.exceptions import DatasetNotFoundError, ParameterError, SourceError, SourceTypeError
 from ents.lexical_stats import (
     FREQUENCY_BANDS,
+    _dictionary_lemma,
     calc_surprisal,
     get_rank,
     is_abbreviation,
@@ -93,6 +94,21 @@ def test_text_in_nfd(freq_dict):
     assert get_rank(unicodedata.normalize("NFD", "café")) == get_rank("café")
 
 
+def test_participles(freq_dict):
+    """A participle that enMorph takes for an adjective reaches the verb the dictionary counts"""
+    ls = LexicalStats("The cats are gone. The work is done. She was pleased.", freq_dict=freq_dict)
+    assert [ls.lemmas[i] for i in (3, 7, 10)] == ["go", "do", "pleased"]
+    assert None not in ls.ranks
+    # The verb is out of the list too
+    assert _dictionary_lemma("tousled", "ADJ") == "tousled"
+    assert _dictionary_lemma("inning", "NOUN") == "inning"
+
+
+def test_pronouns(freq_dict):
+    ls = LexicalStats("She saw her cat, and the cat was hers.", freq_dict=freq_dict)
+    assert ls.lemmas.count("she") == 3
+
+
 def test_abbreviations(freq_dict):
     text = "Mr. Smith met J. Lee of the U.S. Army at 5 p.m. in Washington, D.C. NASA left, etc."
     ls = LexicalStats(text, freq_dict=freq_dict)
@@ -112,17 +128,19 @@ def test_abbreviations(freq_dict):
 
 
 def test_bands_without_abbreviations_and_letters():
-    """An abbreviation with periods and a single letter out of the list are in no band and not
-    in the whole, so Pedro is the only word of eight beyond the top"""
-    ls = LexicalStats("Mr. J. Pedro saw the cats of the house x.")
-    assert ls.n_words == 10
-    assert ls.p_beyond_top10000 == pytest.approx(1 / 7)
-    assert ls.band_coverage(unique=True)[10000] == pytest.approx(5 / 6)
+    """An abbreviation with periods and one or two letters out of the list are in no band and
+    not in the whole, so Pedro is the only word of nine beyond the top"""
+    ls = LexicalStats("Mr. J. Pedro saw the cats of the house x at 5 PM.")
+    assert ls.n_words == 12
+    assert ls.p_beyond_top10000 == pytest.approx(1 / 8)
+    assert ls.band_coverage(unique=True)[10000] == pytest.approx(6 / 7)
 
 
 def test_numbers_are_no_words(freq_dict):
     ls = LexicalStats("In 2020 the 3rd cat ate 1,500 birds", freq_dict=freq_dict)
     assert ls.words == ("In", "the", "cat", "ate", "birds")
+    # The number of an item
+    assert LexicalStats("1. The cat\n2. The dog", freq_dict=freq_dict).n_words == 4
     with pytest.raises(SourceError):
         LexicalStats("2020, 3rd, 5.5", freq_dict=freq_dict)
 

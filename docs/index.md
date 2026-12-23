@@ -142,7 +142,7 @@ Requires Python 3.11 or newer.
 pip install pyents
 ```
 
-The dependencies, the plots and the name of the module are on the [Installation](installation.md) page.
+The dependencies, the frequency dictionary, the plots and the name of the module are on the [Installation](installation.md) page.
 
 ## Quick start
 

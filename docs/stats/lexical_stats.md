@@ -10,7 +10,7 @@ In enTS the metrics by the dictionary without the dictionary downloaded raise `D
 
 Unlike the [lexical diversity metrics](diversity_stats.md), which compare the words of a text with each other, here the words are compared with the frequencies of the language ([TAALES](https://doi.org/10.3758/s13428-017-0924-4)).
 
-The class extends the `LexicalStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) core with the English layer: the dictionary is the Google Books Ngram [`FreqDict`](../datasets/freqdict.md) (`freq_dict_class`), and the ranks of the lemmas and the size of the list (`rank`, `top_size`) come from the embedded list of its 10,000 most frequent lemmas ([`get_rank`](#bands)). Whether a word is a proper noun, and whether it is a content word, comes from the annotation, so the source has to be annotated: a string gets the analyses of [enMorph](https://github.com/SergeyShk/enMorph) in the context of its sentences, and a `Document` must carry the parts of speech. A contraction is two words (`did` and `n't`), as in the dictionary, so there may be more words than in [`BasicStats`](basic_stats.md). Numbers in figures (`2020`, `5.5`, `3rd`) are not words. The lemmas come from [`lemma_key`](../datasets/freqdict.md#lemma_key) with the part of speech of the word, not from the annotation; a proper noun keeps its lower-case form. The `print_stats` table has the descriptions of `LEXICAL_STATS_DESC` of `ents.constants`, with the range in years out of 40.
+The class extends the `LexicalStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/lexical_stats/) core with the English layer: the dictionary is the Google Books Ngram [`FreqDict`](../datasets/freqdict.md) (`freq_dict_class`), and the ranks of the lemmas and the size of the list (`rank`, `top_size`) come from the embedded list of its 10,000 most frequent lemmas ([`get_rank`](#bands)). Whether a word is a proper noun, and whether it is a content word, comes from the annotation, so the source has to be annotated: a string gets the analyses of [enMorph](https://github.com/SergeyShk/enMorph) in the context of its sentences, and a `Document` must carry the parts of speech. A contraction is two words (`did` and `n't`), as in the dictionary, so there may be more words than in [`BasicStats`](basic_stats.md). Numbers in figures (`2020`, `5.5`, `3rd`) are not words. The lemmas come from [`lemma_key`](../datasets/freqdict.md#lemma_key) with the part of speech of the word, not from the annotation; a proper noun keeps its lower-case form, and a participle tagged as an adjective takes the lemma of the verb when its form is not among the 10,000 most frequent lemmas (`gone` - `go`). The `print_stats` table has the descriptions of `LEXICAL_STATS_DESC` of `ents.constants`, with the range in years out of 40.
 
 === "Code"
 
@@ -83,7 +83,7 @@ The metrics rely on two resources; always read the means by the dictionary next 
 
 | Resource | Metrics | Availability |
 | :------- | :------ | :----------- |
-| [`FreqDict`](../datasets/freqdict.md) - 90,468 lemmas of Google Books Ngram (1980-2019) with ipm, range and dispersion | `coverage`, `mean_ipm*`, `mean_log_ipm*`, `mean_range`, `mean_dispersion`, `surprisal`, `perplexity` | downloaded once with `FreqDict().download()` or `ents download` |
+| [`FreqDict`](../datasets/freqdict.md) - 90,469 lemmas of Google Books Ngram (1980-2019) with ipm, range and dispersion | `coverage`, `mean_ipm*`, `mean_log_ipm*`, `mean_range`, `mean_dispersion`, `surprisal`, `perplexity` | downloaded once with `FreqDict().download()` or `ents download` |
 | The embedded list of the 10,000 most frequent lemmas of the same dictionary (`ents/resources/google_books_top10000.txt`, CC BY 3.0) | `p_top1000`, `p_top2000`, `p_top5000`, `p_top10000`, `p_beyond_top10000`, `band_coverage` | always |
 
 <div class="metric-card" markdown>
@@ -151,7 +151,7 @@ In enTS the dictionary is a `FreqDict` with the lowest frequency of 0.1 ipm: a d
 
 --8<-- "stats/lexical_stats.md:LexicalStats-bands"
 
-This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (`University`, `Brown`), while the names and their inflected parts (`London`, `States`) fall beyond the top 10000, so a text full of names has a greater share there. The abbreviations with periods and the single letters outside the list (`Mr.`, `U.S.`, `x`) are in no band and out of the whole.
+This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (`University`, `Brown`), while the names and their inflected parts (`London`, `States`) fall beyond the top 10000, so a text full of names has a greater share there. The abbreviations with periods and the words of one or two letters outside the list (`Mr.`, `U.S.`, `x`, `km`) are in no band and out of the whole.
 
 ``` {.python .signature}
 get_rank(lemma)

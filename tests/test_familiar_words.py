@@ -16,6 +16,7 @@ def unfamiliar(text, **params):
     [
         # Regular endings and the words listed themselves
         ("The boy’s armies dropped the oxen and the geese.", ["oxen"]),
+        ("The oxen stood there.", ["oxen"]),
         ("She was thrown out and shown the boys' burner.", ["burner"]),
         ("The bravest, prettier and redder cats made faster owners.", []),
         ("Two glasses, a dress and a compass.", ["compass"]),

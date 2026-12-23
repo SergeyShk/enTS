@@ -1,4 +1,5 @@
 import inspect
+import pickle
 from math import isnan
 
 import anyts.basic_stats
@@ -10,7 +11,7 @@ import ents.readability_stats
 from ents import BasicStats, ParameterError, ReadabilityStats, SourceError, SourceTypeError
 from ents.constants import READABILITY_GRADE_STATS, READABILITY_STATS_DESC
 from ents.readability_stats import calc_dale_chall, calc_spache
-from ents.utils import _annotated, get_document
+from ents.utils import _annotated, get_document, parse_document
 
 TEXT = "There are three kinds of lies: lies, damned lies, and statistics"
 WORD_LISTS = ("dale_chall", "spache", "p_unfamiliar_3000", "p_unfamiliar_769")
@@ -158,6 +159,14 @@ def test_formulas_over_the_lists_of_words():
 def test_parts_have_the_parts_of_speech():
     table = ReadabilityStats.by_parts(SAMPLES[1][0], kind="paragraphs")
     assert not table[list(WORD_LISTS)].isna().any(axis=None)
+
+
+def test_basic_stats_keep_no_document():
+    """Ready statistics of a Document give the same formulas and do not hold it"""
+    document = parse_document(SAMPLES[1][0] * 50)
+    bs = BasicStats(document)
+    assert len(pickle.dumps(bs)) < 2000
+    assert ReadabilityStats(bs).get_stats() == ReadabilityStats(document).get_stats()
 
 
 def test_dale_chall_and_spache():

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Collection, Mapping, Sequence
-from functools import cache
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING, NamedTuple
@@ -34,7 +33,7 @@ from .constants import (
     CONNECTOR_SUBORDINATORS,
     CONNECTOR_THAT_WORDS,
 )
-from .utils import _first_conjunct, _takes_word, get_document, parse_document
+from .utils import _first_conjunct, _load_once, _takes_word, get_document, parse_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -280,7 +279,7 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         )
 
 
-@cache
+@_load_once
 def load_connectors() -> Mapping[str, tuple[str, str]]:
     """
     Loading the dictionary of the connectors
@@ -437,14 +436,27 @@ def _form_after(word: TreeWord, distance: int) -> str:
     return words[index].form.lower() if index < len(words) else ""
 
 
+def _follows_word(word: TreeWord) -> bool:
+    """Whether a word, no mark or start of the sentence, stands before a word"""
+    before = word.tree.words[word.index - 1] if word.index else None
+    return before is not None and before.sentence == word.sentence and before.upos != "PUNCT"
+
+
 def _is_after_head(word: TreeWord) -> bool:
     return word.head is not None and word.head.index < word.index
 
 
 def _is_degree_adverb(word: TreeWord) -> bool:
-    """Whether an adverb modifies the adjective, the participle or the adverb next to it"""
+    """Whether an adverb modifies the adjective, the participle or the adverb next to it, or, for
+    so, one after other adverbs (so very tall, so well-made)"""
     head = word.head
-    if word.deprel != "advmod" or head is None or head.index != word.index + 1:
+    if word.deprel != "advmod" or head is None or head.index <= word.index:
+        return False
+    between = word.tree.words[word.index + 1 : head.index]
+    if between and not (
+        word.form.lower() == "so"
+        and all(near.upos == "ADV" or near.form == "-" for near in between)
+    ):
         return False
     if head.upos in ("ADJ", "ADV"):
         return True
@@ -471,10 +483,13 @@ def _is_adverb_yet(word: TreeWord) -> bool:
 
 
 def _is_that_of_clause(word: TreeWord) -> bool:
-    """Whether that is, that said and that being said open a clause and no comment"""
+    """Whether that is, that said and that being said open a clause and no comment; the comment
+    follows a mark (how reliable that is, though)"""
     following = [_form_after(word, distance) for distance in (1, 2, 3)]
     if following == ["is", "to", "say"] or following[:2] == ["is", "why"]:
         return False
+    if following[0] == "is" and _follows_word(word):
+        return True
     if following[:2] == ["being", "said"]:
         return following[2] not in CONNECTOR_COMMENT_MARKS
     return following[0] in ("is", "said") and following[1] not in CONNECTOR_COMMENT_MARKS

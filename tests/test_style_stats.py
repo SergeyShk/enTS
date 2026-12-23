@@ -184,6 +184,9 @@ def test_markers(ss):
         # The curly apostrophe
         ("What’s more, it works.", ["what’s more"]),
         ("Perhaps it probably works.", []),
+        ("First, wash it. The first cat, hopefully, sleeps.", ["first", "hopefully"]),
+        # A hyphen inside a word sets nothing off
+        ("Second-party help is rare. First-class seats sell.", []),
     ],
 )
 def test_parentheticals(text, expected):

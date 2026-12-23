@@ -26,13 +26,17 @@ from ents.syntax_stats import (
     is_gerund_clause,
     is_get_passive,
     is_infinitive,
+    is_infinitive_clause,
     is_infinitive_clause_head,
     is_infinitive_periphrasis,
     is_light_verb,
+    is_negation,
     is_of_modifier,
+    is_participle,
     is_participle_clause,
     is_passive,
     is_phrasal_verb,
+    is_predicate,
     is_split_predicate_noun,
     is_subordinate_clause_head,
     is_to_infinitive,
@@ -253,6 +257,11 @@ def test_clauses(text, clauses, subordinate, infinitive):
         ("They kept reading old books.", [], []),
         ("They kept reading old books and writing long letters.", [], []),
         ("According to the report, he left.", [], []),
+        # An attribute before its noun is no clause
+        ("He is a well-known writer of newly built and state-owned houses.", [], []),
+        # The preposition of the predicate after the form makes no gerund of it
+        ("Being in a hurry, he left.", ["hurry"], []),
+        ("Thanks for being in a hurry.", [], ["hurry"]),
     ],
 )
 def test_nonfinite_clauses(text, participles, gerunds):
@@ -275,6 +284,23 @@ def test_passive(text, passive, agentless, with_get):
     assert found(text, is_passive) == passive
     assert found(text, is_agentless) == agentless
     assert found(text, is_get_passive) == with_get
+
+
+def test_predicates_and_participles():
+    text = "She is a doctor and wants to go home."
+    assert found(text, is_predicate) == ["is", "doctor", "wants", "go"]
+    assert found("The broken window was closed.", is_participle) == ["closed"]
+
+
+def test_infinitive_clauses():
+    assert found("He wants to go. He has to go.", is_infinitive_clause) == ["go"]
+
+
+def test_negations():
+    text = "Nobody knows, and he doesn’t say no or not. Neither he nor she ever came."
+    negations = found(text, is_negation)
+    assert negations == ["Nobody", "n’t", "no", "not"]
+    assert SyntaxStats(text).negations_per_sent == len(negations) / 2
 
 
 def test_phrasal_verbs():
@@ -339,6 +365,9 @@ def test_light_verb_and_its_noun():
     assert not is_light_verb(tree["choice"])
     assert is_split_predicate_noun(tree["choice"], verb=tree["made"])
     assert not is_split_predicate_noun(tree["cake"], verb=tree["made"])
+    # The head of the noun by default
+    assert is_split_predicate_noun(tree["choice"])
+    assert not is_split_predicate_noun(tree["made"])
 
 
 def test_is_verbal_noun():
@@ -362,10 +391,11 @@ def test_word_checks():
     checks = [getattr(syntax, name) for name in names]
     for check in [*checks, verb_form, predicate_form]:
         with pytest.raises(SourceTypeError):
-            check("word", **({"verb": None} if check is is_split_predicate_noun else {}))
+            check("word")
     for function in (calc_of_chains, calc_noun_strings, find_split_predicates):
-        with pytest.raises(SourceTypeError):
-            function(["word"])
+        for wrong in (["word"], parse_document("The use of water."), None):
+            with pytest.raises(SourceTypeError):
+                function(wrong)
 
 
 def test_conjuncts_in_a_loop():

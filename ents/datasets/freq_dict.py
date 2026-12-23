@@ -1,7 +1,7 @@
 import csv
 import re
 from collections.abc import Iterator, Mapping
-from functools import cache, lru_cache
+from functools import lru_cache
 from itertools import islice
 from numbers import Real
 from pathlib import Path
@@ -13,7 +13,7 @@ from anyts.utils import check_word, fold_form
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
-from ..utils import _first_word, _verb_lemmas, lemmatize
+from ..utils import _first_word, _get_morph_analyzer, _load_once, _verb_lemmas, lemmatize
 
 NAME = "freq_dict"
 VERSION = 1
@@ -30,9 +30,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "5f26759ad6c19dcfd563fc414f4903d4df3365dc"
+COMMIT = "ac20ba9c96bf618baa1a58b8350572976fd01e07"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "13d3f1fb623ebba9ee26e40a582aa4d609aed2f5c0ab01b5cd354f571565d727"
+ARCHIVE_SHA256 = "4df3f804d8fb461eaba6b3869503c053f9a5834f3ac09052f031a40757e2275d"
 FILENAME = "freq_dict.tsv"
 CORPUS_SIZE = 414_664_252_877
 POS_TAGS = (
@@ -55,6 +55,9 @@ _LETTER = "[a-zß-öø-ž]"
 WORD_PATTERN = re.compile(rf"'?{_LETTER}+(?:'{_LETTER}+)*|(?:{_LETTER}{{1,2}}\.)+{_LETTER}{{1,2}}")
 # Roman numerals, which enMorph would inflect in lower case (iii - iius)
 ROMAN_NUMERAL = re.compile(r"m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|v?i{0,3})")
+# The lemmas of enMorph that are one lemma of the dictionary: the possessive her is not told
+# from the her of she
+_SAME_LEMMA = {"her": "she", "hers": "she"}
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("dicts")
 
 
@@ -88,7 +91,9 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         part of speech, so a capitalized word at the start of a sentence finds
         its lemma; a proper noun and a Roman numeral keep their form in lower
         case. A verb and an auxiliary take the first analysis of either (is -
-        be), as Google Books tags both as verbs. The last period of an
+        be), as Google Books tags both as verbs, but a participle that is mostly
+        an adjective is counted as one and keeps its form (pleased). The
+        possessive her and hers are counted under she. The last period of an
         abbreviation is cut (Mr. - mr, U.S. - u.s), but an initial (J.) keeps it.
         The dictionary is built with this function and the parts of speech of
         Google Books
@@ -115,13 +120,17 @@ def lemma_key(word: str, *, pos: str = "") -> str:
     """
     check_word(word)
     form = fold_form(word).replace("’", "'")
-    if pos == "PROPN" or ROMAN_NUMERAL.fullmatch(form):
+    if (
+        pos == "PROPN"
+        or ROMAN_NUMERAL.fullmatch(form)
+        or (pos == "VERB" and _is_participial_adjective(form))
+    ):
         key = form
     elif pos in ("VERB", "AUX") and (verb := _verb_lemma(form)):
         key = verb.lower()
     else:
         key = lemmatize(form, pos=pos).lower()
-    return _without_period(key)
+    return _SAME_LEMMA.get(key) or _without_period(key)
 
 
 @lru_cache(maxsize=131072)
@@ -130,6 +139,18 @@ def _verb_lemma(form: str) -> str | None:
     auxiliary"""
     first, lemma = _first_word(form)
     return lemma or next(iter(_verb_lemmas(first)), None)
+
+
+@lru_cache(maxsize=131072)
+def _is_participial_adjective(form: str) -> bool:
+    """Whether a participle, a verb for Google, is more often an adjective in UD by enMorph
+    (pleased, concerned)"""
+    if not form.endswith(("ed", "en", "ing")):
+        return False
+    analyses = _get_morph_analyzer().analyze(form)
+    return sum(item.prob for item in analyses if item.pos == "ADJ") > 0.5 and not any(
+        item.pos == "VERB" and item.lemma == form for item in analyses
+    )
 
 
 def _without_period(word: str) -> str:
@@ -142,7 +163,7 @@ class FreqDict(Dataset):
     Frequency dictionary of English lemmas by Google Books Ngram
 
     Description:
-        90,468 lemmas (108,821 rows of a lemma and a part of speech) of the
+        90,469 lemmas (108,819 rows of a lemma and a part of speech) of the
         American books of Google Books Ngram of 1980-2019, 415 billion words, with
         the frequency per million words, the range (the number of years out of
         40 in which the lemma occurs), Juilland's D over the years and the
@@ -201,6 +222,7 @@ class FreqDict(Dataset):
 
     Raises:
         SourceTypeError: If the directory of the data is not a string or a Path
+        DatasetNotFoundError: If the dictionary is read before it is downloaded
     """
 
     def __init__(self, *, data_dir: str | Path = DEFAULT_DATASET_DIR) -> None:
@@ -244,6 +266,7 @@ class FreqDict(Dataset):
             msg = (
                 f"The dataset {NAME} is not found\n{found}"
                 f"Download it with the command ents download {NAME} or in Python:\n"
+                ">>> from ents.datasets import FreqDict\n"
                 ">>> fd = FreqDict()\n"
                 ">>> fd.download()"
             )
@@ -288,6 +311,9 @@ class FreqDict(Dataset):
 
         Returns:
             iterator[dict[str, object]]: Records of the dictionary
+
+        Raises:
+            DatasetNotFoundError: If the dictionary is not downloaded
         """
         self.check_data()
         with self._filepath.open(encoding="utf-8", newline="") as file:
@@ -325,6 +351,7 @@ class FreqDict(Dataset):
             ParameterError: If the part of speech is unknown or the minimum frequency is
                 not a number
             ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dictionary is not downloaded
         """
         if pos is not None and not isinstance(pos, str):
             raise ParameterError(f"The part of speech must be a string, not {type(pos).__name__}")
@@ -363,6 +390,10 @@ class FreqDict(Dataset):
 
         Returns:
             iterator[str]: Lemmas
+
+        Raises:
+            ParameterError: If a filter is not of its type or its set (get_records)
+            DatasetNotFoundError: If the dictionary is not downloaded
         """
         for record in self.get_records(pos=pos, min_ipm=min_ipm, limit=limit):
             yield record["lemma"]
@@ -416,6 +447,7 @@ class FreqDict(Dataset):
 
         Raises:
             SourceTypeError: If the lemma is not a string
+            DatasetNotFoundError: If the dictionary is not downloaded
 
         Example:
             >>> from ents.datasets import FreqDict
@@ -440,6 +472,7 @@ class FreqDict(Dataset):
 
         Raises:
             SourceTypeError: If the lemma is not a string
+            DatasetNotFoundError: If the dictionary is not downloaded
         """
         entry = self.lookup(lemma)
         return entry.ipm if entry else 0.0
@@ -458,7 +491,7 @@ class FreqDict(Dataset):
         return isinstance(lemma, str) and fold_form(lemma) in self.entries
 
 
-@cache
+@_load_once
 def load_entries(filepath: Path) -> Mapping[str, Entry]:
     """
     Parsing the file of the dictionary into entries by lemma
@@ -496,7 +529,7 @@ def load_entries(filepath: Path) -> Mapping[str, Entry]:
     return MappingProxyType(entries)
 
 
-@cache
+@_load_once
 def load_min_ipm(filepath: Path) -> float:
     """
     Minimum frequency of an entry of the dictionary
@@ -514,7 +547,7 @@ def load_min_ipm(filepath: Path) -> float:
     return min(entry.ipm for entry in load_entries(filepath).values())
 
 
-@cache
+@_load_once
 def load_word_ipm(filepath: Path) -> Mapping[str, float]:
     """
     Frequencies of the dictionary by the key that a word form reaches without a part of speech

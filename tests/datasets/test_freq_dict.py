@@ -14,9 +14,6 @@ from ents.datasets import FreqDict, freq_dict as module
 from ents.datasets.freq_dict import (
     Entry,
     lemma_key,
-    load_entries,
-    load_min_ipm,
-    load_word_ipm,
 )
 from ents.exceptions import DatasetNotFoundError, DownloadError, ParameterError, SourceTypeError
 
@@ -78,7 +75,7 @@ def test_download(tmp_path):
     dictionary.download()
     assert dictionary.filepath == str((tmp_path / FILE).resolve())
     assert not (tmp_path / module.ARCHIVE).exists()
-    assert len(dictionary) == 90468
+    assert len(dictionary) == 90469
 
 
 def test_download_as_ents(tmp_path, monkeypatch):
@@ -96,20 +93,20 @@ def test_download_as_ents(tmp_path, monkeypatch):
 
 def test_download_extracts_again(tmp_path):
     dictionary = FreqDict(data_dir=tmp_path)
+    tables = []
     for _ in range(2):
         # The bundled archive keeps the test off the network
         shutil.copy(BUNDLED_ARCHIVE, tmp_path / module.ARCHIVE)
         dictionary.download()
-        # A new download reads the dictionary anew
-        assert load_entries.cache_info().currsize == 0
-        assert load_min_ipm.cache_info().currsize == 0
-        assert load_word_ipm.cache_info().currsize == 0
         assert dictionary.ipm("cat") == 46.59
         assert dictionary.min_ipm == 0.1
         assert not (tmp_path / module.ARCHIVE).exists()
         readme = Path(dictionary.filepath).with_name("README.txt").read_text(encoding="utf-8")
         assert "Creative Commons Attribution 3.0" in readme
+        tables.append((dictionary.entries, dictionary.word_ipm))
         Path(dictionary.filepath).unlink()
+    # A new download reads the dictionary anew
+    assert all(old is not new for old, new in zip(*tables, strict=True))
 
 
 def test_lookup(freq_dict):
@@ -139,6 +136,7 @@ def test_interjections_and_participles(freq_dict):
         assert freq_dict.lookup(lemma).pos[0] == "ADJ", lemma
         assert freq_dict.ipm(lemma) > 15
     assert freq_dict.lookup("open").pos[:2] == ("ADJ", "VERB")
+    assert lemma_key("pleased", pos="VERB") == "pleased"
     assert "roads" not in freq_dict
 
 
@@ -151,7 +149,7 @@ def test_word_ipm(freq_dict, records):
 
 
 def test_entries(freq_dict, records):
-    assert len(freq_dict) == 90468
+    assert len(freq_dict) == 90469
     assert freq_dict.min_ipm == 0.1
     rows = [record for record in records if record["lemma"] == "run"]
     entry = freq_dict.lookup("run")
@@ -161,7 +159,7 @@ def test_entries(freq_dict, records):
 
 
 def test_records(records):
-    assert len(records) == 108821
+    assert len(records) == 108819
     assert list(records[0].values()) == ["the", "DET", 60911.65, 40, 100, 4535685]
     ipms = [record["ipm"] for record in records]
     assert ipms == sorted(ipms, reverse=True)
@@ -200,6 +198,9 @@ def test_bad_filters(freq_dict, bad_filter):
         ("leaves", "NOUN", "leaf"),
         ("n’t", "PART", "not"),
         ("wo", "AUX", "will"),
+        ("her", "PRON", "she"),
+        ("Hers", "", "she"),
+        ("dais", "NOUN", "dais"),
         ("'s", "AUX", "be"),
         ("'s", "PART", "'s"),
         ("Mr.", "PROPN", "mr"),

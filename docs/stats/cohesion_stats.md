@@ -253,7 +253,7 @@ The dictionary of the connectors, the file `ents/resources/connectors.tsv`: 293 
 | Adversative | `adversative` | but, however, on the other hand, instead of |
 | Concessive | `concessive` | although, even if, despite, nevertheless |
 | Temporal | `temporal` | when, then, after, in the meantime |
-| Additive, the ordinals included | `additive` | and, also, moreover, first of all |
+| Additive, `firstly`, `secondly` and `thirdly` included | `additive` | and, also, moreover, first of all |
 | Conditional | `conditional` | if, unless, as long as, otherwise |
 | Reformulative, the examples included | `reformulative` | that is, in other words, for example, in fact |
 

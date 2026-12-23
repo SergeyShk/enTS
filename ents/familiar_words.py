@@ -12,7 +12,7 @@ from .constants import DALE_LISTS, FAMILIAR_ABBREVIATIONS, TITLE_WORDS
 from .exceptions import ParameterError, SourceError
 from .extractors import NUMBER_PATTERN
 from .syllables import TITLES
-from .utils import _annotated, _get_morph_analyzer, get_document
+from .utils import _annotated, _get_morph_analyzer, _load_once, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document, Token, Word
@@ -27,7 +27,7 @@ REGULAR_ENDINGS = (
 )  # fmt: skip
 
 
-@lru_cache(maxsize=len(DALE_LISTS))
+@_load_once
 def _dale_list(size: int) -> frozenset[str]:
     """The words of load_dale_list"""
     return frozenset((RESOURCES / f"dale_{size}.txt").read_text(encoding="utf-8").split())
@@ -189,6 +189,9 @@ def _is_familiar_word(word: Word, words: Collection[str]) -> bool:
     is_participle = upos == "ADJ" or (upos == "VERB" and lemma != form)
     if is_participle and form.endswith("en") and form[:-1] in words:
         return True
+    if upos == "NOUN" and not form.endswith(("s", "ing", "ed")):
+        # An irregular plural: oxen
+        return False
     if lemma != form:
         return lemma in words and lemma in _bases(form)
     # A form with a lemma of its own: training, tired, stairs

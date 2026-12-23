@@ -106,7 +106,7 @@ The shares of the forms that mark the register of an English text, each of its o
 | `p_contracted` | of the verb forms written in a contraction | verb forms (`verb_forms`) |
 | `p_ly_adverbs` | of the adverbs in `-ly` | adverbs (`adverbs`) |
 
-The key of the base of every marker is in `MORPHOLOGY_MARKERS_BASE` of `ents.constants`. The first three markers sum to one but for the rare subjunctive; the verb forms are those of verbs and auxiliaries, without the participles that the annotation tags as adjectives (`a broken cup`).
+The key of the base of every marker is in `MORPHOLOGY_MARKERS_BASE` of `ents.constants`. The first three markers sum to one but for the rare subjunctive; the verb forms are those of verbs and auxiliaries, without the participles that the annotation tags as adjectives (`a broken cup`). The forms in `-ing` are gerunds or participles by the annotation of Universal Dependencies; the [gerund clauses](syntax_stats.md#participle_clauses) read them by their place in the sentence.
 
 - The modal verbs are `can`, `could`, `may`, `might`, `must`, `ought`, `shall`, `should`, `will` and `would` with their contracted forms (`'ll`, `won't`; `ents.morph_stats.is_modal`).
 - A verb form is contracted when its token holds another word (`it's`, `don't`, `let's`, `gonna`; `ents.morph_stats.is_contracted`); `cannot` is not a contraction, and neither is a possessive (`Mary's`).
