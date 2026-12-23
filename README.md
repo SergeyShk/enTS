@@ -230,6 +230,10 @@ McAlpine EFLAW score         |  14.00
 Strain index                 |   3.90
 Easy listening formula (ELF) |   2.00
 Wheeler-Smith index          |  10.00
+Dale-Chall score             |   7.05
+Spache grade                 |   3.95
+Unfamiliar words (Dale 3000) |   0.18
+Unfamiliar words (Dale 769)  |   0.18
 LIX readability index        |  20.09
 RIX readability index        |   1.00
 Consensus grade              |   6.00
@@ -242,18 +246,19 @@ Reading time (min)           |   0.05
 'middle school, grades 6-8 (11-14 years)'
 ```
 
-The formulas of Dale-Chall and Spache look the words up in the [lists of familiar words](https://sergeyshk.github.io/enTS/stats/familiar_words_stats/):
+The formulas of Dale-Chall and Spache look the words up in the [lists of familiar words](https://sergeyshk.github.io/enTS/familiar_words/):
 
 ```python
->>> from ents import FamiliarWordsStats
+>>> from ents import ReadabilityStats
+>>> from ents.familiar_words import find_unfamiliar_words
 
->>> fw = FamiliarWordsStats("Physicians usually give injections of toxoid when a baby is six months old.")
-
->>> round(fw.dale_chall, 2), fw.describe("dale_chall")
+>>> text = "Physicians usually give injections of toxoid when a baby is six months old."
+>>> rs = ReadabilityStats(text)
+>>> round(rs.dale_chall, 2), rs.describe("dale_chall")
 (9.14, 'grades 13-15, college')
 
->>> list(fw.c_unfamiliar_words)
-['injections', 'physicians', 'toxoid', 'usually']
+>>> [word for *_, word in find_unfamiliar_words(text)]
+['Physicians', 'usually', 'injections', 'toxoid']
 ```
 
 More in the [documentation](https://sergeyshk.github.io/enTS/stats/readability_stats/).

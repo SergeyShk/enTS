@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 import anyts.basic_stats
 from anyts.basic_stats import PUNCTUATION_MARKS as PUNCTUATION_MARKS, dash_pattern as dash_pattern
+from anyts.constants import COMPLEX_SYL_FACTOR, LONG_WORD_LETTER_FACTOR
 
 from .extractors import NUMBER_PATTERN
 from .syllables import count_syllables
@@ -122,6 +123,29 @@ class BasicStats(anyts.basic_stats.BasicStats):
     """
 
     number_pattern = NUMBER_PATTERN
+
+    def __init__(
+        self,
+        source: str | Document,
+        *,
+        sents_extractor: anyts.SentsExtractor | None = None,
+        words_extractor: anyts.WordsExtractor | None = None,
+        normalize: bool = False,
+        complex_syl_factor: int = COMPLEX_SYL_FACTOR,
+        long_word_letter_factor: int = LONG_WORD_LETTER_FACTOR,
+        filter_nums: bool = False,
+    ):
+        super().__init__(
+            source,
+            sents_extractor=sents_extractor,
+            words_extractor=words_extractor,
+            normalize=normalize,
+            complex_syl_factor=complex_syl_factor,
+            long_word_letter_factor=long_word_letter_factor,
+            filter_nums=filter_nums,
+        )
+        # ReadabilityStats over ready statistics looks up its words in the lists of Dale
+        self._source = source
 
     def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ents.utils.get_document)"""

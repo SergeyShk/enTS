@@ -1,5 +1,13 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from functools import cached_property
+from math import nan
+from typing import TYPE_CHECKING, Any, ClassVar
+
 import anyts.readability_stats
 import anyts.unadapted_readability_stats
+from anyts.constants import MESSAGES
 from anyts.readability_stats import (
     calc_automated_readability_index as calc_automated_readability_index,
     calc_coleman_liau_index as calc_coleman_liau_index,
@@ -25,9 +33,16 @@ from anyts.unadapted_readability_stats import (
     calc_strain_index as calc_strain_index,
     calc_wheeler_smith as calc_wheeler_smith,
 )
+from anyts.utils import check_integer, safe_divide
 
 from .basic_stats import BasicStats
-from .constants import READABILITY_GRADE_STATS, READABILITY_STATS_DESC
+from .constants import DALE_CHALL_LEVELS, READABILITY_GRADE_STATS, READABILITY_STATS_DESC
+from .exceptions import ParameterError
+from .familiar_words import _count_unfamiliar_words
+from .utils import _annotated
+
+if TYPE_CHECKING:
+    from anyseg import Document
 
 
 class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
@@ -37,8 +52,10 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     Description:
         The readability formulas of English with the coefficients of their
         authors, LIX and RIX, over the syllables of the CMU Pronouncing
-        Dictionary; the school stages of the United States and the silent
-        reading speed of adults in English
+        Dictionary; the original formulas of Dale-Chall (1948) and Spache (1953) over the
+        words outside the lists of Edgar Dale (find_unfamiliar_words), for which a string is
+        analyzed by enMorph when they are first read; the school stages of the United States
+        and the silent reading speed of adults in English
 
     Example:
         >>> from ents import ReadabilityStats
@@ -58,6 +75,10 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
          'strain_index': 3.9,
          'elf': 2.0,
          'wheeler_smith': 10.0,
+         'dale_chall': 7.053009090909091,
+         'spache': 3.9536363636363636,
+         'p_unfamiliar_3000': 0.18181818181818182,
+         'p_unfamiliar_769': 0.18181818181818182,
          'lix': 20.090909090909093,
          'rix': 1.0,
          'consensus_grade': 6.0,
@@ -94,6 +115,11 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         strain_index (float): Strain index
         elf (float): Easy listening formula (ELF)
         wheeler_smith (float): Wheeler-Smith index
+        dale_chall (float): Raw score of the Dale-Chall formula; nan, as the next three, for a
+            Document without the parts of speech or the lemmas
+        spache (float): Grade of the Spache formula
+        p_unfamiliar_3000 (float): Share of the words outside the Dale list of 3000 words
+        p_unfamiliar_769 (float): Share of the words outside the Dale list of 769 words
         lix (float): LIX readability index
         rix (float): RIX readability index
         mu_index (float): Legibilidad µ of the core for Spanish, outside get_stats
@@ -103,7 +129,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     Methods:
         reading_ease_to_grade: Years of schooling for a value of the reading ease
         level_scale: Interpretation scale of a metric
-        describe_level: Band of the scale of the reading ease, LIX or RIX
+        describe_level: Band of the scale of the reading ease, Dale-Chall, LIX or RIX
         describe_grade: School stage and reader age for the consensus grade or a grade formula
         describe: Reading of any metric by its scale, None for a metric without one
         reading_time_by_speed: Reading time at a given speed
@@ -121,9 +147,22 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
             filter_nums is not a bool or differs from the ready basic statistics
     """
 
+    bs: BasicStats
     basic_stats_class = BasicStats
     grade_stats = READABILITY_GRADE_STATS
     stats_desc = READABILITY_STATS_DESC
+    level_scales: ClassVar[Mapping[str, tuple[tuple[float, str], ...]]] = {
+        **anyts.readability_stats.ReadabilityStats.level_scales,
+        "dale_chall": DALE_CHALL_LEVELS,
+    }
+
+    @classmethod
+    def parts_document(cls, source: str | Document, /, **params: Any) -> Document:
+        """The document of parse, a string with the analyses of enMorph in the context of its
+        sentences, so that the unfamiliar words of a part are those of the whole text"""
+        if isinstance(source, str):
+            return _annotated(source)
+        return super().parts_document(source, **params)
 
     def _english(self) -> anyts.unadapted_readability_stats.UnadaptedReadabilityStats:
         """The formulas of other languages of the core over the basic statistics, of which
@@ -157,3 +196,122 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     @property
     def wheeler_smith(self) -> float:
         return self._english().wheeler_smith
+
+    @cached_property
+    def _unfamiliar_words(self) -> dict[int, tuple[int, int, int]]:
+        """Counts of the source of the basic statistics by the list of Dale"""
+        return _count_unfamiliar_words(self.bs._source)
+
+    @property
+    def dale_chall(self) -> float:
+        return calc_dale_chall(*self._unfamiliar_words[3000])
+
+    @property
+    def spache(self) -> float:
+        return calc_spache(*self._unfamiliar_words[769])
+
+    @property
+    def p_unfamiliar_3000(self) -> float:
+        n_unfamiliar_words, n_words, _ = self._unfamiliar_words[3000]
+        return safe_divide(n_unfamiliar_words, n_words, default=nan)
+
+    @property
+    def p_unfamiliar_769(self) -> float:
+        n_unfamiliar_words, n_words, _ = self._unfamiliar_words[769]
+        return safe_divide(n_unfamiliar_words, n_words, default=nan)
+
+
+def calc_dale_chall(
+    n_unfamiliar_words: int,
+    n_words: int,
+    n_sents: int,
+    *,
+    a: float = 0.1579,
+    b: float = 0.0496,
+    c: float = 3.6365,
+) -> float:
+    """
+    Computing the raw score of the Dale-Chall formula
+
+    Description:
+        a * PDW + b * ASL + c with the percentage of the words outside the Dale list
+        of 3000 words and the mean sentence length in words. The bands of the score
+        (DALE_CHALL_LEVELS) are the grades of the school whose pupils can read the
+        text with understanding
+
+    References:
+        Dale, E., Chall, J. S. A formula for predicting readability. Educational
+            Research Bulletin 27(1), 1948
+
+    Arguments:
+        n_unfamiliar_words (int): Number of words outside the list
+        n_words (int): Number of words
+        n_sents (int): Number of sentences
+        a (float): Coefficient a, at the percentage of the unfamiliar words
+        b (float): Coefficient b, at the mean sentence length
+        c (float): Coefficient c, the constant
+
+    Returns:
+        float: Value of the score, nan without words or sentences
+
+    Raises:
+        ParameterError: If a count is not an integer or is negative
+
+    Example:
+        >>> from ents.readability_stats import calc_dale_chall
+        >>> round(calc_dale_chall(5, 100, 5), 2)
+        5.42
+    """
+    counts = {"n_unfamiliar_words": n_unfamiliar_words, "n_words": n_words, "n_sents": n_sents}
+    for name, count in counts.items():
+        check_integer(count, name)
+        if count < 0:
+            raise ParameterError(MESSAGES["negative_param"].format(param=name))
+    return (
+        safe_divide(100 * a * n_unfamiliar_words, n_words, default=nan)
+        + safe_divide(b * n_words, n_sents, default=nan)
+        + c
+    )
+
+
+def calc_spache(
+    n_unfamiliar_words: int,
+    n_words: int,
+    n_sents: int,
+    *,
+    a: float = 0.086,
+    b: float = 0.141,
+    c: float = 0.839,
+) -> float:
+    """
+    Computing the grade of the Spache formula
+
+    Description:
+        a * PDW + b * ASL + c with the percentage of the words outside the Dale list
+        of 769 words and the mean sentence length in words: the grade of a text for
+        the primary grades, 1 to 3
+
+    References:
+        Spache, G. A new readability formula for primary-grade reading materials. The
+            Elementary School Journal 53(7), 1953
+
+    Arguments:
+        n_unfamiliar_words (int): Number of words outside the list
+        n_words (int): Number of words
+        n_sents (int): Number of sentences
+        a (float): Coefficient a, at the percentage of the unfamiliar words
+        b (float): Coefficient b, at the mean sentence length
+        c (float): Coefficient c, the constant
+
+    Returns:
+        float: Value of the grade, nan without words or sentences
+
+    Raises:
+        ParameterError: If a count is not an integer or is negative
+
+    Example:
+        >>> from ents.readability_stats import calc_spache
+        >>> round(calc_spache(5, 100, 10), 2)
+        2.68
+    """
+    return calc_dale_chall(n_unfamiliar_words, n_words, n_sents, a=a, b=b, c=c)

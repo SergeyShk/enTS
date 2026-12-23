@@ -31,7 +31,8 @@ def test_numbers_are_words():
 def test_every_formula_of_the_core_in_one_class():
     english = set(READABILITY_STATS_DESC) - set(anyts.constants.READABILITY_STATS_DESC)
     assert english.isdisjoint(UNADAPTED_READABILITY_STATS_DESC)
-    assert english | set(UNADAPTED_READABILITY_STATS_DESC) == set(
+    word_lists = {"dale_chall", "spache", "p_unfamiliar_3000", "p_unfamiliar_769"}
+    assert english - word_lists | set(UNADAPTED_READABILITY_STATS_DESC) == set(
         anyts.constants.UNADAPTED_READABILITY_STATS_DESC
     )
     assert set(ReadabilityStats(TEXT).get_stats()) == set(READABILITY_STATS_DESC)

@@ -19,11 +19,11 @@ nav:
       - Character N-gram extraction: extractors/char_ngrams.md
     - Document parse: document.md
     - Syllables and stress: syllables.md
+    - Familiar words: familiar_words.md
     - Command line: cli.md
     - Statistics:
       - Basic statistics: stats/basic_stats.md
       - Readability metrics: stats/readability_stats.md
-      - Readability by familiar words: stats/familiar_words_stats.md
       - Formulas of other languages: stats/unadapted_readability_stats.md
       - Lexical diversity metrics: stats/diversity_stats.md
       - Style metrics: stats/style_stats.md
