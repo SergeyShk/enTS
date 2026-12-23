@@ -2,7 +2,7 @@
 
 ![enTS](img/ents.svg)
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
@@ -32,7 +32,7 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     ---
 
-    The syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
+    The number of the syllables of a word, its division into them and its stresses by the CMU Pronouncing Dictionary, with rules for the words it lacks
 
     [:octicons-arrow-right-24: Syllables and stress](syllables.md)
 
@@ -67,6 +67,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
     The SEO indicators of Advego and Text.ru (nausea, water content, spam score, naturalness by Zipf's law, keyword density), the markers of the officialese style by the guides to plain English - verbal nouns, compound prepositions, parenthetical expressions and clichés - and its norms of the sentence length and the passive
 
     [:octicons-arrow-right-24: Style metrics](stats/style_stats.md)
+
+-   :material-waveform:{ .lg .middle } __Phonostatistics__
+
+    ---
+
+    The sounds of the words by a pronouncing dictionary: the vowels, the sonorants and the obstruents, the clusters of consonants, the hiatuses, the indices of alliteration and assonance, the open syllables
+
+    [:octicons-arrow-right-24: Phonostatistics](stats/phon_stats.md)
 
 -   :material-tag-text-outline:{ .lg .middle } __Morphological statistics__
 

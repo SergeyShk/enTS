@@ -2,11 +2,15 @@ import gzip
 import re
 import unicodedata
 from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
+from string import ascii_lowercase
+from typing import NamedTuple
 
 from anyts.constants import MESSAGES
 
 from .exceptions import SourceTypeError
+from .letter_sounds import VOWEL_PHONES, align, read_letters
 from .utils import _load_once
 
 CACHE_SIZE = 1 << 16
@@ -54,7 +58,47 @@ TITLES = {
     "hon.": "honorable",
 }
 
-_DIGITS = str.maketrans("", "", "ABCDEFGHIJKLMNOPQRSTUVWXYZ \n")
+# Consonants of ARPAbet after which -s is voiceless
+VOICELESS_PHONES = frozenset({"F", "HH", "K", "P", "S", "T", "TH"})
+
+# Beginnings of a syllable inside a word: any consonant but ng, and the groups of the beginning of
+# a word
+ONSETS = frozenset(
+    {
+        "B", "CH", "D", "DH", "F", "G", "HH", "JH", "K", "L", "M", "N", "P", "R", "S", "SH", "T",
+        "TH", "V", "W", "Y", "Z", "ZH", "P R", "P L", "B R", "B L", "T R", "T W", "D R", "D W",
+        "K R", "K L", "K W", "G R", "G L", "G W", "F R", "F L", "TH R", "TH W", "SH R", "S P",
+        "S T", "S K", "S M", "S N", "S L", "S W", "S F", "S P R", "S P L", "S T R", "S K R",
+        "S K W", "P Y", "B Y", "K Y", "G Y", "F Y", "V Y", "M Y", "HH Y", "S P Y", "S K Y",
+        "HH W",
+    }
+)  # fmt: skip
+# Stressed short vowels, which do not end a syllable
+CHECKED_VOWELS = frozenset(
+    vowel + stress for vowel in ("AA", "AE", "AH", "EH", "IH", "UH") for stress in "12"
+)
+# Marks at the edges of a written syllable that are no part of it
+PART_MARKS = "-‐‑.,/&_0123456789"
+
+# The reduced vowel of a word without stress and the vowels without their stress
+_BARE = {"AX1": "AH", "AX2": "AH"} | {
+    vowel + stress: vowel for vowel in VOWEL_PHONES for stress in "012"
+}
+_NO_PHONES = str.maketrans("", "", "ABCDEFGHIJKLMNOPQRSTUVWXYZ ")
+
+
+class Part(NamedTuple):
+    """
+    A part of a word that has sounds
+
+    Attributes:
+        start, end (int): Bounds of the part in the word
+        phones (str): Sounds of the part in ARPAbet, the vowels with their stress
+    """
+
+    start: int
+    end: int
+    phones: str
 
 
 def count_syllables(word: str) -> int:
@@ -89,6 +133,40 @@ def count_syllables(word: str) -> int:
         SourceTypeError: If the word is not a string
     """
     return len(_pattern(word))
+
+
+def syllabify(word: str) -> list[str]:
+    """
+    Dividing a word into syllables
+
+    Description:
+        The sounds of the word are divided first, then its letters by the
+        sounds they stand for. The consonants between two vowels go to the next
+        syllable as far as a word may begin with them (se-cret, coun-try), but
+        a stressed short vowel keeps one of them (cit-y, sys-tem), an s before
+        a consonant stays after a vowel (dis-play), and a silent e ends its
+        syllable (hope-less). Of a doubled consonant every syllable has a
+        letter (hap-py). The division follows the sounds, not the suffixes as
+        the hyphenation of a dictionary does (rea-so-ning).
+        The syllables are in lower case, without the hyphens and the digits,
+        and as many as count_syllables finds; a word that is not read by its
+        letters (Dr., BMW) is one piece
+
+    Arguments:
+        word (str): Word
+
+    Returns:
+        list[str]: Syllables, none for a word without them
+
+    Raises:
+        SourceTypeError: If the word is not a string
+
+    Example:
+        >>> from ents.syllables import syllabify
+        >>> syllabify("beautiful"), syllabify("happiness"), syllabify("well-known")
+        (['beau', 'ti', 'ful'], ['hap', 'pi', 'ness'], ['well', 'known'])
+    """
+    return [written for written, _ in _divide(_key(word)) if written]
 
 
 def word_stress(word: str) -> int | None:
@@ -169,81 +247,216 @@ def stress_type(word: str) -> str | None:
 
 def _pattern(word: str) -> str:
     """Stress of every syllable of a word: 1 primary, 2 secondary, 0 none"""
+    return _stresses(_key(word))
+
+
+def _key(word: str) -> str:
+    """A word as the pronunciations are looked up: in lower case, without the ligatures"""
     if not isinstance(word, str):
         raise SourceTypeError(MESSAGES["word_type"].format(type=type(word).__name__))
     key = unicodedata.normalize("NFC", word).lower().replace("’", "'")
-    return _analyze(key.replace("æ", "ae").replace("œ", "oe"))
+    return key.replace("æ", "ae").replace("œ", "oe")
 
 
 @lru_cache(maxsize=CACHE_SIZE)
-def _analyze(key: str) -> str:
-    """Stress pattern of a lower-cased word - see count_syllables"""
-    cmudict = _cmudict()
-    key = TITLES.get(key, key)
-    if key in cmudict:
-        return cmudict[key]
+def _stresses(key: str) -> str:
+    """Stress pattern of a lower-cased word"""
+    return "".join(phones.translate(_NO_PHONES) for *_, phones in _pronounce(key))
+
+
+@lru_cache(maxsize=CACHE_SIZE)
+def _pronounce(key: str) -> tuple[Part, ...]:
+    """Parts of a lower-cased word (see count_syllables) with their sounds"""
+    phones = _look_up(TITLES.get(key, key))
+    if phones is not None:
+        return (Part(0, len(key), phones),)
     if key.endswith("'s") and len(key) > 2:
-        base = key[:-2]
-        pattern = _analyze(base)
-        return pattern + "0" if pattern and base.endswith(SIBILANT_ENDINGS) else pattern
-    if not key.isascii():
-        key = "".join(
-            char for char in unicodedata.normalize("NFKD", key) if not unicodedata.combining(char)
-        )
-        if key in cmudict:
-            return cmudict[key]
-    pattern = ""
-    for match in WORD_PARTS.finditer(key):
+        *parts, last = _pronounce(key[:-2]) or (Part(0, 0, ""),)
+        return (*parts, Part(last.start, len(key), _add_s(last.phones, key[:-2])))
+    plain = _plain(key)
+    if plain != key and (phones := _look_up(plain)) is not None:
+        return (Part(0, len(plain), phones),)
+    parts = []
+    for match in WORD_PARTS.finditer(plain):
         start, end = match.span()
-        if key[start - 1 : start].isdigit() or key[end : end + 1].isdigit():
+        if plain[start - 1 : start].isdigit() or plain[end : end + 1].isdigit():
             continue
-        part_pattern = cmudict.get(match.group())
-        if part_pattern is None:
-            part_pattern = _part_pattern(match.group().replace("'", ""))
-        if part_pattern:
-            pattern = pattern.replace("1", "2") + part_pattern
-    return pattern
+        phones = _look_up(match.group())
+        found = [Part(start, end, phones)] if phones else _pronounce_run(match.group(), start)
+        if any("1" in part.phones for part in found):
+            parts = [part._replace(phones=part.phones.replace("1", "2")) for part in parts]
+        parts += found
+    return tuple(parts)
 
 
-def _part_pattern(part: str) -> str:
-    """Stress pattern of a run of letters missing from the dictionary"""
-    cmudict = _cmudict()
+def _pronounce_run(run: str, start: int) -> list[Part]:
+    """Parts of a run of letters missing from the dictionary, two of a compound"""
+    word = run.replace("'", "")
+    end = start + len(run)
+    nuclei = _nuclei(word)
+    if not nuclei:
+        return []
     # A plural or the third person of a word of the dictionary: intuitions
-    if part.endswith("s") and not part.endswith("ss") and _nuclei(part):
-        base = cmudict.get(part[:-1])
-        if base:
-            return base + "0" * part[:-1].endswith(SIBILANT_ENDINGS)
+    if word.endswith("s") and not word.endswith("ss") and (base := _look_up(word[:-1])):
+        return [Part(start, end, _add_s(base, word[:-1]))]
     best = None
-    for split in range(MIN_COMPOUND_PART, len(part) - MIN_COMPOUND_PART + 1):
-        if part[split:] in SUFFIX_WORDS:
+    for split in range(MIN_COMPOUND_PART, len(word) - MIN_COMPOUND_PART + 1):
+        if word[split:] in SUFFIX_WORDS:
             continue
-        head, tail = cmudict.get(part[:split]), cmudict.get(part[split:])
-        size = min(split, len(part) - split)
+        head, tail = _look_up(word[:split]), _look_up(word[split:])
+        size = min(split, len(word) - split)
         if head and tail and (best is None or size > best[0]):
-            best = (size, head + tail.replace("1", "2"))
+            middle = end - len(word) + split
+            best = (size, [Part(start, middle, head), Part(middle, end, tail.replace("1", "2"))])
     if best:
         return best[1]
-    nuclei = _nuclei(part)
-    stress = _rule_stress(part, nuclei)
-    return "".join("1" if index == stress else "0" for index in range(len(nuclei)))
+    return [Part(start, end, " ".join(read_letters(word, nuclei, _rule_stress(word, nuclei))))]
+
+
+def _plain(key: str) -> str:
+    """A word without diacritics"""
+    if key.isascii():
+        return key
+    return "".join(
+        char for char in unicodedata.normalize("NFKD", key) if not unicodedata.combining(char)
+    )
+
+
+def _add_s(phones: str, word: str) -> str:
+    """The sounds of a word with -s or the possessive, a syllable after a sibilant"""
+    if not phones.translate(_NO_PHONES):
+        return phones
+    if word.endswith(SIBILANT_ENDINGS):
+        return f"{phones} IH0 Z"
+    return f"{phones} {'S' if phones.split()[-1] in VOICELESS_PHONES else 'Z'}"
+
+
+def _look_up(word: str) -> str | None:
+    """The first pronunciation of a word in the dictionary, with a primary stress"""
+    phones = _cmudict().get(word)
+    if phones is None or "1" in phones:
+        return phones
+    if "2" in phones:
+        return phones.replace("2", "1", 1)
+    # The vowel of a word without stress (the, and) stays reduced
+    return phones.replace("0", "1", 1).replace("AH1", "AX1")
+
+
+@lru_cache(maxsize=CACHE_SIZE)
+def _divide(key: str) -> tuple[tuple[str, tuple[str, ...]], ...]:
+    """Syllables of a lower-cased word as they are written, with their sounds; a part that is not
+    read by its letters is written whole with its first syllable"""
+    plain = _plain(key)
+    text = key if len(key) == len(plain) else plain
+    syllables: list[tuple[str, tuple[str, ...]]] = []
+    for start, end, phones in _pronounce(key):
+        sounds = phones.split()
+        places = [i for i in range(start, end) if plain[i] in ascii_lowercase]
+        word = "".join(plain[i] for i in places)
+        letters = align(word, [_BARE.get(sound, sound) for sound in sounds])
+        cuts = _cut_sounds(sounds, word, letters)
+        begins = _cut_letters(sounds, word, letters, cuts)
+        borders = [start, *(places[i] for i in begins), end]
+        if text[borders[-2] - 1 : end] == "'s":
+            # boss-'s
+            borders[-2] -= 1
+        written = [text[i:j].strip(PART_MARKS) for i, j in pairwise(borders)]
+        written += [""] * (len(cuts) + 1 - len(written))
+        heard = [tuple(sounds[i:j]) for i, j in pairwise((0, *cuts, len(sounds)))]
+        if phones.translate(_NO_PHONES):
+            syllables += zip(written, heard, strict=True)
+    return tuple(syllables)
+
+
+def _cut_sounds(sounds: list[str], word: str, letters: list[tuple[str, ...]] | None) -> list[int]:
+    """The sounds that begin the syllables of a word but for the first one - see syllabify"""
+    owners = [i for i, own in enumerate(letters or ()) for _ in own]
+    vowels = [i for i, sound in enumerate(sounds) if sound[-1].isdigit()]
+    cuts = []
+    for vowel, following in pairwise(vowels):
+        cut = following
+        while cut - 1 > vowel and " ".join(sounds[cut - 1 : following]) in ONSETS:
+            if cut < following:
+                # dis-play, but un-der-stand
+                if sounds[cut - 1] == "S" and cut - 2 == vowel and sounds[vowel][:2] != "ER":
+                    break
+                # A silent e between the consonants: hope-less
+                if owners and "e" in word[owners[cut - 1] + 1 : owners[cut]]:
+                    break
+            cut -= 1
+        if cut == vowel + 1 < following and sounds[vowel] in CHECKED_VOWELS:
+            # The a of father and the vowels of near and cure are long
+            is_long = (sounds[vowel][:2] == "AA" and owners and word[owners[vowel]] == "a") or (
+                sounds[vowel][:2] in ("IH", "UH") and sounds[cut] == "R"
+            )
+            cut += not is_long
+        cuts.append(cut)
+    return cuts
+
+
+def _cut_letters(
+    sounds: list[str], word: str, letters: list[tuple[str, ...]] | None, cuts: list[int]
+) -> list[int]:
+    """The letters that begin the syllables of a word but for the first one; none when a syllable
+    has no letter of its own"""
+    if letters is None:
+        return []
+    owners = [i for i, own in enumerate(letters) for _ in own]
+    begins: list[int] = []
+    start = 0
+    for cut in cuts:
+        before, sound = sounds[cut - 1], sounds[cut]
+        begin = owners[cut]
+        if owners[cut - 1] == begin:
+            # The x of two syllables: ex-tra
+            begin += 1
+        elif word[begin] in VOWELS:
+            begin = _first_vowel_letter(word, letters, begin, start)
+            if begin == owners[cut] and not letters[begin - 1]:
+                # bot-tle, fi-re
+                begin -= (word[begin - 1], sound[:2]) in (("l", "AH"), ("r", "ER"))
+            elif before in ("SH", "ZH") and word[begin] in "iu" and word[begin - 1] in "tcs":
+                # na-tion, mea-sure
+                begin -= 1
+            if before[:2] == "ER" and sound[-1] != "0" and word[begin - 1] == "r":
+                # di-rec-tor
+                begin -= 1
+        elif word[begin - 1 : begin + 1] in ("kn", "wr") and not letters[begin - 1]:
+            # un-known, re-write
+            begin -= 1
+        # A syllable without a letter of its own: the w of BMW
+        if not start < begin < len(word):
+            return []
+        # The letters of a doubled consonant part: hap-py
+        if word[owners[cut]] in VOWELS:
+            begin -= begin - 2 >= start and word[begin - 1] == word[begin - 2] not in VOWELS
+        elif word[begin + 1 : begin + 2] == word[begin]:
+            begin += 1
+        begins.append(begin)
+        start = begin
+    return begins
+
+
+def _first_vowel_letter(word: str, letters: list[tuple[str, ...]], begin: int, start: int) -> int:
+    """The first of the vowel letters that spell one vowel: cof-fee, dan-ger-ous, pi-ous"""
+    first = begin
+    while first - 1 > start and word[first - 1] in VOWELS and not letters[first - 1]:
+        first -= 1
+    if word[first - 1] not in VOWELS:
+        return first
+    return begin - (first < begin and word[begin - 1 : begin + 1] in ("ou", "io"))
 
 
 @_load_once
 def _cmudict() -> dict[str, str]:
-    """Stress patterns of the first pronunciations of the dictionary by word"""
-    patterns: dict[str, str] = {}
+    """The first pronunciations of the dictionary by word"""
     words: dict[str, str] = {}
     with gzip.open(CMUDICT_FILE, "rt", encoding="utf-8") as file:
         for line in file:
             word, _, phones = line.partition(" ")
             # Variants word(2), word(3) follow the first pronunciation
-            if word.endswith(")"):
-                continue
-            digits = phones.partition("#")[0].translate(_DIGITS)
-            if digits and "1" not in digits:
-                stress = max(digits.find("2"), 0)
-                digits = digits[:stress] + "1" + digits[stress + 1 :]
-            words[word] = patterns.setdefault(digits, digits)
+            if not word.endswith(")"):
+                words[word] = phones.partition("#")[0].rstrip()
     return words
 
 

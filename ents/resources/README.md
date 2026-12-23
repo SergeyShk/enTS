@@ -42,6 +42,12 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+## letter_sounds.tsv.gz
+
+The sounds of the letters of English words by their neighbours, 19,006 lines; used by `ents.letter_sounds` to read the words missing from the dictionary and to align the letters of a word with its sounds.
+
+Derived from `cmudict.dict.gz` by `scripts/build_letter_sounds.py` and distributed under the same licence.
+
 ## connectors.tsv
 
 293 English connectors with their class and kind, compiled for the library; used by `ents.cohesion_stats`. The classes are the causal, adversative, temporal and additive connectives of Coh-Metrix with the concessive, conditional and reformulative ones added.

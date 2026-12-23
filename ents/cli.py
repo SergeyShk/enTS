@@ -14,6 +14,7 @@ from .datasets.freq_dict import NAME as FREQ_DICT_NAME, FreqDict
 from .diversity_stats import DiversityStats
 from .lexical_stats import LexicalStats
 from .morph_stats import MorphStats
+from .phon_stats import PhonStats
 from .readability_stats import ReadabilityStats
 from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
@@ -60,6 +61,7 @@ class Command(anyts.cli.Command):
         "unadapted_readability": UnadaptedReadabilityStats,
         "diversity": DiversityStats,
         "style": StyleStats,
+        "phon": PhonStats,
         "morph": MorphStats,
         "lexical": LexicalStats,
         "syntax": SyntaxStats,
