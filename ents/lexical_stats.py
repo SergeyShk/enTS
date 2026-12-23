@@ -258,7 +258,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
 
         Description:
             A proper noun is looked up by its form when the dictionary has it
-            (Rogers - rogers) and by its lemma otherwise (States - state)
+            (Adams - adams) and by its lemma otherwise (States - state)
 
         Returns:
             tuple[str]: Key of every word
@@ -333,7 +333,7 @@ def get_rank(lemma: str) -> int | None:
     Example:
         >>> from ents.lexical_stats import get_rank
         >>> get_rank("the"), get_rank("cat"), get_rank("felinologist")
-        (1, 2220, None)
+        (1, 2223, None)
     """
     check_word(lemma, "lemma")
     return load_top_lemmas().get(fold_form(lemma))

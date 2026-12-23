@@ -13,7 +13,14 @@ from anyts.utils import check_word, fold_form
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
-from ..utils import _first_word, _get_morph_analyzer, _load_once, _verb_lemmas, lemmatize
+from ..utils import (
+    _OWN_LEMMA,
+    _first_word,
+    _get_morph_analyzer,
+    _load_once,
+    _verb_lemmas,
+    lemmatize,
+)
 
 NAME = "freq_dict"
 VERSION = 1
@@ -30,9 +37,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "ac20ba9c96bf618baa1a58b8350572976fd01e07"
+COMMIT = "331a0c037bc68784a4dfb8b00dddedce4b7fa02b"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "4df3f804d8fb461eaba6b3869503c053f9a5834f3ac09052f031a40757e2275d"
+ARCHIVE_SHA256 = "ca1177790c551ed37abba1561ae4e6e6bb27c7bbe449e0e3f6b326783f04f8f4"
 FILENAME = "freq_dict.tsv"
 CORPUS_SIZE = 414_664_252_877
 POS_TAGS = (
@@ -115,13 +122,14 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         ('mouse', 'be', 'not', 'mr')
         >>> lemma_key("leaves"), lemma_key("leaves", pos="NOUN")
         ('leave', 'leaf')
-        >>> lemma_key("Rogers"), lemma_key("Rogers", pos="PROPN")
-        ('roger', 'rogers')
+        >>> lemma_key("Adams"), lemma_key("Adams", pos="PROPN")
+        ('adam', 'adams')
     """
     check_word(word)
     form = fold_form(word).replace("’", "'")
     if (
         pos == "PROPN"
+        or form in _OWN_LEMMA
         or ROMAN_NUMERAL.fullmatch(form)
         or (pos == "VERB" and _is_participial_adjective(form))
     ):
@@ -163,7 +171,7 @@ class FreqDict(Dataset):
     Frequency dictionary of English lemmas by Google Books Ngram
 
     Description:
-        90,469 lemmas (108,819 rows of a lemma and a part of speech) of the
+        90,359 lemmas (108,718 rows of a lemma and a part of speech) of the
         American books of Google Books Ngram of 1980-2019, 415 billion words, with
         the frequency per million words, the range (the number of years out of
         40 in which the lemma occurs), Juilland's D over the years and the
@@ -553,8 +561,8 @@ def load_word_ipm(filepath: Path) -> Mapping[str, float]:
     Frequencies of the dictionary by the key that a word form reaches without a part of speech
 
     Description:
-        The rows of the proper nouns go to lemma_key of their forms (Rogers -
-        roger), as a word of a text without annotation does, and every key is
+        The rows of the proper nouns go to lemma_key of their forms (Adams -
+        adam), as a word of a text without annotation does, and every key is
         summed over the parts of speech
 
     Arguments:

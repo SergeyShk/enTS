@@ -36,6 +36,14 @@ _NOUNS_IN_S = frozenset(
         "molasses", "mumps", "outskirts", "pliers", "pons", "rickets", "summons", "trans", "venus",
     }
 )  # fmt: skip
+# Forms that are their own lemmas, though enMorph gives them first or often the lemma of another
+# word: eat for the et of et al., shear for shore, mare for Maria
+_OWN_LEMMA = frozenset(
+    {
+        "awaken", "bode", "et", "hans", "heft", "ins", "liter", "lump", "maria", "molt", "shore",
+        "toll",
+    }
+)  # fmt: skip
 
 F = TypeVar("F", bound=Callable[..., Any])
 P = ParamSpec("P")
@@ -346,13 +354,14 @@ def _first_lemma(analyses: Sequence[enmorph.Analysis]) -> str:
     """The lemma of the first analysis, but the singular of a noun in -s that enMorph reads with
     equal probabilities as its own lemma and as a plural (roads - road)"""
     first = analyses[0]
+    if first.pos == "NOUN" and first.word in _NOUNS_IN_S:
+        return first.word
     form = first.lemma
     if (
         first.pos == "NOUN"
         and form == first.word
         and form.endswith("s")
         and not form.endswith("ics")
-        and form not in _NOUNS_IN_S
     ):
         for other in analyses[1:]:
             if (

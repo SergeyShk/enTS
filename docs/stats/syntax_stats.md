@@ -739,8 +739,8 @@ The constructions found on the trees of [enSyntax](https://sergeyshk.github.io/e
 | Clauses | 93.9 | 93.9 |
 | Subordinate clauses | 89.0 | 88.2 |
 | Infinitive clauses | 86.8 | 84.8 |
-| Participial clauses | 77.7 | 81.5 |
-| Gerund clauses | 85.5 | 82.2 |
+| Participial clauses | 78.0 | 81.5 |
+| Gerund clauses | 86.3 | 82.2 |
 | Passive | 92.5 | 96.5 |
 | Infinitives | 92.4 | 90.9 |
 | Infinitives with `to` | 98.8 | 97.7 |

@@ -71,7 +71,7 @@ def keyness(
         lemmatize=False, looked up in lower case as they are; the words not made
         of the letters of WORD_PATTERN are left out, and the word forms go to keys
         by lemma_key, so the keywords are lemmas, some with the label of another
-        lemma (Rogers - roger). A contraction is two words in a text (do, n't)
+        lemma (Adams - adam). A contraction is two words in a text (do, n't)
         and its first word in a list of words (don't - do). The words of a text,
         or of every list of words, take the lemma of their part of speech by
         enMorph in context (raked the leaves - leaf, he leaves - leave), a proper

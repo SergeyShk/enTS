@@ -40,8 +40,8 @@ def test_words_without_context(freq_dict):
         *("short", "sing", "utilize", "handwriting", "as", "ins", "felinologist"),
     }
     # A form in -er or -ing with a row of its own and a name keep theirs
-    assert set(counts({"gamer": 1, "volunteering": 1, "Tori": 1}, freq_dict)) == {
-        *("gamer", "volunteering", "tori"),
+    assert set(counts({"gamer": 1, "volunteering": 1, "Jeffs": 1}, freq_dict)) == {
+        *("gamer", "volunteering", "jeffs"),
     }
     # In any case, and as a proper noun of a text
     assert counts({"Shorter": 1, "shorter": 2}, freq_dict) == {"short": 3}
@@ -85,21 +85,21 @@ def test_contractions(freq_dict):
 
 
 def test_proper_nouns(freq_dict):
-    """The row of the name Rogers goes to roger, the key of the word alone"""
-    keyword = keyness("Mr. Rogers met Rogers.", freq_dict, top_n=1)[0]
-    assert (keyword.word, keyword.freq_target) == ("roger", 2)
-    assert keyword.freq_reference == pytest.approx(freq_dict.word_ipm["roger"] * CORPUS_SIZE / 1e6)
+    """The row of the name Adams goes to adam, the key of the word alone"""
+    keyword = keyness("Mr. Adams met Adams.", freq_dict, top_n=1)[0]
+    assert (keyword.word, keyword.freq_target) == ("adam", 2)
+    assert keyword.freq_reference == pytest.approx(freq_dict.word_ipm["adam"] * CORPUS_SIZE / 1e6)
 
 
 def test_lemmas(freq_dict):
     """A target of lemmas is looked up as it is, a name and an abbreviation by their own rows"""
     assert counts({"leaves": 1}, freq_dict) == {"leave": 1}
     assert counts(["Leaf", "2020"], freq_dict, lemmatize=False) == {"leaf": 1}
-    lemmas = ["Mr.", "U.S.", "Rogers", "O’Brien", "leave"]
+    lemmas = ["Mr.", "U.S.", "Adams", "O’Brien", "leave"]
     found = keyness(lemmas, freq_dict, lemmatize=False)
     assert {keyword.word: keyword.freq_reference for keyword in found} == {
         lemma: pytest.approx(freq_dict.ipm(lemma) * CORPUS_SIZE / 1e6)
-        for lemma in ("mr", "u.s", "rogers", "o'brien", "leave")
+        for lemma in ("mr", "u.s", "adams", "o'brien", "leave")
     }
     assert keyness("The cat.", freq_dict, lemmatize=False) == keyness(
         ["The", "cat"], freq_dict, lemmatize=False

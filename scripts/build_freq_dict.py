@@ -133,8 +133,8 @@ SHORT_WORDS = frozenset(
 # Parts of the words that a line breaks and misread words (Inc) that enMorph knows
 FRAGMENTS = frozenset(
     {
-        "ber", "bom", "dis", "gon", "ing", "lnc", "longterm", "lor", "ment", "ness", "ofa", "ser",
-        "ses", "sion", "ter", "ting", "tion", "tor", "ust",
+        "ber", "bom", "dis", "gon", "ing", "ins", "lnc", "longterm", "lor", "ment", "ness", "ofa",
+        "ser", "ses", "sion", "ter", "ting", "tion", "tor", "ust",
     }
 )  # fmt: skip
 # The words that a name of the same spelling outweighs (God, March)

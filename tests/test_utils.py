@@ -8,6 +8,7 @@ from anyseg import read_conllu
 from ents import BasicStats, parse_document
 from ents.exceptions import SourceTypeError
 from ents.utils import (
+    _NOUNS_IN_S,
     _load_once,
     get_document,
     iter_text_sents,
@@ -115,6 +116,11 @@ def test_lemmatize(word, expected):
     assert lemmatize(word) == expected
 
 
+def test_lemmatize_nouns_in_s():
+    for word in _NOUNS_IN_S:
+        assert lemmatize(word, pos="NOUN") == word
+
+
 @pytest.mark.parametrize(
     ("word", "expected"),
     [
@@ -129,7 +135,7 @@ def test_lemmatize(word, expected):
         ("I'm", "I"),
         ("gonna", "go"),
         ("Mary's", "Mary"),
-        ("Rose's", "Rose"),
+        ("Rose's", "rose"),
         ("cats'", "cat"),
     ],
 )
