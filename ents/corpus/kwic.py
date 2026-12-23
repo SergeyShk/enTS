@@ -9,7 +9,14 @@ from anyts.corpus.kwic import (
     print_kwic as print_kwic,
 )
 
-from ..utils import _annotated, _first_word, _get_morph_analyzer, iter_text_sents, iter_tokens
+from ..utils import (
+    _OWN_LEMMA,
+    _annotated,
+    _first_word,
+    _get_morph_analyzer,
+    iter_text_sents,
+    iter_tokens,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -97,6 +104,8 @@ def _lemmas(form: str, words: Sequence[Word]) -> list[str]:
     with the lemmas of its analyses"""
     if words:
         return [form, *(word.lemma for word in words if word.lemma)]
+    if _fold(form) in _OWN_LEMMA:
+        return [form]
     first, lemma = _first_word(form)
     if lemma:
         return [form, lemma]

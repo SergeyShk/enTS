@@ -214,6 +214,7 @@ def test_bad_filters(freq_dict, bad_filter):
         ("crises", "NOUN", "crisis"),
         ("et", "CCONJ", "et"),
         ("shore", "VERB", "shore"),
+        ("awaken", "VERB", "awaken"),
         ("liter", "", "liter"),
         ("Maria", "", "maria"),
     ],

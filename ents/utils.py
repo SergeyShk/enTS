@@ -36,6 +36,14 @@ _NOUNS_IN_S = frozenset(
         "molasses", "mumps", "outskirts", "pliers", "pons", "rickets", "summons", "trans", "venus",
     }
 )  # fmt: skip
+# Forms that are their own lemmas, though enMorph gives them first or often the lemma of another
+# word: eat for the et of et al., shear for shore, mare for Maria
+_OWN_LEMMA = frozenset(
+    {
+        "awaken", "bode", "et", "hans", "heft", "ins", "liter", "lump", "maria", "molt", "shore",
+        "toll",
+    }
+)  # fmt: skip
 
 F = TypeVar("F", bound=Callable[..., Any])
 P = ParamSpec("P")

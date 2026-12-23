@@ -13,7 +13,14 @@ from anyts.utils import check_word, fold_form
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
-from ..utils import _first_word, _get_morph_analyzer, _load_once, _verb_lemmas, lemmatize
+from ..utils import (
+    _OWN_LEMMA,
+    _first_word,
+    _get_morph_analyzer,
+    _load_once,
+    _verb_lemmas,
+    lemmatize,
+)
 
 NAME = "freq_dict"
 VERSION = 1
@@ -30,9 +37,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "cc440e5b5c27a567097b87837392f54315eb355e"
+COMMIT = "331a0c037bc68784a4dfb8b00dddedce4b7fa02b"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "57d4bf8f3c965456d9b74e2d078d5e9348b3e8930b6efa5a6f76e103d148e250"
+ARCHIVE_SHA256 = "ca1177790c551ed37abba1561ae4e6e6bb27c7bbe449e0e3f6b326783f04f8f4"
 FILENAME = "freq_dict.tsv"
 CORPUS_SIZE = 414_664_252_877
 POS_TAGS = (
@@ -58,13 +65,6 @@ ROMAN_NUMERAL = re.compile(r"m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|
 # The lemmas of enMorph that are one lemma of the dictionary: the possessive her is not told
 # from the her of she
 _SAME_LEMMA = {"her": "she", "hers": "she"}
-# Forms that are their own lemmas, though enMorph reads them first as rare forms of others: the
-# et of et al. as a past of eat, shore of shear, Maria as the plural of mare
-_OWN_LEMMA = frozenset(
-    {
-        "bode", "et", "hans", "heft", "ins", "liter", "lump", "maria", "molt", "shore", "toll",
-    }
-)  # fmt: skip
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("dicts")
 
 
