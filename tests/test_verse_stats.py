@@ -265,7 +265,7 @@ def test_no_meter():
 
 
 def test_deviations():
-    """An inverted foot after a pause is regular, a missing syllable is not"""
+    """An inverted foot is one deviation, its two gaps are not two"""
     regular = "The cat has seen the bird, the dog has seen the cat"
     assert VerseStats(f"{regular}\n{regular}").p_deviations == 0
     inverted = "The cat has seen the bird, under the table went"
@@ -441,7 +441,39 @@ def test_diacritics():
         vs = VerseStats(text)
         assert vs.lines == (line,)
         assert vs.syllables == (("the", "cae", "dar", "and", "the", "fix", "èd", "star"),)
-        assert nfc(vs.accentuate()) == "The cædar and the fíxèd stár"
+        assert nfc(vs.accentuate()) == "The cǽdar and the fíxèd stár"
+
+
+def test_accentuate_diacritics():
+    """The mark is on the stressed vowel under its own diacritic, an acute is not doubled"""
+    assert nfc(accentuate("A naïve fiancée, a fête; Phœbus, café")) == nfc(
+        "A nai\u0308\u0301ve fiáncée, a fê\u0301te; Phœ\u0301bus, café"
+    )
+
+
+@pytest.mark.parametrize(
+    ("line", "syllables", "pattern"),
+    [
+        ("Th'expense of spirit in a waste", "ex pense of spi rit in a waste", "-+-+---+"),
+        ("'T is there 's a light I 'm sure", "is there a light i sure", "-+-+-+"),
+        ("‘Twas on a night in all our woe", "'twas on a night in all our woe", "---+-+-+"),
+        ("And wheresoe'er thy footsteps turn", "and where so e'er thy foot steps turn", None),
+    ],
+)
+def test_elided_words(line, syllables, pattern):
+    vs = VerseStats(f"{line}\n{line}")
+    assert vs.syllables[0] == tuple(syllables.split())
+    assert pattern is None or vs.patterns[0] == pattern
+
+
+def test_line_breaks():
+    """The lines are divided by every line break, as the stanzas are"""
+    assert VerseStats("The cat sat down\vThe dog ran up\r\nThe sun\u2028The moon").n_lines == 4
+
+
+def test_terza_rima_has_a_new_rhyme_in_a_tercet():
+    for words in ("day may say way lay play stay", "day light may night say sight way bright"):
+        assert VerseStats("\n".join(f"I see the {w}" for w in words.split())).form != "terza rima"
 
 
 def test_accentuate_words():

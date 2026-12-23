@@ -7,12 +7,12 @@ from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
-from itertools import accumulate, pairwise
+from itertools import accumulate, groupby, pairwise
 from math import inf, nan
 from typing import TYPE_CHECKING, NamedTuple
 
 from anyts.stats import Stats
-from anyts.utils import BLANK_LINE, is_document, safe_divide, source_type_error
+from anyts.utils import BLANK_LINE, LINE_BREAK, is_document, safe_divide, source_type_error
 
 from .constants import (
     RHYME_WINDOW,
@@ -38,6 +38,7 @@ from .syllables import (
     _divide_parts,
     _full_forms,
     _key,
+    _plain,
     _pronounce,
     _stresses,
 )
@@ -52,7 +53,12 @@ SOFT_SOUNDS = str.maketrans("zðɪ", "sθə")
 LETTER = re.compile(r"[^\W\d_]")
 # A roman numeral of a part of a poem on a line of its own: II, IV., (VII)
 ROMAN_NUMERAL = re.compile(r"\(?[IVXLCDM]+[.)]?")
-WORD_PATTERN = re.compile(r"(?:['’](?=[^\W\d_]))?[^\W\d_]+(?:['’][^\W\d_]+)*['’]?")
+# A word, the elided article apart from the next one: th'eternal
+WORD_PATTERN = re.compile(
+    r"[Tt][Hh]['’](?=[^\W\d_])|(?:['’‘](?=[^\W\d_]))?[^\W\d_]+(?:['’][^\W\d_]+)*['’]?"
+)
+# Words without a syllable, read as one with a word next to them: th' expense, 't is, there 's
+SILENT_WORDS = frozenset({"th'", "'t", "'s", "'m", "'d", "'ll", "'re", "'ve"})
 # A pause, after which a foot may be inverted
 PAUSE = re.compile(r"[,;:.!?()—–\"“”]|--")
 PATTERN_STRESSED = "+"
@@ -89,7 +95,7 @@ ENDING_COSTS = {
 # A stressed syllable after the last ictus
 LATE_STRESS_COST = 4.0
 ELISION_COST = 0.7
-# The most syllables between two ictuses with those read as one
+# The farthest next ictus in syllables, those read as one included
 MAX_GAP = 5
 # An inverted foot at the start of an iambic line, after a pause and elsewhere
 INVERSION_COSTS = (1.2, 2.0, 3.5)
@@ -308,8 +314,7 @@ class VerseStats(Stats):
         self._lines = lines
         self.lines = tuple(line.text for line in lines)
         stanzas = [
-            [number for number, line in enumerate(lines) if line.stanza == stanza]
-            for stanza in range(lines[-1].stanza + 1 if lines else 0)
+            list(own) for _, own in groupby(range(len(lines)), lambda number: lines[number].stanza)
         ]
         self.stanzas = tuple(tuple(self.lines[number] for number in own) for own in stanzas)
         self.n_lines = len(lines)
@@ -428,11 +433,11 @@ class VerseStats(Stats):
 @lru_cache(maxsize=CACHE_SIZE)
 def _read_word(word: str) -> _Reading:
     """A word as the pronunciations are looked up with the kinds of its syllables and its elisions"""
-    if word == "th'":
-        # The article read as one with the next word: th' expense
+    if word in SILENT_WORDS:
         return _Reading((), frozenset(), (), (), False)
     key = word if word in VERSE_PROCLITICS or word in VERSE_WEAK_WORDS else word.strip("'")
-    full = _full_forms().get(key)
+    # The verse reads our in one syllable
+    full = "AW1 R" if key == "our" else _full_forms().get(key)
     syllables = _divide_parts(key, (Part(0, len(key), full),) if full else _pronounce(key))
     marks = "".join(phone[-1] for _, own in syllables for phone in own if phone[-1].isdigit())
     is_weak = key in VERSE_PROCLITICS or key in VERSE_WEAK_WORDS
@@ -542,7 +547,7 @@ def split_stanzas(text: str) -> list[list[str]]:
     _check_text(text)
     stanzas = []
     for block in BLANK_LINE.split(unicodedata.normalize("NFC", text).strip()):
-        lines = [line.strip() for line in block.split("\n")]
+        lines = [line.strip() for line in LINE_BREAK.split(block)]
         lines = [
             line
             for line in lines
@@ -881,6 +886,7 @@ def _form(verse: VerseStats, groups: Sequence[int | None]) -> str | None:
         groups[number] is not None
         and groups[number] == groups[number + 2]
         and groups[number + 1] == groups[number + 3]
+        and groups[number + 1] not in groups[: number + 1]
         for number in range(0, size - 3, 3)
     ):
         return "terza rima"
@@ -892,11 +898,16 @@ def _accentuate(text: str, words: Sequence[tuple[re.Match[str], Sequence[int]]])
     pieces = []
     position = 0
     for match, stressed in words:
-        word = match.group().lower().replace("’", "'")
-        written = _read_word(_key(word)).written
+        # The letters as the syllables have them, without diacritics and ligatures, by their places
+        letters = [
+            (letter, place)
+            for place, char in enumerate(match.group(), match.start())
+            for letter in _plain(_key(char))
+        ]
+        word = "".join(letter for letter, _ in letters)
         end = 0
-        for index, syllable in enumerate(written):
-            start = word.find(syllable, end) if syllable else -1
+        for index, syllable in enumerate(_read_word(_key(match.group())).written):
+            start = word.find(_plain(syllable), end) if syllable else -1
             if start < 0:
                 break
             end = start + len(syllable)
@@ -908,9 +919,10 @@ def _accentuate(text: str, words: Sequence[tuple[re.Match[str], Sequence[int]]])
                 if word[place] in VOWELS and word[max(place - 1, 0) : place + 1] != "qu"
             ]
             if vowels:
-                cut = match.start() + vowels[0] + 1
-                pieces.append(text[position:cut] + ACUTE)
-                position = cut
+                place = letters[vowels[0]][1]
+                if ACUTE not in unicodedata.normalize("NFD", text[place]):
+                    pieces.append(text[position : place + 1] + ACUTE)
+                    position = place + 1
     pieces.append(text[position:])
     return "".join(pieces)
 

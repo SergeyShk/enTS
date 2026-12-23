@@ -129,7 +129,7 @@ The meter that fits the lines of the text best (`VERSE_METERS`):
 | `dactylic` | `+--` | Just for a handful of silver he left us |
 | `amphibrachic` | `-+-` | Perhaps may induce you to read my petition |
 
-`n_feet` is the most common number of feet: an iambic meter of 5 feet is the iambic pentameter. `c_feet` is the distribution of the lines, two numbers in a ballad stanza. `p_deviations` is the share of the feet that depart from the meter: an inverted foot inside a line, a missing or an extra syllable; an inverted foot at the start of an iambic line or after a pause is regular.
+`n_feet` is the most common number of feet: an iambic meter of 5 feet is the iambic pentameter. `c_feet` is the distribution of the lines, two numbers in a ballad stanza. `p_deviations` is the share of the feet that depart from the meter: an inverted foot, a missing or an extra syllable.
 
 The meter is `None` when the departures cost more than `VERSE_MAX_COSTS`, as in free verse, the lines are longer than eight feet on average (`VERSE_MAX_LINE_FEET`), as the paragraphs of prose are, or the text has less than six feet (`VERSE_MIN_FEET`). The other statistics of such a text read its lines by the nearest meter.
 
@@ -389,9 +389,9 @@ The methods `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts) (
 3.  **Fitting.** Every line is fitted to each meter: the ictuses are the syllables that make the sum of the costs the smallest - of a stressed syllable off an ictus, an unstressed one on it, a missing and an extra syllable, an inverted foot, an ending unusual for the meter, two syllables read as one (*ev‿ery*, *many‿a*).
 4.  **The meter.** The meter with the smallest sum over the text wins. A line that differs in the number of feet from more than two thirds of the lines of its place in the stanzas is fitted again, a line of another number of feet at an extra cost.
 
-On the 1,057 lines of 73 poems of [For Better For Verse](https://prosody.lib.virginia.edu/) with the scansion of its editors, the number of feet is right for 94% of the lines, the stress for 92% of the syllables, and the meter for 86% of the poems. [prosodic](https://github.com/quadrismegistus/prosodic) 3.10.0 without eSpeak reads 775 of these lines: its number of feet is right for 82% of them and its stress for 91% of the syllables, ours for 94% and 93%.
+On the 1,057 lines of 73 poems of [For Better For Verse](https://prosody.lib.virginia.edu/) with the scansion of its editors, the number of feet is right for 94% of the lines, the stress for 92% of the syllables, and `meter` for 57 of the poems; 9 poems have none, 7 another one. [prosodic](https://github.com/quadrismegistus/prosodic) 3.10.0 without eSpeak reads 775 of these lines: its number of feet is right for 82% of them and its stress for 91% of the syllables, ours for 94% and 93%.
 
-On the 93,031 lines of 1,320 English poems of the [Chicago Rhyming Poetry Corpus](https://github.com/sravanareddy/rhymedata), 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 92% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 23 have one, all of them texts of one to five lines.
+On the 93,031 lines of 1,320 English poems of the [Chicago Rhyming Poetry Corpus](https://github.com/sravanareddy/rhymedata), 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 93% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 24 have one, all of them texts of one to five lines.
 
 On the 3,702 poems of the [Eighteenth-Century Poetry Archive](https://www.eighteenthcenturypoetry.org/) with one kind of foot in the annotation of its editor, the meter is the same for 97% of the poems, and we find 90% of its 114,281 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.
 

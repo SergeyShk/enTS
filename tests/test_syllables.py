@@ -253,7 +253,17 @@ def test_syllabify(word, expected):
         ("confin'd", 2, 1),
         ("ally'd", 2, 1),
         ("betray'd", 2, 1),
+        ("obey'd", 2, 1),
+        ("descry'd", 2, 1),
+        ("canopy'd", 3, 0),
+        ("ravish'd", 2, 0),
+        ("ravished", 2, 0),
+        # A form in -ed
+        ("affectioned", 3, 1),
+        ("portended", 3, 1),
+        ("repos'd", 2, 1),
         ("o'erthrown", 2, 1),
+        ("o'erwhelm'd", 2, 1),
         ("heav'n", 1, 0),
         ("pow'r", 1, 0),
         ("ev'ry", 2, 0),
@@ -261,6 +271,8 @@ def test_syllabify(word, expected):
         ("e'er", 1, 0),
         ("where'er", 2, 1),
         ("whene'er", 2, 1),
+        ("whate'er", 2, 1),
+        ("whatsoe'er", 3, 2),
         # The e with an accent is read
         ("fixèd", 2, 0),
         ("belovéd", 3, 1),
@@ -269,6 +281,10 @@ def test_syllabify(word, expected):
         ("untamed", 2, 1),
         ("reworded", 3, 1),
         ("misnamed", 2, 1),
+        ("unequalled", 3, 1),
+        # A plural before a prefix
+        ("mischiefs", 2, 0),
+        ("prefaces", 3, 0),
         # The British spelling
         ("organised", 3, 0),
         ("analyse", 3, 0),
