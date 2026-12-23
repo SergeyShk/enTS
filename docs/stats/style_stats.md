@@ -333,7 +333,7 @@ Raises:
 expand_phrases(text, phrases)
 ```
 
-The phrases spelled out in the forms of a text, each with the phrase of the list it spells out. A phrase whose first word is the base form of a verb takes the forms of the text with that lemma (`take action to` - `took action to`, `be authorized to` - `is authorized to`, `utilize` - `utilizing`), any lemma of the form as a verb or an auxiliary in enMorph; a phrase of one word does so when the word is a verb more often than not (`utilize`, but not `plan`). When two phrases spell out the same words, a phrase written so wins over the forms of another, and then the first phrase of a list, or of a set in sorted order.
+The phrases spelled out in the forms of a text, each with the phrase of the list it spells out. A phrase whose first word is the base form of a verb takes the forms of the text with that lemma (`take action to` - `took action to`, `be authorized to` - `is authorized to`, `utilize` - `utilizing`), any lemma of the form as a verb or an auxiliary in enMorph; a phrase of one word does so when the word is a verb more often than not (`utilize`, but not `plan`). When two phrases spell out the same words, a phrase written so wins over the forms of another, and then the first phrase of a list, or of a set in sorted order. A phrase with a hyphen is also found in the words anySeg splits it into (`win-win`, `state-of-the-art`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -369,7 +369,7 @@ The compound prepositions (50) and the clichés (121) are the ones the guides to
 | Source | Author | Year |
 | :----- | :----- | :--- |
 | [Federal Plain Language Guidelines](https://www.fai.gov/sites/fai/files/2016-12-22-Federal-Rulemaking-VAAR-FederalPLGuidelines.pdf) | Plain Language Action and Information Network, US | 2011 |
-| [Use simple words and phrases](https://plainlanguage.gov/guidelines/words/use-simple-words-phrases/) | Plain Language Action and Information Network, US | online |
+| [Use simple words and phrases](https://github.com/GSA/plainlanguage.gov/blob/main/_pages/guidelines/words/use-simple-words-phrases.md) | Plain Language Action and Information Network, US | online |
 | Drafting Legal Documents, [Appendix A](https://www.archives.gov/federal-register/write/legal-docs/appendix-a) and [B](https://www.archives.gov/federal-register/write/legal-docs/appendix-b-1.html) | Office of the Federal Register, US | online |
 | [The A to Z of alternative words](https://mstrust.org.uk/sites/default/files/plain_english_campaign_alternative_words.pdf) | Plain English Campaign, UK | 2001 |
 | [How to write in plain English](https://www.plainenglish.co.uk/free-guides/how-to-write-in-plain-english) | Plain English Campaign, UK | online |
@@ -389,7 +389,7 @@ Left out are the common words the guides also replace (`assist`, `provide`, `how
 calc_parentheticals(text)
 ```
 
-The parenthetical expressions of `PARENTHETICALS` (`however`, `for example`, `in other words`) per 100 words: comments and links that a writer sets off by commas. Some of them have another use inside a clause: `after all these years`, `he finally came`, `that is a cat`. `StyleStats` counts these, the expressions of `SET_OFF_PARENTHETICALS`, only between punctuation marks or the edges of a sentence (`that is, a cat`); a list of words has no marks, so the functions leave them out. A preposition with the same words does not count (`as a result of`, `in addition to`), and neither do the adverbs of doubt (`perhaps`, `probably`), which are not in the list.
+The parenthetical expressions of `PARENTHETICALS` (`however`, `for example`, `in other words`) per 100 words: comments and links that a writer sets off by commas. Some of them have another use inside a clause: `after all these years`, `he finally came`, `on the whole page`. `StyleStats` counts these, the expressions of `SET_OFF_PARENTHETICALS`, only between punctuation marks or the edges of a sentence (`that is, a cat`); a list of words has no marks, so the functions leave them out. A preposition with the same words does not count (`as a result of`, `in addition to`), and neither do the adverbs of doubt (`perhaps`, `probably`), which are not in the list.
 
 $$
 100 \cdot \frac{\textrm{Number of parenthetical expressions}}{\textrm{Number of words}}
@@ -453,7 +453,7 @@ Raises:
 
 --8<-- "stats/style_stats.md:calc_keyword_density"
 
-To compare by lemmas, extract the words with lemmatization and pass lemmas.
+A keyword with a hyphen is also counted in the words anySeg splits it into (`state-of-the-art`). To compare by lemmas, extract the words with lemmatization and pass lemmas.
 
 === "Code"
 

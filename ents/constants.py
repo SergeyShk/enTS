@@ -536,6 +536,8 @@ OFFICIALESE_CLICHES = (
 # Parenthetical expressions, set off by commas or standing at the edge of a sentence
 PARENTHETICALS = (
     "above all",
+    "accordingly",
+    "additionally",
     "admittedly",
     "after all",
     "all in all",
@@ -548,6 +550,7 @@ PARENTHETICALS = (
     "as a rule",
     "as it happens",
     "as it were",
+    "as such",
     "as we know",
     "as you know",
     "at any rate",
@@ -628,6 +631,7 @@ PARENTHETICALS = (
     "surprisingly",
     "that is",
     "that is to say",
+    "that said",
     "therefore",
     "thirdly",
     "thus",
@@ -655,11 +659,12 @@ PARENTHETICALS = (
 # count between marks or edges of the sentence alone
 SET_OFF_PARENTHETICALS = frozenset(
     {
-        "above all", "after all", "anyhow", "anyway", "as it happens", "as we know", "as you know",
-        "at the end of the day", "besides", "by the way", "clearly", "finally", "frankly",
+        "above all", "accordingly", "after all", "anyhow", "anyway", "as it happens", "as such",
+        "as we know", "as you know", "at the end of the day", "besides", "by the way", "clearly", "finally", "frankly",
         "honestly", "i mean", "if you will", "in a word", "in any case", "in brief", "in general",
         "in particular", "in short", "in the end", "in the first place", "indeed", "likewise",
-        "mind you", "naturally", "obviously", "similarly", "simply put", "surprisingly", "that is",
+        "mind you", "naturally", "obviously", "on the whole", "similarly", "simply put",
+        "surprisingly", "that is", "that said",
         "to be exact", "to be fair", "to be frank", "to be honest", "to be precise", "to be sure",
         "to begin with", "to conclude", "to start with", "to sum up", "to summarise",
         "to summarize", "to tell the truth", "what is more", "what's more", "you know", "you see",
@@ -669,11 +674,18 @@ SET_OFF_PARENTHETICALS = frozenset(
 PARENTHETICAL_BLOCKED_AFTER = {
     "as a result": frozenset({"of"}),
     "by contrast": frozenset({"to", "with"}),
+    # However hard they tried
+    "however": frozenset(
+        {
+            "brief", "far", "great", "hard", "high", "large", "little", "long", "many", "much",
+            "often", "slight", "small", "unlikely",
+        }
+    ),
     "in addition": frozenset({"to"}),
     "in contrast": frozenset({"to", "with"}),
     "on balance": frozenset({"sheet", "sheets"}),
     "thus": frozenset({"far"}),
-}
+}  # fmt: skip
 
 COHESION_STATS_DESC = anyts.constants.COHESION_STATS_DESC
 

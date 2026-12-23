@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Collection, Mapping, Sequence
-from functools import lru_cache
+from functools import lru_cache, partial
 from math import nan
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import anyts.style_stats
 from anyts.constants import MESSAGES, NAUSEA_TOP_N
-from anyts.document import get_tree
+from anyts.document import document_words, get_tree
 from anyts.style_stats import (
     calc_classic_nausea as calc_classic_nausea,
     calc_keyword_density as calc_keyword_density,
@@ -181,12 +181,24 @@ class StyleStats(anyts.style_stats.StyleStats):
         self._n_sents = sum(has_words(sentence.text) for sentence in document.sentences)
         return super().doc_words(document)
 
-    def is_phrase_match(self, text: Sequence[str], phrase: str, start: int, end: int) -> bool:
-        """A parenthetical expression in its context (_is_parenthetical_in_context), any other
-        phrase and an expression given as a cliché always"""
-        return phrase in self.cliches_list or _is_parenthetical_in_context(
-            text, phrase, start, end, self._set_off
+    def _parenthetical_spans(self) -> list[tuple[int, int]]:
+        """The bounds of find_parentheticals with the marks around the expressions; the hook
+        is_phrase_match does not know the list of a phrase, which may be a cliché too"""
+        return anyts.style_stats.find_parentheticals(
+            self.forms,
+            phrases=self.parentheticals_list,
+            normalize=self.normalize,
+            is_match=partial(_is_parenthetical_in_context, set_off=self._set_off),
         )
+
+    def keyword_density(self, *keywords: str) -> dict[str, float]:
+        """The density of the core, a keyword with a hyphen also as anySeg splits it
+        (state-of-the-art)"""
+        density = super().keyword_density(*keywords)
+        for keyword in density:
+            if (tokens := _split_hyphens(keyword)) != keyword:
+                density[keyword] += super().keyword_density(tokens)[tokens]
+        return density
 
     @classmethod
     def parts_document(cls, source: str | Document, /, **params: Any) -> Document:
@@ -199,6 +211,10 @@ class StyleStats(anyts.style_stats.StyleStats):
     def is_stopword(self, word: str) -> bool:
         """Stopword of STOPWORD_FORMS (is_stopword)"""
         return is_stopword(word)
+
+    def is_parenthetical(self, word: str) -> bool:
+        """Parenthetical expression of one word wherever it stands (is_parenthetical)"""
+        return is_parenthetical(word)
 
     def expand_phrases(self, text: Sequence[str], phrases: Collection[str]) -> dict[str, str]:
         """Phrases with the forms of their verbs (expand_phrases)"""
@@ -238,6 +254,12 @@ def _normalize(word: str) -> str:
     return fold_form(word).replace("’", "'")
 
 
+@lru_cache(maxsize=1024)
+def _split_hyphens(phrase: str) -> str:
+    """A phrase with a hyphen in the words anySeg makes of it (win-win - win win, but e-mail)"""
+    return " ".join(document_words(get_document(phrase))) if "-" in phrase else phrase
+
+
 def _set_off_places(document: Document) -> tuple[bool, ...]:
     """Whether a mark of SET_OFF_MARKS or an edge of a sentence stands before every word of a
     document and after the last one"""
@@ -261,11 +283,13 @@ def _is_parenthetical_in_context(
     end: int,
     set_off: Sequence[bool] | None = None,
 ) -> bool:
-    """Whether an occurrence of an expression of PARENTHETICALS is parenthetical: no word of
-    PARENTHETICAL_BLOCKED_AFTER follows it, and one of SET_OFF_PARENTHETICALS is set off on both
-    sides; without the places of _set_off_places the latter never is"""
+    """Whether an occurrence of an expression of PARENTHETICALS is parenthetical: a mark or no word
+    of PARENTHETICAL_BLOCKED_AFTER follows it, and one of SET_OFF_PARENTHETICALS is set off on
+    both sides; without the places of _set_off_places the latter never is"""
     if phrase in SET_OFF_PARENTHETICALS:
         return set_off is not None and set_off[start] and set_off[end]
+    if set_off is not None and set_off[end]:
+        return True
     blocked = PARENTHETICAL_BLOCKED_AFTER.get(phrase, frozenset())
     return end == len(text) or _normalize(text[end]) not in blocked
 
@@ -404,7 +428,8 @@ def expand_phrases(text: Sequence[str], phrases: Collection[str]) -> dict[str, s
         verb or an auxiliary in enMorph; a phrase of one word does so when the word
         is a verb more often than not (utilize, but not plan). When phrases spell out the same
         words, a phrase written so wins over the forms of another, then the first
-        phrase of a list or of a set in sorted order
+        phrase of a list or of a set in sorted order. A phrase with a hyphen is also
+        spelled out in the words of anySeg (win-win - win win)
 
     Arguments:
         text (list[str]): List of words
@@ -426,7 +451,10 @@ def expand_phrases(text: Sequence[str], phrases: Collection[str]) -> dict[str, s
     check_words(text)
     check_words(phrases, "phrases", ordered=False)
     split = [
-        (phrase, words) for phrase in in_order(phrases) if (words := _normalize(phrase).split())
+        (phrase, words)
+        for phrase in in_order(phrases)
+        for spelling in dict.fromkeys((phrase, _split_hyphens(phrase)))
+        if (words := _normalize(spelling).split())
     ]
     expanded: dict[str, str] = {}
     for phrase, words in split:
@@ -478,7 +506,7 @@ def calc_academic_nausea(
         ParameterError: If top_n is not an integer or is below one
     """
     return anyts.style_stats.calc_academic_nausea(
-        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword
+        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword, normalize=_normalize
     )
 
 
@@ -516,7 +544,7 @@ def find_nausea_words(
         {'cat': 2}
     """
     return anyts.style_stats.find_nausea_words(
-        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword
+        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword, normalize=_normalize
     )
 
 
@@ -545,7 +573,9 @@ def calc_water(text: Sequence[str], *, stopwords: Collection[str] | None = None)
         SourceTypeError: If the words are not a list of strings or the stopwords are not
             a list or a set of strings
     """
-    return anyts.style_stats.calc_water(text, stopwords=stopwords, is_water_word=is_stopword)
+    return anyts.style_stats.calc_water(
+        text, stopwords=stopwords, is_water_word=is_stopword, normalize=_normalize
+    )
 
 
 def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:

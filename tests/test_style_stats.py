@@ -172,6 +172,15 @@ def test_markers(ss):
         ("As a result of the rain we left. As a result we were late.", ["as a result"]),
         ("In addition to this, in addition we won.", ["in addition"]),
         ("The sheet is on balance fine; on balance sheet items are not.", ["on balance"]),
+        ("However hard they tried, they failed. However, many tried.", ["however"]),
+        ("Its effect on the whole team was, on the whole, good.", ["on the whole"]),
+        (
+            "Additionally, he acted accordingly. That said, he was late.",
+            ["additionally", "that said"],
+        ),
+        # A mark between an expression and the word that blocks it
+        ("In addition, to save money, we moved.", ["in addition"]),
+        ("We lost as a result. Of the ten, two left.", ["as a result"]),
         # The curly apostrophe
         ("What’s more, it works.", ["what’s more"]),
         ("Perhaps it probably works.", []),
@@ -183,6 +192,31 @@ def test_parentheticals(text, expected):
     assert ss.parentheticals == pytest.approx(100 * len(expected) / len(ss.forms))
 
 
+def test_parentheticals_among_the_cliches():
+    """The clichés of the user do not change the parenthetical expressions"""
+    phrases = ["at the end of the day", "finally"]
+    markers = StyleStats(
+        "We met at the end of the day and finally left.", cliches=phrases
+    ).markers()
+    assert markers["cliches"] == tuple(phrases)
+    assert markers["parentheticals"] == ()
+
+
+def test_words_with_a_hyphen():
+    """A cliché and a keyword are found whether anySeg splits their words or not"""
+    phrases = ["state-of-the-art", "win-win", "e-mail"]
+    ss = StyleStats("A state-of-the-art design, a win-win: e-mail us.", cliches=phrases)
+    assert ss.markers()["cliches"] == ("state of the art", "win win", "e-mail")
+    assert ss.keyword_density(*phrases) == dict.fromkeys(phrases, 100 / len(ss.words))
+
+
+def test_stopwords_with_an_apostrophe():
+    words = ["I", "don’t", "know"]
+    assert calc_water(words, stopwords=["don't"]) == pytest.approx(100 / 3)
+    assert find_nausea_words(words, stopwords=["don't"]) == {"I": 1, "know": 1}
+    assert calc_academic_nausea(words, stopwords=["don't"]) == pytest.approx(200 / 3)
+
+
 def test_parentheticals_of_words():
     words = ["for", "example", "the", "cat", "however", "finally", "sleeps", "as", "a", "result"]
     assert find_parentheticals(words) == [(0, 2), (4, 5), (7, 10)]
@@ -190,6 +224,7 @@ def test_parentheticals_of_words():
     assert calc_parentheticals(words) == pytest.approx(30)
     assert is_parenthetical("However")
     assert not is_parenthetical("finally")
+    assert StyleStats(RIDDLE).is_parenthetical("However")
     with pytest.raises(SourceTypeError):
         is_parenthetical(5)
 
