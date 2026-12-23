@@ -129,7 +129,7 @@ def test_lemmatize(word, expected):
         ("I'm", "I"),
         ("gonna", "go"),
         ("Mary's", "Mary"),
-        ("Rose's", "Rose"),
+        ("Rose's", "rose"),
         ("cats'", "cat"),
     ],
 )

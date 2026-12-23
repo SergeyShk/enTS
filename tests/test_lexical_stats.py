@@ -34,7 +34,7 @@ def test_words_and_lemmas(ls):
     assert (ls.n_words, ls.n_content_words) == (11, 5)
     assert ls.lexical_density == pytest.approx(5 / 11)
     assert ls.ranks == tuple(get_rank(lemma) for lemma in LEMMAS)
-    assert ls.ranks[:2] == (1, 2220)
+    assert ls.ranks[:2] == (1, 2223)
 
 
 def test_frequency(ls, freq_dict):
@@ -180,7 +180,7 @@ def test_bands(ls):
         expected = sum(1 for rank in ranks if rank and rank <= band) / 11
         assert getattr(ls, f"p_top{band}") == pytest.approx(expected)
     assert ls.p_beyond_top10000 == pytest.approx(1 - ls.p_top10000)
-    assert ls.band_coverage(bands=iter((1, 2220))) == {1: 3 / 11, 2220: 1}
+    assert ls.band_coverage(bands=iter((1, 2223))) == {1: 3 / 11, 2223: 1}
     assert ls.band_coverage(unique=True)[1000] == pytest.approx(7 / 9)
     for bands in ((0,), (10_001,), 100, None, (100.5,)):
         with pytest.raises(ParameterError):

@@ -29,7 +29,7 @@ The class extends the `LexicalStats` of the [anyTS](https://sergeyshk.github.io/
                         Statistic                    |  Value
     ------------------------------------------------------------
     Share of words found in the frequency dictionary |   1.00
-    Mean frequency (ipm)                             | 22720.87
+    Mean frequency (ipm)                             | 22720.93
     Mean frequency of content words (ipm)            |  117.43
     Mean log frequency (lg ipm)                      |   3.37
     Mean log frequency of content words              |   2.02
@@ -83,7 +83,7 @@ The metrics rely on two resources; always read the means by the dictionary next 
 
 | Resource | Metrics | Availability |
 | :------- | :------ | :----------- |
-| [`FreqDict`](../datasets/freqdict.md) - 90,469 lemmas of Google Books Ngram (1980-2019) with ipm, range and dispersion | `coverage`, `mean_ipm*`, `mean_log_ipm*`, `mean_range`, `mean_dispersion`, `surprisal`, `perplexity` | downloaded once with `FreqDict().download()` or `ents download` |
+| [`FreqDict`](../datasets/freqdict.md) - 90,359 lemmas of Google Books Ngram (1980-2019) with ipm, range and dispersion | `coverage`, `mean_ipm*`, `mean_log_ipm*`, `mean_range`, `mean_dispersion`, `surprisal`, `perplexity` | downloaded once with `FreqDict().download()` or `ents download` |
 | The embedded list of the 10,000 most frequent lemmas of the same dictionary (`ents/resources/google_books_top10000.txt`, CC BY 3.0) | `p_top1000`, `p_top2000`, `p_top5000`, `p_top10000`, `p_beyond_top10000`, `band_coverage` | always |
 
 <div class="metric-card" markdown>
@@ -181,7 +181,7 @@ The whole list from the file `ents/resources/google_books_top10000.txt`, derived
 === "Result"
 
     ```
-    (1, 2220, None)
+    (1, 2223, None)
     10000
     ```
 
@@ -261,14 +261,14 @@ The other methods - `get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_
 
     ```
     {'coverage': 1.0,
-     'mean_ipm': 22720.872727272726,
+     'mean_ipm': 22720.934545454544,
      'mean_ipm_content': 117.428,
-     'mean_log_ipm': 3.3673011322281226,
+     'mean_log_ipm': 3.3673019701215505,
      'mean_log_ipm_content': 2.0177439655308085,
      'mean_range': 40.0,
      'mean_dispersion': 98.36363636363636,
-     'surprisal': 8.74563633422955,
-     'perplexity': 429.23869692158223,
+     'surprisal': 8.74563355080783,
+     'perplexity': 429.2378687831843,
      'p_top1000': 0.8181818181818182,
      'p_top2000': 0.9090909090909091,
      'p_top5000': 1.0,

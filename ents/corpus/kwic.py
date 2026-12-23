@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from anyseg import Document, Word
 
 # Rarer analyses of a word of the keyword are left out: willing is hardly ever will
-_MIN_KEYWORD_PROB = 0.05
+_MIN_KEYWORD_PROB = 0.03
 
 
 def kwic(

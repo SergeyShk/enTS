@@ -75,7 +75,7 @@ def test_download(tmp_path):
     dictionary.download()
     assert dictionary.filepath == str((tmp_path / FILE).resolve())
     assert not (tmp_path / module.ARCHIVE).exists()
-    assert len(dictionary) == 90469
+    assert len(dictionary) == 90359
 
 
 def test_download_as_ents(tmp_path, monkeypatch):
@@ -141,15 +141,15 @@ def test_interjections_and_participles(freq_dict):
 
 
 def test_word_ipm(freq_dict, records):
-    """The row of the name Rogers goes to roger, the key the word reaches without a tag"""
+    """The row of the name Adams goes to adam, the key the word reaches without a tag"""
     word_ipm = freq_dict.word_ipm
-    assert "rogers" not in word_ipm
-    assert word_ipm["roger"] >= freq_dict.ipm("roger") + freq_dict.ipm("rogers")
+    assert "adams" not in word_ipm
+    assert word_ipm["adam"] >= freq_dict.ipm("adam") + freq_dict.ipm("adams")
     assert sum(word_ipm.values()) == pytest.approx(sum(r["ipm"] for r in records))
 
 
 def test_entries(freq_dict, records):
-    assert len(freq_dict) == 90469
+    assert len(freq_dict) == 90359
     assert freq_dict.min_ipm == 0.1
     rows = [record for record in records if record["lemma"] == "run"]
     entry = freq_dict.lookup("run")
@@ -159,7 +159,7 @@ def test_entries(freq_dict, records):
 
 
 def test_records(records):
-    assert len(records) == 108819
+    assert len(records) == 108718
     assert list(records[0].values()) == ["the", "DET", 60911.65, 40, 100, 4535685]
     ipms = [record["ipm"] for record in records]
     assert ipms == sorted(ipms, reverse=True)
@@ -207,10 +207,12 @@ def test_bad_filters(freq_dict, bad_filter):
         ("U.S.", "PROPN", "u.s"),
         ("J.", "PROPN", "j."),
         ("III", "NUM", "iii"),
-        ("Rogers", "", "roger"),
-        ("Rogers", "PROPN", "rogers"),
+        ("Adams", "", "adam"),
+        ("Adams", "PROPN", "adams"),
         ("O’Brien", "PROPN", "o'brien"),
         ("roads", "NOUN", "road"),
+        ("crises", "NOUN", "crisis"),
+        ("et", "CCONJ", "et"),
     ],
 )
 def test_lemma_key(freq_dict, word, pos, key):

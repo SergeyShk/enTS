@@ -30,9 +30,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "ac20ba9c96bf618baa1a58b8350572976fd01e07"
+COMMIT = "45188e2eac2513b2a8622f0e6388e58d8b456edd"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "4df3f804d8fb461eaba6b3869503c053f9a5834f3ac09052f031a40757e2275d"
+ARCHIVE_SHA256 = "b23c90f26336d63c3aa9e8e3898c318c9d371719309f6ab3a6a4fb29e94a98aa"
 FILENAME = "freq_dict.tsv"
 CORPUS_SIZE = 414_664_252_877
 POS_TAGS = (
@@ -58,6 +58,9 @@ ROMAN_NUMERAL = re.compile(r"m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|
 # The lemmas of enMorph that are one lemma of the dictionary: the possessive her is not told
 # from the her of she
 _SAME_LEMMA = {"her": "she", "hers": "she"}
+# Forms that are their own lemmas: enMorph reads the et of et al. as the dialectal past of eat
+# and ins as the plural of in
+_OWN_LEMMA = frozenset({"et", "ins"})
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("dicts")
 
 
@@ -115,13 +118,14 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         ('mouse', 'be', 'not', 'mr')
         >>> lemma_key("leaves"), lemma_key("leaves", pos="NOUN")
         ('leave', 'leaf')
-        >>> lemma_key("Rogers"), lemma_key("Rogers", pos="PROPN")
-        ('roger', 'rogers')
+        >>> lemma_key("Adams"), lemma_key("Adams", pos="PROPN")
+        ('adam', 'adams')
     """
     check_word(word)
     form = fold_form(word).replace("’", "'")
     if (
         pos == "PROPN"
+        or form in _OWN_LEMMA
         or ROMAN_NUMERAL.fullmatch(form)
         or (pos == "VERB" and _is_participial_adjective(form))
     ):
@@ -163,7 +167,7 @@ class FreqDict(Dataset):
     Frequency dictionary of English lemmas by Google Books Ngram
 
     Description:
-        90,469 lemmas (108,819 rows of a lemma and a part of speech) of the
+        90,359 lemmas (108,718 rows of a lemma and a part of speech) of the
         American books of Google Books Ngram of 1980-2019, 415 billion words, with
         the frequency per million words, the range (the number of years out of
         40 in which the lemma occurs), Juilland's D over the years and the
@@ -553,8 +557,8 @@ def load_word_ipm(filepath: Path) -> Mapping[str, float]:
     Frequencies of the dictionary by the key that a word form reaches without a part of speech
 
     Description:
-        The rows of the proper nouns go to lemma_key of their forms (Rogers -
-        roger), as a word of a text without annotation does, and every key is
+        The rows of the proper nouns go to lemma_key of their forms (Adams -
+        adam), as a word of a text without annotation does, and every key is
         summed over the parts of speech
 
     Arguments:

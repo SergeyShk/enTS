@@ -4,7 +4,7 @@
 FreqDict(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
-A frequency dictionary of English lemmas built from the American books of [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (version 20200217): 90,469 lemmas (108,819 rows of a lemma and a part of speech) of the books of 1980-2019, 415 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinating and subordinating together), `PART` (with the adverbs of the phrasal verbs), `NUM` and `INTJ`.
+A frequency dictionary of English lemmas built from the American books of [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (version 20200217): 90,359 lemmas (108,718 rows of a lemma and a part of speech) of the books of 1980-2019, 415 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinating and subordinating together), `PART` (with the adverbs of the phrasal verbs), `NUM` and `INTJ`.
 
 The dictionary is built by `scripts/build_freq_dict.py` from the 1-grams: only the forms tagged with a part of speech and made of letters are counted (numbers in figures, punctuation and the tag `X` are dropped, but for the interjections: `oh`, `yeah`), and every form goes to its key by [`lemma_key`](#lemma_key). Google splits the contractions, and so does enTS: `they're` is `they` and `be`, `don't` is `do` and `not`, and the possessive `'s` is a lemma of its own. Google has no tag for proper nouns, so a noun form capitalized in at least 90% of its occurrences is `PROPN` and keeps its form, but for some usual nouns and acronyms (`university`, `internet`, `TV`). A participle that is more often an adjective in the treebanks of Universal Dependencies (`pleased`, `involved`), a verb to Google, is `ADJ` and a lemma of its own. The rows below 0.1 ipm or found in fewer than 5 years are left out. The dispersion is computed on the relative frequency of every year; the number of books is a lower bound, as a book with several forms of the lemma is counted once.
 
@@ -52,7 +52,7 @@ Raises:
 | `filepath` | `str` | Path to the file of the dictionary, `None` before the download |
 | `entries` | `Mapping[str, Entry]` | Entries by lemma, the parts of speech merged, read-only |
 | `min_ipm` | `float` | Minimum frequency in the dictionary (0.1) |
-| `word_ipm` | `Mapping[str, float]` | Frequencies by the key a word form reaches without a part of speech, read-only: the rows of the proper nouns go to `lemma_key` of their forms (`rogers` to `roger`); the reference of [`keyness`](../corpus/keyness.md) |
+| `word_ipm` | `Mapping[str, float]` | Frequencies by the key a word form reaches without a part of speech, read-only: the rows of the proper nouns go to `lemma_key` of their forms (`adams` to `adam`); the reference of [`keyness`](../corpus/keyness.md) |
 
 ``` {.python .signature}
 Entry(lemma, pos, ipm, range, dispersion, docs)
@@ -69,7 +69,7 @@ An entry of the dictionary: a named tuple.
 | `dispersion` | `int` | Juilland's D over the years, from 0 to 100 |
 | `docs` | `int` | Number of books with the most widespread form of the lemma |
 
-The dictionary iterates over its records as `get_records()` without filters: `for record in fd` goes over the 108,819 rows of a lemma and a part of speech, while `len(fd)` counts the 90,469 lemmas with their parts of speech merged, as `lookup` and `in` see them.
+The dictionary iterates over its records as `get_records()` without filters: `for record in fd` goes over the 108,718 rows of a lemma and a part of speech, while `len(fd)` counts the 90,359 lemmas with their parts of speech merged, as `lookup` and `in` see them.
 
 ## Methods
 
@@ -110,7 +110,7 @@ A lemma that is not a string raises `SourceTypeError`.
     Entry(lemma='god', pos=('PROPN', 'NOUN', 'ADJ'), ipm=357.15, range=40, dispersion=95, docs=2076337)
     (None, 51.13)
     (155.16, 12.3)
-    (True, 90469, 108819)
+    (True, 90359, 108718)
     ```
 
 `get_records(pos=None, min_ipm=None, limit=None)` returns the records of the dictionary - a row for every lemma and part of speech, by frequency - filtered by the part of speech and the minimum frequency; `get_texts` with the same parameters returns the lemmas.
@@ -149,7 +149,7 @@ An unknown part of speech, a minimum frequency that is not a number and a `limit
 lemma_key(word, *, pos='')
 ```
 
-The key by which a word is looked up in the dictionary, and by which the dictionary is built (`ents.datasets.freq_dict.lemma_key`): the word goes to lower case, so that a word at the start of a sentence finds its lemma (`Mice` - `mouse`), and then to its lemma by [`lemmatize`](../document.md#lemmatize) - of enMorph, with the part of speech of Universal Dependencies when it is given (`leaves` - `leave`, as a noun `leaf`). A verb and an auxiliary take the first analysis of either (`was` - `be`), as Google tags both as verbs. The possessive `her` and `hers` are counted under `she`. A proper noun keeps its form in lower case (`pos="PROPN"`): `Rogers` is `rogers`, not `roger`. The last period of an abbreviation is cut (`Mr.` - `mr`, `U.S.` - `u.s`), but an initial keeps it (`J.` - `j.`) and is out of the dictionary. The dictionary is built with the lemmas of enMorph 0.1. A word that is not a string raises `SourceTypeError`.
+The key by which a word is looked up in the dictionary, and by which the dictionary is built (`ents.datasets.freq_dict.lemma_key`): the word goes to lower case, so that a word at the start of a sentence finds its lemma (`Mice` - `mouse`), and then to its lemma by [`lemmatize`](../document.md#lemmatize) - of enMorph, with the part of speech of Universal Dependencies when it is given (`leaves` - `leave`, as a noun `leaf`). A verb and an auxiliary take the first analysis of either (`was` - `be`), as Google tags both as verbs. The possessive `her` and `hers` are counted under `she`. A proper noun keeps its form in lower case (`pos="PROPN"`): `Adams` is `adams`, not `adam`. The last period of an abbreviation is cut (`Mr.` - `mr`, `U.S.` - `u.s`), but an initial keeps it (`J.` - `j.`) and is out of the dictionary. The dictionary is built with the lemmas of enMorph 0.1.1. A word that is not a string raises `SourceTypeError`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -163,7 +163,7 @@ The key by which a word is looked up in the dictionary, and by which the diction
 
     lemma_key("Mice"), lemma_key("was"), lemma_key("n't"), lemma_key("Mr.")
     lemma_key("leaves"), lemma_key("leaves", pos="NOUN")
-    lemma_key("Rogers"), lemma_key("Rogers", pos="PROPN")
+    lemma_key("Adams"), lemma_key("Adams", pos="PROPN")
     ```
 
 === "Result"
@@ -171,5 +171,5 @@ The key by which a word is looked up in the dictionary, and by which the diction
     ```
     ('mouse', 'be', 'not', 'mr')
     ('leave', 'leaf')
-    ('roger', 'rogers')
+    ('adam', 'adams')
     ```
