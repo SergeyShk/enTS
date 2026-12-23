@@ -247,6 +247,39 @@ def test_syllabify(word, expected):
 
 
 @pytest.mark.parametrize(
+    ("word", "syllables", "stress"),
+    [
+        # An apostrophe for a vowel
+        ("confin'd", 2, 1),
+        ("ally'd", 2, 1),
+        ("heav'n", 1, 0),
+        ("pow'r", 1, 0),
+        ("ev'ry", 2, 0),
+        ("untrimm'd", 2, 1),
+        ("e'er", 1, 0),
+        ("where'er", 2, 1),
+        ("whene'er", 2, 1),
+        # The e with an accent is read
+        ("fixèd", 2, 0),
+        ("belovéd", 3, 1),
+        ("wantèd", 2, 0),
+        # A prefix before a word of the dictionary
+        ("untamed", 2, 1),
+        ("reworded", 3, 1),
+        ("misnamed", 2, 1),
+        # The British spelling
+        ("organised", 3, 0),
+        ("analyse", 3, 0),
+        ("civilisation", 5, 3),
+        ("favourable", 4, 0),
+        ("unravelling", 4, 1),
+    ],
+)
+def test_spellings(word, syllables, stress):
+    assert (count_syllables(word), word_stress(word)) == (syllables, stress)
+
+
+@pytest.mark.parametrize(
     "function", [count_syllables, syllabify, word_stress, word_stresses, stress_type]
 )
 def test_word_type(function):

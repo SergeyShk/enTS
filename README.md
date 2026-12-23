@@ -24,7 +24,7 @@
 
 ---
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, verse, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/pipeline.svg" alt="How enTS computes the statistics" width="760">
@@ -38,15 +38,16 @@
 * **[Lexical diversity metrics](https://sergeyshk.github.io/enTS/stats/diversity_stats/)** - 34 metrics: TTR and its variations, MATTR, MSTTR, MTLD and MAMTLD, HD-D, Simpson's and Yule's indices, entropy, Orlov's Z, the burstiness of the lexemes, Zipf's and Heaps' laws
 * **[Style metrics](https://sergeyshk.github.io/enTS/stats/style_stats/)** - the SEO indicators of Advego and Text.ru (nausea, water content, spam score, naturalness by Zipf's law, keyword density), the markers of the officialese style by the guides to plain English - verbal nouns, compound prepositions, parenthetical expressions and clichés - and its norms of the sentence length and the passive
 * **[Phonostatistics](https://sergeyshk.github.io/enTS/stats/phon_stats/)** - the sounds of the words by the pronouncing dictionary: the vowels, the sonorants and the obstruents, the clusters of consonants, the hiatuses, the indices of alliteration and assonance, the open syllables
+* **[Verse statistics](https://sergeyshk.github.io/enTS/stats/verse_stats/)** - the scansion of accentual-syllabic verse: the meter and the feet, the stress profile, the endings of the lines, the perfect and the imperfect rhyme with its scheme, the strophes and the form from the ballad stanza to the sonnet
 * **[Morphological statistics](https://sergeyshk.github.io/enTS/stats/morph_stats/)** - the parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of `be`, the contractions, the adverbs in `-ly`
 * **[Lexical sophistication statistics](https://sergeyshk.github.io/enTS/stats/lexical_stats/)** - how rare the words of a text are in the language, in the manner of TAALES: the frequency, the range and the dispersion of the lemmas by a dictionary of Google Books Ngram, the surprisal, the frequency bands from the top 1000 to the top 10000, the lexical density, the shares of the proper nouns and the abbreviations
 * **[Syntactic statistics](https://sergeyshk.github.io/enTS/stats/syntax_stats/)** - the measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with `be` and with `get`, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of `of`, the noun strings and the split predicates
 * **[Cohesion statistics](https://sergeyshk.github.io/enTS/stats/cohesion_stats/)** - the overlap of the nouns, the arguments and the content words between the sentences and the paragraphs, the givenness and the temporal cohesion in the manner of Coh-Metrix and TAACO, and 293 connectors by class: causal, adversative, concessive, temporal, additive, conditional and reformulative
 * **[Corpus measures](https://sergeyshk.github.io/enTS/corpus/keyness/)** - keywords and key n-grams against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants and rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words
-* **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths
+* **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths, the rhythm of verse
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
 
-Verse, the corpora of texts and the report of enTS come in 0.3.
+The corpora of texts and the report of enTS come in 0.3.
 
 ## Installation
 
@@ -349,6 +350,33 @@ The statistics are counted over the sounds of the American pronunciation, not th
 ```
 
 More in the [documentation](https://sergeyshk.github.io/enTS/stats/phon_stats/).
+
+</details>
+
+<details>
+<summary><b>Verse statistics</b></summary>
+
+<br>
+
+The lines are fitted to a meter by the stresses of the pronouncing dictionary:
+
+```python
+>>> from ents import VerseStats
+
+>>> text = """Shall I compare thee to a summer's day?
+... Thou art more lovely and more temperate:
+... Rough winds do shake the darling buds of May,
+... And summer's lease hath all too short a date."""
+
+>>> vs = VerseStats(text)
+>>> vs.meter, vs.n_feet, vs.rhyme_schemes, vs.strophes
+('iambic', 5, ('ABAB',), ('elegiac stanza',))
+
+>>> vs.patterns
+('-+-+---+-+', '-+-+---+-+', '++-+-+-+-+', '-+-+-+-+-+')
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/stats/verse_stats/).
 
 </details>
 

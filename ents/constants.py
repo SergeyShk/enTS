@@ -886,3 +886,105 @@ VOWEL_SOUNDS = frozenset(
 SONORANT_SOUNDS = frozenset({"m", "n", "ŋ", "l", "r", "w", "j"})
 VOICED_SOUNDS = frozenset({"b", "d", "g", "v", "ð", "z", "ʒ", "dʒ"})
 VOICELESS_SOUNDS = frozenset({"p", "t", "k", "f", "θ", "s", "ʃ", "h", "tʃ"})
+# Statistics of the verse
+VERSE_STATS_DESC = {
+    "n_lines": "Number of lines",
+    "n_stanzas": "Number of stanzas",
+    "meter": "Meter",
+    "n_feet": "Number of feet",
+    "p_deviations": "Share of feet that depart from the meter",
+    "p_pyrrhics": "Share of ictuses without a stress",
+    "p_rhymed": "Share of rhymed lines",
+    "p_masculine": "Share of masculine endings",
+    "p_feminine": "Share of feminine endings",
+    "p_dactylic": "Share of dactylic endings",
+}
+# Meters: the length of the foot and the place of the ictus in it
+VERSE_METERS = {
+    "iambic": (2, 1),
+    "trochaic": (2, 0),
+    "anapestic": (3, 2),
+    "dactylic": (3, 0),
+    "amphibrachic": (3, 1),
+}
+VERSE_CLAUSULAS = ("masculine", "feminine", "dactylic", "hyperdactylic")
+# The largest mean cost of a foot of a poem by the syllables of the foot: 93% of the poems of the
+# Chicago Rhyming Poetry Corpus are below it, and 7% of the prose cut into lines of even length
+VERSE_MAX_COSTS = {2: 0.75, 3: 0.9}
+# The smallest number of feet by which the meter of a text is told
+VERSE_MIN_FEET = 6
+# The longest line of the English verse, a trochaic octameter; the paragraphs of prose are longer
+VERSE_MAX_LINE_FEET = 8
+RHYME_WINDOW = 4
+VERSE_RHYMES = ("perfect", "imperfect")
+# Vowels that rhyme before the same sounds in three cases of four or more in the Chicago Rhyming
+# Poetry Corpus, the English verse of the 15th-20th centuries
+VERSE_NEAR_VOWELS = frozenset(
+    frozenset(pair.split())
+    for pair in (
+        "ɪ i", "ɪ ɛ", "i ɛ", "ɑ ɔ", "ə ɛ", "u ʌ", "aɪ ɔɪ", "ɜ ɪ", "ɜ ɛ", "ɜ ɑ", "ɜ ə", "oʊ ɑ", "oʊ ʌ",
+        "oʊ ɔ", "oʊ ə", "ɔ ə", "ɔ ʌ", "ɔ u", "ɑ ʌ", "ɑ ə", "ə ɪ", "ə ʌ", "u ʊ", "ʌ ʊ",
+    )
+)  # fmt: skip
+# Words without a stress in the verse, on an ictus too: articles, possessive pronouns, prepositions
+# and conjunctions
+VERSE_PROCLITICS = frozenset(
+    (
+        "a", "an", "the", "th'", "my", "thy", "his", "her", "its", "our", "your", "their",
+        "of", "o'", "in", "i'", "on", "to", "at", "by", "for", "from", "with", "up'n", "upon", "into",
+        "unto", "'mid", "'neath", "'gainst", "'twixt",
+        "and", "or", "nor", "but", "as", "than", "if", "till",
+    )
+)  # fmt: skip
+# Words stressed in the verse on an ictus alone: pronouns, auxiliary verbs, longer prepositions
+# and conjunctions
+VERSE_WEAK_WORDS = frozenset(
+    (
+        "i", "me", "mine", "we", "us", "ours", "thou", "thee", "thine", "ye", "you", "yours", "he",
+        "him", "she", "hers", "it", "they", "them", "theirs", "who", "whom", "whose", "which", "what",
+        "that", "this", "these", "those", "some", "each", "there",
+        "one", "ones",
+        "is", "am", "are", "was", "were", "be", "been", "being", "art", "wert", "wast", "have", "has",
+        "had", "having", "hast", "hath", "hadst", "do", "does", "did", "dost", "doth", "didst", "can",
+        "could", "canst", "couldst", "shall", "should", "shalt", "shouldst", "will", "would", "wilt",
+        "wouldst", "may", "might", "mayst", "must", "let",
+        "'tis", "'twas", "'twere", "'twill", "it's", "i'm", "i'll", "i've", "i'd", "he's", "he'll",
+        "he'd", "she's", "she'll", "she'd", "we'll", "we're", "we've", "we'd", "you'll", "you're",
+        "you've", "you'd", "they'll", "they're", "they've", "they'd", "that's", "there's", "who's",
+        "what's", "let's",
+        "not", "so", "then", "yet", "when", "where", "while", "whilst", "though", "since", "lest",
+        "ere", "how", "why", "too", "more", "o'er", "through", "off", "within", "without", "over",
+        "under", "after", "before", "above", "below", "about", "against", "among", "between", "beneath",
+        "beyond", "behind", "until", "because", "although", "unless", "whether", "either", "neither",
+        "any", "many", "every", "other", "another", "whatever", "whoever", "wherever", "whenever",
+        "myself", "himself", "herself", "itself", "themselves", "thyself", "ourselves", "yourself",
+        "beside", "besides", "toward", "towards", "around", "along", "across",
+    )
+)  # fmt: skip
+# Stanzas by the meter, the feet of the lines - of every line or of all - and the rhyme schemes;
+# the first that fits wins
+VERSE_STROPHES: dict[str, tuple[str | None, tuple[int, ...] | int | None, tuple[str, ...]]] = {
+    "heroic couplet": ("iambic", 5, ("aa",)),
+    "couplet": (None, None, ("aa",)),
+    "tercet": (None, None, ("aaa", "a-a")),
+    "elegiac stanza": ("iambic", 5, ("abab",)),
+    "In Memoriam stanza": ("iambic", 4, ("abba",)),
+    "rubaiyat stanza": ("iambic", 5, ("aa-a",)),
+    "ballad stanza": ("iambic", (4, 3, 4, 3), ("-a-a", "abab")),
+    "short meter": ("iambic", (3, 3, 4, 3), ("-a-a", "abab")),
+    "quatrain": (None, None, ("abab", "abba", "aabb", "-a-a", "aa-a", "aaaa", "a--a")),
+    "limerick": (None, (3, 3, 2, 2, 3), ("aabba",)),
+    "quintain": (None, None, ("ababb", "abaab", "aabba", "abbab", "ababa", "abbaa", "abbba")),
+    "Venus and Adonis stanza": ("iambic", 5, ("ababcc",)),
+    "Burns stanza": ("iambic", (4, 4, 4, 2, 4, 2), ("aaabab",)),
+    "sestet": (
+        None, None, ("ababcc", "aabccb", "aabbcc", "abcabc", "ababab", "abbacc", "-a-a-a", "abccba")
+    ),
+    "rhyme royal": ("iambic", 5, ("ababbcc",)),
+    "ottava rima": ("iambic", 5, ("abababcc",)),
+    "octave": (
+        None, None, ("ababcdcd", "aabbccdd", "abbacddc", "abbaabba", "-a-a-b-b", "aaabcccb")
+    ),
+    "Spenserian stanza": ("iambic", (5, 5, 5, 5, 5, 5, 5, 5, 6), ("ababbcbcc",)),
+    "Onegin stanza": ("iambic", 4, ("ababccddeffegg",)),
+}  # fmt: skip

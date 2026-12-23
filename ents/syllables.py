@@ -1,6 +1,7 @@
 import gzip
 import re
 import unicodedata
+from collections.abc import Iterable, Iterator
 from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
@@ -39,6 +40,18 @@ FINAL_STRESS = re.compile(r"(?:ee|eer|ese|ette|esque|ique|oon|aire|eur|ade)s?$")
 PRE_SUFFIX_STRESS = re.compile(
     r"(?:[tscgx]i?on|ic|ical|ically|ity|ities|i(?:al|an|ous|ent|ence|ency|a)"
     r"|eous|uous|ual|ually)s?$"
+)
+# Prefixes of a word of the dictionary: unmetered, reheat
+PREFIXES = {
+    "un": "AH0 N", "re": "R IY0", "dis": "D IH0 S", "mis": "M IH0 S", "non": "N AA0 N",
+    "pre": "P R IY0",
+}  # fmt: skip
+MIN_PREFIXED_PART = 4
+# British spellings and their American letters: organise, analysed, favourable, travelling
+BRITISH = (
+    (re.compile(r"(?<=[iy])s(?=(?:e|ed|es|ers?|ing|ations?|able)$)"), "z"),
+    (re.compile(r"our(?=(?:|s|ed|ing|able|ites?|ers?|ful|less|ly|y)$)"), "or"),
+    (re.compile(r"ll(?=(?:ed|ing|ers?|ors?|ous)$)"), "l"),
 )
 # Titles read in full: the dictionary has dr as drive
 TITLES = {
@@ -292,6 +305,12 @@ def _pronounce(key: str) -> tuple[Part, ...]:
         *parts, last = _pronounce(key[:-2]) or (Part(0, 0, ""),)
         return (*parts, Part(last.start, len(_plain(key)), _add_s(last.phones)))
     plain = _plain(key)
+    if key.endswith(("èd", "éd")) and (read := _pronounce(plain)):
+        # The accent marks an e that is read: fixèd
+        phones = read[-1].phones
+        if phones[-3:-2] != "0":
+            phones = f"{phones.rpartition(' ')[0]} IH0 D"
+        return (*read[:-1], read[-1]._replace(phones=phones))
     if plain != key and (phones := _look_up(plain)) is not None:
         return (Part(0, len(plain), phones),)
     parts = []
@@ -309,11 +328,13 @@ def _pronounce(key: str) -> tuple[Part, ...]:
 
 def _pronounce_run(run: str, start: int) -> list[Part]:
     """Parts of a run of letters missing from the dictionary, two of a compound"""
-    word = run.replace("'", "")
+    word = f"{run[:-2]}ed" if run.endswith("'d") else run.replace("'", "")
     end = start + len(run)
     nuclei = _nuclei(word)
     if not nuclei:
         return []
+    if phones := _restore(run) or _look_up_variant(word):
+        return [Part(start, end, phones)]
     # A plural or the third person of a word of the dictionary: intuitions
     if word.endswith("s") and not word.endswith("ss") and (base := _look_up(word[:-1])):
         return [Part(start, end, _add_s(base))]
@@ -329,6 +350,45 @@ def _pronounce_run(run: str, start: int) -> list[Part]:
     if best:
         return best[1]
     return [Part(start, end, " ".join(read_letters(word, nuclei, _rule_stress(word, nuclei))))]
+
+
+def _look_up_variant(word: str) -> str | None:
+    """The sounds of a word of the dictionary with a prefix or in the British spelling"""
+    for british, american in BRITISH:
+        spelling = british.sub(american, word)
+        if spelling != word and (phones := _look_up(spelling)):
+            return phones
+    for prefix, sounds in PREFIXES.items():
+        base = word.removeprefix(prefix)
+        if MIN_PREFIXED_PART <= len(base) < len(word) and (phones := _look_up(base)):
+            return f"{sounds} {phones}"
+    return None
+
+
+def _restore(run: str) -> str | None:
+    """The sounds of a word of the dictionary written with an apostrophe for a vowel, without the
+    vowel: confin'd, heav'n, pow'r"""
+    place = run.find("'")
+    if place < 0:
+        return None
+    if run.endswith("y'd"):
+        return _look_up(f"{run[:-3]}ied")
+    if run.endswith("e'er"):
+        head = _look_up(f"{run[:-4]}e") or _look_up(run[:-4]) if len(run) > 4 else None
+        return f"{head.replace('1', '0')} EH1 R" if head else "EH1 R"
+    for vowel in "eio":
+        word = run.replace("'", vowel, 1).replace("'", "")
+        sounds = (_look_up(word) or "").split()
+        letters = align(word, [_BARE.get(sound, sound) for sound in sounds]) if sounds else None
+        if letters is None:
+            continue
+        first = sum(map(len, letters[:place]))
+        own = sounds[first : first + len(letters[place])]
+        left = [
+            "R" if sound == "ER0" else sound for sound in own if sound[-1] != "0" or sound == "ER0"
+        ]
+        return " ".join([*sounds[:first], *left, *sounds[first + len(own) :]])
+    return None
 
 
 def _plain(key: str) -> str:
@@ -363,13 +423,18 @@ def _look_up(word: str) -> str | None:
 
 @lru_cache(maxsize=CACHE_SIZE)
 def _divide(key: str) -> tuple[tuple[str, tuple[str, ...]], ...]:
-    """Syllables of a lower-cased word as they are written, with their sounds; a part that is not
-    read by its letters is written whole with its first syllable"""
+    """Syllables of a lower-cased word as they are written, with their sounds"""
+    return _divide_parts(key, _pronounce(key))
+
+
+def _divide_parts(key: str, parts: Iterable[Part]) -> tuple[tuple[str, tuple[str, ...]], ...]:
+    """Syllables of the parts of a lower-cased word; a part that is not read by its letters is
+    written whole with its first syllable"""
     plain = _plain(key)
     text = key if len(key) == len(plain) else plain
     is_title = key.removesuffix("'s") in TITLES
     syllables: list[tuple[str, tuple[str, ...]]] = []
-    for part in _pronounce(key):
+    for part in parts:
         if not part.phones.translate(_NO_PHONES):
             continue
         for start, end, sounds, letters in _split(plain, part, is_title):
@@ -519,14 +584,32 @@ def _first_vowel_letter(word: str, letters: list[tuple[str, ...]], begin: int, s
 @_load_once
 def _cmudict() -> dict[str, str]:
     """The first pronunciations of the dictionary by word"""
-    words: dict[str, str] = {}
+    return {word: phones for word, phones in _read_cmudict() if not word.endswith(")")}
+
+
+@_load_once
+def _full_forms() -> dict[str, str]:
+    """The other pronunciations of the words of the dictionary that have a syllable more after the
+    same stressed vowel: temperate, desperate, beloved"""
+    first = _cmudict()
+    forms: dict[str, str] = {}
+    for variant, phones in _read_cmudict():
+        word, _, number = variant.partition("(")
+        if number and "1" in first[word]:
+            head = first[word][: first[word].index("1") + 1]
+            n_vowels = len(first[word].translate(_NO_PHONES))
+            if phones.startswith(head) and len(phones.translate(_NO_PHONES)) > n_vowels:
+                forms.setdefault(word, phones)
+    return forms
+
+
+def _read_cmudict() -> Iterator[tuple[str, str]]:
+    """The lines of the dictionary: a word, for its other pronunciations with their number in
+    brackets, and the sounds"""
     with gzip.open(CMUDICT_FILE, "rt", encoding="utf-8") as file:
         for line in file:
             word, _, phones = line.partition(" ")
-            # Variants word(2), word(3) follow the first pronunciation
-            if not word.endswith(")"):
-                words[word] = phones.partition("#")[0].rstrip()
-    return words
+            yield word, phones.partition("#")[0].rstrip()
 
 
 def _nuclei(word: str) -> list[int]:

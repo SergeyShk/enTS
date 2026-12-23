@@ -29,6 +29,7 @@ from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
 from .utils import parse_document
+from .verse_stats import VerseStats
 
 # The distribution is pyents, the package it installs is ents
 try:
@@ -63,6 +64,7 @@ __all__ = [
     "SyntaxStats",
     "UnadaptedReadabilityStats",
     "UnknownStatError",
+    "VerseStats",
     "WordsExtractor",
     "__version__",
     "parse_document",

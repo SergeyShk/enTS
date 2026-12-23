@@ -16,6 +16,10 @@ The number of vowels in the pronunciation of a word. A word missing from the dic
 | a word with a hyphen or a period | the sum of its runs of letters | COVID-19 - 2, xml-based - 4 |
 | letters glued to a digit | no syllables | 21st, 1990s - 0 |
 | a word of the dictionary with `-s` | the word, with a syllable more after a sibilant | intuitions - 4 |
+| an apostrophe for a vowel, as in verse | the word of the dictionary without the vowel | heav'n - 1, confin'd - 2 |
+| an `e` with an accent in `-èd` | a syllable | fixèd - 2 |
+| a British spelling | the American word of the dictionary | organised - 3, favourable - 4 |
+| `un-`, `re-`, `dis-`, `mis-`, `non-` or `pre-` before a word of the dictionary | the word with the syllable of the prefix | untamed - 2 |
 | a compound of two words of the dictionary, each of at least four letters | the sum of the two | datasheet - 3 |
 | any other word | a spelling rule over the vowel letters | gamification - 5 |
 

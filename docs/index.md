@@ -2,7 +2,7 @@
 
 ![enTS](img/ents.svg)
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, verse, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
@@ -76,6 +76,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     [:octicons-arrow-right-24: Phonostatistics](stats/phon_stats.md)
 
+-   :material-music-note:{ .lg .middle } __Verse__
+
+    ---
+
+    The scansion of accentual-syllabic verse: the meter and the feet, the stress profile, the endings of the lines, the rhyme with its scheme, the strophes and the form from the ballad stanza to the sonnet
+
+    [:octicons-arrow-right-24: Verse statistics](stats/verse_stats.md)
+
 -   :material-tag-text-outline:{ .lg .middle } __Morphological statistics__
 
     ---
@@ -120,7 +128,7 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     ---
 
-    Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth and sentence lengths
+    Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth, sentence lengths and the rhythm of verse
 
     [:octicons-arrow-right-24: Visualizers](visualizers/zipf.md)
 

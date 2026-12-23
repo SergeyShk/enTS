@@ -59,7 +59,8 @@ def test_json_is_the_flat_statistics(capsys, text_file):
         "syntax",
         "cohesion",
     ]
-    for name, cls in command.stats_classes.items():
+    for name in found:
+        cls = command.stats_classes[name]
         assert found[name] == finite(cls(parse_document(TEXT)).get_stats(flat=True)), name
 
 
@@ -90,12 +91,22 @@ def test_analyzed_when_read(capsys, monkeypatch, text_file, name, expected):
 
 
 def test_default_classes(capsys):
+    """Without --stats the verse statistics are not counted"""
     assert Command().run(["stats", "--help"]) == 0
     help_text = " ".join(capsys.readouterr().out.split())
     assert (
         "basic, readability, unadapted_readability, diversity, style, phon, "
-        "morph, lexical, syntax, cohesion; all by default"
+        "morph, lexical, syntax, cohesion, verse; basic, readability, unadapted_readability, "
+        "diversity, style, phon, morph, lexical, syntax, cohesion by default"
     ) in help_text
+
+
+def test_verse(capsys, text_file):
+    assert (
+        Command().run(["stats", "-p", "paragraphs", "-s", "verse", "-f", "json", text_file]) == 0
+    )
+    stanzas = by_source(capsys.readouterr().out)[text_file]["verse"]
+    assert [record["n_stanzas"] for record in stanzas] == [1] * len(stanzas)
 
 
 def test_parts(capsys, text_file):

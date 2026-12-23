@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import sys
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, ClassVar
 
 import anyts.cli
@@ -20,6 +20,7 @@ from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
 from .utils import _annotated, get_document, parse_document
+from .verse_stats import VerseStats
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -39,7 +40,8 @@ class Command(anyts.cli.Command):
         dictionary. A text is segmented by anySeg, analyzed by enMorph when the
         readability, the style, the morphology or the lexical sophistication is
         counted and parsed by enSyntax when the syntax or the cohesion is, once
-        for all the classes
+        for all the classes. The verse statistics (verse) are counted only with
+        --stats
 
     Methods:
         run: Running the command with arguments, those of the command line by default
@@ -66,7 +68,11 @@ class Command(anyts.cli.Command):
         "lexical": LexicalStats,
         "syntax": SyntaxStats,
         "cohesion": CohesionStats,
+        "verse": VerseStats,
     }
+    default_stats: ClassVar[Sequence[str] | None] = tuple(
+        name for name in stats_classes if name != "verse"
+    )
     datasets: ClassVar[Mapping[str, Callable[[], Dataset]]] = {FREQ_DICT_NAME: FreqDict}
     texts: ClassVar[Mapping[str, str]] = {
         **CLI_TEXTS,
