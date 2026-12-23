@@ -70,7 +70,7 @@ In enTS `get_tree` is imported from `ents.utils`, and `parse_document` gives the
 lemmatize(word, *, pos='')
 ```
 
-The lemma of a word taken apart from its sentence, by the first analysis of enMorph with the given part of speech, or by the first one of all without the part of speech or such an analysis. A contraction and a possessive have the lemma of their first word: `don't` - `do`, `I'm` - `I`, `Mary's` - `Mary`. A proper noun keeps its capital, and a word without analyses is its own lemma. The function is imported from `ents.utils`.
+The lemma of a word taken apart from its sentence, by the first analysis of enMorph with the given part of speech, or by the first one of all without the part of speech or such an analysis; a noun in -s that enMorph reads as a plural and as a lemma alike takes the singular (`roads` - `road`). A contraction and a possessive have the lemma of their first word: `don't` - `do`, `I'm` - `I`, `Mary's` - `Mary`. A proper noun keeps its capital, and a word without analyses is its own lemma. The function is imported from `ents.utils`.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

@@ -5,11 +5,11 @@ The source is the American English corpus of Google Books Ngram, version 2020021
 (14 files, 8.2 GB), licensed under CC BY 3.0. Only the forms tagged with a part
 of speech are counted (the untagged lines repeat their sums), only the years
 FIRST_YEAR-LAST_YEAR, and only the forms of WORD_PATTERN: numbers in figures, punctuation
-and the tag X go, but for the INTERJECTIONS. The corpus splits the contractions (they 're, do not for don't). The forms
-go to their keys by lemma_key, the function by which the library looks a word up: lower case,
-then the lemma of enMorph with the part of speech of Google in the tags of Universal
-Dependencies (UD_TAGS); Google tags the auxiliaries and the copulas as verbs, and lemma_key
-gives a verb the first analysis of a VERB or an AUX.
+and the tag X go, but for the INTERJECTIONS. The corpus splits the contractions (they 're,
+do not for don't). The forms go to their keys by lemma_key, the function by which the
+library looks a word up: lower case, then the lemma of enMorph with the part of speech of
+Google in the tags of Universal Dependencies (UD_TAGS); Google tags the auxiliaries and the
+copulas as verbs, and lemma_key gives a verb the first analysis of a VERB or an AUX.
 
 For every lemma and part of speech the dictionary gives:
     ipm - occurrences per million words of the period (the words are all the
