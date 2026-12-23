@@ -453,7 +453,7 @@ Raises:
 
 --8<-- "stats/style_stats.md:calc_keyword_density"
 
-A keyword with a hyphen is also counted in the words anySeg splits it into (`state-of-the-art`). To compare by lemmas, extract the words with lemmatization and pass lemmas.
+The `keyword_density` method also counts a keyword with a hyphen in the words anySeg splits it into (`state-of-the-art`). To compare by lemmas, extract the words with lemmatization and pass lemmas.
 
 === "Code"
 
