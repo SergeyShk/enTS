@@ -726,7 +726,7 @@ Over a whole test set the statistics move within ±8%, most of them within ±5%,
 
 ## Methods
 
-`get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` and `describe` are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core; the syntactic statistics have no scales, so `describe` gives `None`.
+`get_stats`, `to_dataframe`, [`by_parts`](basic_stats.md#by_parts), `print_stats` and `describe` are those of the [statistics interface](https://sergeyshk.github.io/anyTS/stats/stats/) of the anyTS core; `describe` reads `p_passive` by the [norm of plain English](style_stats.md#norms) and gives `None` for the other statistics.
 
 === "Code"
 

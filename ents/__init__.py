@@ -24,6 +24,7 @@ from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
 from .familiar_words_stats import FamiliarWordsStats
 from .morph_stats import MorphStats
 from .readability_stats import ReadabilityStats
+from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
 from .utils import parse_document
@@ -56,6 +57,7 @@ __all__ = [
     "SentsExtractor",
     "SourceError",
     "SourceTypeError",
+    "StyleStats",
     "SyntaxStats",
     "UnadaptedReadabilityStats",
     "UnknownStatError",
