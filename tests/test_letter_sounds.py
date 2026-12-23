@@ -17,6 +17,8 @@ def read(word):
         ("mansplaining", "M AE1 N S P L EY0 N IH0 NG"),
         # A doubled consonant is one sound
         ("blogger", "B L AO1 G ER0"),
+        # An r after ER adds no sound
+        ("porosity", "P ER0 OW1 S AH0 T IY0"),
     ],
 )
 def test_read_letters(word, expected):
@@ -31,10 +33,11 @@ def test_read_letters_of_another_alphabet():
 @pytest.mark.parametrize(
     ("word", "phones", "expected"),
     [
-        ("thought", "TH AO T", ["TH", "", "AO", "", "", "", "T"]),
+        ("night", "N AY T", ["N", "AY", "", "", "T"]),
         ("box", "B AA K S", ["B", "AA", "K S"]),
         ("table", "T EY B AH L", ["T", "EY", "B", "", "AH L"]),
         ("use", "Y UW Z", ["Y UW", "Z", ""]),
+        ("career", "K ER IH R", ["K", "ER", "", "", "IH", "R"]),
     ],
 )
 def test_align(word, phones, expected):

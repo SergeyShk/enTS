@@ -40,7 +40,6 @@ PRE_SUFFIX_STRESS = re.compile(
     r"(?:[tscgx]i?on|ic|ical|ically|ity|ities|i(?:al|an|ous|ent|ence|ency|a)"
     r"|eous|uous|ual|ually)s?$"
 )
-SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh", "ce", "ge", "se", "ze")
 # Titles read in full: the dictionary has dr as drive
 TITLES = {
     "dr": "doctor",
@@ -60,6 +59,8 @@ TITLES = {
 
 # Consonants of ARPAbet after which -s is voiceless
 VOICELESS_PHONES = frozenset({"F", "HH", "K", "P", "S", "T", "TH"})
+# Consonants after which -s is a syllable
+SIBILANT_PHONES = frozenset({"CH", "JH", "S", "SH", "Z", "ZH"})
 
 # Beginnings of a syllable inside a word: any consonant but ng, and the groups of the beginning of
 # a word
@@ -99,6 +100,23 @@ class Part(NamedTuple):
     start: int
     end: int
     phones: str
+
+
+class Run(NamedTuple):
+    """
+    A run of letters of a part between its hyphens
+
+    Attributes:
+        start, end (int): Bounds of the run in the word
+        sounds (list[str]): Sounds of the run in ARPAbet, the vowels with their stress
+        letters (list[tuple[str]]|None): Sounds of every letter, None for a run that is not read
+            by its letters
+    """
+
+    start: int
+    end: int
+    sounds: list[str]
+    letters: list[tuple[str, ...]] | None
 
 
 def count_syllables(word: str) -> int:
@@ -272,7 +290,7 @@ def _pronounce(key: str) -> tuple[Part, ...]:
         return (Part(0, len(key), phones),)
     if key.endswith("'s") and len(key) > 2:
         *parts, last = _pronounce(key[:-2]) or (Part(0, 0, ""),)
-        return (*parts, Part(last.start, len(key), _add_s(last.phones, key[:-2])))
+        return (*parts, Part(last.start, len(_plain(key)), _add_s(last.phones)))
     plain = _plain(key)
     if plain != key and (phones := _look_up(plain)) is not None:
         return (Part(0, len(plain), phones),)
@@ -298,7 +316,7 @@ def _pronounce_run(run: str, start: int) -> list[Part]:
         return []
     # A plural or the third person of a word of the dictionary: intuitions
     if word.endswith("s") and not word.endswith("ss") and (base := _look_up(word[:-1])):
-        return [Part(start, end, _add_s(base, word[:-1]))]
+        return [Part(start, end, _add_s(base))]
     best = None
     for split in range(MIN_COMPOUND_PART, len(word) - MIN_COMPOUND_PART + 1):
         if word[split:] in SUFFIX_WORDS:
@@ -322,13 +340,14 @@ def _plain(key: str) -> str:
     )
 
 
-def _add_s(phones: str, word: str) -> str:
+def _add_s(phones: str) -> str:
     """The sounds of a word with -s or the possessive, a syllable after a sibilant"""
     if not phones.translate(_NO_PHONES):
         return phones
-    if word.endswith(SIBILANT_ENDINGS):
+    last = phones.split()[-1]
+    if last in SIBILANT_PHONES:
         return f"{phones} IH0 Z"
-    return f"{phones} {'S' if phones.split()[-1] in VOICELESS_PHONES else 'Z'}"
+    return f"{phones} {'S' if last in VOICELESS_PHONES else 'Z'}"
 
 
 def _look_up(word: str) -> str | None:
@@ -348,24 +367,49 @@ def _divide(key: str) -> tuple[tuple[str, tuple[str, ...]], ...]:
     read by its letters is written whole with its first syllable"""
     plain = _plain(key)
     text = key if len(key) == len(plain) else plain
+    is_title = key.removesuffix("'s") in TITLES
     syllables: list[tuple[str, tuple[str, ...]]] = []
-    for start, end, phones in _pronounce(key):
-        sounds = phones.split()
-        places = [i for i in range(start, end) if plain[i] in ascii_lowercase]
-        word = "".join(plain[i] for i in places)
-        letters = align(word, [_BARE.get(sound, sound) for sound in sounds])
-        cuts = _cut_sounds(sounds, word, letters)
-        begins = _cut_letters(sounds, word, letters, cuts)
-        borders = [start, *(places[i] for i in begins), end]
-        if text[borders[-2] - 1 : end] == "'s":
-            # boss-'s
-            borders[-2] -= 1
-        written = [text[i:j].strip(PART_MARKS) for i, j in pairwise(borders)]
-        written += [""] * (len(cuts) + 1 - len(written))
-        heard = [tuple(sounds[i:j]) for i, j in pairwise((0, *cuts, len(sounds)))]
-        if phones.translate(_NO_PHONES):
+    for part in _pronounce(key):
+        if not part.phones.translate(_NO_PHONES):
+            continue
+        for start, end, sounds, letters in _split(plain, part, is_title):
+            places = [i for i in range(start, end) if plain[i] in ascii_lowercase]
+            word = "".join(plain[i] for i in places)
+            cuts = _cut_sounds(sounds, word, letters)
+            begins = _cut_letters(sounds, word, letters, cuts)
+            borders = [start, *(places[i] for i in begins), end]
+            if text[borders[-2] - 1 : end] == "'s":
+                # boss-'s
+                borders[-2] -= 1
+            written = [text[i:j].strip(PART_MARKS) for i, j in pairwise(borders)]
+            written += [""] * (len(cuts) + 1 - len(written))
+            heard = [tuple(sounds[i:j]) for i, j in pairwise((0, *cuts, len(sounds)))]
             syllables += zip(written, heard, strict=True)
     return tuple(syllables)
+
+
+def _split(plain: str, part: Part, is_title: bool) -> list[Run]:
+    """The runs of a part between its hyphens with the sounds of their letters; one run if a run
+    has no vowel. A title is not read by its letters"""
+    sounds = part.phones.split()
+    if is_title:
+        return [Run(part.start, part.end, sounds, None)]
+    word = "".join(char for char in plain[part.start : part.end] if char in ascii_lowercase)
+    letters = align(word, [_BARE.get(sound, sound) for sound in sounds])
+    whole = [Run(part.start, part.end, sounds, letters)]
+    hyphens = [index for index in range(part.start, part.end) if plain[index] == "-"]
+    if letters is None or not hyphens:
+        return whole
+    runs = []
+    n_letters = n_sounds = 0
+    for start, end in pairwise((part.start, *hyphens, part.end)):
+        size = sum(char in ascii_lowercase for char in plain[start:end])
+        own = letters[n_letters : n_letters + size]
+        heard = sounds[n_sounds : n_sounds + sum(map(len, own))]
+        runs.append(Run(start, end, heard, own))
+        n_letters += size
+        n_sounds += len(heard)
+    return runs if all(any(sound[-1].isdigit() for sound in run.sounds) for run in runs) else whole
 
 
 def _cut_sounds(sounds: list[str], word: str, letters: list[tuple[str, ...]] | None) -> list[int]:
@@ -380,8 +424,12 @@ def _cut_sounds(sounds: list[str], word: str, letters: list[tuple[str, ...]] | N
                 # dis-play, but un-der-stand
                 if sounds[cut - 1] == "S" and cut - 2 == vowel and sounds[vowel][:2] != "ER":
                     break
-                # A silent e between the consonants: hope-less
-                if owners and "e" in word[owners[cut - 1] + 1 : owners[cut]]:
+                # A silent e between the consonants: hope-less, but re-view
+                if (
+                    owners
+                    and sounds[cut] != "Y"
+                    and "e" in word[owners[cut - 1] + 1 : owners[cut]]
+                ):
                     break
             cut -= 1
         if cut == vowel + 1 < following and sounds[vowel] in CHECKED_VOWELS:
@@ -410,7 +458,7 @@ def _cut_letters(
         if owners[cut - 1] == begin:
             # The x of two syllables: ex-tra
             begin += 1
-        elif word[begin] in VOWELS:
+        elif sound == "Y" or (word[begin] in VOWELS and sound != "W"):
             begin = _first_vowel_letter(word, letters, begin, start)
             if begin == owners[cut] and not letters[begin - 1]:
                 # bot-tle, fi-re
@@ -419,8 +467,11 @@ def _cut_letters(
                 # na-tion, mea-sure
                 begin -= 1
             if before[:2] == "ER" and sound[-1] != "0" and word[begin - 1] == "r":
-                # di-rec-tor
-                begin -= 1
+                # di-rec-tor, but fi-r-earm
+                begin -= begin - 1 > start
+            elif before[:2] == "AW" and word[begin - 1 : begin + 1] == "ou":
+                # hou-r
+                begin += 1
         elif word[begin - 1 : begin + 1] in ("kn", "wr") and not letters[begin - 1]:
             # un-known, re-write
             begin -= 1
@@ -430,8 +481,16 @@ def _cut_letters(
         # The letters of a doubled consonant part: hap-py
         if word[owners[cut]] in VOWELS:
             begin -= begin - 2 >= start and word[begin - 1] == word[begin - 2] not in VOWELS
-        elif word[begin + 1 : begin + 2] == word[begin]:
+        elif word[begin + 1 : begin + 2] == word[begin] and not letters[begin + 1]:
             begin += 1
+        elif (
+            begin - 2 >= start
+            and word[begin - 1] == word[begin - 2]
+            and before != "S"
+            and f"{before} {sound}" in ONSETS
+        ):
+            # ap-pli-cant
+            begin -= 1
         begins.append(begin)
         start = begin
     return begins

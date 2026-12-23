@@ -81,6 +81,7 @@ def test_sound_classes():
         ("Pratt's", "p r æ t s"),
         ("sofa's", "s oʊ f ə z"),
         ("Bush’s", "b ʊ ʃ ɪ z"),
+        ("Bach's", "b ɑ k s"),
         # Titles, abbreviations and the words the dictionary lacks
         ("Dr.", "d ɑ k t ə r"),
         ("FBI", "ɛ f b i aɪ"),
@@ -276,9 +277,10 @@ def test_syllable_stats(ps):
 def test_syllables_of_random_strings():
     """Any string is divided into as many syllables as count_syllables finds"""
     rng = random.Random(1)
-    alphabet = "abcdefghijklmnopqrstuvwxyzaeiouøþßéæ'’-.1ж"
+    alphabet = "abcdefghijklmnopqrstuvwxyzaeiouøþßéæİọ\u0300'’-.1ж"
     for _ in range(3000):
         word = "".join(rng.choice(alphabet) for _ in range(rng.randint(0, 12)))
+        word += rng.choice(("", "'s"))
         assert len(syllable_sounds(word)) == count_syllables(word)
         assert len(syllabify(word)) <= count_syllables(word)
 

@@ -95,7 +95,8 @@ def read_letters(word: str, nuclei: Sequence[int], stress: int) -> list[str]:
         for phone in rules.get(context, () if mark == SILENT else ("AH",)):
             if phone in VOWEL_PHONES:
                 sounds.append(phone + mark)
-            elif not sounds or sounds[-1] != phone:
+            # The r of a vowel with an r: cerebellum
+            elif not sounds or (sounds[-1] != phone and (phone != "R" or sounds[-1][:2] != "ER")):
                 sounds.append(phone)
     return sounds
 
@@ -141,7 +142,10 @@ def align(
                 if n_vowels > 1 or (nuclei is not None and n_vowels != (index in nuclei)):
                     continue
                 price = letter_costs.get(sounds)
-                if price is None:
+                if "ER" in sounds and "r" not in word[index : index + 2]:
+                    # a-round, pow-ered
+                    price = ODD_COST
+                elif price is None:
                     price = RARE_COST if is_usual(letter, sounds) else ODD_COST
                 if end not in current or cost + price < current[end]:
                     current[end] = cost + price
@@ -161,13 +165,18 @@ def align(
 
 def is_usual(letter: str, sounds: Phones) -> bool:
     """Whether a letter may spell the sounds: a consonant letter consonants, two of them for some
-    letters, a vowel letter a vowel, also after y or w (use, one), and e, l, m, n and r a syllabic
-    consonant (table, prism)"""
+    letters, a vowel letter a vowel, also after y or w (use, one), and e, l, m, n, r and s a syllabic
+    consonant (table, prism, church's)"""
     vowels = [index for index, phone in enumerate(sounds) if phone in VOWEL_PHONES]
     if len(sounds) < 2:
         return not sounds or (letter in "aeiouyw") == bool(vowels) or sounds[0] in ("Y", "W")
     if not vowels:
-        return letter in "cqstwxz" and len(sounds) == 2
+        return letter in "cqwxz" and len(sounds) == 2
     if vowels == [1] and len(sounds) == 2:
         return letter in "aeiouyw" and sounds[0] in ("Y", "W")
-    return len(sounds) == 2 and sounds[0] == "AH" and letter in "elmnr" and sounds[1] in "LMNR"
+    return (
+        len(sounds) == 2
+        and sounds[0] in ("AH", "IH")
+        and letter in "elmnrs"
+        and sounds[1] in "LMNRZ"
+    )
