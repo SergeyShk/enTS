@@ -1,7 +1,7 @@
 import csv
 import re
 from collections.abc import Iterator, Mapping
-from functools import cache, lru_cache
+from functools import lru_cache
 from itertools import islice
 from numbers import Real
 from pathlib import Path
@@ -13,7 +13,7 @@ from anyts.utils import check_word, fold_form
 
 from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
-from ..utils import _first_word, _verb_lemmas, lemmatize
+from ..utils import _first_word, _get_morph_analyzer, _load_once, _verb_lemmas, lemmatize
 
 NAME = "freq_dict"
 VERSION = 1
@@ -55,6 +55,9 @@ _LETTER = "[a-zß-öø-ž]"
 WORD_PATTERN = re.compile(rf"'?{_LETTER}+(?:'{_LETTER}+)*|(?:{_LETTER}{{1,2}}\.)+{_LETTER}{{1,2}}")
 # Roman numerals, which enMorph would inflect in lower case (iii - iius)
 ROMAN_NUMERAL = re.compile(r"m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|v?i{0,3})")
+# The lemmas of enMorph that are one lemma of the dictionary: the possessive her is not told
+# from the her of she
+_SAME_LEMMA = {"her": "she", "hers": "she"}
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("dicts")
 
 
@@ -88,7 +91,9 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         part of speech, so a capitalized word at the start of a sentence finds
         its lemma; a proper noun and a Roman numeral keep their form in lower
         case. A verb and an auxiliary take the first analysis of either (is -
-        be), as Google Books tags both as verbs. The last period of an
+        be), as Google Books tags both as verbs, but a participle that is mostly
+        an adjective is counted as one and keeps its form (pleased). The possessive
+        her is counted under she. The last period of an
         abbreviation is cut (Mr. - mr, U.S. - u.s), but an initial (J.) keeps it.
         The dictionary is built with this function and the parts of speech of
         Google Books
@@ -115,13 +120,17 @@ def lemma_key(word: str, *, pos: str = "") -> str:
     """
     check_word(word)
     form = fold_form(word).replace("’", "'")
-    if pos == "PROPN" or ROMAN_NUMERAL.fullmatch(form):
+    if (
+        pos == "PROPN"
+        or ROMAN_NUMERAL.fullmatch(form)
+        or (pos == "VERB" and _is_participial_adjective(form))
+    ):
         key = form
     elif pos in ("VERB", "AUX") and (verb := _verb_lemma(form)):
         key = verb.lower()
     else:
         key = lemmatize(form, pos=pos).lower()
-    return _without_period(key)
+    return _SAME_LEMMA.get(key) or _without_period(key)
 
 
 @lru_cache(maxsize=131072)
@@ -130,6 +139,18 @@ def _verb_lemma(form: str) -> str | None:
     auxiliary"""
     first, lemma = _first_word(form)
     return lemma or next(iter(_verb_lemmas(first)), None)
+
+
+@lru_cache(maxsize=131072)
+def _is_participial_adjective(form: str) -> bool:
+    """Whether a participle, a verb for Google, is more often an adjective in UD by enMorph
+    (pleased, concerned)"""
+    if not form.endswith(("ed", "en", "ing")):
+        return False
+    analyses = _get_morph_analyzer().analyze(form)
+    return sum(item.prob for item in analyses if item.pos == "ADJ") > 0.5 and not any(
+        item.pos == "VERB" and item.lemma == form for item in analyses
+    )
 
 
 def _without_period(word: str) -> str:
@@ -458,7 +479,7 @@ class FreqDict(Dataset):
         return isinstance(lemma, str) and fold_form(lemma) in self.entries
 
 
-@cache
+@_load_once
 def load_entries(filepath: Path) -> Mapping[str, Entry]:
     """
     Parsing the file of the dictionary into entries by lemma
@@ -496,7 +517,7 @@ def load_entries(filepath: Path) -> Mapping[str, Entry]:
     return MappingProxyType(entries)
 
 
-@cache
+@_load_once
 def load_min_ipm(filepath: Path) -> float:
     """
     Minimum frequency of an entry of the dictionary
@@ -514,7 +535,7 @@ def load_min_ipm(filepath: Path) -> float:
     return min(entry.ipm for entry in load_entries(filepath).values())
 
 
-@cache
+@_load_once
 def load_word_ipm(filepath: Path) -> Mapping[str, float]:
     """
     Frequencies of the dictionary by the key that a word form reaches without a part of speech

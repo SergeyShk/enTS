@@ -24,7 +24,7 @@ occurrences is a proper noun (PROPN) as a whole, the lower-case occurrences
 included, since the case variants are merged in the first pass: the tagset of
 Google has no such tag. The nouns of COMMON_NOUNS are the exceptions. A participle that UD
 takes for an adjective (pleased, concerned), a verb to Google, is counted as an adjective
-(is_participial_adjective).
+(_is_participial_adjective).
 
 Usage:
     uv run python scripts/build_freq_dict.py NGRAMS_DIR OUTPUT_DIR
@@ -54,6 +54,7 @@ from ents.datasets.freq_dict import (
     ROMAN_NUMERAL,
     VERSION,
     WORD_PATTERN,
+    _is_participial_adjective,
     _without_period,
     lemma_key,
 )
@@ -127,6 +128,13 @@ SHORT_WORDS = frozenset(
         "ha", "he", "hi", "id", "if", "in", "ip", "iq", "it", "lo", "my", "no", "of", "oh", "ok",
         "on", "or", "ox", "pa", "pc", "pi", "so", "to", "tv", "uh", "um", "up", "us", "uv", "we",
         "ye",
+    }
+)  # fmt: skip
+# Parts of the words that a line breaks and misread words (Inc) that enMorph knows
+FRAGMENTS = frozenset(
+    {
+        "ber", "bom", "dis", "gon", "ing", "lnc", "longterm", "lor", "ment", "ness", "ofa", "ser",
+        "ses", "sion", "ter", "ting", "tion", "tor", "ust",
     }
 )  # fmt: skip
 # The words that a name of the same spelling outweighs (God, March)
@@ -246,7 +254,7 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
                 if form not in INTERJECTIONS:
                     continue
                 totals += counts
-            elif tag == "VERB" and is_participial_adjective(form):
+            elif tag == "VERB" and _is_participial_adjective(form):
                 tag = "ADJ"
             # A proper noun keeps its form: a lemma would read Morales as moral
             proper = (
@@ -266,17 +274,6 @@ def aggregate(cache: Path) -> tuple[np.ndarray, dict[tuple[str, str], list]]:
                 stored[1] = max(stored[1], int(books))
                 stored[2] = stored[2] + counts
     return totals, lemmas
-
-
-def is_participial_adjective(form: str) -> bool:
-    """Whether a participle, which Google tags as a verb, is more often an adjective in UD by
-    enMorph (pleased, concerned)"""
-    if not form.endswith(("ed", "en", "ing")):
-        return False
-    analyses = _get_morph_analyzer().analyze(form)
-    return sum(item.prob for item in analyses if item.pos == "ADJ") > 0.5 and not any(
-        item.pos == "VERB" and item.lemma == form for item in analyses
-    )
 
 
 def juilland(counts: np.ndarray, totals: np.ndarray) -> float:
@@ -305,12 +302,12 @@ def is_vocabulary(lemma: str) -> bool:
     Whether a lemma belongs to the list of the most frequent lemmas
 
     Description:
-        One or two letters are a word only in SHORT_WORDS; Roman numerals (iii, but mix)
-        and the lemmas unknown to enMorph (ofthe) go
+        One or two letters are a word only in SHORT_WORDS; Roman numerals (iii, but mix),
+        FRAGMENTS and the lemmas unknown to enMorph (ofthe) go
     """
     if len(lemma) <= 2:
         return lemma in SHORT_WORDS
-    if ROMAN_NUMERAL.fullmatch(lemma) and lemma != "mix":
+    if lemma in FRAGMENTS or (ROMAN_NUMERAL.fullmatch(lemma) and lemma != "mix"):
         return False
     return _get_morph_analyzer().is_known(lemma)
 
