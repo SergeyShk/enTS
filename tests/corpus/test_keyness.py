@@ -33,6 +33,21 @@ def test_frequencies(freq_dict):
     assert by_counts == keyness(["cats", "cats", "cat", "window"], freq_dict)
 
 
+def test_words_without_context(freq_dict):
+    """A word whose first lemma the dictionary hardly has takes the lemma of another analysis"""
+    words = ["shorter", "sang", "utilized", "handwriting", "as", "ins", "felinologist"]
+    assert set(counts(dict.fromkeys(words, 1), freq_dict)) == {
+        *("short", "sing", "utilize", "handwriting", "as", "ins", "felinologist"),
+    }
+
+
+def test_participles_and_pronouns(freq_dict):
+    """The lemmas of a text are those the dictionary counts"""
+    assert counts("She said her cat was gone.", freq_dict)["she"] == 2
+    assert counts("She said her cat was gone.", freq_dict)["go"] == 1
+    assert counts(["she", "her", "Hers"], freq_dict, lemmatize=False) == {"she": 3}
+
+
 def test_negative_keywords(freq_dict):
     keywords = keyness(["cat"] * 5, freq_dict, positive=False, top_n=3)
     assert [keyword.word for keyword in keywords] == ["the", "of", "be"]

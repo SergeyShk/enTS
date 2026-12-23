@@ -83,7 +83,7 @@ The metrics rely on two resources; always read the means by the dictionary next 
 
 | Resource | Metrics | Availability |
 | :------- | :------ | :----------- |
-| [`FreqDict`](../datasets/freqdict.md) - 90,468 lemmas of Google Books Ngram (1980-2019) with ipm, range and dispersion | `coverage`, `mean_ipm*`, `mean_log_ipm*`, `mean_range`, `mean_dispersion`, `surprisal`, `perplexity` | downloaded once with `FreqDict().download()` or `ents download` |
+| [`FreqDict`](../datasets/freqdict.md) - 90,469 lemmas of Google Books Ngram (1980-2019) with ipm, range and dispersion | `coverage`, `mean_ipm*`, `mean_log_ipm*`, `mean_range`, `mean_dispersion`, `surprisal`, `perplexity` | downloaded once with `FreqDict().download()` or `ents download` |
 | The embedded list of the 10,000 most frequent lemmas of the same dictionary (`ents/resources/google_books_top10000.txt`, CC BY 3.0) | `p_top1000`, `p_top2000`, `p_top5000`, `p_top10000`, `p_beyond_top10000`, `band_coverage` | always |
 
 <div class="metric-card" markdown>
@@ -151,7 +151,7 @@ In enTS the dictionary is a `FreqDict` with the lowest frequency of 0.1 ipm: a d
 
 --8<-- "stats/lexical_stats.md:LexicalStats-bands"
 
-This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (`University`, `Brown`), while the names and their inflected parts (`London`, `States`) fall beyond the top 10000, so a text full of names has a greater share there. The abbreviations with periods and the single letters outside the list (`Mr.`, `U.S.`, `x`) are in no band and out of the whole.
+This builds a frequency band profile in the manner of the Lexical Frequency Profile. The bands take the lower-case form of a proper noun: a proper noun whose form is a common lemma gets its rank (`University`, `Brown`), while the names and their inflected parts (`London`, `States`) fall beyond the top 10000, so a text full of names has a greater share there. The abbreviations with periods and the words of one or two letters outside the list (`Mr.`, `U.S.`, `x`, `km`) are in no band and out of the whole.
 
 ``` {.python .signature}
 get_rank(lemma)

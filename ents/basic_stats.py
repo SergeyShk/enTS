@@ -10,6 +10,7 @@ from anyts.basic_stats import PUNCTUATION_MARKS as PUNCTUATION_MARKS, dash_patte
 from anyts.constants import COMPLEX_SYL_FACTOR, LONG_WORD_LETTER_FACTOR
 
 from .extractors import NUMBER_PATTERN
+from .familiar_words import _count_unfamiliar_words
 from .syllables import count_syllables
 from .utils import get_document
 
@@ -144,8 +145,10 @@ class BasicStats(anyts.basic_stats.BasicStats):
             long_word_letter_factor=long_word_letter_factor,
             filter_nums=filter_nums,
         )
-        # ReadabilityStats over ready statistics looks up its words in the lists of Dale
-        self._source = source
+        # For ReadabilityStats: a string is analyzed on demand, a Document is not kept
+        self._unfamiliar_words = (
+            source if isinstance(source, str) else _count_unfamiliar_words(source)
+        )
 
     def parse(self, source: str | Document) -> Document:
         """The document of anySeg (ents.utils.get_document)"""

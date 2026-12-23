@@ -271,9 +271,18 @@ def _set_off_places(document: Document) -> tuple[bool, ...]:
         if has_words(token.text):
             places.append(is_set_off)
             is_set_off = False
-        elif not SET_OFF_MARKS.isdisjoint(token.text):
+        elif not SET_OFF_MARKS.isdisjoint(token.text) and not _is_glued_hyphen(
+            document.text, token.start, token.end
+        ):
             is_set_off = True
     return (*places, True)
+
+
+def _is_glued_hyphen(text: str, start: int, end: int) -> bool:
+    """Whether a token of a text is a hyphen inside a compound (second-party)"""
+    return text[start:end] == "-" and not (
+        text[start - 1 : start].isspace() or text[end : end + 1].isspace()
+    )
 
 
 def _is_parenthetical_in_context(

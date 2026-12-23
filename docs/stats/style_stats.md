@@ -364,7 +364,7 @@ Raises:
     9.090909090909092
     ```
 
-The compound prepositions (50) and the clichés (121) are the ones the guides to plain English advise to replace:
+The compound prepositions (50) and the clichés (124) are the ones the guides to plain English advise to replace:
 
 | Source | Author | Year |
 | :----- | :----- | :--- |
@@ -389,7 +389,7 @@ Left out are the common words the guides also replace (`assist`, `provide`, `how
 calc_parentheticals(text)
 ```
 
-The parenthetical expressions of `PARENTHETICALS` (`however`, `for example`, `in other words`) per 100 words: comments and links that a writer sets off by commas. Some of them have another use inside a clause: `after all these years`, `he finally came`, `on the whole page`. `StyleStats` counts these, the expressions of `SET_OFF_PARENTHETICALS`, only between punctuation marks or the edges of a sentence (`that is, a cat`); a list of words has no marks, so the functions leave them out. A preposition with the same words does not count (`as a result of`, `in addition to`), and neither do the adverbs of doubt (`perhaps`, `probably`), which are not in the list.
+The parenthetical expressions of `PARENTHETICALS` (`however`, `for example`, `in other words`) per 100 words: comments and links that a writer sets off by commas. Some of them have another use inside a clause: `after all these years`, `he finally came`, `the first cat`. `StyleStats` counts these, the expressions of `SET_OFF_PARENTHETICALS`, only between punctuation marks or the edges of a sentence (`that is, a cat`); a list of words has no marks, so the functions leave them out. A preposition with the same words does not count (`as a result of`, `in addition to`), and neither do the adverbs of doubt (`perhaps`, `probably`), which are not in the list.
 
 $$
 100 \cdot \frac{\textrm{Number of parenthetical expressions}}{\textrm{Number of words}}

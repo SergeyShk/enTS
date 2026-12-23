@@ -31,6 +31,6 @@ In enTS a text is split into sentences and tokens by anySeg once for all the cla
 
 Without `-s` all nine are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
 
-`ents download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, and its error names this command.
+`ents download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, its error names this command, and `ents stats` and `ents report` exit with 1.
 
 `ents report` writes the [HTML report](https://sergeyshk.github.io/anyTS/report/) of the core with these classes.

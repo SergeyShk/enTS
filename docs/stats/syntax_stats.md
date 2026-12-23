@@ -253,13 +253,25 @@ The longest path from the head of a sentence to a leaf, in relations between wor
 verb_form(word)
 ```
 
-The form of a word by the rules the constructions below are counted by: `Fin`, `Inf`, `Ger`, `Part` or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in `-ing` by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (`reading is fun`, `enjoys reading`, `thanks for reading`), and any other one is a participle (`a man reading a book`, `saw him reading`, `while reading`), as one with an auxiliary is (`is reading`). A form that shares the auxiliary of the verb before it is finite with it (`will go and see`, `was built and sold`).
+The form of a word by the rules the constructions below are counted by: `Fin`, `Inf`, `Ger`, `Part` or an empty string. Universal Dependencies tells a gerund from a participle by the relation of the word alone, so enTS reads every form in `-ing` by its place in the sentence: a gerund is a subject, a complement of a verb without an object or a form after a preposition (`reading books is fun`, `enjoys reading books`, `thanks for reading it`), and any other one is a participle (`a man reading a book`, `saw him reading it`, `while reading it`), as one with an auxiliary is (`is reading`). A form that shares the auxiliary of the verb before it is finite with it (`will go and see`, `was built and sold`).
 
 ``` {.python .signature}
 predicate_form(word)
 ```
 
 The form of a predicate, that of its auxiliaries or its copula if there are any: `will go`, `has gone`, `doesn't know` and `is tall` are finite, `to have gone` is an infinitive, `being tall` a gerund or a participle.
+
+``` {.python .signature}
+is_predicate(word)
+```
+
+Checks whether a word can be the predicate of its clause: a verb, an auxiliary, or a word with a subject or a copula of its own.
+
+``` {.python .signature}
+is_participle(word)
+```
+
+Checks whether a word has the feature `VerbForm=Part`; a participle that the annotation takes for an adjective (`a broken window`) has none.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -294,7 +306,9 @@ The form of a predicate, that of its auxiliaries or its copula if there are any:
 `verb_valency`
 { .metric-meta }
 
-The mean number of the dependents of a verb whose predicate is finite (`predicate_form`), without its auxiliaries, its conjuncts and punctuation: `She has never seen the sea` gives 3.
+The mean valency (`calc_valency`) of the verbs whose predicate is finite (`predicate_form`), without their auxiliaries: `She has never seen the sea` gives 3.
+
+--8<-- "stats/syntax_stats.md:calc_valency"
 
 </div>
 
@@ -323,6 +337,12 @@ is_clause_head(word)
 Checks whether a word heads a clause: the head of the sentence, a finite predicate of a complement, adverbial, relative or parenthetical clause, a coordinated predicate, or an infinitive with a clause of its own (`wants to go`, `asked him to go`). A participial and a gerund clause are counted apart, and an infinitive that modifies a noun (`the wish to go`) or makes one predicate with the word before it (`is_infinitive_periphrasis`) heads none.
 
 ``` {.python .signature}
+is_infinitive_clause(word)
+```
+
+Checks whether an infinitive under `xcomp` heads a clause of its own: `wants to go`, but not `has to go`.
+
+``` {.python .signature}
 is_infinitive_periphrasis(word)
 ```
 
@@ -347,7 +367,7 @@ The mean length of a clause is the number of the words over the number of the cl
 is_subordinate_clause_head(word)
 ```
 
-Checks whether a word heads a subordinate clause: a clause head whose predicate is no infinitive, of a complement, adverbial, relative or subject clause, or of a clause with a conjunction of `SUBORDINATING_MARKS` (`because`, `although`, `so that`). `p_complex_sents` is the share of the sentences with at least one subordinate clause.
+Checks whether a word heads a subordinate clause: a clause head whose predicate is no infinitive, of a complement, adverbial, relative or subject clause, or of a clause with a conjunction of `SUBORDINATING_MARKS` (`because`, `although`, `so that`). Direct speech with a verb of speaking (`"I am tired," said John`) is a complement clause too. `p_complex_sents` is the share of the sentences with at least one subordinate clause.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -499,7 +519,7 @@ The lengths of the noun strings: a common noun with two or more nouns before it 
 is_participle_clause(word)
 ```
 
-Checks whether a word heads a participial clause: a participle ([`verb_form`](#verb_form)) with words of its own that is no part of a finite predicate - `the house built by the workers`, `a man reading a book`, `having read the book, he left`.
+Checks whether a word heads a participial clause: a participle ([`verb_form`](#verb_form)) with words of its own that is neither a part of a finite predicate nor an attribute before its noun (`a well-known writer`) - `the house built by the workers`, `a man reading a book`, `having read the book, he left`.
 
 ``` {.python .signature}
 is_gerund_clause(word)
@@ -547,7 +567,7 @@ The length of a clause is the number of the words of the phrase of its head (`ph
 is_passive(word)
 ```
 
-Checks whether a word is a passive verb form: a verb with the auxiliary `be` or `get` of the passive, its own or that of the verb it is coordinated to (`was built and sold`, `got fired`). A participle that modifies a noun (`the house built by the workers`) is a participial clause instead, and one tagged as an adjective (`I was tired`) is a nominal predicate.
+Checks whether a word is a passive verb form: a verb with the auxiliary `be` or `get` of the passive, its own or that of the verb it is coordinated to (`was built and sold`, `got fired`), or one with a passive subject alone (`suspect arrested` in a headline). A participle that modifies a noun (`the house built by the workers`) is a participial clause instead, and one tagged as an adjective (`I was tired`) is a nominal predicate.
 
 ``` {.python .signature}
 is_agentless(word)
@@ -623,7 +643,13 @@ Checks whether a word is a verb with a particle: `gave up`, `picked it up`. A ve
 `negations_per_sent` · `split_predicates_per_sent` · [Plain language guide](https://digital.gov/guides/plain-language/writing#avoid-hidden-verbs)
 { .metric-meta }
 
-A word of negation is `not` with its contracted form or a word of `NEGATION_WORDS` (`no`, `never`, `nobody`, `nothing`, `none`, `nowhere`, `neither`).
+A word of negation is `not` with its contracted form or a word of `NEGATION_WORDS` (`no`, `never`, `nobody`, `nothing`, `none`, `nowhere`, `neither`), but not a conjunction (`neither... nor`).
+
+``` {.python .signature}
+is_negation(word)
+```
+
+Checks whether a word is a word of negation.
 
 ``` {.python .signature}
 find_split_predicates(words)
@@ -638,7 +664,7 @@ is_light_verb(word)
 Checks whether a word is a verb of `LIGHT_VERBS` (`make`, `take`, `give`, `conduct`, `carry out`).
 
 ``` {.python .signature}
-is_split_predicate_noun(word, *, verb)
+is_split_predicate_noun(word, *, verb=None)
 ```
 
 Checks whether an object or a passive subject of a light verb is a noun derived from a verb (`is_verbal_noun` of `ents.utils`: `decision`, `use`, but not `station`), or whether a noun makes a fixed expression with its verb (`SPLIT_PREDICATE_NOUNS`: `take place`; after a preposition, `SPLIT_PREDICATE_PREPOSITIONS`: `take into account`).
@@ -647,7 +673,7 @@ Checks whether an object or a passive subject of a light verb is a noun derived 
 | :-------- | :--- | :------ | :---------- |
 | `words` | `list[TreeWord]` | - | Words of the tree (`find_split_predicates`) |
 | `word` | `TreeWord` | - | Word of the tree |
-| `verb` | `TreeWord` | - | Verb the noun depends on (`is_split_predicate_noun`) |
+| `verb` | `TreeWord` | `None` | Verb the noun depends on, its head by default (`is_split_predicate_noun`) |
 
 === "Code"
 
@@ -713,7 +739,7 @@ The constructions found on the trees of [enSyntax](https://sergeyshk.github.io/e
 | Clauses | 93.9 | 93.9 |
 | Subordinate clauses | 89.0 | 88.2 |
 | Infinitive clauses | 86.8 | 84.8 |
-| Participial clauses | 76.5 | 81.1 |
+| Participial clauses | 77.7 | 81.5 |
 | Gerund clauses | 85.5 | 82.2 |
 | Passive | 92.5 | 96.5 |
 | Infinitives | 92.4 | 90.9 |
@@ -722,7 +748,7 @@ The constructions found on the trees of [enSyntax](https://sergeyshk.github.io/e
 | Complements with `of` | 95.1 | 94.9 |
 | Noun strings | 70.7 | 72.1 |
 
-Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+9% and +13%) and the rare constructions: the chains of `of`, the noun strings, the passive with `get` and the objects before their verb.
+Over a whole test set the statistics move within ±8%, most of them within ±5%, but for the infinitive clauses (+12% on EWT, +7% on GUM), the phrasal verbs (+21% and +7%), the length of the participial clauses (+6% and +12%) and the rare constructions: the chains of `of`, the noun strings, the passive with `get` and the objects before their verb.
 
 ## Methods
 
@@ -745,3 +771,33 @@ Over a whole test set the statistics move within ±8%, most of them within ±5%,
     0             0   74               1.0   1.000000
     1            75  207               4.0   0.166667
     ```
+
+## Words of the tree { #words }
+
+--8<-- "stats/syntax_stats.md:get_words"
+
+--8<-- "stats/syntax_stats.md:base_dep"
+
+--8<-- "stats/syntax_stats.md:get_children"
+
+--8<-- "stats/syntax_stats.md:subtree_len"
+
+--8<-- "stats/syntax_stats.md:phrase_len"
+
+--8<-- "stats/syntax_stats.md:get_phrase"
+
+--8<-- "stats/syntax_stats.md:is_subordinating_mark"
+
+## Chains of modifiers { #calc_modifier_chains }
+
+--8<-- "stats/syntax_stats.md:calc_modifier_chains"
+
+--8<-- "stats/syntax_stats.md:is_prep_complement"
+
+## Comparison of two trees { #dependency_triples }
+
+--8<-- "stats/syntax_stats.md:dependency_triples"
+
+--8<-- "stats/syntax_stats.md:calc_edit_distance"
+
+--8<-- "stats/syntax_stats.md:calc_multiset_similarity"

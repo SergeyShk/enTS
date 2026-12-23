@@ -83,11 +83,12 @@ The statistics by the [frequency dictionary](https://sergeyshk.github.io/enTS/da
 0.8181818181818182
 ```
 
-All the statistics of a class come as the dictionary `get_stats()` and the table `print_stats()`, those of every sentence, line or paragraph as the table `BasicStats.by_parts(text, kind="sentences")` with a row per part, and so for the readability classes; `DiversityStats` counts a whole text.
+All the statistics of a class come as the dictionary `get_stats()` and the table `print_stats()`, those of every sentence, line or paragraph as the table `BasicStats.by_parts(text, kind="sentences")` with a row per part, and so for the other classes, but for `DiversityStats`, which counts a whole text, and `CohesionStats`, which takes lines and paragraphs.
 
 The same statistics without Python - with the command `ents` (a table, JSON or CSV, by parts of a text):
 
 ```bash
+ents download  # the frequency dictionary, once
 ents stats text.txt
 ents stats -f json -p sentences text.txt
 ```
@@ -363,7 +364,7 @@ More in the [documentation](https://sergeyshk.github.io/enTS/stats/morph_stats/)
 
 <br>
 
-The words are compared with a frequency dictionary of 90,468 English lemmas from the books of Google Books Ngram of 1980-2019:
+The words are compared with a frequency dictionary of 90,469 English lemmas from the books of Google Books Ngram of 1980-2019:
 
 ```python
 >>> from ents import LexicalStats

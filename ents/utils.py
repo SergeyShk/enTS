@@ -2,16 +2,23 @@ from __future__ import annotations
 
 import copy
 import functools
+import threading
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, ParamSpec, Protocol, TypeVar, cast
 
 import enmorph
 import ensyntax
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
 from anyts.document import get_tree as get_tree, to_document
-from anyts.utils import check_tree_word, check_word, fold_form, is_punctuation
+from anyts.utils import (
+    check_tree_word,
+    check_word,
+    find_phrases as find_phrases,
+    fold_form,
+    is_punctuation,
+)
 
 from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
 from .exceptions import SourceTypeError
@@ -25,12 +32,43 @@ _SEGMENTER = Segmenter("en")
 # Nouns in -s that are no plurals, though enMorph gives them a singular (measle)
 _NOUNS_IN_S = frozenset(
     {
-        "annals", "arrears", "hastings", "holmes", "measles", "menses", "molasses", "mumps",
-        "pons", "rickets", "summons", "trans", "venus",
+        "annals", "arrears", "dais", "hastings", "holmes", "kudos", "measles", "menses",
+        "molasses", "mumps", "outskirts", "pliers", "pons", "rickets", "summons", "trans", "venus",
     }
 )  # fmt: skip
 
 F = TypeVar("F", bound=Callable[..., Any])
+P = ParamSpec("P")
+R = TypeVar("R", covariant=True)
+
+
+class _Loader(Protocol[P, R]):
+    """A function of _load_once"""
+
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...
+
+    def cache_clear(self) -> None: ...
+
+
+def _load_once(function: Callable[P, R]) -> _Loader[P, R]:
+    """A loader of a resource that keeps what it has loaded; threads that meet the first use
+    wait for one load instead of loading each"""
+    loaded: dict[tuple[Any, ...], R] = {}
+    lock = threading.Lock()
+
+    @functools.wraps(function)
+    def load(*args: Any) -> R:
+        try:
+            return loaded[args]
+        except KeyError:
+            pass
+        with lock:
+            if args not in loaded:
+                loaded[args] = function(*args)  # type: ignore[call-arg]
+            return loaded[args]
+
+    load.cache_clear = loaded.clear  # type: ignore[attr-defined]
+    return cast("_Loader[P, R]", load)
 
 
 def _takes_word(function: F) -> F:
@@ -47,14 +85,18 @@ def _takes_word(function: F) -> F:
 
 
 def _takes_words(function: F) -> F:
-    """A function of words of the tree, each of them checked as in _takes_word"""
+    """A function of words of the tree: a value that is not iterable raises SourceTypeError, and
+    every word is checked as in _takes_word"""
 
     @functools.wraps(function)
-    def checked(words: Iterable[object], *args: Any, **kwargs: Any) -> Any:
-        words = list(words)
-        for word in words:
+    def checked(words: object, *args: Any, **kwargs: Any) -> Any:
+        if not isinstance(words, Iterable):
+            kind = type(words).__name__
+            raise SourceTypeError(MESSAGES["list_param"].format(param="words", type=kind))
+        items = list(words)
+        for word in items:
             check_tree_word(word)
-        return function(words, *args, **kwargs)
+        return function(items, *args, **kwargs)
 
     checked.__unchecked__ = function  # type: ignore[attr-defined]
     return cast(F, checked)
@@ -379,7 +421,7 @@ def is_verbal_noun(lemma: str) -> bool:
     )
 
 
-@lru_cache(maxsize=1)
+@_load_once
 def _get_morph_analyzer() -> enmorph.Analyzer:
     """
     Getting the morphological analyzer enMorph
@@ -390,7 +432,7 @@ def _get_morph_analyzer() -> enmorph.Analyzer:
     return enmorph.Analyzer()
 
 
-@lru_cache(maxsize=1)
+@_load_once
 def _get_syntax_parser() -> ensyntax.Parser:
     """
     Getting the dependency parser enSyntax

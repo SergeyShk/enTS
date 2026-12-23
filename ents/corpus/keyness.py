@@ -19,6 +19,7 @@ from anyts.corpus.keyness import (
 from anyts.utils import fold_form, has_words
 
 from ..datasets.freq_dict import (
+    _SAME_LEMMA,
     CORPUS_SIZE,
     WORD_PATTERN,
     FreqDict,
@@ -26,7 +27,11 @@ from ..datasets.freq_dict import (
     lemma_key,
 )
 from ..exceptions import ParameterError
+from ..lexical_stats import _dictionary_lemma
 from ..utils import _annotated, _get_morph_analyzer
+
+# A lemma rarer than this in ipm may be a wrong analysis of a word without context
+_RARE_IPM = 1.0
 
 
 def keyness(
@@ -70,7 +75,7 @@ def keyness(
         and its first word in a list of words (don't - do). The words of a text,
         or of every list of words, take the lemma of their part of speech by
         enMorph in context (raked the leaves - leaf, he leaves - leave), a proper
-        noun and the words of frequencies the key of a word alone, to which the
+        noun and the words of frequencies the key of a word alone (sang - sing), to which the
         rows of the proper nouns go. The reference frequency of a key is its ipm times CORPUS_SIZE;
         a word out of the dictionary gets its least frequency, an upper bound,
         so it may be a positive keyword but never a negative one
@@ -198,7 +203,7 @@ def _dictionary_keys(
 
     def keys(words: Sequence[str]) -> list[str]:
         return [
-            lemma_key(word, pos="" if tag == "PROPN" else tag)
+            _dictionary_lemma(word, "" if tag == "PROPN" else tag)
             for word, tag in zip(words, tags_of[tuple(words)], strict=True)
         ]
 
@@ -221,10 +226,29 @@ def _frequency_reference(
         {lemma: ipm * size / 1e6 for lemma, ipm in ipms.items()},
         size,
         freq_dict.min_ipm * size / 1e6,
-        lemma_key if lemmatize else _dictionary_form,
+        _word_key(ipms) if lemmatize else _dictionary_form,
         _is_dictionary_word,
         keys,
     )
+
+
+def _word_key(ipms: Mapping[str, float]) -> Callable[[str], str]:
+    """The key of a word without its part of speech: lemma_key, or, when the dictionary hardly has
+    it (shorter, sang), the most frequent lemma of the other analyses (short, sing)"""
+
+    def key(word: str) -> str:
+        lemma = lemma_key(word)
+        if ipms.get(lemma, 0) >= _RARE_IPM:
+            return lemma
+        analyses = _get_morph_analyzer().analyze(_dictionary_form(word))
+        lemmas = {lemma_key(word, pos=item.pos): None for item in analyses if item.pos != "PROPN"}
+        # A plural in -s of two letters is a word of its own (ins)
+        return max(
+            (lemma, *(item for item in lemmas if len(item) > 2)),
+            key=lambda item: ipms.get(item, 0),
+        )
+
+    return key
 
 
 def _is_dictionary_word(word: str) -> bool:
@@ -233,5 +257,6 @@ def _is_dictionary_word(word: str) -> bool:
 
 
 def _dictionary_form(word: str) -> str:
-    """A form or a lemma as the frequency dictionary writes it (Mr. - mr)"""
-    return _without_period(fold_form(word).replace("’", "'"))
+    """A form or a lemma as the frequency dictionary writes it (Mr. - mr, her - she)"""
+    form = _without_period(fold_form(word).replace("’", "'"))
+    return _SAME_LEMMA.get(form, form)

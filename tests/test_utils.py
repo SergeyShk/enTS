@@ -1,15 +1,43 @@
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 from anyseg import read_conllu
 
 from ents import BasicStats, parse_document
 from ents.exceptions import SourceTypeError
 from ents.utils import (
+    _load_once,
     get_document,
     iter_text_sents,
     iter_text_words,
     iter_tokens,
     lemmatize,
 )
+
+
+def test_load_once_in_threads():
+    loads = []
+    barrier = threading.Barrier(8)
+
+    @_load_once
+    def load(name):
+        loads.append(name)
+        time.sleep(0.01)
+        return [name]
+
+    def first_use(name):
+        barrier.wait()
+        return load(name)
+
+    with ThreadPoolExecutor(8) as pool:
+        first, *others = pool.map(first_use, ["a"] * 8)
+    assert all(other is first for other in others)
+    assert load("b") == ["b"]
+    assert loads == ["a", "b"]
+    load.cache_clear()
+    assert load("a") is not first
 
 
 def test_iter_tokens():

@@ -1,6 +1,5 @@
 import gzip
 import re
-import threading
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -8,6 +7,7 @@ from pathlib import Path
 from anyts.constants import MESSAGES
 
 from .exceptions import SourceTypeError
+from .utils import _load_once
 
 CACHE_SIZE = 1 << 16
 CMUDICT_FILE = Path(__file__).parent / "resources" / "cmudict.dict.gz"
@@ -55,7 +55,6 @@ TITLES = {
 }
 
 _DIGITS = str.maketrans("", "", "ABCDEFGHIJKLMNOPQRSTUVWXYZ \n")
-_CMUDICT_LOCK = threading.Lock()
 
 
 def count_syllables(word: str) -> int:
@@ -229,16 +228,9 @@ def _part_pattern(part: str) -> str:
     return "".join("1" if index == stress else "0" for index in range(len(nuclei)))
 
 
+@_load_once
 def _cmudict() -> dict[str, str]:
     """Stress patterns of the first pronunciations of the dictionary by word"""
-    # Threads that meet the first use wait for one load instead of reading the file each
-    with _CMUDICT_LOCK:
-        return _load_cmudict()
-
-
-@lru_cache(maxsize=1)
-def _load_cmudict() -> dict[str, str]:
-    """Reading the dictionary - see _cmudict"""
     patterns: dict[str, str] = {}
     words: dict[str, str] = {}
     with gzip.open(CMUDICT_FILE, "rt", encoding="utf-8") as file:

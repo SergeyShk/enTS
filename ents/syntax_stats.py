@@ -31,7 +31,7 @@ from anyts.syntax_stats import (
     phrase_len as phrase_len,
     subtree_len as subtree_len,
 )
-from anyts.utils import has_feature, safe_divide, unchecked
+from anyts.utils import fold_form, has_feature, safe_divide, unchecked
 
 from .constants import (
     GERUND_PERIPHRASIS_VERBS,
@@ -78,6 +78,8 @@ _phrase_len = unchecked(phrase_len)
 _has_feature = unchecked(has_feature)
 _core_is_clause_head = unchecked(anyts.syntax_stats.is_clause_head)
 _core_is_infinitive_clause_head = unchecked(anyts.syntax_stats.is_infinitive_clause_head)
+_core_is_infinitive_clause = unchecked(anyts.syntax_stats.is_infinitive_clause)
+_core_is_predicate = unchecked(anyts.syntax_stats.is_predicate)
 _core_is_participle_clause = unchecked(anyts.syntax_stats.is_participle_clause)
 _core_is_subordinate_clause_head = unchecked(anyts.syntax_stats.is_subordinate_clause_head)
 _core_predicate_form = unchecked(anyts.syntax_stats.predicate_form)
@@ -327,13 +329,19 @@ def _is_progressive(word: TreeWord) -> bool:
 def _is_gerund(word: TreeWord) -> bool:
     """Whether a form with -ing, or the predicate an auxiliary with -ing belongs to, stands in
     the place of a noun: Universal Dependencies annotates the form by its relation alone"""
+    form = word
     if _base_dep(word) in AUXILIARY_DEPS and word.head is not None:
         word = word.head
     seen = set()
     while True:
         relation = _base_dep(word)
         subject = any(_base_dep(child) == "nsubj" for child in word.children)
-        markers = [child for child in word.children if _base_dep(child) in ("case", "mark")]
+        # The preposition of the predicate stands after the form: being in a hurry
+        markers = [
+            child
+            for child in word.children
+            if _base_dep(child) in ("case", "mark") and child.index < form.index
+        ]
         if markers:
             # With the prices rising is a participle with a subject of its own
             return not any(
@@ -361,9 +369,9 @@ def verb_form(word: TreeWord) -> str:
     Description:
         The feature VerbForm with three rules of English. A form with -ing is a
         gerund (Ger) in the place of a noun: a subject, a complement of a verb with
-        no object, after a preposition (reading is fun, enjoys reading, thanks for
-        reading), and a participle (Part) elsewhere (a man reading a book, saw him
-        reading) and after an auxiliary (is reading, is being read). An infinitive
+        no object, after a preposition (reading books is fun, enjoys reading books,
+        thanks for reading it), and a participle (Part) elsewhere (a man reading a
+        book, saw him reading it) and after an auxiliary (is reading, is being read). An infinitive
         or a participle that shares the auxiliary of the conjunct before it (will go
         and see, was built and sold) has the form of that predicate, Fin. A
         preposition or a conjunction that comes from a verb (according to,
@@ -543,6 +551,47 @@ def is_subordinate_clause_head(word: TreeWord) -> bool:
 
 
 @_takes_word
+def is_predicate(word: TreeWord) -> bool:
+    """
+    Checking whether a word can be the predicate of its clause
+
+    Description:
+        The is_predicate of the core over verb_form: a verb, an auxiliary, or a word
+        with a subject or a copula of its own
+
+    Arguments:
+        word (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+    """
+    return _core_is_predicate(word, verb_form=_verb_form)
+
+
+@_takes_word
+def is_infinitive_clause(word: TreeWord) -> bool:
+    """
+    Checking whether an infinitive complement heads a clause of its own
+
+    Description:
+        The is_infinitive_clause of the core over is_infinitive_periphrasis,
+        is_clause_head and verb_form: wants to go, but not has to go
+
+    Arguments:
+        word (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+    """
+    return _core_is_infinitive_clause(
+        word,
+        is_infinitive_periphrasis=_is_infinitive_periphrasis,
+        is_clause_head=_is_clause_head,
+        verb_form=_verb_form,
+    )
+
+
+@_takes_word
 def is_infinitive_clause_head(word: TreeWord) -> bool:
     """
     Checking whether a word heads an infinitive clause
@@ -567,15 +616,13 @@ def is_infinitive_clause_head(word: TreeWord) -> bool:
 
 
 @_takes_word
-def is_participle_clause(word: TreeWord) -> bool:
+def is_participle(word: TreeWord) -> bool:
     """
-    Checking whether a word heads a participial clause
+    Checking whether a word is a participle
 
     Description:
-        A predicate in the form of a participle (predicate_form) with a dependent
-        of its own that is not the head of the sentence: the house built by the
-        workers, a man reading a book, having read the book, but not was built or
-        is reading
+        A word with the feature VerbForm=Part (was closed); one that the
+        annotation takes for an adjective (a broken window) has no such feature
 
     Arguments:
         word (TreeWord): Word of the tree
@@ -583,6 +630,28 @@ def is_participle_clause(word: TreeWord) -> bool:
     Returns:
         bool: Result of the check
     """
+    return _has_feature(word, "VerbForm", "Part")
+
+
+@_takes_word
+def is_participle_clause(word: TreeWord) -> bool:
+    """
+    Checking whether a word heads a participial clause
+
+    Description:
+        A predicate in the form of a participle (predicate_form) with a dependent
+        of its own that is not the head of the sentence: the house built by the
+        workers, a man reading a book, having read the book, but not was built, is
+        reading or an attribute before its noun (a well-known writer)
+
+    Arguments:
+        word (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+    """
+    if _first_conjunct(word).deprel == "amod":
+        return False
     if _core_is_participle_clause(word, verb_form=_verb_form):
         return True
     return (
@@ -802,6 +871,26 @@ def _count_compounds(word: TreeWord) -> int:
 
 
 @_takes_word
+def is_negation(word: TreeWord) -> bool:
+    """
+    Checking whether a word is a word of negation
+
+    Description:
+        A word with Polarity=Neg (not, n't) or one of NEGATION_WORDS (no, never,
+        nobody); a conjunction (neither... nor) is none
+
+    Arguments:
+        word (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+    """
+    if word.upos in ("CCONJ", "SCONJ"):
+        return False
+    return _has_feature(word, "Polarity", "Neg") or fold_form(word.form) in NEGATION_WORDS
+
+
+@_takes_word
 def is_light_verb(word: TreeWord) -> bool:
     """
     Checking whether a word is a light verb
@@ -820,7 +909,7 @@ def is_light_verb(word: TreeWord) -> bool:
 
 
 @_takes_word
-def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord) -> bool:
+def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord | None = None) -> bool:
     """
     Checking whether a noun carries the meaning of the predicate of a verb
 
@@ -833,12 +922,13 @@ def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord) -> bool:
 
     Arguments:
         word (TreeWord): Word of the tree
-        verb (TreeWord): Verb the noun depends on
+        verb (TreeWord): Verb the noun depends on; the head of the noun if not given
 
     Returns:
         bool: Result of the check
     """
-    if word.upos != "NOUN" or word.deprel not in SPLIT_PREDICATE_DEPS:
+    verb = verb or word.head
+    if verb is None or word.upos != "NOUN" or word.deprel not in SPLIT_PREDICATE_DEPS:
         return False
     if _is_fixed_expression(word, verb):
         return True

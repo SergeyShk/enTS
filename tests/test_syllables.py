@@ -1,14 +1,9 @@
-import threading
-from concurrent.futures import ThreadPoolExecutor
-
 import pytest
 
 from ents.exceptions import SourceTypeError
 from ents.syllables import (
     STRESS_TYPES,
-    _analyze,
     _cmudict,
-    _load_cmudict,
     _nuclei,
     _rule_stress,
     count_syllables,
@@ -169,20 +164,6 @@ def test_dictionary():
     # Variants follow the first pronunciation: every(2) has two syllables
     assert cmudict["every"] == "100"
     assert all("1" in pattern for pattern in cmudict.values() if pattern)
-
-
-def test_dictionary_loads_once_in_threads():
-    _load_cmudict.cache_clear()
-    _analyze.cache_clear()
-    barrier = threading.Barrier(8)
-
-    def first_use(word):
-        barrier.wait()
-        return count_syllables(word)
-
-    with ThreadPoolExecutor(8) as pool:
-        assert list(pool.map(first_use, ["water"] * 8)) == [2] * 8
-    assert _load_cmudict.cache_info().misses == 1
 
 
 @pytest.mark.parametrize("function", [count_syllables, word_stress, word_stresses, stress_type])

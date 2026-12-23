@@ -4,7 +4,7 @@ Bug reports, ideas and pull requests are welcome.
 
 ## Reporting a bug or proposing an idea
 
-Open an [issue](https://github.com/SergeyShk/enTS/issues/new/choose) using a template. A bug report needs a minimal code example with the text that reproduces it, the expected and actual behaviour, and the versions of enTS (`ents.__version__`), Python and the OS. A proposal needs the statistic or tool you want and the source (paper, library) it relies on: the library follows published definitions, not formulas of its own.
+Open an [issue](https://github.com/SergeyShk/enTS/issues/new/choose) using a template. A bug report needs a minimal code example with the text that reproduces it, the expected and actual behaviour, and the versions of enTS and its dependencies (`ents --version`), Python and the OS. A proposal needs the statistic or tool you want and the source (paper, library) it relies on: the library follows published definitions, not formulas of its own.
 
 ## Development environment
 
@@ -48,7 +48,7 @@ The pull request description answers two questions: what was done and why. If it
 - `ents/` - the package.
 - `tests/` - tests mirroring the package; `tests/test_docs.py` checks the sections of anyTS the pages include.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - its navigation.
-- `scripts/` - the download of the anyTS pages of the documentation.
+- `scripts/` - the download of the anyTS pages of the documentation and the build of the frequency dictionary.
 - `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`).
 
 The version lives in `pyproject.toml`; releases are made through GitHub Releases, changes are described in the release notes, there is no separate CHANGELOG file.

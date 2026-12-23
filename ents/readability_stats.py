@@ -200,7 +200,8 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     @cached_property
     def _unfamiliar_words(self) -> dict[int, tuple[int, int, int]]:
         """Counts of the source of the basic statistics by the list of Dale"""
-        return _count_unfamiliar_words(self.bs._source)
+        found = self.bs._unfamiliar_words
+        return _count_unfamiliar_words(found) if isinstance(found, str) else found
 
     @property
     def dale_chall(self) -> float:
