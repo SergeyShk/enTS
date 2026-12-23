@@ -116,8 +116,8 @@ def find_unfamiliar_words(
 
 
 def _count_unfamiliar_words(source: str | Document) -> dict[int, tuple[int, int, int]]:
-    """Words outside every list of Dale, words and sentences of a text; zeros, for which the formulas
-    are nan, for a Document without the parts of speech or the lemmas"""
+    """Words outside every list of Dale, words and sentences of a text; zeros, which make the
+    formulas nan, for a Document without the parts of speech or the lemmas"""
     document = _document(source)
     if not (any(document.column("upos")) and any(document.column("lemma"))):
         return dict.fromkeys(DALE_LISTS, (0, 0, 0))

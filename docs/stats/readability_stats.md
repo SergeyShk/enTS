@@ -64,7 +64,7 @@ The object keeps the basic statistics of the text in `bs`, the name of the prese
 
 ## Metrics
 
-A formula is computed by the function of its card on the counts of `bs`. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from `coefficients`, the coefficients of their authors (the preset `original` of `anyts.constants.READABILITY_PRESETS`); the other formulas have none. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises `ParameterError`. The formulas made for German and Italian are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
+A formula is computed by the function of its card on the counts of `bs`, and Dale-Chall and Spache, which count the numbers as words, on those of `BasicStats(text)`. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from `coefficients`, the coefficients of their authors (the preset `original` of `anyts.constants.READABILITY_PRESETS`); the other formulas have none. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises `ParameterError`. The formulas made for German and Italian are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
 
 | Metric | Measures | Range | Higher means |
 | :----- | :------- | :---- | :----------- |
