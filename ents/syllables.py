@@ -379,7 +379,7 @@ def _divide(key: str) -> tuple[tuple[str, tuple[str, ...]], ...]:
             begins = _cut_letters(sounds, word, letters, cuts)
             borders = [start, *(places[i] for i in begins), end]
             if text[borders[-2] - 1 : end] == "'s":
-                # boss-'s
+                # fox-'s
                 borders[-2] -= 1
             written = [text[i:j].strip(PART_MARKS) for i, j in pairwise(borders)]
             written += [""] * (len(cuts) + 1 - len(written))

@@ -44,7 +44,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## letter_sounds.tsv.gz
 
-The sounds of the letters of English words by their neighbours, 19,118 lines; used by `ents.letter_sounds` to read the words missing from the dictionary and to align the letters of a word with its sounds.
+The sounds of the letters of English words by their neighbours, 17,986 lines; used by `ents.letter_sounds` to read the words missing from the dictionary and to align the letters of a word with its sounds.
 
 Derived from `cmudict.dict.gz` by `scripts/build_letter_sounds.py` and distributed under the same licence.
 
