@@ -1,4 +1,5 @@
 import inspect
+from math import isnan
 
 import anyts.basic_stats
 import anyts.readability_stats
@@ -8,10 +9,42 @@ import pytest
 import ents.readability_stats
 from ents import BasicStats, ParameterError, ReadabilityStats, SourceError, SourceTypeError
 from ents.constants import READABILITY_GRADE_STATS, READABILITY_STATS_DESC
-from ents.utils import get_document
+from ents.readability_stats import calc_dale_chall, calc_spache
+from ents.utils import _annotated, get_document
 
 TEXT = "There are three kinds of lies: lies, damned lies, and statistics"
+WORD_LISTS = ("dale_chall", "spache", "p_unfamiliar_3000", "p_unfamiliar_769")
 ENGLISH = ("forcast", "linsear_write", "powers_sumner_kearl", "eflaw", "strain_index", "elf")
+
+
+# The first two samples of the pamphlet Your Baby counted by hand in the article of 1948
+SAMPLES = [
+    (
+        "A happy, useful life—that’s what you want for your baby, isn’t it? And because a healthy "
+        "mind and body are so necessary to happiness and long life, you must do all you can to get "
+        "your baby off to a good start. There is much you can do while he is still a baby to lay "
+        "the foundation for good health and good health habits.\n\n"
+        "Many things affect your baby’s health. One was the state of your own health during "
+        "pregnancy, and the special care your doctor gave you before the baby was born. Other "
+        "things important to your child’s health are food, clothes, baths, sleep, and habit "
+        "training. A baby needs a clean, happy place to live, and he must be kept from having any "
+        "sickness that can be prevented.",
+        (132, 7, 6),
+    ),
+    (
+        "Diphtheria used to kill many babies. Today no child need die of diphtheria. It is one of "
+        "the diseases for which we have very good treatment and almost sure prevention. But your "
+        "baby will not be safe from this disease unless he has been protected by immunization.\n\n"
+        "The way to protect your baby is simple. Physicians usually give injections of three doses "
+        "of toxoid, three to four weeks apart, generally beginning when a baby is about six months "
+        "old. Your doctor will tell you that your baby should have this protection before his "
+        "first birthday.\n\n"
+        "Six months after the last injection of toxoid, the physician may test your baby to see if "
+        "another dose of toxoid is necessary. Before the child enters school an extra shot of "
+        "toxoid is often given.",
+        (131, 9, 20),
+    ),
+]
 
 
 @pytest.fixture(scope="module")
@@ -35,6 +68,10 @@ def test_get_stats(rs):
             "strain_index": 3.9,
             "elf": 2.0,
             "wheeler_smith": 10.0,
+            "dale_chall": 7.053009090909091,
+            "spache": 3.9536363636363636,
+            "p_unfamiliar_3000": 2 / 11,
+            "p_unfamiliar_769": 2 / 11,
             "lix": 20.090909090909093,
             "rix": 1.0,
             "consensus_grade": 6.0,
@@ -80,9 +117,59 @@ def test_numbers_are_left_out():
 
 
 def test_sources(rs):
-    assert ReadabilityStats(get_document(TEXT)).get_stats() == rs.get_stats()
+    assert ReadabilityStats(_annotated(TEXT)).get_stats() == rs.get_stats()
     bs = BasicStats(TEXT, filter_nums=True)
     assert ReadabilityStats(bs).bs is bs
+    assert ReadabilityStats(bs).get_stats() == rs.get_stats()
+
+
+def test_document_without_parts_of_speech(rs):
+    """The formulas over the lists of words are undefined, the others are not"""
+    stats = ReadabilityStats(get_document(TEXT))
+    assert all(isnan(getattr(stats, stat)) for stat in WORD_LISTS)
+    assert stats.describe("dale_chall") is None
+    expected = {stat: value for stat, value in rs.get_stats().items() if stat not in WORD_LISTS}
+    assert {
+        stat: value for stat, value in stats.get_stats().items() if stat in expected
+    } == expected
+
+
+@pytest.mark.parametrize(("text", "expected"), SAMPLES)
+def test_samples_of_dale_and_chall(text, expected):
+    n_words, n_sents, n_unfamiliar = expected
+    stats = ReadabilityStats(text)
+    assert stats.p_unfamiliar_3000 == n_unfamiliar / n_words
+    assert stats.dale_chall == pytest.approx(
+        0.1579 * 100 * n_unfamiliar / n_words + 0.0496 * n_words / n_sents + 3.6365
+    )
+
+
+def test_formulas_over_the_lists_of_words():
+    stats = ReadabilityStats(SAMPLES[1][0])
+    assert stats.p_unfamiliar_769 > stats.p_unfamiliar_3000
+    assert stats.describe("dale_chall") == stats.describe_level("dale_chall") == "grades 7-8"
+    assert stats.describe("spache") is None
+    # An easy text for the primary grades
+    assert ReadabilityStats("The boy ran home. He saw a dog.").spache < 2
+    # The numbers are familiar words here
+    assert ReadabilityStats("In 1990 she ran 25 miles.").p_unfamiliar_3000 == 0
+
+
+def test_parts_have_the_parts_of_speech():
+    table = ReadabilityStats.by_parts(SAMPLES[1][0], kind="paragraphs")
+    assert not table[list(WORD_LISTS)].isna().any(axis=None)
+
+
+def test_dale_chall_and_spache():
+    # The worksheet of the article: 5 % of unfamiliar words, 19 words in a sentence
+    assert calc_dale_chall(5, 100, 5) == pytest.approx(0.7895 + 0.0496 * 20 + 3.6365)
+    assert calc_spache(5, 100, 10) == pytest.approx(0.43 + 1.41 + 0.839)
+    assert calc_spache(5, 100, 10, a=0.082, b=0.121, c=0.659) == pytest.approx(2.279)
+    assert isnan(calc_dale_chall(0, 0, 0))
+    with pytest.raises(ParameterError):
+        calc_dale_chall(-1, 100, 5)
+    with pytest.raises(ParameterError):
+        calc_spache(1.5, 100, 5)
 
 
 def test_basic_stats_of_another_class():

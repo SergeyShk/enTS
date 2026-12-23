@@ -8,7 +8,7 @@ ReadabilityStats(source, *, sents_extractor=None, words_extractor=None, preset=N
 
 The metrics assess readability on the side of the language - the complexity of words and syntactic constructions, not the typographic design of the text. They presume that short sentences are easier to read than long ones and long words make reading harder.
 
-The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core, whose defaults are the original English formulas, with the [basic statistics](basic_stats.md) of enTS and the formulas fitted on English that the core keeps among the [formulas of other languages](unadapted_readability_stats.md): FORCAST, Linsear Write, Powers-Sumner-Kearl, McAlpine EFLAW, Strain, ELF and Wheeler-Smith. The `print_stats` table takes the descriptions of `READABILITY_STATS_DESC` of `ents.constants`.
+The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/readability_stats/) core, whose defaults are the original English formulas, with the [basic statistics](basic_stats.md) of enTS and the formulas fitted on English that the core keeps among the [formulas of other languages](unadapted_readability_stats.md): FORCAST, Linsear Write, Powers-Sumner-Kearl, McAlpine EFLAW, Strain, ELF and Wheeler-Smith. It also has the formulas of [Dale-Chall](#dale_chall) and [Spache](#spache), which count the words outside a list of familiar ones instead of the syllables. The `print_stats` table takes the descriptions of `READABILITY_STATS_DESC` of `ents.constants`.
 
 === "Code"
 
@@ -38,6 +38,10 @@ The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github
     Strain index                 |   3.90
     Easy listening formula (ELF) |   2.00
     Wheeler-Smith index          |  10.00
+    Dale-Chall score             |   7.05
+    Spache grade                 |   3.95
+    Unfamiliar words (Dale 3000) |   0.18
+    Unfamiliar words (Dale 769)  |   0.18
     LIX readability index        |  20.09
     RIX readability index        |   1.00
     Consensus grade              |   6.00
@@ -53,6 +57,8 @@ The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github
 | `words_extractor` | `WordsExtractor` | `None` | Word extraction tool |
 | `preset` | `str` | `None` | Coefficient preset: `original`, the only one; `None` - the class attribute `default_preset` |
 | `filter_nums` | `bool` | `None` | Leave out the numbers among the words; `None` - the class attribute `filter_nums`, `True` in enTS, for ready `BasicStats` - as in them; a value that differs from theirs raises `ParameterError` |
+
+The four metrics over the lists of familiar words need the parts of speech and the lemmas: a string is analyzed by [enMorph](https://github.com/SergeyShk/enMorph) when one of them is first read, and for a `Document` without them they are `nan`. They read the text itself, not the words and the sentences of the extractors.
 
 The object keeps the basic statistics of the text in `bs`, the name of the preset in `preset`, read-only, and the coefficients of the preset by formula in `coefficients`, a copy that can be changed for one object. A ready `BasicStats(text)` counts the numbers as words; the formulas of `ReadabilityStats(text)` come from `BasicStats(text, filter_nums=True)`, as a number has no syllables, and the reading time counts the numbers left out.
 
@@ -75,6 +81,9 @@ A formula is computed by the function of its card on the counts of `bs`. The Fle
 | [`strain_index`](#strain_index) | Syllables of three sentences | 0 and above | A harder text |
 | [`elf`](#elf) | Syllables above one per word, per sentence, for texts read aloud | 0 and above | A harder text |
 | [`wheeler_smith`](#wheeler_smith) | Words of two syllables or more per sentence, for primary school texts | 0 and above | A harder text |
+| [`dale_chall`](#dale_chall) | Sentence length and the share of the words outside the Dale list of 3000 words | 3.6 and above | A harder text |
+| [`spache`](#spache) | Grade by the sentence length and the share of the words outside the Dale list of 769 words, for primary school texts | 0.8 and above | A harder text |
+| [`p_unfamiliar_3000`](#dale_chall), [`p_unfamiliar_769`](#spache) | Share of the words outside the Dale lists | 0-1 | A harder text |
 | [`lix`](#lix) | Sentence length and the share of long words | 0 and above | A harder text |
 | [`rix`](#rix) | Long words per sentence | 0 and above | A harder text |
 | [`consensus_grade`](#consensus_grade) | Median of the grade formulas and the reading ease as a grade | Years of schooling | A harder text |
@@ -319,6 +328,97 @@ Every word of three or more syllables is complex: the exceptions of Gunning (pro
 
 <div class="metric-card" markdown>
 
+### Dale-Chall { #dale_chall }
+
+`dale_chall` · `p_unfamiliar_3000` · Dale and Chall, 1948
+{ .metric-meta }
+
+``` {.python .signature}
+calc_dale_chall(n_unfamiliar_words, n_words, n_sents, *, a=0.1579, b=0.0496, c=3.6365)
+```
+
+$$DC = 0.1579 \cdot PDW + 0.0496 \cdot ASL + 3.6365$$
+
+$PDW$ is the percentage of the words outside the Dale list of 3000 words, `p_unfamiliar_3000` times 100, and $ASL$ the mean sentence length in words. The words are looked up by [the rules of Dale and Chall](../familiar_words.md#find_unfamiliar_words), which tell a name and a form of a listed word by the lemma and the part of speech; they are the tokens of the text, a contraction one word (`isn't`), with the numbers among them. The constant is always added, as in the article; some tools add it only above 5% of unfamiliar words. The correction table of the article turns the score into the grades of the school whose pupils can read the text with understanding, and `describe` gives them (`ents.constants.DALE_CHALL_LEVELS`):
+
+| Score | Grades |
+| :---- | :----- |
+| below 5 | 4 and below |
+| 5-6 | 5-6 |
+| 6-7 | 7-8 |
+| 7-8 | 9-10 |
+| 8-9 | 11-12 |
+| 9-10 | 13-15, college |
+| 10 and above | 16 and above, college graduate |
+
+The formula is made for the texts of the fourth grade and above. The New Dale-Chall formula (1995) has its own list and coefficients, which are not free; with a list of your own, [`find_unfamiliar_words`](../familiar_words.md#find_unfamiliar_words) counts the words outside it.
+
+The article counts three samples of a pamphlet by hand; `ReadabilityStats` finds the same 6 and 20 unfamiliar words in the first two, and 16 of 17 in the third.
+
+=== "Code"
+
+    ``` python
+    from ents.readability_stats import calc_dale_chall
+
+    calc_dale_chall(6, 132, 7)
+    ```
+
+=== "Result"
+
+    ```
+    5.289541558441559
+    ```
+
+The medians of the two formulas by genre in the treebank [UD English GUM](https://github.com/UniversalDependencies/UD_English-GUM), by its own annotation:
+
+| Genre | `p_unfamiliar_3000` | `dale_chall` | `p_unfamiliar_769` | `spache` |
+| :---- | -----: | -----: | -----: | -----: |
+| Conversation | 0.11 | 5.74 | 0.19 | 3.31 |
+| Fiction | 0.12 | 6.20 | 0.23 | 5.06 |
+| How-to guides | 0.17 | 7.06 | 0.28 | 5.19 |
+| Interviews | 0.20 | 7.61 | 0.26 | 5.37 |
+| News | 0.24 | 8.30 | 0.33 | 6.52 |
+| Academic | 0.35 | 10.21 | 0.42 | 7.86 |
+
+Source: Dale, E., Chall, J. S. A formula for predicting readability. *Educational Research Bulletin*, 27(1), 1948.
+
+</div>
+
+<div class="metric-card" markdown>
+
+### Spache { #spache }
+
+`spache` · `p_unfamiliar_769` · Spache, 1953
+{ .metric-meta }
+
+``` {.python .signature}
+calc_spache(n_unfamiliar_words, n_words, n_sents, *, a=0.086, b=0.141, c=0.839)
+```
+
+$$S = 0.141 \cdot ASL + 0.086 \cdot PDW + 0.839$$
+
+$PDW$ is the percentage of the words outside the Dale list of 769 words, `p_unfamiliar_769` times 100. The value is the grade of a text for the primary school; the formula is made for grades 1 to 3, and above the fourth Dale-Chall serves better. The revised formula (1974) has another list, which is not free.
+
+=== "Code"
+
+    ``` python
+    from ents.readability_stats import calc_spache
+
+    calc_spache(12, 100, 10)
+    ```
+
+=== "Result"
+
+    ```
+    3.2809999999999993
+    ```
+
+Source: Spache, G. A new readability formula for primary-grade reading materials. *The Elementary School Journal*, 53(7), 1953.
+
+</div>
+
+<div class="metric-card" markdown>
+
 ### LIX readability index { #lix }
 
 `lix` · Björnsson, 1968
@@ -352,7 +452,7 @@ These bands, `anyts.constants.RIX_LEVELS`, are the scale of `describe_level` and
 
 --8<-- "stats/readability_stats.md:ReadabilityStats-consensus"
 
-The grade formulas of enTS (`ents.constants.READABILITY_GRADE_STATS`) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in `text_standard` of [textstat](https://github.com/textstat/textstat) without Dale-Chall, which is on the page of the [familiar words](familiar_words_stats.md#dale_chall).
+The grade formulas of enTS (`ents.constants.READABILITY_GRADE_STATS`) are Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog and Linsear Write, as in `text_standard` of [textstat](https://github.com/textstat/textstat) without [Dale-Chall](#dale_chall).
 
 --8<-- "stats/readability_stats.md:calc_consensus_grade"
 
@@ -451,6 +551,10 @@ Source: Brysbaert, M. How many words do we read per minute? A review and meta-an
      'strain_index': None,
      'elf': None,
      'wheeler_smith': None,
+     'dale_chall': 'grades 9-10',
+     'spache': None,
+     'p_unfamiliar_3000': None,
+     'p_unfamiliar_769': None,
      'lix': "very easy texts, children's books",
      'rix': '4th grade',
      'consensus_grade': 'middle school, grades 6-8 (11-14 years)',
@@ -461,7 +565,7 @@ The methods `to_dataframe` and [`by_parts`](basic_stats.md#by_parts) are those o
 
 ## Scales { #scales }
 
-`describe_level` reads the reading ease by the school levels of Flesch (`anyts.constants.READING_EASE_LEVELS`, How to Write Plain English, 1979), LIX by the text types of Björnsson and RIX by the grades of Anderson; `describe` reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of [`grade_to_age`](#grade_to_age), and the other metrics have no scale.
+`describe_level` reads the reading ease by the school levels of Flesch (`anyts.constants.READING_EASE_LEVELS`, How to Write Plain English, 1979), Dale-Chall by the grades of its [correction table](#dale_chall), LIX by the text types of Björnsson and RIX by the grades of Anderson; `describe` reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of [`grade_to_age`](#grade_to_age), and the other metrics have no scale.
 
 | Reading ease | Level |
 | :----------- | :---- |

@@ -60,7 +60,7 @@ jobs:
       - name: Check the command of the wheel
         run: >-
           echo "The cat sleeps on the windowsill. The dog barks." |
-          uv run --isolated --no-project --find-links deps --with dist/*.whl ents stats -s basic,readability,familiar_words,diversity,style,morph,syntax,cohesion -f csv
+          uv run --isolated --no-project --find-links deps --with dist/*.whl ents stats -s basic,readability,diversity,style,morph,syntax,cohesion -f csv
       - name: Publish distribution (test)
         if: github.event_name == 'push'
         run: uv publish --index testpypi --trusted-publishing always

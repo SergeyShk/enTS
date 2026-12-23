@@ -11,7 +11,6 @@ from . import __version__
 from .basic_stats import BasicStats
 from .cohesion_stats import CohesionStats
 from .diversity_stats import DiversityStats
-from .familiar_words_stats import FamiliarWordsStats
 from .morph_stats import MorphStats
 from .readability_stats import ReadabilityStats
 from .style_stats import StyleStats
@@ -32,7 +31,7 @@ class Command(anyts.cli.Command):
         ents stats prints the statistics of texts from files or the standard
         input as tables, JSON or CSV, by parts with --parts; ents report writes
         the HTML report of a text. A text is segmented by anySeg, analyzed by
-        enMorph when the morphology, the style or the familiar words are counted and parsed by
+        enMorph when the readability, the style or the morphology is counted and parsed by
         enSyntax when the syntax or the cohesion is, once for all the classes
 
     Methods:
@@ -52,7 +51,6 @@ class Command(anyts.cli.Command):
     stats_classes: ClassVar[Mapping[str, type[Stats]]] = {
         "basic": BasicStats,
         "readability": ReadabilityStats,
-        "familiar_words": FamiliarWordsStats,
         "unadapted_readability": UnadaptedReadabilityStats,
         "diversity": DiversityStats,
         "style": StyleStats,
@@ -72,7 +70,7 @@ class Command(anyts.cli.Command):
         class reads them"""
         if not {"syntax", "cohesion"}.isdisjoint(self.names):
             return parse_document(text)
-        if not {"morph", "familiar_words", "style"}.isdisjoint(self.names):
+        if not {"readability", "style", "morph"}.isdisjoint(self.names):
             return _annotated(text)
         return get_document(text)
 

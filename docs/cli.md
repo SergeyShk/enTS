@@ -14,13 +14,12 @@ ents report text.txt -t "My text" -o report.html
 
 --8<-- "cli.md:Command"
 
-In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when `familiar_words`, `style` or `morph` is among them and parsed by enSyntax when `syntax` or `cohesion` is. The classes of `-s` are:
+In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when `readability`, `style` or `morph` is among them and parsed by enSyntax when `syntax` or `cohesion` is. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |
 | `basic` | [`BasicStats`](stats/basic_stats.md) |
 | `readability` | [`ReadabilityStats`](stats/readability_stats.md) |
-| `familiar_words` | [`FamiliarWordsStats`](stats/familiar_words_stats.md) |
 | `unadapted_readability` | [`UnadaptedReadabilityStats`](stats/unadapted_readability_stats.md) |
 | `diversity` | [`DiversityStats`](stats/diversity_stats.md) |
 | `style` | [`StyleStats`](stats/style_stats.md) |
@@ -28,6 +27,6 @@ In enTS a text is split into sentences and tokens by anySeg once for all the cla
 | `syntax` | [`SyntaxStats`](stats/syntax_stats.md) |
 | `cohesion` | [`CohesionStats`](stats/cohesion_stats.md) |
 
-Without `-s` all nine are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
+Without `-s` all eight are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
 
 `ents report` writes the [HTML report](https://sergeyshk.github.io/anyTS/report/) of the core with these classes.

@@ -70,12 +70,20 @@ _READABILITY_FORMULAS = (
     "strain_index",
     "elf",
     "wheeler_smith",
+    "dale_chall",
+    "spache",
+    "p_unfamiliar_3000",
+    "p_unfamiliar_769",
     "lix",
     "rix",
 )
 _FORMULAS_DESC = {
     **anyts.constants.READABILITY_STATS_DESC,
     **anyts.constants.UNADAPTED_READABILITY_STATS_DESC,
+    "dale_chall": "Dale-Chall score",
+    "spache": "Spache grade",
+    "p_unfamiliar_3000": "Unfamiliar words (Dale 3000)",
+    "p_unfamiliar_769": "Unfamiliar words (Dale 769)",
 }
 READABILITY_STATS_DESC = {
     stat: _FORMULAS_DESC[stat]
@@ -296,12 +304,6 @@ SYNTAX_STATS_DESC = {
     for key, name in ({stat: desc} | _ENGLISH_SYNTAX_STATS_DESC.get(stat, {})).items()
 }
 
-FAMILIAR_WORDS_STATS_DESC = {
-    "p_unfamiliar_3000": "Share of words outside the Dale list of 3000 words",
-    "dale_chall": "Dale-Chall score",
-    "p_unfamiliar_769": "Share of words outside the Dale list of 769 words",
-    "spache": "Spache grade",
-}
 # Lists of familiar words by their size
 DALE_LISTS = (3000, 769)
 # Grades of the school by the score of the Dale-Chall formula
