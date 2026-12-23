@@ -2903,6 +2903,7 @@ rear
 drain
 combat
 ongoing
+shore
 steal
 guilty
 mere
@@ -2953,7 +2954,6 @@ armed
 fifteen
 lateral
 stimulate
-shore
 chicken
 corn
 beside
@@ -3349,7 +3349,6 @@ bow
 pitch
 formerly
 usage
-ins
 accommodate
 drama
 thesis
@@ -3378,7 +3377,6 @@ dish
 mathematical
 breakfast
 bull
-shear
 accelerate
 cabinet
 enormous
@@ -3461,6 +3459,7 @@ similarity
 shelf
 drill
 shipment
+shear
 flux
 unlikely
 prejudice
@@ -3481,7 +3480,6 @@ portrait
 scatter
 socialist
 favorable
-melt
 ban
 buffer
 offender
@@ -3492,6 +3490,7 @@ reproduction
 colonel
 cord
 mediate
+melt
 kick
 thread
 explicit
@@ -6560,6 +6559,7 @@ tensile
 thinker
 adsorption
 archaeological
+liter
 litter
 adversary
 capacitor
@@ -7466,7 +7466,6 @@ tubular
 cod
 droplet
 ionic
-liter
 oval
 sess
 theologian
@@ -8569,7 +8568,6 @@ avg
 grantor
 stump
 thence
-heave
 oriental
 orthogonal
 intriguing
@@ -8644,6 +8642,7 @@ blocker
 counting
 damaging
 daytime
+heave
 noncompliance
 polymerization
 respectfully
@@ -8907,7 +8906,6 @@ handy
 harass
 headed
 interpolation
-lite
 retroactive
 segmentation
 abound
@@ -9998,3 +9996,5 @@ biscuit
 correctness
 enormously
 filmmaker
+hound
+markup
