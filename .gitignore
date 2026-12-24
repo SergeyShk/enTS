@@ -18,6 +18,7 @@ coverage.xml
 
 # Datasets
 ents_data
+benchmark_data
 
 # Documentation
 .cache
