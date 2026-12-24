@@ -53,12 +53,12 @@ def test_json_is_the_flat_statistics(capsys, text_file):
         "readability",
         "unadapted_readability",
         "diversity",
-        "style",
-        "phon",
         "morph",
         "lexical",
-        "syntax",
+        "style",
+        "phon",
         "cohesion",
+        "syntax",
     ]
     for name in found:
         cls = command.stats_classes[name]
@@ -110,9 +110,9 @@ def test_default_classes(capsys):
     assert Command().run(["stats", "--help"]) == 0
     help_text = " ".join(capsys.readouterr().out.split())
     assert (
-        "basic, readability, unadapted_readability, diversity, style, phon, "
-        "morph, lexical, syntax, cohesion, verse; basic, readability, unadapted_readability, "
-        "diversity, style, phon, morph, lexical, syntax, cohesion by default"
+        "basic, readability, unadapted_readability, diversity, morph, lexical, "
+        "style, phon, cohesion, syntax, verse; basic, readability, unadapted_readability, "
+        "diversity, morph, lexical, style, phon, cohesion, syntax by default"
     ) in help_text
 
 
@@ -132,10 +132,10 @@ def test_parts(capsys, text_file):
         "basic",
         "readability",
         "unadapted_readability",
-        "style",
-        "phon",
         "morph",
         "lexical",
+        "style",
+        "phon",
         "syntax",
     ]
     assert [record["n_words"] for record in found["basic"]] == [6, 6, 6, 4]

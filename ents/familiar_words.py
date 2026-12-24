@@ -33,7 +33,7 @@ def _dale_list(size: int) -> frozenset[str]:
     return frozenset((RESOURCES / f"dale_{size}.txt").read_text(encoding="utf-8").split())
 
 
-def load_dale_list(size: int = 3000) -> frozenset[str]:
+def load_dale_list(*, size: int = 3000) -> frozenset[str]:
     """
     Loading a list of familiar words of Edgar Dale
 
@@ -53,7 +53,7 @@ def load_dale_list(size: int = 3000) -> frozenset[str]:
 
     Example:
         >>> from ents.familiar_words import load_dale_list
-        >>> len(load_dale_list()), len(load_dale_list(769))
+        >>> len(load_dale_list()), len(load_dale_list(size=769))
         (2943, 769)
     """
     check_integer(size, "size")
@@ -125,7 +125,7 @@ def _count_unfamiliar_words(source: str | Document) -> dict[int, tuple[int, int,
     n_sents = sum(has_words(sentence.text) for sentence in document.sentences)
     return {
         size: (
-            sum(not _is_familiar(token, load_dale_list(size)) for token in tokens),
+            sum(not _is_familiar(token, load_dale_list(size=size)) for token in tokens),
             len(tokens),
             n_sents,
         )

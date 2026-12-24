@@ -38,3 +38,7 @@ The [corpus of literature](datasets/englishliterature.md), the [poems](datasets/
 ``` bash
 export ENTS_DATA_DIR=~/ents_data
 ```
+
+## Compatibility { #compatibility }
+
+enTS versions follow [semantic versioning](https://semver.org/) from 1.0 by the rules of the anyTS core ([Versions and compatibility](https://sergeyshk.github.io/anyTS/versions/)). A minor version does not break what the pages of this documentation describe: the names, the parameters and the values of the options, the keys of the statistics, the classes of the exceptions, the records of the `ents` command in JSON and its columns in CSV. The numbers of a statistic may shift with a corrected rule or a new version of anyTS, enMorph, enSyntax or anySeg - the release notes name such shifts. Names that are not on the pages and the texts of the descriptions are not API. The order and the number of the records of a dataset may change, a record of a corpus is identified by its `id` field; the default data directory does not change.

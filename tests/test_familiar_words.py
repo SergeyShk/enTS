@@ -59,7 +59,7 @@ def test_words_of_the_user():
     assert find_unfamiliar_words("The doctor sleeps.", words={"The", "sleep"}) == [
         (4, 10, "doctor")
     ]
-    assert unfamiliar("The doctor sleeps.", words=load_dale_list(769)) == []
+    assert unfamiliar("The doctor sleeps.", words=load_dale_list(size=769)) == []
     with pytest.raises(SourceTypeError):
         find_unfamiliar_words("The doctor sleeps.", words=5)
     with pytest.raises(SourceTypeError):
@@ -67,15 +67,15 @@ def test_words_of_the_user():
 
 
 def test_lists():
-    assert [len(load_dale_list(size)) for size in DALE_LISTS] == [2943, 769]
-    assert load_dale_list() is load_dale_list(3000)
+    assert [len(load_dale_list(size=size)) for size in DALE_LISTS] == [2943, 769]
+    assert load_dale_list() is load_dale_list(size=3000)
     for size in DALE_LISTS:
-        assert all(word == word.lower().strip() for word in load_dale_list(size))
+        assert all(word == word.lower().strip() for word in load_dale_list(size=size))
     assert {"baby", "drug", "miller", "whisky", "owner", "cookies"} <= load_dale_list()
     with pytest.raises(ParameterError):
-        load_dale_list(1000)
+        load_dale_list(size=1000)
     with pytest.raises(ParameterError):
-        load_dale_list("3000")
+        load_dale_list(size="3000")
 
 
 def test_errors():

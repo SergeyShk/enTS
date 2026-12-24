@@ -1,7 +1,7 @@
 import importlib
 
 import pytest
-from anyts.visualizers.highlight import Word
+from anyts.visualizers.highlight import Sent, Word
 
 from ents import BasicStats, CohesionStats, LexicalStats, StyleStats, SyntaxStats
 from ents.constants import (
@@ -24,9 +24,11 @@ from ents.visualizers.highlight import (
     find_alliteration,
     find_cliches,
     find_complex_words,
+    find_connector_highlights,
     find_long_sents,
     find_parentheticals,
     find_phrase_highlights,
+    find_rare_words,
     find_stopwords,
     get_stem_sounds,
 )
@@ -241,6 +243,27 @@ def test_parentheticals_of_the_words():
     marked = find_parentheticals(words, document=get_document(text))
     assert [(item.start, item.end) for item in marked] == [(7, 13)]
     assert find_parentheticals(words) == []
+
+
+def test_rare_words_of_the_words():
+    """A contraction is read by its first word, whose part of speech it has: UK's and Jo’s are of
+    two letters, King’s is king"""
+    text = "The King’s ornithologist and the UK's guest hadn't seen Jo’s 1990 egrets."
+    words = [Word(*word) for word in iter_text_words(text)]
+    tagged = [word._replace(pos="PROPN") if word.text[0].isupper() else word for word in words]
+    for found in (find_rare_words(words), find_rare_words(tagged)):
+        assert [text[item.start : item.end] for item in found] == ["ornithologist", "egrets"]
+
+
+def test_connectors_without_the_document():
+    """The words alone tell neither the marks between them nor the tree"""
+    text = "He asked if it rained. If it rains, stay."
+    words = words_of(text)
+    sents = [Sent(0, 22, 5), Sent(23, 41, 4)]
+    starts = [item.start for item in find_connector_highlights(words, sents)]
+    parsed = find_connector_highlights(words, sents, document=parse_document(text))
+    assert starts == [9, 23]
+    assert [item.start for item in parsed] == [23]
 
 
 def test_parentheticals_as_in_the_style_stats():

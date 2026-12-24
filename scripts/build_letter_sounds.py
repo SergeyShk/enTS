@@ -69,7 +69,7 @@ def train_costs(words: Mapping[str, Phones], nuclei: Mapping[str, list[int]] | N
         aligned = {}
         for word, phones in words.items():
             only = None if nuclei is None else frozenset(nuclei[word])
-            letters = align(word, phones, costs, only)
+            letters = align(word, phones, costs=costs, nuclei=only)
             if letters is None:
                 continue
             aligned[word] = letters

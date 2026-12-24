@@ -216,17 +216,16 @@ find_verbal_nouns(words)
 The layer `verbal_nouns`: the words tagged `NOUN` whose lemma is derived from a verb.
 
 ``` {.python .signature}
-find_rare_words(doc)
+find_rare_words(words)
 ```
 
 The layer `rare_words`: the words `p_beyond_top10000` of [`LexicalStats`](../stats/lexical_stats.md#bands) counts, without the numbers, the abbreviations with periods and the words of one or two letters.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `words` | `list[Word]` | - | Words with their positions; with their parts of speech and lemmas for `find_verbal_nouns` |
+| `words` | `list[Word]` | - | Words with their positions; with their parts of speech for `find_rare_words`, with their lemmas too for `find_verbal_nouns` |
 | `complex_syl_factor` | `int` | - | Minimum number of syllables of a complex word |
 | `stopwords` | `list[str]` / `set[str]` | `None` | List or set of stopwords |
-| `doc` | `Document` | - | Document with the parts of speech |
 
 Raises:
 
@@ -236,7 +235,7 @@ Raises:
 === "Code"
 
     ``` python
-    from ents.utils import iter_text_words, parse_document
+    from ents.utils import iter_text_words
     from ents.visualizers.highlight import (
         Sent,
         Word,
@@ -251,7 +250,7 @@ Raises:
     find_long_sents([Sent(0, 35, 5), Sent(36, 45, 2)], 5)
     find_complex_words(words, 4)
     find_stopwords(words)
-    find_rare_words(parse_document(text))
+    find_rare_words(words)
     ```
 
 === "Result"
@@ -292,10 +291,10 @@ find_parentheticals(words, *, document=None)
 The layer `parentheticals`: the phrases of `PARENTHETICALS`; those of `SET_OFF_PARENTHETICALS` count where marks set them off in the document, as in [`StyleStats`](../stats/style_stats.md#parentheticals), and are left out without it.
 
 ``` {.python .signature}
-find_connector_highlights(words, sents, *, document)
+find_connector_highlights(words, sents, *, document=None)
 ```
 
-The layer `connectors`: the connectors [`CohesionStats`](../stats/cohesion_stats.md#connectors) finds in every sentence, without those [`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked) drops.
+The layer `connectors`: the connectors [`CohesionStats`](../stats/cohesion_stats.md#connectors) finds in every sentence, without those [`is_connector_blocked`](../stats/cohesion_stats.md#is_connector_blocked) drops. Without the document neither its tree nor the marks between the words are read.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import anyts.readability_stats
 import anyts.unadapted_readability_stats
-from anyts.constants import GRADE_AGE_LEVELS, MESSAGES, SMOG_COMPLEX_SYL_FACTOR
+from anyts.constants import MESSAGES, SMOG_COMPLEX_SYL_FACTOR
 from anyts.diversity_stats import calc_mtld
 from anyts.document import document_words
 from anyts.readability_stats import (
@@ -48,6 +48,7 @@ from anyts.utils import (
 from .basic_stats import BasicStats
 from .constants import (
     DALE_CHALL_LEVELS,
+    GRADE_AGE_LEVELS,
     LEVEL_NORM_BANDS,
     LEVEL_NORMS,
     LEVEL_NORMS_DESC,
