@@ -1,4 +1,4 @@
-"""The command ents"""
+"""The command ents and the HTML report"""
 
 import json
 import re
@@ -85,7 +85,7 @@ def test_analyzed_when_read(capsys, monkeypatch, text_file, name, expected):
         return lambda text: calls.append(function.__name__) or function(text)
 
     for function in (_annotated, parse_document):
-        monkeypatch.setattr(f"ents.cli.{function.__name__}", spy(function))
+        monkeypatch.setattr(f"ents.report.{function.__name__}", spy(function))
     assert Command().run(["stats", "-s", name, text_file]) == 0
     assert calls == expected
 
@@ -134,7 +134,17 @@ def test_report(tmp_path, text_file):
     assert page.startswith('<!DOCTYPE html>\n<html lang="en">')
     assert not re.search(r"<script|<link|<img|(src|href)=\"(https?:)?//", page)
     assert ">Example<" in page
-    assert "Flesch reading ease" in page
+    for heading in ("Basic statistics", "Sentences", "Highlighted text", "Plots"):
+        assert f">{heading}<" in page
+    assert "Water content (%)" in page
+
+
+def test_report_of_verse(capsys, text_file):
+    """The verse statistics are in the report only by name, with their heading"""
+    assert Command().run(["report", "-s", "basic", text_file]) == 0
+    assert ">Verse statistics<" not in capsys.readouterr().out
+    assert Command().run(["report", "-s", "basic,verse", text_file]) == 0
+    assert ">Verse statistics<" in capsys.readouterr().out
 
 
 def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):

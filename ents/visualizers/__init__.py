@@ -5,6 +5,7 @@ from anyts.utils import make_lazy
 if TYPE_CHECKING:
     from .corpus import collocation_network, dispersion_plot, keyness_plot
     from .fingerprinting import fingerprinting
+    from .highlight import Highlight, HighlightedText, highlight
     from .sentences import sentence_lengths, sentence_lengths_plot
     from .stylometry import (
         delta_histogram_plot,
@@ -20,8 +21,10 @@ if TYPE_CHECKING:
     from .word_tree import wordtree
     from .zipf import zipf, zipf_theory
 
-# The module of every name, imported on first use: a plot of words loads no scipy and pandas
+# The module of every name, imported on first use: the highlighting loads no scipy and pandas
 _MODULES = {
+    "Highlight": "highlight",
+    "HighlightedText": "highlight",
     "collocation_network": "corpus",
     "delta_histogram_plot": "stylometry",
     "dendrogram_plot": "stylometry",
@@ -29,6 +32,7 @@ _MODULES = {
     "fingerprinting": "fingerprinting",
     "frequency_spectrum_plot": "vocabulary",
     "heaps_plot": "vocabulary",
+    "highlight": "highlight",
     "keyness_plot": "corpus",
     "mds_plot": "stylometry",
     "mendenhall_plot": "stylometry",
@@ -44,6 +48,8 @@ _MODULES = {
 }
 
 __all__ = [
+    "Highlight",
+    "HighlightedText",
     "collocation_network",
     "delta_histogram_plot",
     "dendrogram_plot",
@@ -51,6 +57,7 @@ __all__ = [
     "fingerprinting",
     "frequency_spectrum_plot",
     "heaps_plot",
+    "highlight",
     "keyness_plot",
     "mds_plot",
     "mendenhall_plot",
