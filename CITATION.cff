@@ -10,8 +10,8 @@ repository-code: "https://github.com/SergeyShk/enTS"
 url: "https://sergeyshk.github.io/enTS/"
 doi: 10.5281/zenodo.25426631
 license: MIT
-version: 0.2.0
-date-released: 2026-12-23
+version: 0.3.0
+date-released: 2026-12-24
 keywords:
   - english
   - nlp
@@ -21,8 +21,10 @@ keywords:
   - lexical sophistication
   - syllables
   - stylometry
+  - phonostatistics
+  - verse
   - morphology
   - syntax
   - cohesion
   - corpus linguistics
-abstract: "enTS computes text statistics for English: extraction of sentences, words and character N-grams, syllables and stress by a pronouncing dictionary, basic counts, readability formulas with the scales of their authors, lexical diversity and lexical sophistication by a frequency dictionary, morphological and syntactic statistics in the annotation of Universal Dependencies, cohesion, style and corpus measures, on the language-independent core anyTS."
+abstract: "enTS computes text statistics for English: extraction of sentences, words and character N-grams, syllables and stress by a pronouncing dictionary, basic counts, readability formulas with the scales of their authors, lexical diversity and lexical sophistication by a frequency dictionary, morphological and syntactic statistics in the annotation of Universal Dependencies, cohesion, style, phonostatistics by the sounds of the pronouncing dictionary, the meter and the rhyme of verse, corpus measures and the comparison of corpora, with datasets of literature, poetry and texts by level, on the language-independent core anyTS."
