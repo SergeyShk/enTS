@@ -134,7 +134,7 @@ Raises:
 corpus_features(texts, *, window=1000, features=text_features, min_words=None)
 ```
 
-Returns the table of the features of the windows indexed by (number of the text, number of the window), for classifiers of one's own as well. Texts without words and windows shorter than `min_words` are skipped. `compare_corpora` is `corpus_features` for each corpus followed by `compare_features`, so the features of several corpora can be computed once and compared in pairs.
+Returns the table of the features of the windows indexed by (number of the text, number of the window), for classifiers of one's own as well. Texts without words but numbers and windows shorter than `min_words` are skipped. `compare_corpora` is `corpus_features` for each corpus followed by `compare_features`, so the features of several corpora can be computed once and compared in pairs.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

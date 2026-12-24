@@ -2,6 +2,7 @@ import pickle
 import unicodedata
 from collections import Counter
 from math import isnan
+from types import SimpleNamespace
 
 import pytest
 
@@ -14,6 +15,7 @@ from ents.verse_stats import (
     PATTERN_STRESSED,
     _ending,
     _fit,
+    _form,
     _parse_lines,
     _read_word,
     _relabel,
@@ -354,6 +356,7 @@ def test_elision_between_words():
         ("eye", "symmetry", "imperfect"),
         ("day", "night", None),
         ("cat", "dog", None),
+        ("imbue", "me", None),
     ],
 )
 def test_rhyme(first, second, kind):
@@ -457,6 +460,38 @@ def test_strophe_with_a_missed_rhyme(scheme, strophe):
     assert _strophe("iambic", (5,) * len(scheme), groups) == strophe
 
 
+@pytest.mark.parametrize(
+    ("scheme", "c_feet", "strophe", "form"),
+    [
+        # Couplets with a rhyme missed, up to a fifth of the lines
+        ("aabbccddeeffgghhii--", {5: 20}, None, "heroic couplets"),
+        ("aabbccdd--", {5: 10}, None, "heroic couplets"),
+        ("aabbcc--dd--", {5: 12}, None, None),
+        # Triplets are not couplets
+        ("aabbcccdddd", {5: 11}, None, None),
+        ("aaabbb", {5: 6}, "tercet", "tercet"),
+        ("aabbaccddc", {5: 10}, "quintain", "quintain"),
+        # Lines of different lengths
+        ("aabbccddee", {4: 4, 5: 6}, None, None),
+        ("----------", {3: 5, 5: 5}, None, None),
+        ("abab-d-defefgg", {5: 14}, None, "Shakespearean sonnet"),
+        ("abab-d-def-fgg", {5: 14}, None, None),
+        # The sestet has no rhyme of the octave
+        ("abbaabbaacdacd", {5: 14}, None, None),
+    ],
+)
+def test_form_by_the_scheme(scheme, c_feet, strophe, form):
+    groups = [None if letter == "-" else ord(letter) for letter in scheme]
+    verse = SimpleNamespace(
+        n_lines=len(scheme),
+        meter="iambic",
+        c_feet=c_feet,
+        strophes=(strophe,),
+        p_rhymed=1 - scheme.count("-") / len(scheme),
+    )
+    assert _form(verse, groups) == form
+
+
 def test_forms():
     assert VerseStats(TRIPLET).form == "heroic couplets"
     petrarchan = VerseStats(PETRARCHAN)
@@ -544,7 +579,7 @@ def test_accentuate_words():
 
 def test_accentuate_the_letter_of_the_vowel():
     """Not the y of yes, nor the u of quick, guess, build and suite"""
-    words = "Yéars, yóu, beyónd, rhýthm, squád, guéss, guý, buíld, persuáde, súit, árgue"
+    words = "Yéars, yóu, beyónd, rhýthm, squád, guéss, guý, buíld, persuáde, súit, árgue, imbúe"
     assert nfc(accentuate(words.translate(str.maketrans("éóýáíú", "eoyaiu")))) == words
 
 

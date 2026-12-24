@@ -17,13 +17,14 @@ from anyts.corpus.compare import (
     holm_correction as holm_correction,
     sentence_rhythm as sentence_rhythm,
 )
-from anyts.utils import check_bool, check_words, safe_divide
+from anyts.utils import check_bool, check_words, is_number, safe_divide
 
 from ..basic_stats import BasicStats, punctuation_profile
 from ..cohesion_stats import CohesionStats
 from ..constants import MORPHOLOGY_VALUES
 from ..diversity_stats import DiversityStats
 from ..exceptions import SourceError, SourceTypeError
+from ..extractors import NUMBER_PATTERN
 from ..morph_stats import MorphStats
 from ..readability_stats import ReadabilityStats
 from ..syntax_stats import SyntaxStats
@@ -204,7 +205,7 @@ def corpus_features(
         Every text is split into windows (split_windows), and the features are
         computed for every window; rows are the windows indexed by (number of
         the text, number of the window), columns the features. Texts without
-        words or shorter than min_words are skipped
+        words but numbers or shorter than min_words are skipped
 
     Arguments:
         texts (list[str]): Texts of the corpus
@@ -242,12 +243,10 @@ def corpus_features(
         for window_index, chunk in enumerate(
             split_windows(text, window=window, min_words=min_words)
         ):
-            try:
-                found = features(chunk)
-            except SourceError:
-                # A text of numbers: words for the windows, but not for the statistics
+            # Numbers are words for the windows, but not for the readability
+            if all(is_number(word, pattern=NUMBER_PATTERN) for *_, word in iter_text_words(chunk)):
                 continue
-            rows[text_index, window_index] = _feature_row(found)
+            rows[text_index, window_index] = _feature_row(features(chunk))
     if not rows:
         raise SourceError("The data source has no window of enough words")
     table = pd.DataFrame.from_dict(rows, orient="index").astype(float)

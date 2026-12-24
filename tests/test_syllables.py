@@ -311,6 +311,9 @@ def test_syllabify(word, expected):
         ("ageing", 2, 0),
         # A preposition of two letters after an adverb of a place
         ("whereof", 2, 1),
+        # Two vowels, but one after q
+        ("vacuity", 4, 1),
+        ("obliquity", 4, 1),
     ],
 )
 def test_spellings(word, syllables, stress):

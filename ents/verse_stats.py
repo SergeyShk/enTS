@@ -116,9 +116,10 @@ MAX_MISSED_LINES = 2
 # Schemes with lines without a rhyme of their own, and one that other octaves with a missed rhyme
 # look like
 EXACT_SCHEMES = frozenset({"-a-a-a", "-a-a-b-b", "ababcdcd"})
-# The least share of the lines of heroic couplets that rhyme with a line next to them, and the
-# largest share of the rhymed lines of blank verse
+# The least shares of the lines of heroic couplets that rhyme with a line next to them and that
+# stand in pairs, not in triplets, and the largest share of the rhymed lines of blank verse
 MIN_COUPLETS = 0.8
+MIN_PAIRS = 0.5
 MAX_BLANK_RHYMED = 0.2
 # The fewest lines of heroic couplets and of blank verse
 MIN_FORM_LINES = 6
@@ -723,7 +724,9 @@ def _vowel_letter(syllable: str, sounds: Sequence[str]) -> int | None:
         return place
     before = syllable[:place][-1:]
     is_silent = syllable[place] == "u" and (
-        before in ("b", "g", "q") or (before == "s" and "w" in sounds)
+        before == "q"
+        or (before in ("b", "g") and "u" not in sounds)
+        or (before == "s" and "w" in sounds)
     )
     return place + (is_silent or (syllable[place] == "y" and not before))
 
@@ -910,26 +913,27 @@ def _form(verse: VerseStats, groups: Sequence[int | None]) -> str | None:
     Description:
         A sonnet has 14 lines of iambic pentameter, one of the three kinds by
         its scheme. The iambic pentameter is also of the heroic couplets, four
-        in five of the lines rhymed with a line next to them, and of the blank
-        verse, at most a fifth of the lines rhymed (from MIN_FORM_LINES lines
-        on). Terza rima is ABA BCB CDC. Otherwise the strophe of all the
-        stanzas, None for different ones
+        in five of the lines rhymed with a line next to them and half of them
+        in pairs, and of the blank verse, at most a fifth of the lines rhymed
+        (from MIN_FORM_LINES lines on). Terza rima is ABA BCB CDC. Otherwise
+        the strophe of all the stanzas, None for different ones
     """
     size = verse.n_lines
-    if verse.meter == "iambic" and verse.n_feet == 5:
+    strophe = verse.strophes[0] if len(set(verse.strophes)) == 1 else None
+    if verse.meter == "iambic" and verse.c_feet.get(5, 0) >= FEET_SHARE * size:
         if size == 14:
             scheme = _relabel(groups)
             for name, pattern in SONNET_SCHEMES.items():
                 if _agrees(scheme, pattern):
                     return name
         if size >= MIN_FORM_LINES:
-            n_paired = sum(
-                group is not None
-                and group
-                in (*groups[max(0, number - 1) : number], *groups[number + 1 : number + 2])
-                for number, group in enumerate(groups)
-            )
-            if n_paired >= MIN_COUPLETS * size:
+            runs = [len([*run]) for group, run in groupby(groups) if group is not None]
+            if (
+                sum(run for run in runs if run > 1) >= MIN_COUPLETS * size
+                and 2 * runs.count(2) >= MIN_PAIRS * size
+                # AABBA has the shares of the couplets
+                and strophe != "quintain"
+            ):
                 return "heroic couplets"
             if verse.p_rhymed <= MAX_BLANK_RHYMED:
                 return "blank verse"
@@ -941,7 +945,7 @@ def _form(verse: VerseStats, groups: Sequence[int | None]) -> str | None:
         for number in range(0, size - 3, 3)
     ):
         return "terza rima"
-    return verse.strophes[0] if len(set(verse.strophes)) == 1 else None
+    return strophe
 
 
 def _accentuate(text: str, words: Sequence[tuple[int, str, Sequence[int]]]) -> str:

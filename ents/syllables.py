@@ -745,6 +745,9 @@ def _hiatus(word: str, index: int, start: int, end: int, first: bool) -> bool:
         return not (before in "gc" and (rest[1:3] == "us" or rest[1:2] == "n"))
     if left == "u" and right in "ao":
         return not (before == "g" and right == "a")
+    # vacuity, but obliquity
+    if left == "u" and rest in ("ity", "ities"):
+        return before != "q"
     if left == "e" and right == "a" and not first and end - start == 2:
         return rest == "a" or (rest in ("an", "ans") and not palatal)
     return False
