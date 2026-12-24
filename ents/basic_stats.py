@@ -2,14 +2,17 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from math import nan
 from re import Pattern
 from typing import TYPE_CHECKING
 
 import anyts.basic_stats
 from anyts.basic_stats import PUNCTUATION_MARKS as PUNCTUATION_MARKS, dash_pattern as dash_pattern
 from anyts.constants import COMPLEX_SYL_FACTOR, LONG_WORD_LETTER_FACTOR
+from anyts.utils import check_integer, safe_divide
 
-from .extractors import NUMBER_PATTERN
+from .exceptions import ParameterError
+from .extractors import NUMBER_PATTERN, WordsExtractor
 from .familiar_words import _count_unfamiliar_words
 from .syllables import count_syllables
 from .utils import get_document
@@ -227,3 +230,40 @@ def count_punctuations(
     return anyts.basic_stats.count_punctuations(
         text, marks=marks, dash_pattern=dash_pattern, messages=messages
     )
+
+
+def punctuation_profile(text: str, *, n_words: int | None = None) -> dict[str, float]:
+    """
+    Computing the punctuation profile - frequencies of marks by type per 1000 words
+
+    Description:
+        The types are those of count_punctuations
+
+    Arguments:
+        text (str): Text string
+        n_words (int): Number of words; if not given, the words are extracted
+            with WordsExtractor
+
+    Returns:
+        dict[str, float]: Frequencies of the types per 1000 words; nan without words
+
+    Raises:
+        SourceTypeError: If the text is not a string
+        ParameterError: If the number of words is not an integer or is negative
+
+    Example:
+        >>> from ents.basic_stats import punctuation_profile
+        >>> profile = punctuation_profile("Well, he said, I see. Do you?")
+        >>> round(profile["comma"], 1), round(profile["question"], 1)
+        (285.7, 142.9)
+    """
+    if n_words is not None:
+        check_integer(n_words, "number of words")
+        if n_words < 0:
+            raise ParameterError("The number of words cannot be negative")
+    counts = count_punctuations(text)
+    if n_words is None:
+        n_words = len(WordsExtractor().extract(text))
+    return {
+        kind: safe_divide(count * 1000, n_words, default=nan) for kind, count in counts.items()
+    }

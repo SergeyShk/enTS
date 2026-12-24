@@ -1,8 +1,10 @@
+from math import isnan
+
 import pytest
 from anyts.basic_stats import PUNCTUATION_TYPES
 
-from ents import BasicStats, SourceError, SourceTypeError
-from ents.basic_stats import count_punctuations
+from ents import BasicStats, ParameterError, SourceError, SourceTypeError
+from ents.basic_stats import count_punctuations, punctuation_profile
 from ents.utils import get_document
 
 TEXT = "There are three kinds of lies: lies, damned lies, and statistics"
@@ -122,3 +124,27 @@ def test_count_punctuations_curly_quotes():
 def test_count_punctuations_type():
     with pytest.raises(SourceTypeError, match="int"):
         count_punctuations(5)
+
+
+def test_punctuation_profile():
+    text = "Well, he said, it’s a well-known fact. Is it?"
+    profile = punctuation_profile(text)
+    assert list(profile) == list(PUNCTUATION_TYPES)
+    assert {kind: value for kind, value in profile.items() if value} == {
+        "comma": 2 / 10 * 1000,
+        "period": 1 / 10 * 1000,
+        "question": 1 / 10 * 1000,
+        "hyphen": 1 / 10 * 1000,
+        "other": 1 / 10 * 1000,
+    }
+    assert punctuation_profile(text, n_words=1000)["comma"] == 2
+    for profile in (punctuation_profile("..."), punctuation_profile(text, n_words=0)):
+        assert all(isnan(value) for value in profile.values())
+
+
+def test_punctuation_profile_parameters():
+    with pytest.raises(SourceTypeError):
+        punctuation_profile(5)
+    for n_words in (-1, 1.5, "9", True):
+        with pytest.raises(ParameterError):
+            punctuation_profile("The cat sleeps.", n_words=n_words)

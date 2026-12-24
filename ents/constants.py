@@ -1083,3 +1083,26 @@ SOUND_SPELLINGS = {
     "ʃ": "sh, ti, ci, ss", "t": "t", "tʃ": "ch, t", "θ": "th", "v": "v", "w": "w, wh, qu", "z": "s, z",
     "ʒ": "s, g",
 }  # fmt: skip
+# Values of the morphological features in English; the features of one value, as the negative
+# polarity, are read as shares of all the words
+MORPHOLOGY_VALUES = {
+    "pos": (
+        "NOUN", "PROPN", "ADJ", "ADV", "VERB", "AUX", "PRON", "DET", "NUM", "ADP", "CCONJ",
+        "SCONJ", "PART", "INTJ", "X",
+    ),
+    "case": ("Nom", "Acc", "Gen"),
+    "definite": ("Def", "Ind"),
+    "degree": ("Pos", "Cmp", "Sup"),
+    "gender": ("Masc", "Fem", "Neut"),
+    "mood": ("Ind", "Imp", "Sub"),
+    "num_type": ("Card", "Ord", "Frac", "Mult"),
+    "number": ("Sing", "Plur", "Ptan"),
+    "person": ("1", "2", "3"),
+    "polarity": ("Neg",),
+    "poss": ("Yes",),
+    "pron_type": ("Prs", "Art", "Dem", "Rel", "Int", "Ind", "Tot", "Neg", "Emp", "Rcp"),
+    "reflex": ("Yes",),
+    "tense": ("Past", "Pres"),
+    "verb_form": ("Fin", "Inf", "Part", "Ger"),
+    "voice": ("Pass",),
+}  # fmt: skip

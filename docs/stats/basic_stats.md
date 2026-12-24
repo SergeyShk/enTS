@@ -170,3 +170,36 @@ enTS counts with the marks of the core, `PUNCTUATION_MARKS` of `anyts.basic_stat
      'parentheses': 2,
      'other': 1}
     ```
+
+## Punctuation profile { #punctuation }
+
+``` {.python .signature}
+punctuation_profile(text, *, n_words=None)
+```
+
+The frequencies of the punctuation marks by type ([`count_punctuations`](#count_punctuations)) per 1000 words; without words they are `nan`.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `text` | `str` | - | Text string |
+| `n_words` | `int` | `None` | Number of words; without it the words are extracted by `WordsExtractor` |
+
+Raises:
+
+- `SourceTypeError` - a text that is not a string;
+- `ParameterError` - a number of words that is not a non-negative integer.
+
+=== "Code"
+
+    ``` python
+    from ents.basic_stats import punctuation_profile
+
+    profile = punctuation_profile("Well, he said, I see. Do you?")
+    round(profile["comma"], 1), round(profile["question"], 1)
+    ```
+
+=== "Result"
+
+    ```
+    (285.7, 142.9)
+    ```

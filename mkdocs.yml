@@ -39,6 +39,7 @@ nav:
       - Word dispersion: corpus/dispersion.md
       - KWIC concordance: corpus/kwic.md
       - Stylometry: corpus/stylometry.md
+      - Corpus comparison: corpus/compare.md
     - Datasets:
       - English-language literature: datasets/englishliterature.md
       - Eighteenth-century poetry: datasets/eighteenthcenturypoetry.md
