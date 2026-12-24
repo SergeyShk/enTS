@@ -1,0 +1,133 @@
+import hashlib
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+
+from ents.datasets import OneStopEnglish, one_stop_english as module
+from ents.exceptions import DataFileError, DatasetNotFoundError, ParameterError
+
+BUNDLED_ARCHIVE = Path(module.__file__).parent / "data" / module.ARCHIVE
+ROOT = f"{module.NAME}_v{module.VERSION}"
+
+
+@pytest.fixture(scope="module")
+def dataset(bundled):
+    return bundled(OneStopEnglish, module)
+
+
+@pytest.fixture(scope="module")
+def records(dataset):
+    return list(dataset)
+
+
+def test_info():
+    dataset = OneStopEnglish(data_dir="/tmp")
+    assert repr(dataset) == "Dataset('one_stop_english')"
+    assert dataset.info["license"] == "CC BY-SA 4.0"
+    assert "OneStopEnglish corpus" in dataset.info["citation"]
+    assert dataset.levels == ("elementary", "intermediate", "advanced")
+
+
+def test_not_downloaded(tmp_path):
+    dataset = OneStopEnglish(data_dir=tmp_path)
+    assert dataset.filepath is None
+    with pytest.raises(DatasetNotFoundError, match=r"^The dataset one_stop_english is not found"):
+        dataset.check_data()
+    with pytest.raises(DatasetNotFoundError):
+        list(dataset.get_texts())
+
+
+def test_bundled_archive_checksum():
+    with BUNDLED_ARCHIVE.open("rb") as file:
+        assert hashlib.file_digest(file, "sha256").hexdigest() == module.ARCHIVE_SHA256
+
+
+@pytest.mark.network
+def test_download(tmp_path):
+    dataset = OneStopEnglish(data_dir=tmp_path)
+    dataset.download()
+    assert dataset.filepath == str(tmp_path / ROOT / module.FILENAME)
+    assert not (tmp_path / module.ARCHIVE).exists()
+    assert sum(1 for _ in dataset.get_records(level="advanced")) == 186
+
+
+def test_files(dataset):
+    assert dataset.filepath == str(dataset.data_dir / ROOT / module.FILENAME)
+    readme = (dataset.data_dir / ROOT / "README.txt").read_text(encoding="utf-8")
+    assert "Attribution-ShareAlike 4.0" in readme
+    assert "186 of the 189 articles" in readme
+
+
+def test_records(records):
+    assert len(records) == 558
+    assert sorted(records[0]) == ["id", "level", "text", "title"]
+    keys = [(module.LEVELS.index(r["level"]), r["id"].split("/", 1)[1]) for r in records]
+    assert [level for level, _ in keys] == sorted(level for level, _ in keys)
+    articles = defaultdict(list)
+    for level, name in keys:
+        articles[name].append(level)
+    assert len(articles) == 186
+    assert all(levels == [0, 1, 2] for levels in articles.values())
+    for record in records:
+        assert not re.search(r"\n\n| \n|\n |[\ufb00-\ufb04\ufeff]", record["text"]), record["id"]
+        assert record["text"] == record["text"].strip()
+
+
+def test_levels(dataset):
+    words = {
+        level: sum(len(text.split()) for text in dataset.get_texts(level=level))
+        for level in dataset.levels
+    }
+    assert words == {"elementary": 99_344, "intermediate": 126_036, "advanced": 152_946}
+
+
+@pytest.mark.parametrize(
+    ("filters", "expected"),
+    [
+        ({"level": "advanced"}, 186),
+        ({"title": "BANKSY"}, 3),
+        ({"title": "banksy", "level": "elementary"}, 1),
+        ({"title": "japan"}, 9),
+        ({"max_len": 2000}, 7),
+        ({"min_len": 6000}, 20),
+    ],
+)
+def test_filters(dataset, filters, expected):
+    assert sum(1 for _ in dataset.get_records(**filters)) == expected
+
+
+@pytest.mark.parametrize("limit", [0, 1, 3])
+def test_limit(dataset, limit):
+    assert sum(1 for _ in dataset.get_texts(limit=limit)) == limit
+    assert sum(1 for _ in dataset.get_records(level="advanced", limit=limit)) == limit
+
+
+@pytest.mark.parametrize(
+    "bad_filter",
+    [
+        {"level": "beginner"},
+        {"title": 1},
+        {"min_len": 0},
+        {"max_len": -1},
+        {"min_len": 10, "max_len": 5},
+        {"limit": -1},
+    ],
+)
+def test_bad_filters(dataset, bad_filter):
+    with pytest.raises(ParameterError):
+        list(dataset.get_texts(**bad_filter))
+    with pytest.raises(ParameterError):
+        list(dataset.get_records(**bad_filter))
+
+
+def test_broken_line(tmp_path):
+    dataset = OneStopEnglish(data_dir=tmp_path)
+    folder = tmp_path / ROOT
+    folder.mkdir()
+    (folder / module.FILENAME).write_text('{"id": "1"}\n{broken\n', encoding="utf-8")
+    records = iter(dataset)
+    assert next(records) == {"id": "1"}
+    with pytest.raises(DataFileError, match=r"^Line 2 of .+ cannot be read"):
+        next(records)

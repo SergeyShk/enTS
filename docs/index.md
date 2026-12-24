@@ -124,6 +124,14 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     [:octicons-arrow-right-24: Corpus measures](corpus/keyness.md)
 
+-   :material-database:{ .lg .middle } __Datasets__
+
+    ---
+
+    A [corpus of English-language literature](datasets/englishliterature.md) in the public domain (200 works by 125 authors in four genres), [poems of the eighteenth century](datasets/eighteenthcenturypoetry.md) with the meter and the rhyme given by an editor, [articles in three levels](datasets/onestopenglish.md) of difficulty and a [frequency dictionary](datasets/freqdict.md) of 90,359 lemmas by Google Books Ngram
+
+    [:octicons-arrow-right-24: Datasets](datasets/englishliterature.md)
+
 -   :material-chart-scatter-plot:{ .lg .middle } __Visualization__
 
     ---
