@@ -39,7 +39,7 @@ Without `-s` all but `verse` are counted; with `-p` all but `diversity`, which c
 
 --8<-- "report.md:Report"
 
-In enTS `Report` is in `ents.report`: its classes are those of the command but `verse`; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is [`HighlightedText`](visualizers/highlight.md) with its default layers.
+In enTS `Report` is in `ents.report`: its classes are those of the command but `verse`; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is [`HighlightedText`](visualizers/highlight.md) with its default layers, a complex word from three syllables as in the tables.
 
 === "Code"
 

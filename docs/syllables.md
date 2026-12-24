@@ -97,7 +97,7 @@ word_stress(word)
 
 The index of the stressed syllable of a word, counted from zero. It is the primary stress of the pronunciation, the last one of several (`FBI` - 2). A monosyllable is stressed on its only syllable, including the words left unstressed in the dictionary (`the`). A compound is stressed on its first part (`datasheet` - 0), a word with a hyphen or a period on its last part (`post-war` - 1).
 
-A word missing from the dictionary is stressed by its ending:
+A form or a variant of a word of the dictionary ([above](#count_syllables)) keeps its stress (`untamed` - 1). Any other missing word is stressed by its ending:
 
 | Ending | Stress | Example |
 | :----- | :----- | :------ |
@@ -105,7 +105,7 @@ A word missing from the dictionary is stressed by its ending:
 | `-ee`, `-eer`, `-ese`, `-ette`, `-esque`, `-ique`, `-oon` and the like | the last syllable | brex-i-**teer** |
 | any other | the third syllable from the end, the first one of a shorter word | **man**-splai-ning |
 
-The stress of a word missing from the dictionary is right in 78% of cases, as measured on a held-out fifth of the dictionary.
+The stress of a word missing from the dictionary is right in 80% of cases, as measured on a held-out fifth of the dictionary.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

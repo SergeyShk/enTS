@@ -208,6 +208,14 @@ def test_corpus_features_of_a_function_giving_no_numbers(found, message):
         corpus_features([text], window=None, features=lambda chunk: found)
 
 
+def test_corpus_features_skip_the_texts_without_words():
+    """A text of numbers has words for the windows, but not for the statistics"""
+    table = corpus_features(["Great place!", "!!!", "10/10", "It was good."], window=None)
+    assert list(table.index) == [(0, 0), (3, 0)]
+    with pytest.raises(SourceError, match="no window of enough words"):
+        corpus_features(["10/10", "5"], window=None)
+
+
 def test_corpus_features_with_a_missing_value():
     table = corpus_features([text], window=None, features=lambda chunk: {"a": None, "b": 1})
     assert table["a"].isna().all() and table["b"].tolist() == [1.0]

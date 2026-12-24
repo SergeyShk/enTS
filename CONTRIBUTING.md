@@ -48,7 +48,7 @@ The pull request description answers two questions: what was done and why. If it
 - `ents/` - the package.
 - `tests/` - tests mirroring the package; `tests/test_docs.py` checks the sections of anyTS the pages include.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - its navigation.
-- `scripts/` - the download of the anyTS pages of the documentation and the build of the frequency dictionary.
+- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion.
 - `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).
 - `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand).
 

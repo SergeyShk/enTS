@@ -33,9 +33,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "c037f2220c6edc635c5c265b527bb2f2d66aab57"
+COMMIT = "effdf432d8bb8830b59a5847aeda521ff69edc0a"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "31eacc96b1b8d043c344323121df4b44e3fc9ee01c7c00cdeb24a2da7f74d601"
+ARCHIVE_SHA256 = "ab8e7b3914d25fec90dd81c5cbba941ae4ebecfa6485b8a58a63d9434660e6aa"
 FILENAME = "poems.jsonl"
 DEFAULT_DATASET_DIR = DEFAULT_DATA_DIR.joinpath("texts")
 
@@ -45,15 +45,15 @@ class EighteenthCenturyPoetry(Dataset):
     Collection of English poems of the Eighteenth-Century Poetry Archive (ECPA)
 
     Description:
-        3,720 poems by poets born between 1650 and 1777. The editor of ECPA
-        gave the poems their metrical pattern (+ for a stressed syllable, -
-        for an unstressed one, | between the feet), their rhyme scheme (- for
-        a line that rhymes with no other) and the tags of their meter, stanza
-        and genre; the pattern and the scheme are those of one stanza, or of
-        a line or a couplet that repeats through the poem, and are empty for
-        an irregular poem. ECPA is distributed under
-        CC BY-SA 4.0, and so is this dataset; the archive is downloaded from
-        the repository of the library
+        3,720 poems, the known years of birth of their poets from 1650 to
+        1777. The editor of ECPA gave the poems their metrical pattern (+ for
+        a stressed syllable, - for an unstressed one, | between the feet),
+        their rhyme scheme (- for a line that rhymes with no other) and the
+        tags of their meter, stanza and genre; the pattern and the scheme are
+        those of one stanza, or of a line or a couplet that repeats through
+        the poem, and are empty for an irregular poem. ECPA is distributed
+        under CC BY-SA 4.0, and so is this dataset; the archive is downloaded
+        from the repository of the library
 
     References:
         https://www.eighteenthcenturypoetry.org
@@ -133,6 +133,7 @@ class EighteenthCenturyPoetry(Dataset):
             msg = (
                 f"The dataset {NAME} is not found\n"
                 "Download it with the commands:\n"
+                ">>> from ents.datasets import EighteenthCenturyPoetry\n"
                 ">>> ecp = EighteenthCenturyPoetry()\n"
                 ">>> ecp.download()"
             )
@@ -153,6 +154,7 @@ class EighteenthCenturyPoetry(Dataset):
 
         Raises:
             DownloadError: If the archive cannot be downloaded or fails the checksum
+            DataFileError: If the archive cannot be extracted
         """
         fetch_archive(
             DOWNLOAD_URL,

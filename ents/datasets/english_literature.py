@@ -29,9 +29,9 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "c037f2220c6edc635c5c265b527bb2f2d66aab57"
+COMMIT = "effdf432d8bb8830b59a5847aeda521ff69edc0a"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "49b62f0989acd88dadd1eaedd7ba2a5e62a02c15b27a74dd7e4004a71fba83e0"
+ARCHIVE_SHA256 = "05e9246247c5f526cda3986ed00121cf23c394beec08a0b1de01727ef7e71dd8"
 GENRES = ("prose", "poems", "drama", "publicism")
 AUTHORS = {
     "adams": "Henry Adams",
@@ -263,6 +263,7 @@ class EnglishLiterature(Dataset):
             msg = (
                 f"The dataset {NAME} is not found\n"
                 "Download it with the commands:\n"
+                ">>> from ents.datasets import EnglishLiterature\n"
                 ">>> el = EnglishLiterature()\n"
                 ">>> el.download()"
             )
@@ -283,6 +284,7 @@ class EnglishLiterature(Dataset):
 
         Raises:
             DownloadError: If the archive cannot be downloaded or fails the checksum
+            DataFileError: If the archive cannot be extracted
         """
         fetch_archive(
             DOWNLOAD_URL,

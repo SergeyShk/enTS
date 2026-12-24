@@ -989,8 +989,8 @@ VERSE_NEAR_VOWELS = frozenset(
 VERSE_PROCLITICS = frozenset(
     (
         "a", "an", "the", "th'", "my", "thy", "his", "her", "its", "our", "your", "their",
-        "of", "o'", "in", "i'", "on", "to", "at", "by", "for", "from", "with", "up'n", "upon", "into",
-        "unto", "'mid", "'neath", "'gainst", "'twixt",
+        "of", "o'", "in", "i'", "on", "to", "at", "by", "for", "from", "with", "up'n",
+        "'mid", "'neath", "'gainst", "'twixt",
         "and", "or", "nor", "but", "as", "than", "if", "till",
     )
 )  # fmt: skip
@@ -1017,6 +1017,7 @@ VERSE_WEAK_WORDS = frozenset(
         "any", "many", "every", "other", "another", "whatever", "whoever", "wherever", "whenever",
         "myself", "himself", "herself", "itself", "themselves", "thyself", "ourselves", "yourself",
         "beside", "besides", "toward", "towards", "around", "along", "across",
+        "upon", "into", "unto",
     )
 )  # fmt: skip
 # Stanzas by the meter, the feet of the lines - of every line or of all - and the rhyme schemes;

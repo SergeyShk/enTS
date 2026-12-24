@@ -4,7 +4,7 @@
 VerseStats(source)
 ```
 
-The verse statistics of a text: the meter and the feet of the lines, the stresses, the endings of the lines, the rhyme with its scheme, the strophes and the form of a poem. The data source is a text with its line breaks or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg); the statistics are computed when the object is created.
+The verse statistics of a text: the meter and the feet of the lines, the stresses, the endings of the lines, the rhyme with its scheme, the strophes and the form of a poem. The data source is a text with its line breaks, without the title and the name of the author, which would count as lines, or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg); the statistics are computed when the object is created.
 
 The meter of English verse is accentual-syllabic: a line is a row of feet, each with one strong place, the ictus. The text is split into lines and stanzas (by blank lines), the words take their syllables and stresses from [`ents.syllables`](../syllables.md), and every line is fitted to a meter ([algorithm](#algorithm)). A text with letters but without English words gives empty statistics - `n_lines` 0, meter `None`, shares `nan`.
 
@@ -288,7 +288,9 @@ A stanza is named by its meter, the feet of its lines and its rhyme scheme (`VER
 | Spenserian stanza | iambic | 5, the last line 6 | ababbcbcc |
 | Onegin stanza | iambic | 4 | ababccddeffegg |
 
-The form of a poem is a sonnet of 14 lines of iambic pentameter - `Shakespearean sonnet` (ABAB CDCD EFEF GG), `Petrarchan sonnet` (ABBA ABBA and a sestet of two or three rhymes) or `Spenserian sonnet` (ABAB BCBC CDCD EE); `heroic couplets` and `blank verse`, the rhymed and the unrhymed iambic pentameter from 6 lines on; `terza rima` (ABA BCB CDC); otherwise the strophe of all its stanzas, `None` for different ones.
+The form of a poem is a sonnet of 14 lines of iambic pentameter - `Shakespearean sonnet` (ABAB CDCD EFEF GG), `Petrarchan sonnet` (ABBA ABBA and a sestet of two or three rhymes) or `Spenserian sonnet` (ABAB BCBC CDCD EE); `heroic couplets` and `blank verse`, the iambic pentameter from 6 lines on with at least four in five of the lines rhymed with a line next to them and at most a fifth of the lines rhymed; `terza rima` (ABA BCB CDC); otherwise the strophe of all its stanzas, `None` for different ones.
+
+A sonnet and a stanza of six lines or more keep the name when up to two lines are left without a rhyme (ABBA-BBACDECDE); only ababcdcd, -a-a-a and -a-a-b-b are matched exactly.
 
 === "Code"
 
@@ -393,7 +395,7 @@ On the 1,057 lines of 73 poems of [For Better For Verse](https://prosody.lib.vir
 
 On the 93,031 lines of 1,320 English poems of the [Chicago Rhyming Poetry Corpus](https://github.com/sravanareddy/rhymedata), 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 93% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 24 have one, all of them texts of one to five lines.
 
-On the 3,699 poems of [`EighteenthCenturyPoetry`](../datasets/eighteenthcenturypoetry.md) with one kind of foot in the annotation of the editor, the meter is the same for 97% of the poems, and we find 90% of its 114,234 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.
+On the 3,699 poems of [`EighteenthCenturyPoetry`](../datasets/eighteenthcenturypoetry.md) with one kind of foot in the annotation of the editor, the meter is the same for 97% of the poems, and we find 91% of its 114,234 pairs of rhyming lines; `form` is `heroic couplets` for 610 of the 642 poems in iambic pentameter that the editor tagged as heroic couplets, and for 9 poems without the tag of a couplet. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.
 
 ## Accentuation { #accentuate }
 

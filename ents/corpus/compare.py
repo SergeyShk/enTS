@@ -242,7 +242,12 @@ def corpus_features(
         for window_index, chunk in enumerate(
             split_windows(text, window=window, min_words=min_words)
         ):
-            rows[text_index, window_index] = _feature_row(features(chunk))
+            try:
+                found = features(chunk)
+            except SourceError:
+                # A text of numbers: words for the windows, but not for the statistics
+                continue
+            rows[text_index, window_index] = _feature_row(found)
     if not rows:
         raise SourceError("The data source has no window of enough words")
     table = pd.DataFrame.from_dict(rows, orient="index").astype(float)

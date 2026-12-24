@@ -247,7 +247,7 @@ WORKS = [
         "prose",
         "poe",
         "The Narrative of Arthur Gordon Pym of Nantucket",
-        1838,
+        1837,
         1838,
         "United States",
     ),
@@ -2103,6 +2103,8 @@ SKIPPED_TYPES = {
     "backlink", "bibliography", "endnotes", "noteref", "z3998:annotation",
     "z3998:dramatis-personae", "z3998:editorial-note", "z3998:introductory-note",
 }  # fmt: skip
+# An initial drawn as a picture: "The letter A is decorated with vines."
+LETTER = re.compile(r"The letter ([A-Z])\b")
 # Characters of the typography: word joiners, soft hyphens, direction marks and the hair spaces
 # between two quotation marks go, the other ones become plain
 TYPOGRAPHY = str.maketrans(
@@ -2136,12 +2138,13 @@ def types(element: ET.Element) -> set[str]:
 
 def is_skipped(element: ET.Element) -> bool:
     """An element without a text of the work: a picture, a note, an apparatus"""
-    is_picture = element.tag == f"{XHTML}figure" and element.find(f".//{XHTML}img") is not None
-    return is_picture or element.tag in SKIPPED or bool(types(element) & SKIPPED_TYPES)
+    return element.tag in SKIPPED or bool(types(element) & SKIPPED_TYPES)
 
 
 def inline(element: ET.Element, is_direction: bool = False) -> str:
     """Text of an element, the line breaks of its verse kept"""
+    if letter := LETTER.match(element.get("alt") or ""):
+        return letter[1]
     if is_skipped(element):
         return ""
     if element.tag == f"{XHTML}br":

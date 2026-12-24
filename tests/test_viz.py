@@ -63,6 +63,15 @@ def test_report_parses_the_document():
     assert "ents-hl-passive" in page
 
 
+def test_report_marks_the_complex_words_of_the_tables():
+    report = Report(
+        "The family sleeps in the refrigerator.", stats_classes={"basic": ents.BasicStats}
+    )
+    words = report.stats["basic"].n_complex_words
+    legend = f'Complex words</span><span class="ents-highlight-count">{words}</span>'
+    assert words == 2 and legend in report.to_html()
+
+
 def test_command_without_viz(no_viz, tmp_path):
     source, page = tmp_path / "text.txt", tmp_path / "text.html"
     source.write_text("The cat sleeps. The dog barks in the yard.", encoding="utf-8")

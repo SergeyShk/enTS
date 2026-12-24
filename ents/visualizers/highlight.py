@@ -499,11 +499,12 @@ def find_parentheticals(
     Returns:
         list[Highlight]: Fragments of the layer parentheticals
     """
-    return find_phrase_highlights(
+    return anyts.visualizers.highlight.find_phrase_highlights(
         words,
         PARENTHETICALS,
         "parentheticals",
-        "parenthetical expression",
+        note=lambda phrase: f'parenthetical expression: "{phrase}"',
+        normalize=_normalize,
         is_match=partial(
             _is_parenthetical_in_context,
             set_off=None if document is None else _set_off_places(document),

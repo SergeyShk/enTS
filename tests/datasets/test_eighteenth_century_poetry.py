@@ -88,7 +88,7 @@ def test_records(records):
         if record["birth"] and record["death"]:
             assert record["birth"] < record["death"]
     lines = sum(1 for record in records for line in record["text"].split("\n") if line)
-    assert lines == 336_332
+    assert lines == 336_348
 
 
 def test_annotation(records):

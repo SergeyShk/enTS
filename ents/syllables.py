@@ -43,17 +43,22 @@ PRE_SUFFIX_STRESS = re.compile(
     r"(?:[tscgx]i?on|ic|ical|ically|ity|ities|i(?:al|an|ous|ent|ence|ency|a)"
     r"|eous|uous|ual|ually)s?$"
 )
+# An adverb of a place and a short preposition: whereof, thereto
+PRONOMINAL_ADVERB = re.compile(r"(where|there|here)(of|on|to|in|by|at)")
 # Prefixes of a word of the dictionary: unmetered, reheat
 PREFIXES = {
     "un": "AH0 N", "re": "R IY0", "dis": "D IH0 S", "mis": "M IH0 S", "non": "N AA0 N",
     "pre": "P R IY0",
 }  # fmt: skip
 MIN_PREFIXED_PART = 4
-# British spellings and their American letters: organise, analysed, favourable, travelling
+# British spellings and their American letters: organise, analysed, favourable, travelling, offence,
+# ageing
 BRITISH = (
     (re.compile(r"(?<=[iy])s(?=(?:e|ed|es|ers?|ing|ations?|able)$)"), "z"),
-    (re.compile(r"our(?=(?:|s|ed|ing|able|ites?|ers?|ful|less|ly|y)$)"), "or"),
+    (re.compile(r"our(?=(?:|s|ed|ing|able|ites?|ers?|ful|less|ly|y|al(?:ly)?|is[mt]s?)$)"), "or"),
     (re.compile(r"ll(?=(?:ed|ing|ers?|ors?|ous)$)"), "l"),
+    (re.compile(r"(?<=en)c(?=es?$)"), "s"),
+    (re.compile(r"(?<=[^n]g)e(?=ing$)"), ""),
 )
 # Titles read in full: the dictionary has dr as drive
 TITLES = {
@@ -345,6 +350,10 @@ def _pronounce_run(run: str, start: int) -> list[Part]:
         return [Part(start, end, _add_s(base))]
     if phones := _look_up_variant(word):
         return [Part(start, end, phones)]
+    if match := PRONOMINAL_ADVERB.fullmatch(word):
+        adverb, preposition = (str(_look_up(part)) for part in match.groups())
+        middle = start + match.end(1)
+        return [Part(start, middle, adverb.replace("1", "2")), Part(middle, end, preposition)]
     if run.endswith(("'d", "ed")) and (base := _past_base(run)):
         return [Part(start, end, _add_ed(base))]
     best = None

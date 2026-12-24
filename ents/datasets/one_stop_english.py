@@ -114,6 +114,7 @@ class OneStopEnglish(Dataset):
             msg = (
                 f"The dataset {NAME} is not found\n"
                 "Download it with the commands:\n"
+                ">>> from ents.datasets import OneStopEnglish\n"
                 ">>> ose = OneStopEnglish()\n"
                 ">>> ose.download()"
             )
@@ -134,6 +135,7 @@ class OneStopEnglish(Dataset):
 
         Raises:
             DownloadError: If the archive cannot be downloaded or fails the checksum
+            DataFileError: If the archive cannot be extracted
         """
         fetch_archive(
             DOWNLOAD_URL,
