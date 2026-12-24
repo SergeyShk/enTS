@@ -2318,7 +2318,7 @@
 <h1 id="verse-statistics">Verse statistics<a class="headerlink" href="#verse-statistics" title="Permanent link">&para;</a></h1>
 <div class="signature highlight"><pre><span></span><code><span class="n">VerseStats</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 </code></pre></div>
-<p>The verse statistics of a text: the meter and the feet of the lines, the stresses, the endings of the lines, the rhyme with its scheme, the strophes and the form of a poem. The data source is a text with its line breaks or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>; the statistics are computed when the object is created.</p>
+<p>The verse statistics of a text: the meter and the feet of the lines, the stresses, the endings of the lines, the rhyme with its scheme, the strophes and the form of a poem. The data source is a text with its line breaks, without the title and the name of the author, which would count as lines, or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>; the statistics are computed when the object is created.</p>
 <p>The meter of English verse is accentual-syllabic: a line is a row of feet, each with one strong place, the ictus. The text is split into lines and stanzas (by blank lines), the words take their syllables and stresses from <a href="../../syllables/"><code>ents.syllables</code></a>, and every line is fitted to a meter (<a href="#algorithm">algorithm</a>). A text with letters but without English words gives empty statistics - <code>n_lines</code> 0, meter <code>None</code>, shares <code>nan</code>.</p>
 <p>Raises:</p>
 <ul>
@@ -2857,7 +2857,14 @@ Share of dactylic endings                |   0.00
 </tr>
 </tbody>
 </table>
-<p>The form of a poem is a sonnet of 14 lines of iambic pentameter - <code>Shakespearean sonnet</code> (ABAB CDCD EFEF GG), <code>Petrarchan sonnet</code> (ABBA ABBA and a sestet of two or three rhymes) or <code>Spenserian sonnet</code> (ABAB BCBC CDCD EE); <code>heroic couplets</code> and <code>blank verse</code>, the rhymed and the unrhymed iambic pentameter from 6 lines on; <code>terza rima</code> (ABA BCB CDC); otherwise the strophe of all its stanzas, <code>None</code> for different ones.</p>
+<p>The form of a poem is one of these, otherwise the strophe of all its stanzas, <code>None</code> for different ones:</p>
+<ul>
+<li>a sonnet, 14 lines of iambic pentameter: <code>Shakespearean sonnet</code> (ABAB CDCD EFEF GG), <code>Petrarchan sonnet</code> (ABBA ABBA and a sestet of two or three rhymes) or <code>Spenserian sonnet</code> (ABAB BCBC CDCD EE);</li>
+<li><code>heroic couplets</code>, from 6 lines on, at least two thirds of them in iambic pentameter: at least four in five of the lines rhyme with a line next to them, at least half of the lines stand in pairs and not in triplets, and the stanzas are not quintains;</li>
+<li><code>blank verse</code>, of the same length and meter: at most a fifth of the lines are rhymed;</li>
+<li><code>terza rima</code> (ABA BCB CDC).</li>
+</ul>
+<p>A sonnet and a stanza of six lines or more keep the name when up to two lines are left without a rhyme (ABBA-BBACDECDE); only ababcdcd, -a-a-a and -a-a-b-b are matched exactly.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Code</label><label for="__tabbed_6_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2949,7 +2956,7 @@ Upón a páinted ócean.
 </ol>
 <p>On the 1,057 lines of 73 poems of <a href="https://prosody.lib.virginia.edu/">For Better For Verse</a> with the scansion of its editors, the number of feet is right for 94% of the lines, the stress for 92% of the syllables, and <code>meter</code> for 57 of the poems; 9 poems have none, 7 another one. <a href="https://github.com/quadrismegistus/prosodic">prosodic</a> 3.10.0 without eSpeak reads 775 of these lines: its number of feet is right for 82% of them and its stress for 91% of the syllables, ours for 94% and 93%.</p>
 <p>On the 93,031 lines of 1,320 English poems of the <a href="https://github.com/sravanareddy/rhymedata">Chicago Rhyming Poetry Corpus</a>, 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 93% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 24 have one, all of them texts of one to five lines.</p>
-<p>On the 3,699 poems of <a href="../../datasets/eighteenthcenturypoetry/"><code>EighteenthCenturyPoetry</code></a> with one kind of foot in the annotation of the editor, the meter is the same for 97% of the poems, and we find 90% of its 114,234 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.</p>
+<p>On the 3,699 poems of <a href="../../datasets/eighteenthcenturypoetry/"><code>EighteenthCenturyPoetry</code></a> with one kind of foot in the annotation of the editor, the meter is the same for 97% of the poems, and we find 91% of its 114,234 pairs of rhyming lines; <code>form</code> is <code>heroic couplets</code> for 609 of the 650 poems that the editor tagged as heroic couplets, and for one poem tagged neither as couplets nor as rhymed in pairs. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.</p>
 <h2 id="accentuate">Accentuation<a class="headerlink" href="#accentuate" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">accentuate</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 </code></pre></div>
