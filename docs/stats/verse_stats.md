@@ -41,18 +41,18 @@ Raises:
 === "Result"
 
     ```
-                    Statistic                |  Value   
+                    Statistic                |  Value
     ----------------------------------------------------
-    Number of lines                          |    14    
-    Number of stanzas                        |    1     
-    Meter                                    |  iambic  
-    Number of feet                           |    5     
-    Share of feet that depart from the meter |   0.01   
-    Share of ictuses without a stress        |   0.09   
-    Share of rhymed lines                    |   1.00   
-    Share of masculine endings               |   1.00   
-    Share of feminine endings                |   0.00   
-    Share of dactylic endings                |   0.00   
+    Number of lines                          |    14
+    Number of stanzas                        |    1
+    Meter                                    |  iambic
+    Number of feet                           |    5
+    Share of feet that depart from the meter |   0.01
+    Share of ictuses without a stress        |   0.09
+    Share of rhymed lines                    |   1.00
+    Share of masculine endings               |   1.00
+    Share of feminine endings                |   0.00
+    Share of dactylic endings                |   0.00
     ```
 
 ## Attributes
@@ -393,7 +393,7 @@ On the 1,057 lines of 73 poems of [For Better For Verse](https://prosody.lib.vir
 
 On the 93,031 lines of 1,320 English poems of the [Chicago Rhyming Poetry Corpus](https://github.com/sravanareddy/rhymedata), 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 93% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 24 have one, all of them texts of one to five lines.
 
-On the 3,702 poems of the [Eighteenth-Century Poetry Archive](https://www.eighteenthcenturypoetry.org/) with one kind of foot in the annotation of its editor, the meter is the same for 97% of the poems, and we find 90% of its 114,281 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.
+On the 3,699 poems of [`EighteenthCenturyPoetry`](../datasets/eighteenthcenturypoetry.md) with one kind of foot in the annotation of the editor, the meter is the same for 97% of the poems, and we find 90% of its 114,234 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.
 
 ## Accentuation { #accentuate }
 

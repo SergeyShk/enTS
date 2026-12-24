@@ -40,6 +40,9 @@ nav:
       - KWIC concordance: corpus/kwic.md
       - Stylometry: corpus/stylometry.md
     - Datasets:
+      - English-language literature: datasets/englishliterature.md
+      - Eighteenth-century poetry: datasets/eighteenthcenturypoetry.md
+      - Texts by level: datasets/onestopenglish.md
       - Frequency dictionary: datasets/freqdict.md
     - Visualizers:
       - Zipf's law: visualizers/zipf.md

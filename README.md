@@ -44,10 +44,11 @@
 * **[Syntactic statistics](https://sergeyshk.github.io/enTS/stats/syntax_stats/)** - the measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with `be` and with `get`, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of `of`, the noun strings and the split predicates
 * **[Cohesion statistics](https://sergeyshk.github.io/enTS/stats/cohesion_stats/)** - the overlap of the nouns, the arguments and the content words between the sentences and the paragraphs, the givenness and the temporal cohesion in the manner of Coh-Metrix and TAACO, and 293 connectors by class: causal, adversative, concessive, temporal, additive, conditional and reformulative
 * **[Corpus measures](https://sergeyshk.github.io/enTS/corpus/keyness/)** - keywords and key n-grams against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants and rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words
+* **[Datasets](https://sergeyshk.github.io/enTS/datasets/englishliterature/)** - English-language literature in the public domain: 200 works by 125 authors in four genres; 3,720 poems of the eighteenth century with the meter and the rhyme given by an editor; 186 articles in three levels of difficulty; a frequency dictionary of 90,359 lemmas by Google Books Ngram
 * **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths, the rhythm of verse
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
 
-The corpora of texts and the report of enTS come in 0.3.
+The report of enTS comes in 0.3.
 
 ## Installation
 
@@ -65,7 +66,7 @@ uv add pyents
 
 The plots need matplotlib and graphviz of the extra `viz`: `pip install "pyents[viz]"`. The distribution on PyPI is `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/).
 
-The statistics by the [frequency dictionary](https://sergeyshk.github.io/enTS/datasets/freqdict/) need it downloaded once with `ents download` or `FreqDict().download()`.
+The statistics by the [frequency dictionary](https://sergeyshk.github.io/enTS/datasets/freqdict/) need it downloaded once with `ents download` or `FreqDict().download()`. The datasets go to the directory `ents_data` next to the installed package, or to the one passed in `data_dir` or set in `ENTS_DATA_DIR` before the package is imported.
 
 ## Quick start
 
@@ -526,6 +527,36 @@ More in the [documentation](https://sergeyshk.github.io/enTS/corpus/keyness/).
 </details>
 
 <details>
+<summary><b>Datasets</b></summary>
+
+<br>
+
+*   [english_literature](https://sergeyshk.github.io/enTS/datasets/englishliterature/) - English-language literature in the public domain: 200 works by 125 authors from England, Scotland, Ireland, the United States, Australia and Canada, from the 1590s to the 1920s, in prose, poems, drama and publicism
+*   [eighteenth_century_poetry](https://sergeyshk.github.io/enTS/datasets/eighteenthcenturypoetry/) - 3,720 poems of the Eighteenth-Century Poetry Archive (ECPA) with the meter, the rhyme scheme and the tags of the stanza and the genre given by its editor (CC BY-SA 4.0)
+*   [one_stop_english](https://sergeyshk.github.io/enTS/datasets/onestopenglish/) - the OneStopEnglish corpus: 186 newspaper articles, each rewritten for elementary, intermediate and advanced learners of English (CC BY-SA 4.0)
+*   [freq_dict](https://sergeyshk.github.io/enTS/datasets/freqdict/) - a frequency dictionary of 90,359 English lemmas from the books of Google Books Ngram of 1980-2019: ipm, range and Juilland's D over the years, the number of books and the part of speech (CC BY 3.0)
+
+The works of the literature come with the genre, the author, the title, the years of the first publication and the country; the records can be filtered by any of them and by the length of the text.
+
+```python
+>>> from ents.datasets import EnglishLiterature
+
+>>> el = EnglishLiterature()
+>>> el.download()
+>>> for record in el.get_records(author="twain"):
+...     print(record["title"], record["year_from"], len(record["text"]))
+The Adventures of Tom Sawyer 1876 385319
+The Adventures of Huckleberry Finn 1884 560744
+A Connecticut Yankee in King Arthur's Court 1889 632947
+```
+
+The archive (27 MB) is downloaded once by `download()` into the data directory; before that `get_texts()` and `get_records()` raise `DatasetNotFoundError`.
+
+More in the [documentation](https://sergeyshk.github.io/enTS/datasets/englishliterature/).
+
+</details>
+
+<details>
 <summary><b>Visualizers</b></summary>
 
 <br>
@@ -565,7 +596,7 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## License
 
-[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain, the frequency dictionary of Google Books Ngram and its list of lemmas - [CC BY 3.0](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md)
+[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain, the frequency dictionary of Google Books Ngram and its list of lemmas - [CC BY 3.0](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the poems of ECPA and the texts of OneStopEnglish, downloaded separately, - [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Citation
 
