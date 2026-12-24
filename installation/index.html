@@ -400,7 +400,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../datasets/freqdict/" class="md-tabs__link">
+        <a href="../datasets/englishliterature/" class="md-tabs__link">
           
   
   
@@ -1610,6 +1610,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../datasets/englishliterature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English-language literature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/eighteenthcenturypoetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eighteenth-century poetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datasets/onestopenglish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texts by level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../datasets/freqdict/" class="md-nav__link">
         
   
@@ -2035,7 +2119,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyen
 uv<span class="w"> </span>sync<span class="w"> </span>--all-groups
 </code></pre></div>
 <h2 id="datasets">Datasets<a class="headerlink" href="#datasets" title="Permanent link">&para;</a></h2>
-<p>The <a href="../datasets/freqdict/">frequency dictionary</a> is downloaded once by its <code>download()</code> method or by the command <a href="../cli/"><code>ents download</code></a>; the statistics of <a href="../stats/lexical_stats/"><code>LexicalStats</code></a> by the dictionary and <a href="../corpus/keyness/"><code>keyness</code></a> against it need it. The archive goes to <code>dicts</code> in the directory <code>ents_data</code> next to the installed package (<code>ents.constants.DEFAULT_DATA_DIR</code>). Where that directory cannot be written, pass another one in <code>data_dir</code> (<code>FreqDict(data_dir="...")</code>) or set the environment variable <code>ENTS_DATA_DIR</code> before the package is imported:</p>
+<p>The <a href="../datasets/englishliterature/">corpus of literature</a>, the <a href="../datasets/eighteenthcenturypoetry/">poems</a>, the <a href="../datasets/onestopenglish/">texts by level</a> and the <a href="../datasets/freqdict/">frequency dictionary</a> are downloaded once by their <code>download()</code> method; the statistics of <a href="../stats/lexical_stats/"><code>LexicalStats</code></a> by the dictionary and <a href="../corpus/keyness/"><code>keyness</code></a> against it need <code>FreqDict().download()</code> or the command <a href="../cli/"><code>ents download</code></a>. The archives go to <code>texts</code> and <code>dicts</code> in the directory <code>ents_data</code> next to the installed package (<code>ents.constants.DEFAULT_DATA_DIR</code>). Where that directory cannot be written, pass another one in <code>data_dir</code> (<code>FreqDict(data_dir="...")</code>) or set the environment variable <code>ENTS_DATA_DIR</code> before the package is imported:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENTS_DATA_DIR</span><span class="o">=</span>~/ents_data
 </code></pre></div>
 

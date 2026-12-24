@@ -1,0 +1,3856 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A library for extracting statistics from texts in English">
+      
+      
+      
+        <link rel="canonical" href="https://sergeyshk.github.io/enTS/datasets/englishliterature/">
+      
+      
+        <link rel="prev" href="../../corpus/stylometry/">
+      
+      
+        <link rel="next" href="../eighteenthcenturypoetry/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>English-language literature - enTS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="English-language literature - enTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in English" />
+<meta property="og:image" content="https://sergeyshk.github.io/enTS/assets/images/social/datasets/englishliterature.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/enTS/datasets/englishliterature/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="English-language literature - enTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in English" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/enTS/assets/images/social/datasets/englishliterature.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#english-language-literature" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="enTS" class="md-header__button md-logo" aria-label="enTS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            enTS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              English-language literature
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SergeyShk/enTS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../extractors/sentences/" class="md-tabs__link">
+          
+  
+  
+  Extraction
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../document/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Document parse
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../syllables/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Syllables and stress
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../familiar_words/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Familiar words
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cli/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Command line
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../stats/basic_stats/" class="md-tabs__link">
+          
+  
+  
+  Statistics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../corpus/keyness/" class="md-tabs__link">
+          
+  
+  
+  Corpus measures
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Datasets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../visualizers/zipf/" class="md-tabs__link">
+          
+  
+  
+  Visualizers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="enTS" class="md-nav__button md-logo" aria-label="enTS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    enTS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SergeyShk/enTS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extraction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/char_ngrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Character N-gram extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../document/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../syllables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllables and stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../familiar_words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Familiar words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/basic_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/readability_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readability metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/unadapted_readability_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulas of other languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/diversity_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical diversity metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/style_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Style metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/phon_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phonostatistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/verse_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verse statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/morph_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Morphological statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/lexical_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical sophistication statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/syntax_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntactic statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stats/cohesion_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cohesion statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus measures
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corpus measures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/keyness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keywords
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/collocations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collocations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/dispersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word dispersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/kwic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KWIC concordance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/stylometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stylometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English-language literature
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English-language literature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eighteenthcenturypoetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eighteenth-century poetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onestopenglish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texts by level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../freqdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequency dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualizers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visualizers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/zipf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zipf's law
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/fingerprinting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Literature fingerprinting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/word_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/corpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/stylometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stylometric plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulary growth and frequency spectrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence lengths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/verse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rhythm of the lines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="english-language-literature">English-language literature<a class="headerlink" href="#english-language-literature" title="Permanent link">&para;</a></h1>
+<div class="signature highlight"><pre><span></span><code><span class="n">EnglishLiterature</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="n">DEFAULT_DATASET_DIR</span><span class="p">)</span>
+</code></pre></div>
+<p>A collection of English-language literature in the public domain: 200 works by 125 authors from England, Scotland, Ireland, the United States, Australia and Canada, from the 1590s to the 1920s, 96 million characters (about 17 million words) in four genres:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Genre</th>
+<th style="text-align: left;">Key</th>
+<th style="text-align: left;">Authors</th>
+<th style="text-align: left;">Works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Prose</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">75, among them Austen (5), Dickens (5), Doyle (4), Hardy (4), Henry James (4), Woolf (4), Joyce (3), London (3), Stevenson (3), Twain (3), Wells (3), Wharton (3)</td>
+<td style="text-align: left;">122</td>
+</tr>
+<tr>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">20: Arnold, Browning, Byron, Donne, Gray, James Weldon Johnson, Keats, Lear, Masters, Milton, Owen, Poe, Shakespeare, Stevenson, Tennyson, Edward Thomas, Wheatley, Whitman, Wilde, Yeats</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Drama</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">13: Shakespeare (12), Shaw (5), Wilde (3), Congreve, Gay, Goldsmith, Jonson, Marlowe, O'Neill, Sheridan, Synge, Webster, Wycherley</td>
+<td style="text-align: left;">30</td>
+</tr>
+<tr>
+<td style="text-align: left;">Publicism</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">28, among them Hobbes, Locke, Hume, Paine, Burke, Wollstonecraft, Emerson, Thoreau, Mill, Darwin, Douglass, William James</td>
+<td style="text-align: left;">28</td>
+</tr>
+</tbody>
+</table>
+<p>By the country of the author: England (101), the United States (58), Ireland (22), Scotland (15), Australia (2), Canada (2). Every work is in the public domain both in the United States, where it was published before 1931, and in the countries that protect it for the life of the author and 70 years, as the author died before 1956. The collection suits authorship attribution and the comparison of genres, of periods and of the English of Britain and of America.</p>
+<p>The texts are those of <a href="https://standardebooks.org">Standard Ebooks</a>, cut to the work itself, with the preludes, introductions, epilogues and appendices the author wrote as its parts: without title pages, epigraphs, dedications, prefaces and introductions to the editions, lists of characters, notes, glossaries, indices and texts of other persons.</p>
+<p>The years are those of the first publication, in a magazine or in a book, from the first part to the last one. The years of a volume of collected poems are those of the poems published in the life of the poet or in the first posthumous collections; the volume may also hold poems first printed later. The text may be that of a later edition revised by the author: <em>The Origin of Species</em> of 1872, <em>Frankenstein</em> of 1831, <em>The Portrait of a Lady</em> of 1908, <em>Erewhon</em> of 1901, <em>In the Midst of Life</em> of 1909.</p>
+<p>The archive (27 MB) is kept in the repository of the library and downloaded once into the data directory.</p>
+<details class="info">
+<summary>The 200 works</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Author</th>
+<th style="text-align: left;">Work</th>
+<th style="text-align: left;">Genre</th>
+<th style="text-align: left;">Years</th>
+<th style="text-align: left;">Country</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Louisa May Alcott</td>
+<td style="text-align: left;">Little Women</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1868-1869</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sherwood Anderson</td>
+<td style="text-align: left;">Winesburg, Ohio</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1916-1919</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anne Brontë</td>
+<td style="text-align: left;">Agnes Grey</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1847</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jane Austen</td>
+<td style="text-align: left;">Sense and Sensibility</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1811</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jane Austen</td>
+<td style="text-align: left;">Pride and Prejudice</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1813</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jane Austen</td>
+<td style="text-align: left;">Emma</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1815</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jane Austen</td>
+<td style="text-align: left;">Northanger Abbey</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1817</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jane Austen</td>
+<td style="text-align: left;">Persuasion</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1817</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">J. M. Barrie</td>
+<td style="text-align: left;">Peter and Wendy</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1911</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">L. Frank Baum</td>
+<td style="text-align: left;">The Wonderful Wizard of Oz</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1900</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Arnold Bennett</td>
+<td style="text-align: left;">The Old Wives' Tale</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1908</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambrose Bierce</td>
+<td style="text-align: left;">In the Midst of Life</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1878-1897</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frances Hodgson Burnett</td>
+<td style="text-align: left;">The Secret Garden</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1910-1911</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Samuel Butler</td>
+<td style="text-align: left;">Erewhon</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1872</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Samuel Butler</td>
+<td style="text-align: left;">The Way of All Flesh</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1903</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lewis Carroll</td>
+<td style="text-align: left;">Alice's Adventures in Wonderland</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1865</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lewis Carroll</td>
+<td style="text-align: left;">Through the Looking-Glass</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1871</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Willa Cather</td>
+<td style="text-align: left;">O Pioneers!</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1913</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Willa Cather</td>
+<td style="text-align: left;">My Ántonia</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1918</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charlotte Brontë</td>
+<td style="text-align: left;">Jane Eyre</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1847</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">G. K. Chesterton</td>
+<td style="text-align: left;">The Man Who Was Thursday</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1908</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">G. K. Chesterton</td>
+<td style="text-align: left;">The Innocence of Father Brown</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1910-1911</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kate Chopin</td>
+<td style="text-align: left;">The Awakening</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1899</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wilkie Collins</td>
+<td style="text-align: left;">The Moonstone</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1868</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Joseph Conrad</td>
+<td style="text-align: left;">Lord Jim</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1899-1900</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Joseph Conrad</td>
+<td style="text-align: left;">The Secret Agent</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1906-1907</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">James Fenimore Cooper</td>
+<td style="text-align: left;">The Last of the Mohicans</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1826</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stephen Crane</td>
+<td style="text-align: left;">The Red Badge of Courage</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1894-1895</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Daniel Defoe</td>
+<td style="text-align: left;">Robinson Crusoe</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1719</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Daniel Defoe</td>
+<td style="text-align: left;">Moll Flanders</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1722</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charles Dickens</td>
+<td style="text-align: left;">Oliver Twist</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1837-1839</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charles Dickens</td>
+<td style="text-align: left;">A Christmas Carol</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1843</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charles Dickens</td>
+<td style="text-align: left;">Hard Times</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1854</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charles Dickens</td>
+<td style="text-align: left;">A Tale of Two Cities</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1859</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charles Dickens</td>
+<td style="text-align: left;">Great Expectations</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1860-1861</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Arthur Conan Doyle</td>
+<td style="text-align: left;">A Study in Scarlet</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1887</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Arthur Conan Doyle</td>
+<td style="text-align: left;">The Adventures of Sherlock Holmes</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1891-1892</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Arthur Conan Doyle</td>
+<td style="text-align: left;">The Hound of the Baskervilles</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1901-1902</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Arthur Conan Doyle</td>
+<td style="text-align: left;">The Lost World</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1912</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theodore Dreiser</td>
+<td style="text-align: left;">Sister Carrie</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1900</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Maria Edgeworth</td>
+<td style="text-align: left;">Castle Rackrent</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1800</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Eliot</td>
+<td style="text-align: left;">Silas Marner</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1861</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Eliot</td>
+<td style="text-align: left;">Middlemarch</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1871-1872</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Emily Brontë</td>
+<td style="text-align: left;">Wuthering Heights</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1847</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry Fielding</td>
+<td style="text-align: left;">The History of Tom Jones, a Foundling</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1749</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">F. Scott Fitzgerald</td>
+<td style="text-align: left;">This Side of Paradise</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1920</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">F. Scott Fitzgerald</td>
+<td style="text-align: left;">The Great Gatsby</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1925</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ford Madox Ford</td>
+<td style="text-align: left;">The Good Soldier</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1914-1915</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elizabeth Gaskell</td>
+<td style="text-align: left;">Cranford</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1851-1853</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charlotte Perkins Gilman</td>
+<td style="text-align: left;">Herland</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1915</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Gissing</td>
+<td style="text-align: left;">New Grub Street</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1891</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oliver Goldsmith</td>
+<td style="text-align: left;">The Vicar of Wakefield</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1766</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kenneth Grahame</td>
+<td style="text-align: left;">The Wind in the Willows</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1908</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">H. Rider Haggard</td>
+<td style="text-align: left;">King Solomon's Mines</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1885</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">H. Rider Haggard</td>
+<td style="text-align: left;">She</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1886-1887</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Hardy</td>
+<td style="text-align: left;">Far from the Madding Crowd</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1874</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Hardy</td>
+<td style="text-align: left;">The Mayor of Casterbridge</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1886</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Hardy</td>
+<td style="text-align: left;">Tess of the d'Urbervilles</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1891</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Hardy</td>
+<td style="text-align: left;">Jude the Obscure</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1894-1895</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frances Ellen Watkins Harper</td>
+<td style="text-align: left;">Iola Leroy</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1892</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nathaniel Hawthorne</td>
+<td style="text-align: left;">The Scarlet Letter</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1850</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nathaniel Hawthorne</td>
+<td style="text-align: left;">The House of the Seven Gables</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1851</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry James</td>
+<td style="text-align: left;">The Portrait of a Lady</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1880-1881</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry James</td>
+<td style="text-align: left;">Washington Square</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1880</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry James</td>
+<td style="text-align: left;">The Turn of the Screw</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1898</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry James</td>
+<td style="text-align: left;">The Ambassadors</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1903</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Dean Howells</td>
+<td style="text-align: left;">The Rise of Silas Lapham</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1884-1885</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Washington Irving</td>
+<td style="text-align: left;">The Sketchbook of Geoffrey Crayon, Gent.</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1819-1820</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">James Weldon Johnson</td>
+<td style="text-align: left;">The Autobiography of an Ex-Colored Man</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1912</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jerome K. Jerome</td>
+<td style="text-align: left;">Three Men in a Boat</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1889</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sarah Orne Jewett</td>
+<td style="text-align: left;">The Country of the Pointed Firs</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1896</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">James Joyce</td>
+<td style="text-align: left;">Dubliners</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1904-1914</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">James Joyce</td>
+<td style="text-align: left;">A Portrait of the Artist as a Young Man</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1914-1915</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">James Joyce</td>
+<td style="text-align: left;">Ulysses</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1918-1922</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rudyard Kipling</td>
+<td style="text-align: left;">The Jungle Book</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1893-1894</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rudyard Kipling</td>
+<td style="text-align: left;">Kim</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1900-1901</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">D. H. Lawrence</td>
+<td style="text-align: left;">Sons and Lovers</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1913</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry Lawson</td>
+<td style="text-align: left;">While the Billy Boils</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1888-1896</td>
+<td style="text-align: left;">Australia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stephen Leacock</td>
+<td style="text-align: left;">Sunshine Sketches of a Little Town</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1912</td>
+<td style="text-align: left;">Canada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sinclair Lewis</td>
+<td style="text-align: left;">Babbitt</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1922</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jack London</td>
+<td style="text-align: left;">The Call of the Wild</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1903</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jack London</td>
+<td style="text-align: left;">White Fang</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1906</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jack London</td>
+<td style="text-align: left;">Martin Eden</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1908-1909</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">George MacDonald</td>
+<td style="text-align: left;">Phantastes</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1858</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">George MacDonald</td>
+<td style="text-align: left;">The Princess and the Goblin</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1870-1871</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Herman Melville</td>
+<td style="text-align: left;">Typee</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1846</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Herman Melville</td>
+<td style="text-align: left;">Moby Dick</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1851</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Miles Franklin</td>
+<td style="text-align: left;">My Brilliant Career</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1901</td>
+<td style="text-align: left;">Australia</td>
+</tr>
+<tr>
+<td style="text-align: left;">L. M. Montgomery</td>
+<td style="text-align: left;">Anne of Green Gables</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1908</td>
+<td style="text-align: left;">Canada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frank Norris</td>
+<td style="text-align: left;">McTeague</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1899</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edgar Allan Poe</td>
+<td style="text-align: left;">Short Fiction</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1832-1849</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edgar Allan Poe</td>
+<td style="text-align: left;">The Narrative of Arthur Gordon Pym of Nantucket</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1838</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ann Radcliffe</td>
+<td style="text-align: left;">The Italian</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1797</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Samuel Johnson</td>
+<td style="text-align: left;">The History of Rasselas, Prince of Abyssinia</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1759</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Walter Scott</td>
+<td style="text-align: left;">Ivanhoe</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1819</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mary Shelley</td>
+<td style="text-align: left;">Frankenstein</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1818</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Laurence Sterne</td>
+<td style="text-align: left;">The Life and Opinions of Tristram Shandy, Gentleman</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1759-1767</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Robert Louis Stevenson</td>
+<td style="text-align: left;">Treasure Island</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1881-1882</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Robert Louis Stevenson</td>
+<td style="text-align: left;">Kidnapped</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1886</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Robert Louis Stevenson</td>
+<td style="text-align: left;">The Strange Case of Dr. Jekyll and Mr. Hyde</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1886</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bram Stoker</td>
+<td style="text-align: left;">Dracula</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1897</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Harriet Beecher Stowe</td>
+<td style="text-align: left;">Uncle Tom's Cabin</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1851-1852</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jonathan Swift</td>
+<td style="text-align: left;">Gulliver's Travels</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1726</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Booth Tarkington</td>
+<td style="text-align: left;">The Magnificent Ambersons</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1918</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Makepeace Thackeray</td>
+<td style="text-align: left;">The Luck of Barry Lyndon</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1844</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Makepeace Thackeray</td>
+<td style="text-align: left;">Vanity Fair</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1847-1848</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthony Trollope</td>
+<td style="text-align: left;">The Warden</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1855</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mark Twain</td>
+<td style="text-align: left;">The Adventures of Tom Sawyer</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1876</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mark Twain</td>
+<td style="text-align: left;">The Adventures of Huckleberry Finn</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1884</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mark Twain</td>
+<td style="text-align: left;">A Connecticut Yankee in King Arthur's Court</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1889</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Horace Walpole</td>
+<td style="text-align: left;">The Castle of Otranto</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1764</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">H. G. Wells</td>
+<td style="text-align: left;">The Time Machine</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1895</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">H. G. Wells</td>
+<td style="text-align: left;">The War of the Worlds</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1897-1898</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">H. G. Wells</td>
+<td style="text-align: left;">Tono-Bungay</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1908-1909</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edith Wharton</td>
+<td style="text-align: left;">The House of Mirth</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1905</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edith Wharton</td>
+<td style="text-align: left;">Ethan Frome</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1911</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edith Wharton</td>
+<td style="text-align: left;">The Age of Innocence</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1920</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oscar Wilde</td>
+<td style="text-align: left;">The Picture of Dorian Gray</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1890-1891</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Virginia Woolf</td>
+<td style="text-align: left;">Jacob's Room</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1922</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Virginia Woolf</td>
+<td style="text-align: left;">Mrs. Dalloway</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1925</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Virginia Woolf</td>
+<td style="text-align: left;">To the Lighthouse</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1927</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Virginia Woolf</td>
+<td style="text-align: left;">Orlando</td>
+<td style="text-align: left;"><code>prose</code></td>
+<td style="text-align: left;">1928</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matthew Arnold</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1840-1887</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elizabeth Barrett Browning</td>
+<td style="text-align: left;">Sonnets from the Portuguese</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1850</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lord Byron</td>
+<td style="text-align: left;">Don Juan</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1819-1824</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Donne</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1611-1633</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Gray</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1747-1775</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">James Weldon Johnson</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1900-1927</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Keats</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1816-1848</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edward Lear</td>
+<td style="text-align: left;">Nonsense Books</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1846-1877</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edgar Lee Masters</td>
+<td style="text-align: left;">Spoon River Anthology</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1914-1916</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Milton</td>
+<td style="text-align: left;">Paradise Lost</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1667</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wilfred Owen</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1918-1920</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edgar Allan Poe</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1827-1849</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1593-1609</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Robert Louis Stevenson</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1881-1896</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alfred, Lord Tennyson</td>
+<td style="text-align: left;">Idylls of the King</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1859-1885</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edward Thomas</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1916-1918</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phillis Wheatley</td>
+<td style="text-align: left;">Poems on Various Subjects, Religious and Moral</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1773</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Walt Whitman</td>
+<td style="text-align: left;">Leaves of Grass</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1855-1897</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oscar Wilde</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1875-1898</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">W. B. Yeats</td>
+<td style="text-align: left;">Poetry</td>
+<td style="text-align: left;"><code>poems</code></td>
+<td style="text-align: left;">1885-1928</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Congreve</td>
+<td style="text-align: left;">The Way of the World</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1700</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Gay</td>
+<td style="text-align: left;">The Beggar's Opera</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1728</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oliver Goldsmith</td>
+<td style="text-align: left;">She Stoops to Conquer</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1773</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ben Jonson</td>
+<td style="text-align: left;">The Alchemist</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1612</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Christopher Marlowe</td>
+<td style="text-align: left;">The Tragical History of Doctor Faustus</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1604</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eugene O'Neill</td>
+<td style="text-align: left;">The Hairy Ape</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1922</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Richard III</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1597</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Romeo and Juliet</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1597</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">A Midsummer Night's Dream</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1600</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Much Ado About Nothing</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1600</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">The Merchant of Venice</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1600</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Hamlet</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1603</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">King Lear</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1608</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Othello</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1622</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Julius Caesar</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1623</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Macbeth</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1623</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">The Tempest</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1623</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Shakespeare</td>
+<td style="text-align: left;">Twelfth Night</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1623</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Bernard Shaw</td>
+<td style="text-align: left;">Arms and the Man</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1898</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Bernard Shaw</td>
+<td style="text-align: left;">Man and Superman</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1903</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Bernard Shaw</td>
+<td style="text-align: left;">Major Barbara</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1907</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Bernard Shaw</td>
+<td style="text-align: left;">Pygmalion</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1914</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">George Bernard Shaw</td>
+<td style="text-align: left;">Saint Joan</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1924</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Richard Brinsley Sheridan</td>
+<td style="text-align: left;">The School for Scandal</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1780</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">J. M. Synge</td>
+<td style="text-align: left;">The Playboy of the Western World</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1907</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Webster</td>
+<td style="text-align: left;">The Duchess of Malfi</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1623</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oscar Wilde</td>
+<td style="text-align: left;">Lady Windermere's Fan</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1893</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oscar Wilde</td>
+<td style="text-align: left;">An Ideal Husband</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1899</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oscar Wilde</td>
+<td style="text-align: left;">The Importance of Being Earnest</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1899</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Wycherley</td>
+<td style="text-align: left;">The Country Wife</td>
+<td style="text-align: left;"><code>drama</code></td>
+<td style="text-align: left;">1675</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry Adams</td>
+<td style="text-align: left;">The Education of Henry Adams</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1907</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jane Addams</td>
+<td style="text-align: left;">Twenty Years at Hull-House</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1910</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matthew Arnold</td>
+<td style="text-align: left;">Culture and Anarchy</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1867-1869</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Walter Bagehot</td>
+<td style="text-align: left;">The English Constitution</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1865-1867</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hilaire Belloc</td>
+<td style="text-align: left;">The Path to Rome</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1902</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Benjamin Franklin</td>
+<td style="text-align: left;">The Autobiography of Benjamin Franklin</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1791-1868</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambrose Bierce</td>
+<td style="text-align: left;">The Devil's Dictionary</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1881-1911</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edmund Burke</td>
+<td style="text-align: left;">Reflections on the Revolution in France</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1790</td>
+<td style="text-align: left;">Ireland</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Carlyle</td>
+<td style="text-align: left;">Sartor Resartus</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1833-1834</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">G. K. Chesterton</td>
+<td style="text-align: left;">Heretics</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1905</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Joseph Conrad</td>
+<td style="text-align: left;">The Mirror of the Sea</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1904-1906</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charles Darwin</td>
+<td style="text-align: left;">The Origin of Species</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1859</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas De Quincey</td>
+<td style="text-align: left;">Confessions of an English Opium-Eater</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1821-1822</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frederick Douglass</td>
+<td style="text-align: left;">Narrative of the Life of Frederick Douglass</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1845</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ralph Waldo Emerson</td>
+<td style="text-align: left;">Essays</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1841-1844</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">William Hazlitt</td>
+<td style="text-align: left;">Table-Talk</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1820-1822</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Hobbes</td>
+<td style="text-align: left;">Leviathan</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1651</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">David Hume</td>
+<td style="text-align: left;">An Enquiry Concerning Human Understanding</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1748</td>
+<td style="text-align: left;">Scotland</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Locke</td>
+<td style="text-align: left;">Two Treatises of Government</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1689</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Stuart Mill</td>
+<td style="text-align: left;">On Liberty</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1859</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Thomas Paine</td>
+<td style="text-align: left;">The Rights of Man</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1791-1792</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jacob Riis</td>
+<td style="text-align: left;">How the Other Half Lives</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1890</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">John Ruskin</td>
+<td style="text-align: left;">Unto This Last</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1860</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lytton Strachey</td>
+<td style="text-align: left;">Eminent Victorians</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1918</td>
+<td style="text-align: left;">England</td>
+</tr>
+<tr>
+<td style="text-align: left;">Henry David Thoreau</td>
+<td style="text-align: left;">Walden</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1854</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Booker T. Washington</td>
+<td style="text-align: left;">Up from Slavery</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1900-1901</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">William James</td>
+<td style="text-align: left;">The Varieties of Religious Experience</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1902</td>
+<td style="text-align: left;">United States</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mary Wollstonecraft</td>
+<td style="text-align: left;">A Vindication of the Rights of Woman</td>
+<td style="text-align: left;"><code>publicism</code></td>
+<td style="text-align: left;">1792</td>
+<td style="text-align: left;">England</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a <code>data_dir</code> that is neither a string nor a <code>Path</code>.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">pprint</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnglishLiterature</span>
+
+<span class="n">el</span> <span class="o">=</span> <span class="n">EnglishLiterature</span><span class="p">()</span>
+<span class="n">el</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">info</span><span class="p">,</span> <span class="n">sort_dicts</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>{'name': 'english_literature',
+ 'url': 'https://standardebooks.org',
+ 'description': 'English-language literature in the public domain',
+ 'author': 'Shkarin S.S.',
+ 'license': 'Public domain'}
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>data_dir</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Path</code></td>
+<td style="text-align: left;"><code>DEFAULT_DATASET_DIR</code></td>
+<td style="text-align: left;">Path to the dataset directory; <code>texts</code> in <code>DEFAULT_DATA_DIR</code> by default, the data directory is described in <a href="../../installation/#datasets">Installation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>genres</code></td>
+<td style="text-align: left;"><code>tuple[str]</code></td>
+<td style="text-align: left;">Tuple of genres: <code>prose</code>, <code>poems</code>, <code>drama</code>, <code>publicism</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>authors</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;">Names of the authors by the names of their folders</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">Name of the dataset, <code>english_literature</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>meta</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;">Reference information: the source, the description, the author and the licence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>info</code></td>
+<td style="text-align: left;"><code>dict[str, str]</code></td>
+<td style="text-align: left;">The name and the reference information in one dictionary</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data_dir</code></td>
+<td style="text-align: left;"><code>Path</code></td>
+<td style="text-align: left;">Absolute path to the dataset directory</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>filepath</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">Path to the directory of the texts, <code>None</code> before the download</td>
+</tr>
+</tbody>
+</table>
+<p>The dataset iterates over its records as <code>get_records()</code> without filters: <code>for record in el</code> goes over the works one at a time.</p>
+<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<p><code>download(force=False)</code> downloads the archive, verifies its SHA-256 checksum, extracts the files and deletes the archive. A corrupted archive is downloaded again, missing files are downloaded again; a repeated call downloads nothing.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>force</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>False</code></td>
+<td style="text-align: left;">Download the dataset even if it is already downloaded</td>
+</tr>
+</tbody>
+</table>
+<p>An archive that cannot be downloaded or fails the checksum twice raises <code>DownloadError</code>, an archive that cannot be extracted <code>DataFileError</code>.</p>
+<p><code>check_data()</code> checks that the list of works and the file of every work are in place and returns <code>True</code>; a dataset that is not downloaded or misses a file raises <code>DatasetNotFoundError</code> with the commands to download it. The other methods check it themselves.</p>
+<p><code>get_texts(genre=None, author=None, title=None, country=None, year_from=None, year_to=None, min_len=None, max_len=None, limit=None)</code> extracts the texts (without headers) from the dataset.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>genre</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Genre: <code>prose</code>, <code>poems</code>, <code>drama</code> or <code>publicism</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>author</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Author: the words of the name or the name with initials, regardless of case and accents</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Title: a substring, regardless of case, accents and punctuation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>country</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Country: a substring of the name, regardless of case</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>year_from</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Earliest year of the first publication</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>year_to</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Latest year of the first publication</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>min_len</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Minimum text length (in characters)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>max_len</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Maximum text length (in characters)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>limit</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Number of texts</td>
+</tr>
+</tbody>
+</table>
+<p>The filters are combined; <code>author="bronte"</code> finds the three sisters, <code>author="G. B. Shaw"</code> George Bernard Shaw. An unknown genre, an <code>author</code>, a <code>title</code> or a <code>country</code> that is not a string, a year that is not an integer, an earliest year after the latest one, a length bound that is not an integer of at least one, a minimum length above the maximum one and a <code>limit</code> that is not a non-negative integer raise <code>ParameterError</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">el</span><span class="o">.</span><span class="n">get_texts</span><span class="p">(</span><span class="n">genre</span><span class="o">=</span><span class="s2">"poems"</span><span class="p">,</span> <span class="n">author</span><span class="o">=</span><span class="s2">"Whitman"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)[:</span><span class="mi">6</span><span class="p">]))</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>Come, said my Soul,
+Such verses for my Body let us write, (for we are one,)
+That should I after death invisibly return,
+Or, long, long hence, in other spheres,
+There to some group of mates the chants resuming,
+(Tallying Earth’s soil, trees, winds, tumultuous waves,)
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>get_records</code> with the same parameters extracts the records (with headers) from the dataset. Record fields: <code>id</code> - record key, the path of the text in the dataset (<code>drama/shakespeare/macbeth.txt</code>), <code>genre</code> - genre, <code>author</code> - author, <code>title</code> - title, <code>year_from</code> and <code>year_to</code> - the years of the first publication, <code>country</code> - the country of the author, <code>text</code> - text, <code>file</code> - path to the file. The records go by genre in the order of <code>genres</code>, within a genre by the folder of the author and by year.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># The plays of the twentieth century</span>
+<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">el</span><span class="o">.</span><span class="n">get_records</span><span class="p">(</span><span class="n">genre</span><span class="o">=</span><span class="s2">"drama"</span><span class="p">,</span> <span class="n">year_from</span><span class="o">=</span><span class="mi">1900</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span> <span class="n">record</span><span class="p">[</span><span class="s2">"year_from"</span><span class="p">],</span> <span class="n">record</span><span class="p">[</span><span class="s2">"author"</span><span class="p">])</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>The Hairy Ape 1922 Eugene O'Neill
+Man and Superman 1903 George Bernard Shaw
+Major Barbara 1907 George Bernard Shaw
+Pygmalion 1914 George Bernard Shaw
+Saint Joan 1924 George Bernard Shaw
+The Playboy of the Western World 1907 J. M. Synge
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Layout of the texts</p>
+<p>A paragraph is a line, and the paragraphs, the stanzas and the headings are separated by blank lines; a poem gives a line to a verse. In the plays the name of the character in capitals stands on the line before the speech, the names of several speakers with commas between them, the stage directions in parentheses. The quotation marks and the apostrophes are curly.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">The spelling is lightly modernized</p>
+<p>Standard Ebooks brings the spelling and the hyphenation to those of today (<code>today</code> for <code>to-day</code>, <code>someone</code> for <code>some one</code>) and keeps the vocabulary, the grammar and the national spelling of the author.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SergeyShk" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+      
+    
+  </body>
+</html>
