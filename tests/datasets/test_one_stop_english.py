@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from ents import ReadabilityStats
 from ents.datasets import OneStopEnglish, one_stop_english as module
 from ents.exceptions import DataFileError, DatasetNotFoundError, ParameterError
 
@@ -100,6 +101,38 @@ def test_levels(dataset):
         for level in dataset.levels
     }
     assert words == {"elementary": 99_515, "intermediate": 126_097, "advanced": 153_356}
+
+
+def test_formulas_by_level(records):
+    """The check of the metrics on the page: the share of the articles whose versions a metric
+    puts in the order of the levels"""
+    page = Path(__file__).parents[2] / "docs" / "stats" / "readability_stats.md"
+    table = dict(
+        re.findall(
+            r"^\| \[`(\w+)`\]\(#\w+\) \| 0\.\d\d \| 0\.\d\d \| (\d+) % \|$",
+            page.read_text(encoding="utf-8"),
+            re.MULTILINE,
+        )
+    )
+    articles = defaultdict(dict)
+    for record in records:
+        level, name = record["id"].split("/", 1)
+        stats = ReadabilityStats(record["text"]).get_stats()
+        # The only metric that falls with the difficulty
+        stats["flesch_reading_ease"] *= -1
+        articles[name][level] = stats
+    del stats["reading_time"]
+    shares = {
+        stat: sum(
+            versions["elementary"][stat]
+            < versions["intermediate"][stat]
+            < versions["advanced"][stat]
+            for versions in articles.values()
+        )
+        / len(articles)
+        for stat in stats
+    }
+    assert {stat: f"{100 * share:.0f}" for stat, share in shares.items()} == table
 
 
 @pytest.mark.parametrize(

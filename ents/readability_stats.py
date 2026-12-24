@@ -2,12 +2,15 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from functools import cached_property
-from math import nan
+from math import floor, isnan, nan
+from numbers import Real
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import anyts.readability_stats
 import anyts.unadapted_readability_stats
-from anyts.constants import MESSAGES
+from anyts.constants import GRADE_AGE_LEVELS, MESSAGES, SMOG_COMPLEX_SYL_FACTOR
+from anyts.diversity_stats import calc_mtld
+from anyts.document import document_words
 from anyts.readability_stats import (
     calc_automated_readability_index as calc_automated_readability_index,
     calc_coleman_liau_index as calc_coleman_liau_index,
@@ -33,13 +36,27 @@ from anyts.unadapted_readability_stats import (
     calc_strain_index as calc_strain_index,
     calc_wheeler_smith as calc_wheeler_smith,
 )
-from anyts.utils import check_integer, safe_divide
+from anyts.utils import (
+    check_integer,
+    check_number,
+    fold_form,
+    is_document,
+    is_number,
+    safe_divide,
+)
 
 from .basic_stats import BasicStats
-from .constants import DALE_CHALL_LEVELS, READABILITY_GRADE_STATS, READABILITY_STATS_DESC
-from .exceptions import ParameterError
+from .constants import (
+    DALE_CHALL_LEVELS,
+    LEVEL_NORM_BANDS,
+    LEVEL_NORMS,
+    LEVEL_NORMS_DESC,
+    READABILITY_GRADE_STATS,
+    READABILITY_STATS_DESC,
+)
+from .exceptions import ParameterError, UnknownStatError
 from .familiar_words import _count_unfamiliar_words
-from .utils import _annotated
+from .utils import _annotated, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -316,3 +333,134 @@ def calc_spache(
         2.68
     """
     return calc_dale_chall(n_unfamiliar_words, n_words, n_sents, a=a, b=b, c=c)
+
+
+def level_features(source: str | Document) -> dict[str, float]:
+    """
+    Getting the features of a text that have norms by school stage (LEVEL_NORMS)
+
+    Description:
+        Words per sentence, letters per word, the share of the words of three or more
+        syllables (the complex words of SMOG), the lexical diversity MTLD and the
+        consensus grade, without the numbers, as in the readability formulas. The
+        features of a Document are those of its text
+
+    Arguments:
+        source (str|Document): Data source - a string or a Document
+
+    Returns:
+        dict[str, float]: Features by the keys of LEVEL_NORMS_DESC
+
+    Raises:
+        SourceTypeError: If the source is neither a string nor a Document
+        SourceError: If the source has no words
+
+    Example:
+        >>> from ents.readability_stats import level_features
+        >>> features = level_features("The cat sat on the mat. The dog slept in the garden.")
+        >>> {stat: round(value, 2) for stat, value in features.items()}
+        {'words_per_sent': 6.0, 'letters_per_word': 3.25, 'p_smog_complex_words': 0.0, 'mtld': 13.44, 'consensus_grade': 2.0}
+    """
+    document = get_document(source.text if is_document(source) else source)
+    bs = BasicStats(document, filter_nums=True)
+    words = [
+        fold_form(word)
+        for word in document_words(document)
+        if not is_number(word, pattern=bs.number_pattern)
+    ]
+    return {
+        "words_per_sent": bs.n_words / bs.n_sents,
+        "letters_per_word": sum(n * count for n, count in bs.c_letters.items()) / bs.n_words,
+        "p_smog_complex_words": bs.count_words_by_syllables(SMOG_COMPLEX_SYL_FACTOR) / bs.n_words,
+        "mtld": calc_mtld(words),
+        "consensus_grade": ReadabilityStats(bs).consensus_grade,
+    }
+
+
+def level_norms(grade: float, *, genre: str = "fiction") -> dict[str, tuple[float, float]] | None:
+    """
+    Getting the norms of the features of a text for the school stage of a grade
+
+    Description:
+        The stage is the one of grade_to_age. The norms are the quartiles q1-q3 of the
+        features of level_features in the texts of LEVEL_NORMS of the genre: fiction -
+        stories, informational - essays, speeches, documents and popular science
+
+    Arguments:
+        grade (float): Grade of the reader
+        genre (str): Genre of the norms (fiction, informational)
+
+    Returns:
+        dict[str, tuple[float, float]]|None: Usual range of every feature by the keys of
+            LEVEL_NORMS_DESC, a copy; None for a stage without norms
+
+    Raises:
+        ParameterError: If the grade is not a finite number or the genre is unknown
+
+    Example:
+        >>> from ents.readability_stats import level_norms
+        >>> level_norms(3)["words_per_sent"], level_norms(7)
+        ((8.5, 15.0), None)
+        >>> level_norms(7, genre="informational")["consensus_grade"]
+        (8.8, 11.5)
+    """
+    check_number(grade, "grade")
+    if not isinstance(genre, str) or genre not in LEVEL_NORMS:
+        raise ParameterError(
+            f"Unknown genre of the norms: {genre!r}. Available genres: {tuple(LEVEL_NORMS)}"
+        )
+    year = floor(grade + 0.5)
+    for low, high, _, _ in GRADE_AGE_LEVELS:
+        if year <= high:
+            norms = LEVEL_NORMS[genre].get(low)
+            return None if norms is None else dict(norms)
+    return None
+
+
+def describe_level_norm(
+    stat: str, value: float, grade: float, *, genre: str = "fiction"
+) -> str | None:
+    """
+    Reading a feature of a text by the norms of a school stage
+
+    Description:
+        The value of a feature of level_features against the quartiles of the texts of
+        the genre and the stage (level_norms): below the lower one, between them or
+        above the upper one, the bands of LEVEL_NORM_BANDS
+
+    Arguments:
+        stat (str): Name of a feature of LEVEL_NORMS_DESC
+        value (float): Value of the feature
+        grade (float): Grade of the reader
+        genre (str): Genre of the norms (fiction, informational)
+
+    Returns:
+        str|None: Band of the norm; None for a stage without norms or an undefined value
+
+    Raises:
+        UnknownStatError: If the feature is not in LEVEL_NORMS_DESC
+        ParameterError: If the value is not a number, the grade is not a finite number
+            or the genre is unknown
+
+    Example:
+        >>> from ents.readability_stats import describe_level_norm
+        >>> describe_level_norm("words_per_sent", 6.0, 3)
+        'below the norm of the stage'
+        >>> describe_level_norm("consensus_grade", 8.0, 10)
+        'within the norm of the stage'
+        >>> describe_level_norm("consensus_grade", 8.0, 10, genre="informational")
+        'below the norm of the stage'
+    """
+    if not isinstance(stat, str) or stat not in LEVEL_NORMS_DESC:
+        raise UnknownStatError(
+            MESSAGES["unknown_stat"].format(stat=stat, stats=tuple(LEVEL_NORMS_DESC))
+        )
+    number: object = value
+    if isinstance(number, bool) or not isinstance(number, Real):
+        raise ParameterError(f"The value must be a number, not {type(value).__name__}")
+    norms = level_norms(grade, genre=genre)
+    if norms is None or isnan(value):
+        return None
+    low, high = norms[stat]
+    below, within, above = LEVEL_NORM_BANDS
+    return below if value < low else above if value > high else within
