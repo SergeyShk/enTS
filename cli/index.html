@@ -945,6 +945,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#Report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1958,6 +1969,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualizers/highlight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text highlighting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1996,6 +2035,17 @@
     <span class="md-ellipsis">
       
         Command
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#Report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report
       
     </span>
   </a>
@@ -2081,7 +2131,7 @@ ents<span class="w"> </span>report<span class="w"> </span>text.txt<span class="w
 <p>Its command <code>report</code> writes the <a href="https://sergeyshk.github.io/anyTS/report/">HTML report</a> of a text, from a file or from the standard input, to <code>-o</code> or to the standard output, with the classes of <code>-s</code> and the title of <code>-t</code>, <code>--title</code>; its statistics, those of its table of sentences too, are counted as by <code>stats</code>, and a class that cannot count the text is left out of it.</p>
 <p><code>run(argv=None)</code> runs the command with the arguments, those of the command line by default, and returns the exit code: 0; 1 when a file cannot be read or written, a class cannot count a text or a dataset cannot be downloaded, whose error goes to the standard error while the others are counted, and when the reader of the output stops, as <code>head</code>, without a message; 2 for wrong arguments, an unknown encoding among them, with the help of <code>argparse</code>, and without a command, with the help of the command; 130 when interrupted. <code>-V</code>, <code>--version</code> prints the versions of the library, of the core, of anySeg and of the suppliers of the library.</p>
 <p>Raises <code>ParameterError</code> when a subclass is defined with texts that <code>check_messages</code> rejects against <code>CLI_TEXTS</code>, or with <code>default_stats</code> that names a class not in <code>stats_classes</code>.</p>
-<p>In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when <code>readability</code>, <code>style</code>, <code>morph</code> or <code>lexical</code> is among them and parsed by enSyntax when <code>syntax</code> or <code>cohesion</code> is. The classes of <code>-s</code> are:</p>
+<p>In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when <code>readability</code>, <code>style</code>, <code>morph</code> or <code>lexical</code> is among them and parsed by enSyntax when <code>syntax</code> or <code>cohesion</code> is; <code>ents report</code> always parses it, for the highlighted text. The classes of <code>-s</code> are:</p>
 <table>
 <thead>
 <tr>
@@ -2138,7 +2188,95 @@ ents<span class="w"> </span>report<span class="w"> </span>text.txt<span class="w
 </table>
 <p>Without <code>-s</code> all but <code>verse</code> are counted; with <code>-p</code> all but <code>diversity</code>, which counts a whole text, and <code>cohesion</code> by sentences.</p>
 <p><code>ents download</code> downloads the <a href="../datasets/freqdict/">frequency dictionary</a> <code>freq_dict</code> for <code>lexical</code>; without it the class is not counted, its error names this command, and <code>ents stats</code> and <code>ents report</code> exit with 1.</p>
-<p><code>ents report</code> writes the <a href="https://sergeyshk.github.io/anyTS/report/">HTML report</a> of the core with these classes.</p>
+<h2 id="Report">Report<a class="headerlink" href="#Report" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">Report</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stats_classes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">skip_errors</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<p>The HTML report of the statistics of a text. The text is parsed once (<code>parse</code>), every class counts it and its sentences by <code>compute</code>, and its sections follow <code>sections</code>, each a method <code>section_&lt;name&gt;</code> that gives a fragment of HTML:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Section</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>statistics</code></td>
+<td style="text-align: left;">A table per class of <code>stats_classes</code> under its title (<code>titles</code>): the description of every statistic of <code>stats_desc</code>, as <code>print_stats</code>, its value - a float with two decimals, a smaller one than 0.1 with two significant digits, a distribution as its pairs from the most frequent, with the values described by <code>value_desc</code>, an undefined value as the text <code>undefined</code> - and its reading (<code>describe</code>); the classes left out by <code>skip_errors</code> are named above</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sentences</code></td>
+<td style="text-align: left;">The text of every sentence with words, numbered as on the plot of their lengths, with the statistics of <code>sentence_columns</code> (<a href="https://sergeyshk.github.io/anyTS/stats/stats/#by_parts"><code>by_parts</code></a>); none without them. A text of more than <code>max_sentences</code> such sentences has those with the highest values of the first statistic, in their order</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>highlight</code></td>
+<td style="text-align: left;">The text highlighted by <code>highlight_class</code> with its default layers, its styles in the head of the page; none without it</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>plots</code></td>
+<td style="text-align: left;">The plots of <code>plots</code> in SVG with their captions: the lengths of the sentences (<code>sentence_lengths_plot</code>) by default, without a mark on every sentence for a text of more than 300 of them; none for a text without sentences or without matplotlib (the extra <code>viz</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The page is the same for the same text, and no text of the source or of the statistics becomes markup.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>source</code></td>
+<td style="text-align: left;"><code>str</code> / <code>Document</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Data source</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Title of the report; the text <code>title</code> by default</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stats_classes</code></td>
+<td style="text-align: left;"><code>dict[str, type[Stats]]</code></td>
+<td style="text-align: left;"><code>None</code></td>
+<td style="text-align: left;">Classes of statistics by name; those of the class by default</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>skip_errors</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>False</code></td>
+<td style="text-align: left;">Leave out a class that cannot count the source, with its error in <code>errors</code>, instead of raising it</td>
+</tr>
+</tbody>
+</table>
+<p>The object keeps its classes by name, <code>classes</code>, <code>document</code>, <code>title</code>, the statistics of every class by name, <code>stats</code>, and the errors of the classes left out, <code>errors</code>. <code>to_html()</code> returns the page, and <code>save(path)</code> writes it to a file in UTF-8, the encoding the page declares. A source a class cannot count raises the error of the class, unless <code>skip_errors</code>; a <code>skip_errors</code> that is not a <code>bool</code> and <code>stats_classes</code> that are not a dictionary of classes of statistics raise <code>ParameterError</code>.</p>
+<p>In enTS <code>Report</code> is in <code>ents.report</code>: its classes are those of the command but <code>verse</code>; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is <a href="../visualizers/highlight/"><code>HighlightedText</code></a> with its default layers.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">Report</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">Report</span><span class="p">(</span>
+    <span class="s2">"The cat sleeps on the windowsill. The dog barks in the yard."</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Two sentences"</span><span class="p">,</span>
+    <span class="n">skip_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">report</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"report.html"</span><span class="p">)</span>
+<span class="n">report</span><span class="o">.</span><span class="n">stats</span><span class="p">[</span><span class="s2">"basic"</span><span class="p">]</span><span class="o">.</span><span class="n">n_words</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">sentences</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>(12, 2)
+</code></pre></div>
+</div>
+</div>
+</div>
 
 
 
