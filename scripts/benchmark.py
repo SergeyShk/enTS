@@ -42,7 +42,7 @@ from textacy.text_stats import readability as textacy_readability
 
 from ents import DiversityStats, ReadabilityStats, WordsExtractor
 from ents.datasets import OneStopEnglish
-from ents.syllables import count_syllables
+from ents.syllables import _cmudict, count_syllables
 
 CLEAR_URL = "https://raw.githubusercontent.com/scrosseye/CLEAR-Corpus/dbf1cf0df30bf6be8b0691d2c078b75043ca6199/CLEAR_corpus_final.xlsx"
 CLEAR_SHA256 = "e87a19a29c12a441e0c4f11a4e49897ff24ac7dff240ee7397283a050a902cc7"
@@ -65,6 +65,7 @@ FORMULAS = {
 COMMON = tuple(FORMULAS)[:7]  # the formulas of all four libraries, without the lists of words
 VOWELS = set("aeiouyɑɒæɐɔəɚɛɜɝɞɨɪʊʉʌøœɵɤɯɘᵻ")
 DIPHTHONGS = {f"{first}{second}" for first in "aɑɐæʌoɔɒeɛə" for second in "ɪʊ"} - {"əɪ"}
+DIPHTHONGS |= {"ɛɚ", "ɪɚ", "ʊɚ", "ɛə"}  # care, hear, cure
 SYLLABIC, NON_SYLLABIC = "\u0329", "\u032f"
 
 
@@ -216,7 +217,8 @@ def compare_syllables(excerpts: list[str], transcriptions: dict[str, set[int]]) 
     counts = Counter(
         word.replace("’", "'") for text in excerpts for word in extractor.extract(text)
     )
-    dictionary = nltk.corpus.cmudict.dict()
+    # textstat reads the edition of NLTK, enTS a newer one
+    dictionary = nltk.corpus.cmudict.dict().keys() | _cmudict().keys()
     hyphenator = pyphen.Pyphen(lang="en")
     counters = {
         "enTS": count_syllables,
@@ -265,24 +267,29 @@ def compare_diversity(texts: list[str]) -> None:
 
 
 def compare_speed(texts: list[str], tools: dict[str, Library]) -> None:
-    """Thousands of characters per second, the median of three passes"""
+    """Thousands of characters per second, the median of three passes, each over its own texts"""
     print("\n| Library | Common formulas | With Dale-Chall and Spache |")
     print("| :------ | :-------------- | :------------------------- |")
-    n_chars = sum(map(len, texts))
+    sentencizer = spacy.blank("en")
+    sentencizer.add_pipe("sentencizer")
+    tools = {**tools, "textacy, sentencizer": tools["textacy"]._replace(prepare=sentencizer)}
+    parts = [texts[start::6] for start in range(6)]
     for name, tool in tools.items():
         speeds = []
-        for formulas in (COMMON, (*COMMON, "dale_chall", "spache")):
+        for formulas, passes in (
+            (COMMON, parts[:3]),
+            ((*COMMON, "dale_chall", "spache"), parts[3:]),
+        ):
             if not tool.formulas.keys() >= set(formulas):
                 speeds.append("-")
                 continue
-            tool.scores(texts[:1], formulas)
-            seconds = []
-            for _ in range(3):
-                textstat.set_lang("en_US")  # clears the counts textstat has cached
+            tool.scores(["A text to load the dictionaries and the models."], formulas)
+            values = []
+            for part in passes:
                 start = time.perf_counter()
-                tool.scores(texts, formulas)
-                seconds.append(time.perf_counter() - start)
-            speeds.append(f"{n_chars / np.median(seconds) / 1000:.0f}")
+                tool.scores(part, formulas)
+                values.append(sum(map(len, part)) / (time.perf_counter() - start) / 1000)
+            speeds.append(f"{np.median(values):.0f}")
         print(f"| {name} | " + " | ".join(speeds) + " |")
 
 
@@ -295,7 +302,7 @@ def main() -> None:
     excerpts, ease = load_excerpts(directory)
     versions = load_versions(directory)
     tools = libraries()
-    compare_speed(excerpts[::4], tools)
+    compare_speed(excerpts, tools)
     compare_formulas(excerpts, ease, versions, tools)
     compare_syllables(excerpts, load_transcriptions(directory))
     compare_diversity(versions)

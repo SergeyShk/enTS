@@ -109,14 +109,14 @@ More in the [documentation](https://sergeyshk.github.io/enTS/cli/).
 
 ## Comparison with other libraries
 
-The libraries compute the readability formulas with the same coefficients, but count sentences and syllables in their own ways. The syllables are checked against the transcriptions of Wiktionary on the words that the CMU Pronouncing Dictionary lacks, the formulas against the judgements of teachers on the 4,724 excerpts of the CLEAR corpus:
+The libraries compute the readability formulas with the same coefficients, but count sentences and syllables in their own ways. On the 4,724 excerpts of the CLEAR corpus the syllables are checked against the transcriptions of Wiktionary, the formulas against the judgements of teachers:
 
-| Library | Right syllables | Flesch-Kincaid: Spearman's ρ with teachers | Dale-Chall: Spearman's ρ with teachers | Thousand characters per second |
-| :------ | :-------------- | :----------------------------------------- | :------------------------------------- | :----------------------------- |
-| enTS | 91% | 0.55 | 0.59 | 2674, with the word lists 463 |
-| textstat | 57% | 0.53 | 0.54 | 2686, with the word lists 2341 |
-| textacy | 51% | 0.54 | - | 58 |
-| py-readability-metrics | 78% | 0.55 | 0.58 | 339, with the word lists 342 |
+| Library | Right syllables, running words | Words outside CMUdict | Dale-Chall: Spearman's ρ with teachers | Thousand characters per second |
+| :------ | :----------------------------- | :-------------------- | :------------------------------------- | :----------------------------- |
+| enTS | 99.8% | 92% | 0.59 | 2250, with the word lists 437 |
+| textstat | 99.7% | 58% | 0.54 | 2404, with the word lists 2064 |
+| textacy | 88.9% | 52% | - | 50, without the parse 1213 |
+| py-readability-metrics | 95.0% | 79% | 0.58 | 320, with the word lists 327 |
 
 The other formulas, the lexical diversity against LexicalRichness, the method and the run are on the [comparison](https://sergeyshk.github.io/enTS/benchmark/) page.
 

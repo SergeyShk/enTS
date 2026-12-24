@@ -23,6 +23,7 @@ Spearman's ρ with the ease of the 4,724 excerpts of the CLEAR corpus ([Crossley
 - textstat ends a sentence at every period, that of `Mr.` or of `3.5` too, leaves out the sentences of one or two words, and takes the inflected forms of the words of the Dale list for unfamiliar. Its Linsear Write reads the first 100 words of a text.
 - py-readability-metrics is ahead in SMOG and in Spache, for which it has a longer list of easy words.
 - Both add the constant of Dale-Chall only above 5% of unfamiliar words, enTS always, as in the [formula of 1948](stats/readability_stats.md#dale_chall).
+- The consensus grade is another rule, not another count: the median of the grades in enTS, the most frequent one in textstat.
 
 The three versions of an article of [`OneStopEnglish`](datasets/onestopenglish.md) - elementary, intermediate, advanced - stand in this order by every formula of every library in 90-100% of the 186 articles, except Linsear Write of textstat, 63%, and the consensus grade, 73% in enTS and 47% in textstat.
 
@@ -32,14 +33,14 @@ The values are close as well: the median difference from enTS is below one grade
 
 The share of words with the right number of syllables, by the American transcriptions of Wiktionary that [WikiPron](https://github.com/CUNY-CL/wikipron) collects. They cover 19,872 distinct words of the excerpts of CLEAR; a number is right if one of the transcriptions of the word has it.
 
-| Library | Words of CMUdict (18,226) | Other words (1,646) | All, by their frequency in the texts |
+| Library | Words of CMUdict (18,412) | Other words (1,460) | All, by their frequency in the texts |
 | :------ | :------------------------ | :------------------ | :----------------------------------- |
-| enTS | 98.6% | 91.4% | 99.7% |
-| textstat | 98.6% | 57.0% | 99.5% |
-| textacy | 68.7% | 50.9% | 88.8% |
-| py-readability-metrics | 85.6% | 77.9% | 94.9% |
+| enTS | 99.1% | 91.9% | 99.8% |
+| textstat | 98.6% | 58.1% | 99.7% |
+| textacy | 68.8% | 51.8% | 88.9% |
+| py-readability-metrics | 85.7% | 78.8% | 95.0% |
 
-enTS and textstat read the syllables of a word in the CMU Pronouncing Dictionary. A word missing from it textstat divides with the hyphenation dictionary [pyphen](https://pyphen.org/), made for line breaks (`dusky` - 1, `papyrus` - 2), enTS by its parts and by [rules](syllables.md#count_syllables). textacy hyphenates every word, by the British dictionary (`very`, `about`, `people` - 1). py-readability-metrics counts groups of vowel letters (`called` - 2, `our` - 1).
+enTS and textstat read the syllables of a word in the CMU Pronouncing Dictionary, textstat in an older edition; the other words are in neither. A word missing from its dictionary textstat divides with the hyphenation dictionary [pyphen](https://pyphen.org/), made for line breaks (`dusky` - 1, `papyrus` - 2), enTS by its parts and by [rules](syllables.md#count_syllables). textacy hyphenates every word, by the British dictionary (`very`, `about`, `people` - 1). py-readability-metrics counts groups of vowel letters (`used`, `looked` - 2), and a word of up to three letters has one syllable (`any`).
 
 ## Lexical diversity
 
@@ -47,16 +48,17 @@ On the 558 texts of `OneStopEnglish`, given the words of enTS, LexicalRichness r
 
 ## Speed
 
-Thousands of characters per second on every fourth excerpt of CLEAR (1,181 texts, 1.1 million characters), the median of three passes on an Apple M3 Pro with Python 3.11; two runs differ by up to 6%. The common formulas are the first seven of the table above; for textacy the time includes the spaCy parse, without which it computes none.
+Thousands of characters per second on an Apple M3 Pro with Python 3.11, the median of three passes, each over 787 or 788 excerpts of CLEAR of its own (0.8 million characters); two runs differ by up to 4%, textacy with the sentencizer by 20%. The common formulas are the first seven of the table above.
 
 | Library | Common formulas | With Dale-Chall and Spache |
 | :------ | :-------------- | :------------------------- |
-| enTS | 2674 | 463 |
-| textstat | 2686 | 2341 |
-| textacy | 58 | - |
-| py-readability-metrics | 339 | 342 |
+| enTS | 2250 | 437 |
+| textstat | 2404 | 2064 |
+| textacy | 50 | - |
+| textacy, sentencizer | 1213 | - |
+| py-readability-metrics | 320 | 327 |
 
-For Dale-Chall and Spache enTS analyzes the text with enMorph to find the lemma of a word in the list; textstat looks up the form.
+For Dale-Chall and Spache enTS analyzes the text with enMorph to find the lemma of a word in the list; textstat looks up the form. textacy takes the sentences from the parser of the spaCy model, and in the second row from the rules of `sentencizer` in a blank pipeline.
 
 ## Reproduction
 
