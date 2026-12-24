@@ -5,6 +5,7 @@ import re
 import runpy
 import sys
 from importlib.metadata import entry_points, version
+from importlib.util import find_spec
 
 import anyts
 import pytest
@@ -148,8 +149,9 @@ def test_report(tmp_path, text_file):
     assert page.startswith('<!DOCTYPE html>\n<html lang="en">')
     assert not re.search(r"<script|<link|<img|(src|href)=\"(https?:)?//", page)
     assert ">Example<" in page
-    for heading in ("Basic statistics", "Sentences", "Highlighted text", "Plots"):
+    for heading in ("Basic statistics", "Sentences", "Highlighted text"):
         assert f">{heading}<" in page
+    assert (">Plots<" in page) is (find_spec("matplotlib") is not None)
     header = re.search(r"<tr><th>#</th>.*</tr>", page)[0]
     assert re.findall(r"<th>([^<]*)</th>", header)[2:] == [
         "Characters",
