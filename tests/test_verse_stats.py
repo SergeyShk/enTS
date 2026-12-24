@@ -474,6 +474,8 @@ def test_strophe_with_a_missed_rhyme(scheme, strophe):
         # Lines of different lengths
         ("aabbccddee", {4: 4, 5: 6}, None, None),
         ("----------", {3: 5, 5: 5}, None, None),
+        ("aa--------", {5: 10}, None, "blank verse"),
+        ("aa--b--b--", {5: 10}, None, None),
         ("abab-d-defefgg", {5: 14}, None, "Shakespearean sonnet"),
         ("abab-d-def-fgg", {5: 14}, None, None),
         # The sestet has no rhyme of the octave
