@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD
-from anyts.document import TreeWord, get_tree
+from anyts.document import TreeWord
 from anyts.syntax_stats import get_children, get_phrase, get_words, is_root, phrase_len
 from anyts.utils import check_words, has_words, in_order, is_number, unchecked
 from anyts.visualizers.highlight import (
@@ -38,7 +38,6 @@ from ..lexical_stats import _dictionary_lemma, _is_out_of_bands, get_rank
 from ..phon_stats import transcribe
 from ..style_stats import (
     _is_parenthetical_in_context,
-    _normalize,
     _set_off_places,
     expand_phrases,
     is_stopword,
@@ -63,7 +62,9 @@ from ..syntax_stats import (
 from ..utils import (
     _annotated,
     _first_word,
+    _fold,
     get_document,
+    get_tree,
     is_verbal_noun,
     lemmatize,
     parse_document,
@@ -361,10 +362,8 @@ def find_stopwords(
     if stopwords is None:
         return find_words(words, lambda word: is_stopword(word.text), "stopwords", note="stopword")
     check_words(stopwords, "stopwords", ordered=False)
-    chosen = {_normalize(word) for word in stopwords}
-    return find_words(
-        words, lambda word: _normalize(word.text) in chosen, "stopwords", note="stopword"
-    )
+    chosen = {_fold(word) for word in stopwords}
+    return find_words(words, lambda word: _fold(word.text) in chosen, "stopwords", note="stopword")
 
 
 def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
@@ -453,7 +452,7 @@ def find_phrase_highlights(
         expand_phrases([word.text for word in words], phrases),
         layer,
         note=lambda phrase: f'{label}: "{phrase}"',
-        normalize=_normalize,
+        normalize=_fold,
         is_match=is_match,
     )
 
@@ -515,7 +514,7 @@ def find_parentheticals(
         PARENTHETICALS,
         "parentheticals",
         note=lambda phrase: f'parenthetical expression: "{phrase}"',
-        normalize=_normalize,
+        normalize=_fold,
         is_match=partial(
             _is_parenthetical_in_context,
             set_off=None if document is None else _set_off_places(document),
@@ -559,7 +558,7 @@ def _blocked_words(doc: Document) -> Callable[[Word], bool]:
     """Whether no connector starts at a word of a document"""
     # The words of a contraction have one place, and a connector starts at the first
     firsts: dict[int, TreeWord] = {}
-    for word in get_tree(doc).words:
+    for word in anyts.document.get_tree(doc).words:
         firsts.setdefault(word.start, word)
     return lambda word: _is_connector_blocked(firsts[word.start])
 
@@ -694,6 +693,10 @@ def find_passive(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer passive
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in _get_words(get_tree(doc).words):
@@ -733,6 +736,10 @@ def find_participle_clauses(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer participle_clauses
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     return _find_clauses(doc, _is_participle_clause, "participle_clauses", "participial clause")
 
@@ -746,6 +753,10 @@ def find_gerund_clauses(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer gerund_clauses
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     return _find_clauses(doc, _is_gerund_clause, "gerund_clauses", "gerund clause")
 
@@ -763,6 +774,10 @@ def find_split_predicate_highlights(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer split_predicates
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     return anyts.visualizers.highlight.find_split_predicate_highlights(
         _find_split_predicates(get_tree(doc).words),
@@ -784,6 +799,10 @@ def find_phrasal_verbs(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer phrasal_verbs
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     highlights = []
     for token in _get_words(get_tree(doc).words):
@@ -806,6 +825,10 @@ def find_noun_strings(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer noun_strings
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     return [
         Highlight(*tokens_span(nouns), "noun_strings", f"string of {len(nouns)} nouns")
@@ -835,6 +858,10 @@ def find_of_chains(doc: Document) -> list[Highlight]:
 
     Returns:
         list[Highlight]: Fragments of the layer of_chains
+
+    Raises:
+        SourceTypeError: If the source is not a Document
+        SourceError: If the document has no dependency parse
     """
     return [
         Highlight(

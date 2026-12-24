@@ -39,6 +39,7 @@ from ents.syntax_stats import (
     is_predicate,
     is_split_predicate_noun,
     is_subordinate_clause_head,
+    is_subordinating_mark,
     is_to_infinitive,
     predicate_form,
     verb_form,
@@ -132,6 +133,11 @@ def test_text_without_constructions():
     assert ss.max_of_chain_len == ss.max_noun_string_len == 0
     assert ss.phrasal_verbs == ()
     assert isnan(ss.verb_valency) and isnan(ss.mean_gerund_clause_len)
+
+
+def test_verb_valency():
+    """The auxiliaries of a verb are none of its arguments"""
+    assert SyntaxStats("The cat has been sleeping on the mat.").verb_valency == 2
 
 
 def test_pickle_and_parts(ss):
@@ -368,6 +374,16 @@ def test_light_verb_and_its_noun():
     # The head of the noun by default
     assert is_split_predicate_noun(tree["choice"])
     assert not is_split_predicate_noun(tree["made"])
+    with pytest.raises(SourceTypeError):
+        is_split_predicate_noun(tree["choice"], verb="made")
+
+
+def test_subordinating_marks():
+    marks = [word for word in words("I stay to see because it rains.") if word.deprel == "mark"]
+    assert [(word.form, is_subordinating_mark(word)) for word in marks] == [
+        ("to", False),
+        ("because", True),
+    ]
 
 
 def test_is_verbal_noun():

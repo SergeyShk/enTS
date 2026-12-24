@@ -134,7 +134,7 @@ def transcribe(word: str) -> tuple[str, ...]:
         sounds, ɜ r and ə r. A word missing from the dictionary is read by its
         parts, as count_syllables counts it, and the letters of an unknown part
         by the rules learned from the dictionary (ents.letter_sounds).
-        The digits and the words without a vowel letter (CSS) have no sounds
+        The digits and the words without a vowel letter (hmpf) have no sounds
 
     References:
         The CMU Pronouncing Dictionary. Carnegie Mellon University.

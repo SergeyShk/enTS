@@ -33,13 +33,14 @@ from .constants import (
     CONNECTOR_SUBORDINATORS,
     CONNECTOR_THAT_WORDS,
 )
-from .utils import _first_conjunct, _load_once, _takes_word, get_document, parse_document
+from .utils import _first_conjunct, _fold, _load_once, _takes_word, get_document, parse_document
 
 if TYPE_CHECKING:
     from anyseg import Document
     from anyts.document import TreeWord
 
 CONNECTORS_FILE = Path(__file__).parent / "resources" / "connectors.tsv"
+CLOSING_QUOTES = frozenset("\"'”’")
 
 
 class WordInfo(NamedTuple):
@@ -104,8 +105,8 @@ class EnglishConnectorMatcher(ConnectorMatcher):
     parcellation = CONNECTOR_PARCELLATION
 
     def normalize(self, text: str, /) -> str:
-        """Folded form of a word with the straight apostrophe for the curly one (that’s why)"""
-        return fold_form(text).replace("’", "'")
+        """Folded form of a word without the marks of typesetting (that’s why)"""
+        return _fold(text)
 
 
 class CohesionStats(anyts.cohesion_stats.CohesionStats):
@@ -371,9 +372,11 @@ def is_connector_blocked(word: TreeWord) -> bool:
         no time in a question or a relative clause (When did he come?); so, too,
         however, still and the other words of CONNECTOR_DEGREE_ADVERBS link nothing
         before the adjective, the participle or the adverb they modify (so good), so
-        after its verb (I think so), then after a preposition (before then). The parts
-        of speech alone rule out once, since, before and after as adverbs (once a day),
-        yet of time (not yet), soon after and shortly after before a phrase or a clause
+        inside a clause or for a whole one (I think so, so did I), thus after its verb
+        (he spoke thus), then after a preposition (before then) and in now and then,
+        indeed at the end of a phrase (very well indeed). The parts of speech alone rule
+        out once, since, before and after as adverbs (once a day), yet of time (not yet,
+        as yet), soon after and shortly after before a phrase or a clause
         (soon after the war), due to before an infinitive (due to arrive), so to speak,
         given that and the like before a noun (given that book),
         and that is, that said without a mark after them (that is a dog)
@@ -418,9 +421,23 @@ def is_connector_blocked(word: TreeWord) -> bool:
         # so long as, so soon as
         return not (following in ("long", "soon") and _form_after(word, 2) == "as")
     if form == "so":
-        return relation not in ("advmod", "mark", "cc", "discourse") or _is_after_head(word)
+        return (
+            relation not in ("advmod", "mark", "cc", "discourse")
+            or _is_after_head(word)
+            or _is_inside_clause(word)
+            or _stands_for_clause(word)
+        )
+    if form == "indeed":
+        # Very well indeed
+        return _follows_word(word) and _ends_phrase(word)
+    if form == "thus":
+        # He speaks thus
+        return _is_after_head(word)
     if form == "then":
-        return relation in ("obl", "nmod")
+        # Now and then
+        return relation in ("obl", "nmod") or (
+            _form_after(word, -1) == "and" and _form_after(word, -2) == "now"
+        )
     return form in ("if", "when") and _is_question_word(word)
 
 
@@ -430,16 +447,56 @@ def _relation(word: TreeWord) -> str:
 
 
 def _form_after(word: TreeWord, distance: int) -> str:
-    """Form of the word at a distance after a word, an empty string past the end of the text"""
+    """Form of the word at a distance after a word, an empty string out of the text"""
     words = word.tree.words
     index = word.index + distance
-    return words[index].form.lower() if index < len(words) else ""
+    return words[index].form.lower() if 0 <= index < len(words) else ""
 
 
 def _follows_word(word: TreeWord) -> bool:
     """Whether a word, no mark or start of the sentence, stands before a word"""
     before = word.tree.words[word.index - 1] if word.index else None
     return before is not None and before.sentence == word.sentence and before.upos != "PUNCT"
+
+
+def _ends_phrase(word: TreeWord) -> bool:
+    """Whether a mark or the end of the sentence stands after a word"""
+    words = word.tree.words
+    after = words[word.index + 1] if word.index + 1 < len(words) else None
+    return after is None or after.sentence != word.sentence or after.upos == "PUNCT"
+
+
+def _ends_clause(word: TreeWord) -> bool:
+    """Whether a word ends its clause, with the comma of a speech too: “Exactly so,” said Alice"""
+    return _ends_phrase(word) and (
+        _form_after(word, 1) != "," or _form_after(word, 2) in CLOSING_QUOTES
+    )
+
+
+def _is_inside_clause(word: TreeWord) -> bool:
+    """Whether so stands inside its clause and opens none: it so fell out, to do so"""
+    if not _follows_word(word) or _form_after(word, -1) in ("and", "or", "but", "&"):
+        return False
+    return _ends_clause(word) or (
+        word.head is not None
+        and any(
+            child.index < word.index
+            and _relation(child) in ("nsubj", "csubj", "aux", "cop", "mark", "case", "det")
+            for child in word.head.children
+        )
+    )
+
+
+def _stands_for_clause(word: TreeWord) -> bool:
+    """Whether so stands for the clause before: so did I, so it was"""
+    first, second = word.tree.words[word.index + 1 : word.index + 3] or (None, None)
+    return (
+        first is not None
+        and second is not None
+        and {first.upos, second.upos} == {"AUX", "PRON"}
+        and _ends_phrase(second)
+        and (first.upos == "AUX" or _ends_clause(second))
+    )
 
 
 def _is_after_head(word: TreeWord) -> bool:
@@ -475,6 +532,9 @@ def _is_adverb_yet(word: TreeWord) -> bool:
         return False
     before = sentence[position - 1]
     after = sentence[position + 1].upos if position + 1 < len(sentence) else None
+    # As yet, have yet been conducted
+    if before.form.lower() == "as" or before.upos == "AUX" == after:
+        return True
     return not (
         before.upos == "PUNCT"
         or before.form.lower() in ("and", "but")

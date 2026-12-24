@@ -93,7 +93,7 @@ transcribe(word)
 
 Transcribes a word into its sounds, those `PhonStats` counts: the first pronunciation of the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), American, in the symbols of the International Phonetic Alphabet. The vowel of `cut` is ə without stress (`sofa`), and the vowel of `bird` and `water` is two sounds, ɜ r and ə r. The pronunciation is that of the word alone, so `the` is ð ə before a vowel too.
 
-A word missing from the dictionary is read by its parts, as [`count_syllables`](../syllables.md#count_syllables) counts it, and a part that is no word of the dictionary by its letters: every letter takes the sounds it most often has in the dictionary among the same neighbours. On a held-out fifth of the dictionary these rules read 89% of the sounds right and more than half of the words without a mistake. Digits and words without a vowel letter (`CSS`) have no sounds.
+A word missing from the dictionary is read by its parts, as [`count_syllables`](../syllables.md#count_syllables) counts it, and a part that is no word of the dictionary by its letters: every letter takes the sounds it most often has in the dictionary among the same neighbours. On a held-out fifth of the dictionary these rules read 89% of the sounds right and more than half of the words without a mistake. Digits and words without a vowel letter (`hmpf`) have no sounds, but an abbreviation in capitals is read by its letters (`NHS`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

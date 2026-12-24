@@ -326,6 +326,15 @@ class EnglishLiterature(Dataset):
 
         Returns:
             iterator[str]: Texts
+
+        Raises:
+            ParameterError: If the genre is unknown, the author, the title or the country is not
+                a string or a year is not an integer, or the earliest year is greater than
+                the latest
+            ParameterError: If a length is not an integer, not greater than 0 or the minimum is
+                greater than the maximum
+            ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         fields, lengths = self._get_filters(
             genre, author, title, country, year_from, year_to, min_len, max_len
@@ -372,6 +381,7 @@ class EnglishLiterature(Dataset):
             ParameterError: If a length is not an integer, not greater than 0 or the minimum is
                 greater than the maximum
             ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         fields, lengths = self._get_filters(
             genre, author, title, country, year_from, year_to, min_len, max_len

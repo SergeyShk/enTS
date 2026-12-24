@@ -16,14 +16,17 @@ The number of vowels in the pronunciation of a word. A word missing from the dic
 | a word with a hyphen or a period | the sum of its runs of letters | COVID-19 - 2, xml-based - 4 |
 | letters glued to a digit | no syllables | 21st, 1990s - 0 |
 | a word of the dictionary with `-s` or `-ed` | the word, with a syllable more after a sibilant or after `t` and `d` | intuitions - 4, affectioned - 3 |
+| a verb with the old `-est` or `-eth` | the verb with a syllable | growest - 2 |
 | an apostrophe for a vowel, as in verse | the word of the dictionary without the vowel | heav'n - 1, confin'd - 2 |
 | an `e` with an accent in `-èd` | a syllable | fixèd - 2 |
-| a British spelling | the American word of the dictionary | organised - 3, favourable - 4 |
-| `un-`, `re-`, `dis-`, `mis-`, `non-` or `pre-` before a word of the dictionary | the word with the syllable of the prefix | untamed - 2 |
+| a British or an old spelling | the American word of the dictionary | organised - 3, favourable - 4, surprized - 2 |
+| an adverb in `-ly` | the adjective of the dictionary with a syllable | sublimely - 3, tolerably - 4 |
+| `un-`, `re-`, `dis-`, `mis-`, `non-`, `pre-`, `en-`, `im-`, `in-`, `trans-` or `with-` before a word of the dictionary | the word with the syllable of the prefix | untamed - 2 |
+| capitals without a vowel letter | the names of the letters | NHS - 3, MPs - 2 |
 | a compound of two words of the dictionary, each of at least four letters | the sum of the two | datasheet - 3 |
 | any other word | a spelling rule over the vowel letters | gamification - 5 |
 
-Words missing from the dictionary are counted right in 95% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (`Dvořák`), the ligatures `æ` and `œ` read as `ae` and `oe` (`Cæsar` - 2), titles in full (`Dr.` - 2, as doctor), and a word without a vowel letter, such as the abbreviation `CSS`, has no syllables.
+Words missing from the dictionary are counted right in 95% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (`Dvořák`), the ligatures `æ` and `œ` read as `ae` and `oe` (`Cæsar` - 2), titles in full (`Dr.` - 2, as doctor), and another word without a vowel letter (`hmpf`) has no syllables. An abbreviation with a vowel letter that the dictionary lacks is read as a word (`IMF` - 1).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -154,7 +157,7 @@ Raises:
     ``` python
     from ents.syllables import word_stresses
 
-    word_stresses("understand"), word_stresses("datasheet"), word_stresses("CSS")
+    word_stresses("understand"), word_stresses("datasheet"), word_stresses("hmpf")
     ```
 
 === "Result"

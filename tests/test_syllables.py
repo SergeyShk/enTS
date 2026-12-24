@@ -56,15 +56,42 @@ WORDS = [
     # Suffixes that are words of the dictionary make no compound
     ("capering", 3, [0], 0),
     ("harbours", 2, [0], 0),
+    # The u of qu is no vowel
+    ("quoits", 1, [0], 0),
     # A word of the dictionary with -s
     ("intuitions", 4, [0, 2], 2),
     # The spelling rule
     ("gamification", 5, [3], 3),
     ("brexiteer", 3, [2], 2),
     ("mansplaining", 3, [0], 0),
+    # Adverbs by their adjectives
+    ("sublimely", 3, [1], 1),
+    ("tolerably", 4, [0], 0),
+    ("steadily", 3, [0], 0),
+    ("heroically", 4, [0, 1], 1),
+    ("supposedly", 4, [1], 1),
+    # Old spellings
+    ("confest", 2, [1], 1),
+    ("drest", 1, [0], 0),
+    ("controul", 2, [1], 1),
+    ("surprized", 2, [1], 1),
+    ("musick", 2, [0], 0),
+    ("dropt", 1, [0], 0),
+    # Old endings of a verb
+    ("growest", 2, [0], 0),
+    ("owest", 2, [0], 0),
+    ("seest", 2, [0], 0),
+    ("carrieth", 3, [0], 0),
+    ("grow'st", 1, [0], 0),
+    # Capitals without a vowel letter, no Roman numerals
+    ("NHS", 3, [0, 1, 2], 2),
+    ("MPs", 2, [0, 1], 1),
+    ("NHS’s", 4, [0, 1, 2], 2),
+    ("non-WTC", 6, [0, 1, 4, 5], 5),
+    ("PhDs", 3, [0, 1, 2], 2),
+    ("XX", 0, [], None),
     # No vowels
-    ("CSS", 0, [], None),
-    ("PS", 0, [], None),
+    ("hmpf", 0, [], None),
     ("hmm", 0, [], None),
     ("", 0, [], None),
 ]
@@ -155,10 +182,16 @@ def test_case_and_apostrophe():
     assert count_syllables("don’t") == count_syllables("don't") == 1
 
 
+def test_marks_of_typesetting():
+    """The soft hyphens and the ligatures of a text of a PDF"""
+    assert word_stresses("com\u00admit\u00adtee") == word_stresses("committee")
+    assert count_syllables("eﬃcient") == count_syllables("efficient") == 3
+
+
 def test_stress_type():
     words = ("today", "water", "beautiful", "comfortable")
     assert tuple(stress_type(word) for word in words) == STRESS_TYPES
-    assert stress_type("CSS") is None
+    assert stress_type("hmpf") is None
 
 
 def test_dictionary():
@@ -237,7 +270,8 @@ def test_dictionary():
         ("BMW", "bmw"),
         ("FBI", "f b i"),
         ("CNN", "c n n"),
-        ("CSS", ""),
+        ("NHS", "n h s"),
+        ("hmpf", ""),
         ("1990s", ""),
         ("", ""),
     ],

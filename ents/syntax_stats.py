@@ -27,11 +27,10 @@ from anyts.syntax_stats import (
     has_agent as has_agent,
     is_prep_complement as is_prep_complement,
     is_root,
-    is_subordinating_mark as is_subordinating_mark,
     phrase_len as phrase_len,
     subtree_len as subtree_len,
 )
-from anyts.utils import fold_form, has_feature, safe_divide, unchecked
+from anyts.utils import check_tree_word, fold_form, has_feature, safe_divide, unchecked
 
 from .constants import (
     GERUND_PERIPHRASIS_VERBS,
@@ -73,7 +72,6 @@ _calc_valency = unchecked(calc_valency)
 _get_words = unchecked(get_words)
 _has_agent = unchecked(has_agent)
 _is_root = unchecked(is_root)
-_is_subordinating_mark = unchecked(is_subordinating_mark)
 _phrase_len = unchecked(phrase_len)
 _has_feature = unchecked(has_feature)
 _core_is_clause_head = unchecked(anyts.syntax_stats.is_clause_head)
@@ -81,6 +79,7 @@ _core_is_infinitive_clause_head = unchecked(anyts.syntax_stats.is_infinitive_cla
 _core_is_infinitive_clause = unchecked(anyts.syntax_stats.is_infinitive_clause)
 _core_is_predicate = unchecked(anyts.syntax_stats.is_predicate)
 _core_is_participle_clause = unchecked(anyts.syntax_stats.is_participle_clause)
+_core_is_subordinating_mark = unchecked(anyts.syntax_stats.is_subordinating_mark)
 _core_is_subordinate_clause_head = unchecked(anyts.syntax_stats.is_subordinate_clause_head)
 _core_predicate_form = unchecked(anyts.syntax_stats.predicate_form)
 
@@ -345,7 +344,7 @@ def _is_gerund(word: TreeWord) -> bool:
         if markers:
             # With the prices rising is a participle with a subject of its own
             return not any(
-                _is_subordinating_mark(marker, subordinating_marks=PARTICIPLE_MARKS)
+                _core_is_subordinating_mark(marker, subordinating_marks=PARTICIPLE_MARKS)
                 or (subject and marker.form.lower() == "with")
                 for marker in markers
             )
@@ -524,6 +523,24 @@ def is_clause_head(word: TreeWord) -> bool:
     return _core_is_clause_head(
         word, is_infinitive_periphrasis=_is_infinitive_periphrasis, verb_form=_verb_form
     )
+
+
+@_takes_word
+def is_subordinating_mark(word: TreeWord) -> bool:
+    """
+    Checking whether a mark is a subordinating conjunction
+
+    Description:
+        A mark of SUBORDINATING_MARKS (because, although, that), but not the to of an
+        infinitive
+
+    Arguments:
+        word (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+    """
+    return _core_is_subordinating_mark(word, subordinating_marks=SUBORDINATING_MARKS)
 
 
 @_takes_word
@@ -932,7 +949,9 @@ def is_split_predicate_noun(word: TreeWord, *, verb: TreeWord | None = None) -> 
     Returns:
         bool: Result of the check
     """
-    verb = verb or word.head
+    if verb is not None:
+        check_tree_word(verb)
+    verb = word.head if verb is None else verb
     if verb is None or word.upos != "NOUN" or word.deprel not in SPLIT_PREDICATE_DEPS:
         return False
     if _is_fixed_expression(word, verb):

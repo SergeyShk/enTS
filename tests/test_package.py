@@ -5,21 +5,49 @@ import re
 import subprocess
 import sys
 import time
+import tomllib
+from itertools import chain
 from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 from packaging.requirements import Requirement
+from packaging.version import Version
 
 import ents
 import ents.datasets
 
 ROOT = Path(__file__).parent.parent
+PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+VERSION = Version(PROJECT["version"])
 
 
 def test_version():
     assert ents.__version__ == importlib.metadata.version("pyents")
     assert "__version__" in ents.__all__
+
+
+def test_version_of_the_citation():
+    """Zenodo takes the version of a release from the file"""
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    cited = Version(re.search(r"^version: (\S+)$", citation, re.MULTILINE)[1])
+    assert cited < VERSION if VERSION.is_devrelease else cited == VERSION
+
+
+@pytest.mark.skipif(VERSION.is_devrelease, reason="the files name the last release")
+def test_version_of_a_release():
+    version = f"{VERSION.major}.{VERSION.minor}"
+    notebooks = sorted((ROOT / "examples").glob("*.ipynb"))
+    for path in (*notebooks, ROOT / "examples" / "README.md", ROOT / "docs" / "examples.md"):
+        assert f"enTS {version} or newer" in path.read_text(encoding="utf-8"), path.name
+    for path in notebooks:
+        text = path.read_text(encoding="utf-8")
+        assert f"< ({VERSION.major}, {VERSION.minor}):" in text, path.name
+        assert f">={version}" in text, path.name
+    template = ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml"
+    assert f"ents {VERSION} (" in template.read_text(encoding="utf-8")
+    extras = chain.from_iterable(PROJECT["optional-dependencies"].values())
+    assert ".dev" not in " ".join((*PROJECT["dependencies"], *extras))
 
 
 def test_metadata():

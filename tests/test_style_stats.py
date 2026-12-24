@@ -1,5 +1,6 @@
 from math import isnan
 
+import anyts.style_stats
 import pytest
 
 from ents import StyleStats, SyntaxStats, WordsExtractor
@@ -125,6 +126,8 @@ def test_keyword_density():
 
 def test_verbal_nouns(ss):
     assert calc_verbal_nouns(["decision", "project", "payment", "house"]) == 50.0
+    # The nouns of no verb
+    assert calc_verbal_nouns(["compassion", "regiment", "vengeance", "unemployment"]) == 0
     assert isnan(calc_verbal_nouns([]))
     assert calc_verbal_nouns(noun_lemmas(parse_document(OFFICIALESE))) == ss.verbal_nouns
     # to review is a verb, the review a noun
@@ -232,6 +235,16 @@ def test_parentheticals_of_words():
     assert StyleStats(RIDDLE).is_parenthetical("However")
     with pytest.raises(SourceTypeError):
         is_parenthetical(5)
+
+
+def test_hook_of_the_core():
+    """StyleStats overrides a private method, which a new version of the core may rename"""
+    assert "_parenthetical_spans" in vars(anyts.style_stats.StyleStats)
+
+
+def test_thus():
+    assert StyleStats("When I thus awoke, she spoke thus to me.").parentheticals == 0
+    assert StyleStats("It was late; thus, we left.").markers()["parentheticals"] == ("thus",)
 
 
 def test_expand_phrases():

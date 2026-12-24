@@ -58,6 +58,9 @@ def test_participles_and_pronouns(freq_dict):
 def test_negative_keywords(freq_dict):
     keywords = keyness(["cat"] * 5, freq_dict, positive=False, top_n=3)
     assert [keyword.word for keyword in keywords] == ["the", "of", "be"]
+    # The possessive of a list of words stays in its word
+    assert "'s" not in counts(["Alice's", "cat"] * 5, freq_dict, positive=False)
+    assert "'s" in counts("The cat sleeps.", freq_dict, positive=False)
     # The least frequency is only an upper bound for a word out of the dictionary
     target = {"cat": 100_000_000, "felinologist": 1}
     assert "felinologist" not in counts(target, freq_dict, positive=False)

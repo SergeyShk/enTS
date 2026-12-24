@@ -338,7 +338,8 @@ VERBAL_NOUN_LEMMAS = frozenset(
 # Frequent nouns with those suffixes that name no action
 VERBAL_NOUN_EXCLUDED = frozenset(
     {
-        "ambition", "ammunition", "aviation", "caution", "civilization", "coalition",
+        "affection", "ambition", "ammunition", "auction", "aviation", "caution", "civilization",
+        "coalition", "compassion", "federation", "insurrection", "procession",
         "commission", "education", "intersection", "organization", "profession",
         "condition", "constitution", "convention", "corporation", "destination", "discretion",
         "duration", "edition", "emotion", "equation", "exception", "faction", "fiction",
@@ -352,16 +353,17 @@ VERBAL_NOUN_EXCLUDED = frozenset(
         "television", "tension", "version",
         "apartment", "basement", "cement", "department", "document", "element", "environment",
         "equipment", "fragment", "garment", "government", "instrument", "ligament", "moment",
-        "monument", "ornament", "parliament", "pavement", "segment", "sentiment", "testament",
-        "tournament",
+        "monument", "ornament", "parliament", "pavement", "regiment", "sediment", "segment",
+        "sentiment", "supplement", "testament", "tournament", "unemployment",
         "abundance", "accordance", "ambulance", "appliance", "arrogance", "balance", "chance",
-        "circumstance", "dance",
+        "circumstance", "countenance", "dance",
         "distance", "elegance", "finance", "fragrance", "ignorance", "importance", "instance",
-        "insurance", "relevance", "romance", "significance", "substance",
+        "insurance", "relevance", "romance", "significance", "substance", "vengeance",
         "absence", "audience", "coincidence", "conference", "confidence", "conscience",
         "consequence", "convenience", "credence", "difference", "essence", "evidence", "excellence",
-        "experience", "fence", "independence", "innocence", "intelligence", "patience",
-        "presence", "prominence", "residence", "science", "sentence", "sequence", "silence", "violence",
+        "experience", "fence", "impatience", "independence", "indifference", "innocence", "intelligence", "patience",
+        "negligence", "presence", "prevalence", "prominence", "residence", "science", "sentence", "sequence", "silence",
+        "turbulence", "violence",
     }
 )  # fmt: skip
 
@@ -392,6 +394,14 @@ SYNTAX_STATS_DESC = {
 
 # Lists of familiar words by their size
 DALE_LISTS = (3000, 769)
+# British spellings of the words of the lists
+BRITISH_FAMILIAR_WORDS = {
+    "aeroplane": "airplane", "axe": "ax", "centre": "center", "colour": "color",
+    "coloured": "colored", "cosy": "cozy", "defence": "defense", "favour": "favor",
+    "favourite": "favorite", "grey": "gray", "harbour": "harbor", "honour": "honor",
+    "neighbour": "neighbor", "neighbourhood": "neighborhood", "plough": "plow",
+    "theatre": "theater", "tyre": "tire", "waggon": "wagon", "woollen": "woolen",
+}  # fmt: skip
 # Grades of the school by the score of the Dale-Chall formula
 DALE_CHALL_LEVELS = (
     (10, "grade 16 and above, college graduate"),
@@ -794,7 +804,7 @@ SET_OFF_PARENTHETICALS = frozenset(
         "in brief", "in general", "in particular", "in short", "in the end", "in the first place",
         "in theory", "in turn", "indeed", "likewise", "mind you", "naturally", "obviously",
         "on the whole", "overall", "personally", "second", "similarly", "simply put",
-        "specifically", "surprisingly", "that is", "that said", "then again", "third",
+        "specifically", "surprisingly", "that is", "that said", "then again", "third", "thus",
         "to be exact", "to be fair", "to be frank", "to be honest", "to be precise", "to be sure",
         "to begin with", "to conclude", "to start with", "to sum up", "to summarise",
         "to summarize", "to tell the truth", "what is more", "what's more", "you know", "you see",
@@ -814,7 +824,6 @@ PARENTHETICAL_BLOCKED_AFTER = {
     "in addition": frozenset({"to"}),
     "in contrast": frozenset({"to", "with"}),
     "on balance": frozenset({"sheet", "sheets"}),
-    "thus": frozenset({"far"}),
 }  # fmt: skip
 
 COHESION_STATS_DESC = anyts.constants.COHESION_STATS_DESC

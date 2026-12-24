@@ -89,7 +89,7 @@ def test_sound_classes():
         ("gamification", "g ə m ə f ə k eɪ ʃ ə n"),
         ("tilled", "t ɪ l d"),
         # No sounds
-        ("CSS", ""),
+        ("hmpf", ""),
         ("2020", ""),
         ("", ""),
     ],
@@ -115,7 +115,7 @@ def test_transcribe_is_case_insensitive():
         ("narrate", "nɛr eɪt"),
         # A word that is not read by its letters
         ("BMW", "bi ɛm dʌb əl ju"),
-        ("CSS", ""),
+        ("hmpf", ""),
     ],
 )
 def test_syllable_sounds(word, expected):
@@ -125,7 +125,7 @@ def test_syllable_sounds(word, expected):
 
 @pytest.mark.parametrize(
     ("word", "expected"),
-    [("queue", "CCV"), ("box", "CVCC"), ("strengths", "CCCVCCCC"), ("poet", "CVVC"), ("CSS", "")],
+    [("queue", "CCV"), ("box", "CVCC"), ("strengths", "CCCVCCCC"), ("poet", "CVVC"), ("hmpf", "")],
 )
 def test_cv_pattern(word, expected):
     assert cv_pattern(word) == expected

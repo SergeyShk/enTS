@@ -37,7 +37,14 @@ from .constants import (
     STYLE_STATS_DESC,
 )
 from .exceptions import SourceError, SourceTypeError
-from .utils import _annotated, _get_morph_analyzer, _verb_lemmas, get_document, is_verbal_noun
+from .utils import (
+    _annotated,
+    _fold,
+    _get_morph_analyzer,
+    _verb_lemmas,
+    get_document,
+    is_verbal_noun,
+)
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -172,7 +179,7 @@ class StyleStats(anyts.style_stats.StyleStats):
 
     def normalize(self, word: str) -> str:
         """The form of fold_form with the straight apostrophe (what’s more - what's more)"""
-        return _normalize(word)
+        return _fold(word)
 
     def doc_words(self, document: Document) -> tuple[str, ...]:
         """The words of the core; the marks and the edges of the sentences between them serve
@@ -249,11 +256,6 @@ class StyleStats(anyts.style_stats.StyleStats):
         return len(self.forms) / self._n_sents
 
 
-def _normalize(word: str) -> str:
-    """The form of fold_form with the straight apostrophe"""
-    return fold_form(word).replace("’", "'")
-
-
 @lru_cache(maxsize=1024)
 def _split_hyphens(phrase: str) -> str:
     """A phrase with a hyphen in the words anySeg makes of it (win-win - win win, but e-mail)"""
@@ -300,7 +302,7 @@ def _is_parenthetical_in_context(
     if set_off is not None and set_off[end]:
         return True
     blocked = PARENTHETICAL_BLOCKED_AFTER.get(phrase, frozenset())
-    return end == len(text) or _normalize(text[end]) not in blocked
+    return end == len(text) or _fold(text[end]) not in blocked
 
 
 def noun_lemmas(doc: Document) -> list[str]:
@@ -456,20 +458,20 @@ def expand_phrases(text: Sequence[str], phrases: Collection[str]) -> dict[str, s
         (phrase, words)
         for phrase in in_order(phrases)
         for spelling in dict.fromkeys((phrase, _split_hyphens(phrase)))
-        if (words := _normalize(spelling).split())
+        if (words := _fold(spelling).split())
     ]
     expanded: dict[str, str] = {}
     for phrase, words in split:
         expanded.setdefault(" ".join(words), phrase)
     heads = {words[0] for _, words in split}
     forms: dict[str, list[str]] = {}
-    for form in dict.fromkeys(map(_normalize, text)):
+    for form in dict.fromkeys(map(_fold, text)):
         for lemma in _verb_lemmas(form):
             if lemma in heads:
                 forms.setdefault(lemma, []).append(form)
     for phrase, words in split:
         # The first part of a noun with a hyphen is no verb of the text (buy-in - bought in)
-        if words[0] != _normalize(phrase).split()[0]:
+        if words[0] != _fold(phrase).split()[0]:
             continue
         if words[0] in forms and _is_verb(words[0], alone=len(words) == 1):
             for form in forms[words[0]]:
@@ -511,7 +513,7 @@ def calc_academic_nausea(
         ParameterError: If top_n is not an integer or is below one
     """
     return anyts.style_stats.calc_academic_nausea(
-        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword, normalize=_normalize
+        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword, normalize=_fold
     )
 
 
@@ -549,7 +551,7 @@ def find_nausea_words(
         {'cat': 2}
     """
     return anyts.style_stats.find_nausea_words(
-        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword, normalize=_normalize
+        text, top_n=top_n, stopwords=stopwords, is_stopword=is_stopword, normalize=_fold
     )
 
 
@@ -579,7 +581,7 @@ def calc_water(text: Sequence[str], *, stopwords: Collection[str] | None = None)
             a list or a set of strings
     """
     return anyts.style_stats.calc_water(
-        text, stopwords=stopwords, is_water_word=is_stopword, normalize=_normalize
+        text, stopwords=stopwords, is_water_word=is_stopword, normalize=_fold
     )
 
 
@@ -605,7 +607,7 @@ def calc_phrase_density(text: Sequence[str], phrases: Collection[str]) -> float:
             a list or a set of strings
     """
     return anyts.style_stats.calc_phrase_density(
-        text, phrases, expand=expand_phrases, normalize=_normalize
+        text, phrases, expand=expand_phrases, normalize=_fold
     )
 
 
@@ -629,7 +631,7 @@ def calc_parentheticals(text: Sequence[str]) -> float:
     return anyts.style_stats.calc_parentheticals(
         text,
         phrases=PARENTHETICALS,
-        normalize=_normalize,
+        normalize=_fold,
         is_match=_is_parenthetical_in_context,
     )
 
@@ -662,6 +664,6 @@ def find_parentheticals(text: Sequence[str]) -> list[tuple[int, int]]:
     return anyts.style_stats.find_parentheticals(
         text,
         phrases=PARENTHETICALS,
-        normalize=_normalize,
+        normalize=_fold,
         is_match=_is_parenthetical_in_context,
     )

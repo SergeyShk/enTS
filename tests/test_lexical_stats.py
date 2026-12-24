@@ -74,6 +74,12 @@ def test_contractions(freq_dict):
     assert ls.p_beyond_top10000 == pytest.approx(1 / 16)
 
 
+def test_short_words(freq_dict):
+    """A word of three letters is in a band, one of two out of the list is in none"""
+    ls = LexicalStats("The gnu ate the ivy.", freq_dict=freq_dict)
+    assert (ls.p_beyond_top10000, ls.p_abbreviations) == (pytest.approx(1 / 5), 0)
+
+
 def test_proper_nouns(freq_dict):
     """A proper noun is looked up by its form, then by its lemma; the bands take the form"""
     ls = LexicalStats("The United States and Los Angeles", freq_dict=freq_dict)

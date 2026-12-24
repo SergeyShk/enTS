@@ -16,6 +16,7 @@ from ..exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
 from ..utils import (
     _OWN_LEMMA,
     _first_word,
+    _fold,
     _get_morph_analyzer,
     _load_once,
     _verb_lemmas,
@@ -127,7 +128,7 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         ('adam', 'adams')
     """
     check_word(word)
-    form = _POSSESSIVE.sub("", fold_form(word).replace("’", "'"))
+    form = _POSSESSIVE.sub("", _fold(word))
     if (
         pos == "PROPN"
         or form in _OWN_LEMMA

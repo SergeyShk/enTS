@@ -41,9 +41,20 @@ Raises:
 
 ## Dependency tree { #get_tree }
 
---8<-- "document.md:get_tree"
+``` {.python .signature}
+get_tree(document)
+```
 
-In enTS `get_tree` is imported from `ents.utils`, and `parse_document` gives the parsed document.
+The dependency tree of a parsed document, such as one of `parse_document`: its words, linked by their heads, and its sentences, a `Tree` of the [anyTS core](https://sergeyshk.github.io/anyTS/document/#get_tree). An empty document has an empty tree.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `document` | `Document` | - | Document with a dependency parse |
+
+Raises:
+
+- `SourceTypeError` - a value that is not a `Document`;
+- `SourceError` - a document with words but without a dependency parse.
 
 === "Code"
 

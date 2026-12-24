@@ -786,7 +786,15 @@ Over a whole test set the statistics move within ±8%, most of them within ±5%,
 
 --8<-- "stats/syntax_stats.md:get_phrase"
 
---8<-- "stats/syntax_stats.md:is_subordinating_mark"
+``` {.python .signature}
+is_subordinating_mark(word)
+```
+
+Checks whether a mark is a subordinating conjunction, one of `SUBORDINATING_MARKS`; the `to` of an infinitive is none.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `word` | `TreeWord` | - | Word of the tree |
 
 ## Chains of modifiers { #calc_modifier_chains }
 
