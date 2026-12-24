@@ -120,7 +120,7 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     ---
 
-    Keywords and key n-grams, collocations, the dispersion of a word, a KWIC concordance and the stylometry of authorship: Burrows's Delta, rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words
+    Keywords and key n-grams, collocations, the dispersion of a word, a KWIC concordance and the stylometry of authorship: Burrows's Delta, rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words; the [comparison of two corpora](corpus/compare.md) by 209 features of a text
 
     [:octicons-arrow-right-24: Corpus measures](corpus/keyness.md)
 
