@@ -12,19 +12,25 @@ The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/visuali
 
 --8<-- "visualizers/vocabulary.md:frequency_spectrum_plot"
 
+The lemmas of *The War of the Worlds* by H. G. Wells from the [collection of literature](../datasets/englishliterature.md):
+
 ``` python
 import matplotlib.pyplot as plt
 
 from ents import WordsExtractor
+from ents.datasets import EnglishLiterature
 from ents.visualizers import frequency_spectrum_plot, heaps_plot
 
-text = (
-    "The cat was at the window and watched the birds. The birds flew away and the cat "
-    "fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."
-)
-words = WordsExtractor(lowercase=True).extract(text)
+el = EnglishLiterature()
+el.download()
+text = next(el.get_texts(title="The War of the Worlds"))
+lemmas = WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True).extract(text)
 
-fig, (left, right) = plt.subplots(1, 2, figsize=(13, 4.5))
-heaps_plot(words, ax=left)
-frequency_spectrum_plot(words, ax=right)
+fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+heaps_plot(lemmas, ax=left)
+frequency_spectrum_plot(lemmas, ax=right)
 ```
+
+![Heaps' law and the frequency spectrum](../img/vocabulary.png){: .center }
+
+Of the 5151 lemmas of the novel 2250 occur once. The vocabulary grows faster again after 40,000 words, where the narrator describes the Martians and their machines from the ruined house.

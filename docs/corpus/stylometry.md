@@ -2,7 +2,7 @@
 
 --8<-- "corpus/stylometry.md:stylometry"
 
-The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/stylometry/) core, with the [profile of the function words](#function_words_profile) added as a feature of an author. The units of a text come from [`WordsExtractor`](../extractors/words.md) and [`CharNgramsExtractor`](../extractors/char_ngrams.md).
+The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/stylometry/) core, with the [profile of the function words](#function_words_profile) added as a feature of an author. The units of a text come from [`WordsExtractor`](../extractors/words.md) and [`CharNgramsExtractor`](../extractors/char_ngrams.md); the results are drawn by the [stylometric plots](../visualizers/stylometry.md).
 
 ## Burrows's Delta { #delta }
 

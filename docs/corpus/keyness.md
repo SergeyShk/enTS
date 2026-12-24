@@ -6,7 +6,7 @@ keyness(target, reference, *, measure='log_likelihood', min_freq=1, positive=Tru
 
 --8<-- "corpus/keyness.md:keyness"
 
-The function wraps `keyness` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) core and also takes the [frequency dictionary](../datasets/freqdict.md) `FreqDict` as the reference; `FrequencyReference` is in `ents.corpus` next to it. Words are extracted with [`WordsExtractor`](../extractors/words.md), the same way for both corpora.
+The function wraps `keyness` of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/keyness/) core and also takes the [frequency dictionary](../datasets/freqdict.md) `FreqDict` as the reference; `FrequencyReference` is in `ents.corpus` next to it. Words are extracted with [`WordsExtractor`](../extractors/words.md), the same way for both corpora; [`keyness_plot`](../visualizers/corpus.md#keyness_plot) draws the keywords.
 
 === "Code"
 

@@ -18,37 +18,51 @@ The words are extracted by [`WordsExtractor`](../extractors/words.md), in lower 
 
 --8<-- "visualizers/corpus.md:collocation_network"
 
+The plots of novels from the [collection of literature](../datasets/englishliterature.md), *The War of the Worlds* first of all:
+
 ``` python
 from ents import WordsExtractor
 from ents.constants import STOPWORDS
 from ents.corpus import collocations, keyness
+from ents.datasets import EnglishLiterature
 from ents.visualizers import collocation_network, dispersion_plot, keyness_plot
 
-we = WordsExtractor(lowercase=True)
-target = we.extract(
-    "The cat was at the window and watched the birds. The birds flew away and the cat "
-    "fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."
-)
-reference = we.extract(
-    "The dog was on the floor and slept. Then the dog ate and went back to sleep. "
-    "Tomorrow the dog will go for a walk."
+el = EnglishLiterature()
+el.download()
+wells = ("The War of the Worlds", "The Time Machine", "Tono-Bungay")
+james = ("Washington Square", "The Turn of the Screw", "The Ambassadors")
+novels = {title: next(el.get_texts(title=title)) for title in wells + james}
+
+# Where the characters and the motifs of The War of the Worlds occur
+words = WordsExtractor(lowercase=True).extract(novels["The War of the Worlds"])
+dispersion_plot(
+    words, ["martians", "cylinder", "ogilvy", "artilleryman", "brother", "curate", "weed"]
 )
 
-# Where the words occur in the text
-dispersion_plot(target, ["cat", "window", "birds"])
-
-# Keywords of the target against the reference
+# Keywords of Wells against Henry James, lemmas without stop words
+we = WordsExtractor(use_lexemes=True, lowercase=True, filter_nums=True, stopwords=STOPWORDS)
+lemmas = {title: we.extract(novel) for title, novel in novels.items()}
+target = [lemma for title in wells for lemma in lemmas[title]]
+reference = [lemma for title in james for lemma in lemmas[title]]
 keyness_plot(
-    keyness(target, reference, top_n=5),
-    keyness(target, reference, positive=False, top_n=5),
-    labels=("Cat", "Dog"),
+    keyness(target, reference, min_freq=5, top_n=10),
+    keyness(target, reference, positive=False, min_freq=5, top_n=10),
+    labels=("Wells", "James"),
 )
 
-# Network of the collocations without stop words
-content = WordsExtractor(lowercase=True, stopwords=STOPWORDS).extract(
-    "The cat was at the window and watched the birds. The birds flew away and the cat "
-    "fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."
+# Network of the collocations of The War of the Worlds
+graph = collocation_network(
+    collocations(
+        lemmas["The War of the Worlds"], window=3, min_freq=5, measure="log_likelihood", top_n=30
+    )
 )
-graph = collocation_network(collocations(content, window=2, min_freq=1, top_n=10))
 graph.render("network", format="png")
 ```
+
+![Lexical dispersion](../img/dispersion.png){: .center }
+
+![Chart of keywords](../img/keyness.png){: .center }
+
+![Network of collocations](../img/network.png){: .center }
+
+The dispersion shows how the novel is built: the astronomer Ogilvy belongs to its beginning, the artilleryman comes twice, the chapters of the narrator's brother part the first meeting with the curate from the days with him in the ruined house, and the red weed grows in the second book. Beside the names of the characters, the keywords of Wells are `machine`, `hill` and `road`, those of James `friend`, `miss` and `mrs.`. The network gathers the weapons of the Martians - the heat ray, the black smoke, the fighting machines - and the places of the war: Horsell Common, Maybury Hill, Primrose Hill.

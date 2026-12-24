@@ -2,7 +2,7 @@
 
 --8<-- "corpus/dispersion.md:dispersion"
 
-`ents.corpus` re-exports the function of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/dispersion/) core. Words are extracted with [`WordsExtractor`](../extractors/words.md).
+`ents.corpus` re-exports the function of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/dispersion/) core. Words are extracted with [`WordsExtractor`](../extractors/words.md); [`dispersion_plot`](../visualizers/corpus.md#dispersion_plot) draws where they occur in a text.
 
 === "Code"
 

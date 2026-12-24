@@ -574,20 +574,31 @@ The matplotlib plots take the axes `ax` and return `Axes`; the network of colloc
 import matplotlib.pyplot as plt
 from ents import WordsExtractor
 from ents.corpus import delta
+from ents.datasets import EnglishLiterature
 from ents.visualizers import dendrogram_plot, pca_plot
 
-texts = {
-    "A": "The cat was at the window and watched the birds. The birds flew away.",
-    "B": "The dog was on the floor and slept. Then the dog ate and slept again.",
-    "C": "Tomorrow the cat will go back to the window, but the dog will sleep.",
-}
+# Three novels by H. G. Wells and three by Henry James
+titles = (
+    "The War of the Worlds",
+    "The Time Machine",
+    "Tono-Bungay",
+    "Washington Square",
+    "The Turn of the Screw",
+    "The Ambassadors",
+)
+el = EnglishLiterature()
+el.download()
 we = WordsExtractor(lowercase=True)
-corpus = {name: we.extract(text) for name, text in texts.items()}
+novels = {title: we.extract(next(el.get_texts(title=title))) for title in titles}
 
-fig, (left, right) = plt.subplots(1, 2, figsize=(13, 5))
-dendrogram_plot(delta(corpus, n_mfw=5), ax=left)
-pca_plot(corpus, n_mfw=5, ax=right)
+fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+dendrogram_plot(delta(novels, n_mfw=200, variant="cosine"), ax=left)
+pca_plot(novels, n_mfw=200, ax=right)
 ```
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/stylometry.png" alt="Dendrogram and principal components of six novels" width="760">
+</p>
 
 More in the [documentation](https://sergeyshk.github.io/enTS/visualizers/zipf/).
 

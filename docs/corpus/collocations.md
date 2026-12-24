@@ -2,7 +2,7 @@
 
 --8<-- "corpus/collocations.md:collocations"
 
-`ents.corpus` re-exports the function of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/collocations/) core. Words are extracted with [`WordsExtractor`](../extractors/words.md).
+`ents.corpus` re-exports the function of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/collocations/) core. Words are extracted with [`WordsExtractor`](../extractors/words.md); [`collocation_network`](../visualizers/corpus.md#collocation_network) draws the collocations.
 
 === "Code"
 
