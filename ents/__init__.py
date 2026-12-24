@@ -23,6 +23,7 @@ from .exceptions import (
 from .extractors import CharNgramsExtractor, SentsExtractor, WordsExtractor
 from .lexical_stats import LexicalStats
 from .morph_stats import MorphStats
+from .phon_stats import PhonStats
 from .readability_stats import ReadabilityStats
 from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
@@ -53,6 +54,7 @@ __all__ = [
     "MissingDependencyError",
     "MorphStats",
     "ParameterError",
+    "PhonStats",
     "ReadabilityStats",
     "SentsExtractor",
     "SourceError",

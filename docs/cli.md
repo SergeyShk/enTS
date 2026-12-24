@@ -24,12 +24,13 @@ In enTS a text is split into sentences and tokens by anySeg once for all the cla
 | `unadapted_readability` | [`UnadaptedReadabilityStats`](stats/unadapted_readability_stats.md) |
 | `diversity` | [`DiversityStats`](stats/diversity_stats.md) |
 | `style` | [`StyleStats`](stats/style_stats.md) |
+| `phon` | [`PhonStats`](stats/phon_stats.md) |
 | `morph` | [`MorphStats`](stats/morph_stats.md) |
 | `lexical` | [`LexicalStats`](stats/lexical_stats.md) |
 | `syntax` | [`SyntaxStats`](stats/syntax_stats.md) |
 | `cohesion` | [`CohesionStats`](stats/cohesion_stats.md) |
 
-Without `-s` all nine are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
+Without `-s` all ten are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
 
 `ents download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, its error names this command, and `ents stats` and `ents report` exit with 1.
 

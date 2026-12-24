@@ -869,3 +869,20 @@ CONNECTOR_SPLIT_BY_MARKS = frozenset(
         "then again",
     }
 )  # fmt: skip
+# Sounds of the American pronunciation by the phones of ARPAbet; ER is a vowel and r (bird, water)
+SOUNDS = {
+    "AA": "ɑ", "AE": "æ", "AH": "ʌ", "AO": "ɔ", "AW": "aʊ", "AX": "ə", "AY": "aɪ", "EH": "ɛ",
+    "ER": "ɜ", "EY": "eɪ", "IH": "ɪ", "IY": "i", "OW": "oʊ", "OY": "ɔɪ", "UH": "ʊ", "UW": "u",
+    "B": "b", "CH": "tʃ", "D": "d", "DH": "ð", "F": "f", "G": "g", "HH": "h", "JH": "dʒ", "K": "k",
+    "L": "l", "M": "m", "N": "n", "NG": "ŋ", "P": "p", "R": "r", "S": "s", "SH": "ʃ", "T": "t",
+    "TH": "θ", "V": "v", "W": "w", "Y": "j", "Z": "z", "ZH": "ʒ",
+}  # fmt: skip
+# Sounds of the transcription by class
+VOWEL_SOUNDS = frozenset(
+    {
+        "ɑ", "æ", "ʌ", "ə", "ɔ", "aʊ", "aɪ", "ɛ", "ɜ", "eɪ", "ɪ", "i", "oʊ", "ɔɪ", "ʊ", "u",
+    }
+)  # fmt: skip
+SONORANT_SOUNDS = frozenset({"m", "n", "ŋ", "l", "r", "w", "j"})
+VOICED_SOUNDS = frozenset({"b", "d", "g", "v", "ð", "z", "ʒ", "dʒ"})
+VOICELESS_SOUNDS = frozenset({"p", "t", "k", "f", "θ", "s", "ʃ", "h", "tʃ"})

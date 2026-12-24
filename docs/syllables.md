@@ -1,6 +1,6 @@
 # Syllables and stress
 
-The `ents.syllables` module counts the syllables of an English word and finds its stress by the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), built into the library: 126,052 words in the American pronunciation. A word takes its first pronunciation in the dictionary. A word the dictionary lacks is analyzed by its parts and by a spelling rule.
+The `ents.syllables` module counts the syllables of an English word, divides it into them and finds its stress by the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), built into the library: 126,052 words in the American pronunciation. A word takes its first pronunciation in the dictionary. A word the dictionary lacks is analyzed by its parts and by a spelling rule.
 
 ## Syllable count { #count_syllables }
 
@@ -43,6 +43,48 @@ Raises:
     (3, 3, 0)
     ```
 
+## Division into syllables { #syllabify }
+
+``` {.python .signature}
+syllabify(word)
+```
+
+The written syllables of a word. The sounds of its pronunciation are divided first, then its letters by the sounds they stand for:
+
+| Rule | Example |
+| :--- | :------ |
+| the consonants between two vowels go to the next syllable as far as a word may begin with them | se-cret, coun-try |
+| a stressed short vowel keeps one of them | cit-y, sys-tem |
+| an `s` before a consonant stays after a vowel | dis-play |
+| a silent `e` ends its syllable | hope-less |
+| every syllable has a letter of a doubled consonant | hap-py |
+
+The division follows the sounds, not the suffixes, so it differs from the hyphenation of a dictionary in words such as rea-so-ning. The syllables are in lower case, without hyphens and digits. They are as many as [`count_syllables`](#count_syllables) finds, but a word that is not read by its letters (`Dr.`, `BMW`) is one piece.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `word` | `str` | - | Word |
+
+Returns an empty list for a word without syllables.
+
+Raises:
+
+- `SourceTypeError` - a word that is not a string.
+
+=== "Code"
+
+    ``` python
+    from ents.syllables import syllabify
+
+    syllabify("beautiful"), syllabify("happiness"), syllabify("well-known")
+    ```
+
+=== "Result"
+
+    ```
+    (['beau', 'ti', 'ful'], ['hap', 'pi', 'ness'], ['well', 'known'])
+    ```
+
 ## Word stress { #word_stress }
 
 ``` {.python .signature}
@@ -57,7 +99,7 @@ A word missing from the dictionary is stressed by its ending:
 | :----- | :----- | :------ |
 | `-tion`, `-ic`, `-ical`, `-ity`, `-ial`, `-ian`, `-ious`, `-ient`, `-ience` and the like | the syllable before the ending | ga-mi-fi-**ca**-tion |
 | `-ee`, `-eer`, `-ese`, `-ette`, `-esque`, `-ique`, `-oon` and the like | the last syllable | brex-i-**teer** |
-| any other | the third syllable from the end, the first one of a shorter word | **man**-splain-ing |
+| any other | the third syllable from the end, the first one of a shorter word | **man**-splai-ning |
 
 The stress of a word missing from the dictionary is right in 78% of cases, as measured on a held-out fifth of the dictionary.
 

@@ -8,6 +8,7 @@ from ents.syllables import (
     _rule_stress,
     count_syllables,
     stress_type,
+    syllabify,
     word_stress,
     word_stresses,
 )
@@ -28,6 +29,8 @@ WORDS = [
     ("Stillman's", 2, [0], 0),
     ("Hamas's", 3, [0, 1], 1),
     ("Bush’s", 2, [0], 0),
+    ("cache's", 2, [0], 0),
+    ("Bach's", 1, [0], 0),
     # Runs of letters, stressed on the last one; letters glued to a digit have no syllables
     ("COVID-19", 2, [0], 0),
     ("xml-based", 4, [0, 1, 2, 3], 3),
@@ -162,11 +165,90 @@ def test_dictionary():
     cmudict = _cmudict()
     assert len(cmudict) == 126_052
     # Variants follow the first pronunciation: every(2) has two syllables
-    assert cmudict["every"] == "100"
-    assert all("1" in pattern for pattern in cmudict.values() if pattern)
+    assert cmudict["every"] == "EH1 V ER0 IY0"
 
 
-@pytest.mark.parametrize("function", [count_syllables, word_stress, word_stresses, stress_type])
+@pytest.mark.parametrize(
+    ("word", "expected"),
+    [
+        # The groups of the beginning of a word go to the next syllable
+        ("secret", "se cret"),
+        ("country", "coun try"),
+        ("extra", "ex tra"),
+        # A stressed short vowel keeps a consonant, a long one does not
+        ("city", "cit y"),
+        ("father", "fa ther"),
+        ("dreary", "drea ry"),
+        # An s before a consonant stays after a vowel
+        ("system", "sys tem"),
+        ("display", "dis play"),
+        ("understand", "un der stand"),
+        # Silent letters and the letters of one sound
+        ("hopeless", "hope less"),
+        ("unknown", "un known"),
+        ("rewrite", "re write"),
+        ("review", "re view"),
+        ("nephew", "neph ew"),
+        ("someone", "some one"),
+        ("table", "ta ble"),
+        ("fire", "fi re"),
+        ("nation", "na tion"),
+        ("beautiful", "beau ti ful"),
+        ("dangerous", "dan ger ous"),
+        ("pious", "pi ous"),
+        ("director", "di rec tor"),
+        ("firearm", "fi re arm"),
+        ("graveyard", "grave yard"),
+        ("employee", "em ploy ee"),
+        ("diarrhea", "di ar rhe a"),
+        # The vowel of er and ur belongs to a letter before an r
+        ("around", "a round"),
+        ("powered", "pow ered"),
+        ("vigorous", "vig or ous"),
+        ("our", "ou r"),
+        # Of a doubled consonant every syllable has a letter
+        ("happy", "hap py"),
+        ("bottle", "bot tle"),
+        ("coffee", "cof fee"),
+        ("missouri", "mis sou ri"),
+        ("hilltop", "hill top"),
+        ("application", "ap pli ca tion"),
+        ("address", "ad dress"),
+        ("classroom", "class room"),
+        # Lower case, without hyphens and digits, with the diacritics and the apostrophes
+        ("Well-Known", "well known"),
+        ("make-up", "make up"),
+        ("state-of-the-art", "state of the art"),
+        ("COVID-19", "co vid"),
+        ("Dvořák", "dvo řák"),
+        ("Cæsar", "cae sar"),
+        ("Bush’s", "bush 's"),
+        ("sofa's", "so fa's"),
+        ("church's", "chur ch's"),
+        ("İstanbul's", "is tan bul's"),
+        # A word missing from the dictionary
+        ("datasheet", "da ta sheet"),
+        ("gamification", "ga mi fi ca tion"),
+        # The words that are not read by their letters
+        ("Dr.", "dr"),
+        ("Mr.", "mr"),
+        ("Prof.", "prof"),
+        ("Gen.'s", "gen.'s"),
+        ("BMW", "bmw"),
+        ("FBI", "f b i"),
+        ("CNN", "c n n"),
+        ("CSS", ""),
+        ("1990s", ""),
+        ("", ""),
+    ],
+)
+def test_syllabify(word, expected):
+    assert syllabify(word) == expected.split()
+
+
+@pytest.mark.parametrize(
+    "function", [count_syllables, syllabify, word_stress, word_stresses, stress_type]
+)
 def test_word_type(function):
     with pytest.raises(SourceTypeError, match="The word must be a string, not int"):
         function(1)

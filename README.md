@@ -24,7 +24,7 @@
 
 ---
 
-**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
+**enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/pipeline.svg" alt="How enTS computes the statistics" width="760">
@@ -32,11 +32,12 @@
 
 * **[Object extraction](https://sergeyshk.github.io/enTS/extractors/sentences/)** - configurable sentence, word and character N-gram tokenizers that know the abbreviations, the contractions and the numbers of English, the lemmas of the words and the paragraphs of a text
 * **[Document parse](https://sergeyshk.github.io/enTS/document/)** - the lemmas, the parts of speech and the features of the words in the context of the sentence and the dependency tree, in the annotation of Universal Dependencies
-* **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the syllables and the stresses of a word by the CMU Pronouncing Dictionary, with a rule for the words it lacks
+* **[Syllables and stress](https://sergeyshk.github.io/enTS/syllables/)** - the number of the syllables of a word, its division into them and its stresses by the CMU Pronouncing Dictionary, with rules for the words it lacks
 * **[Basic statistics](https://sergeyshk.github.io/enTS/stats/basic_stats/)** - counts of sentences, words, letters, syllables and punctuation marks by type, with distributions, normalized shares and the entropies of word lengths
 * **[Readability metrics](https://sergeyshk.github.io/enTS/stats/readability_stats/)** - Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG, Gunning fog, FORCAST, Linsear Write, Powers-Sumner-Kearl, EFLAW, the Strain index, ELF, Wheeler-Smith, LIX and RIX, Dale-Chall and Spache by the lists of familiar words, with a consensus grade, the grades of the United States and reading time, and formulas of other languages with their own coefficients
 * **[Lexical diversity metrics](https://sergeyshk.github.io/enTS/stats/diversity_stats/)** - 34 metrics: TTR and its variations, MATTR, MSTTR, MTLD and MAMTLD, HD-D, Simpson's and Yule's indices, entropy, Orlov's Z, the burstiness of the lexemes, Zipf's and Heaps' laws
 * **[Style metrics](https://sergeyshk.github.io/enTS/stats/style_stats/)** - the SEO indicators of Advego and Text.ru (nausea, water content, spam score, naturalness by Zipf's law, keyword density), the markers of the officialese style by the guides to plain English - verbal nouns, compound prepositions, parenthetical expressions and clichés - and its norms of the sentence length and the passive
+* **[Phonostatistics](https://sergeyshk.github.io/enTS/stats/phon_stats/)** - the sounds of the words by the pronouncing dictionary: the vowels, the sonorants and the obstruents, the clusters of consonants, the hiatuses, the indices of alliteration and assonance, the open syllables
 * **[Morphological statistics](https://sergeyshk.github.io/enTS/stats/morph_stats/)** - the parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of `be`, the contractions, the adverbs in `-ly`
 * **[Lexical sophistication statistics](https://sergeyshk.github.io/enTS/stats/lexical_stats/)** - how rare the words of a text are in the language, in the manner of TAALES: the frequency, the range and the dispersion of the lemmas by a dictionary of Google Books Ngram, the surprisal, the frequency bands from the top 1000 to the top 10000, the lexical density, the shares of the proper nouns and the abbreviations
 * **[Syntactic statistics](https://sergeyshk.github.io/enTS/stats/syntax_stats/)** - the measures of the dependency tree - distances, depth, valency -, the clauses and the units of L2SCA, the passive with `be` and with `get`, the participial and gerund clauses, the infinitives, the phrasal verbs, the chains of `of`, the noun strings and the split predicates
@@ -45,7 +46,7 @@
 * **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
 
-Phonostatistics, verse, the corpora of texts and the report of enTS come in 0.3.
+Verse, the corpora of texts and the report of enTS come in 0.3.
 
 ## Installation
 
@@ -148,16 +149,19 @@ More in the [documentation](https://sergeyshk.github.io/enTS/document/).
 
 <br>
 
-The syllables and the stresses come from the CMU Pronouncing Dictionary (`fire` has two syllables there); a word it lacks, as the compound `windowsill`, is divided by a rule:
+The syllables and the stresses come from the CMU Pronouncing Dictionary (`fire` has two syllables there); a word it lacks, as the compound `windowsill`, is analyzed by a rule:
 
 ```python
->>> from ents.syllables import count_syllables, stress_type, word_stress, word_stresses
+>>> from ents.syllables import count_syllables, stress_type, syllabify, word_stress, word_stresses
 
 >>> count_syllables("statistics"), word_stress("statistics"), stress_type("statistics")
 (3, 1, 'feminine')
 
 >>> count_syllables("fire")
 2
+
+>>> syllabify("statistics"), syllabify("windowsill")
+(['sta', 'tis', 'tics'], ['win', 'dow', 'sill'])
 
 >>> count_syllables("windowsill"), word_stresses("windowsill")
 (3, [0, 2])
@@ -319,6 +323,32 @@ More in the [documentation](https://sergeyshk.github.io/enTS/stats/diversity_sta
 ```
 
 More in the [documentation](https://sergeyshk.github.io/enTS/stats/style_stats/).
+
+</details>
+
+<details>
+<summary><b>Phonostatistics</b></summary>
+
+<br>
+
+The statistics are counted over the sounds of the American pronunciation, not the letters:
+
+```python
+>>> from ents import PhonStats
+>>> from ents.phon_stats import transcribe
+
+>>> transcribe("thought"), transcribe("box")
+(('θ', 'ɔ', 't'), ('b', 'ɑ', 'k', 's'))
+
+>>> ps = PhonStats("The fair breeze blew, the white foam flew, the furrow followed free")
+>>> ps.n_vowels, ps.n_consonants, ps.n_sonorants, ps.n_voiced, ps.n_voiceless
+(14, 23, 9, 7, 7)
+
+>>> round(ps.p_open_syllables, 2), round(ps.mean_syllable_len, 2), ps.p_junction_hiatus
+(0.5, 2.64, 0.0)
+```
+
+More in the [documentation](https://sergeyshk.github.io/enTS/stats/phon_stats/).
 
 </details>
 

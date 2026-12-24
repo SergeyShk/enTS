@@ -53,6 +53,7 @@ def test_json_is_the_flat_statistics(capsys, text_file):
         "unadapted_readability",
         "diversity",
         "style",
+        "phon",
         "morph",
         "lexical",
         "syntax",
@@ -66,6 +67,7 @@ def test_json_is_the_flat_statistics(capsys, text_file):
     ("name", "expected"),
     [
         ("basic", []),
+        ("phon", []),
         ("morph", ["_annotated"]),
         ("lexical", ["_annotated"]),
         ("readability", ["_annotated"]),
@@ -91,7 +93,7 @@ def test_default_classes(capsys):
     assert Command().run(["stats", "--help"]) == 0
     help_text = " ".join(capsys.readouterr().out.split())
     assert (
-        "basic, readability, unadapted_readability, diversity, style, "
+        "basic, readability, unadapted_readability, diversity, style, phon, "
         "morph, lexical, syntax, cohesion; all by default"
     ) in help_text
 
@@ -105,6 +107,7 @@ def test_parts(capsys, text_file):
         "readability",
         "unadapted_readability",
         "style",
+        "phon",
         "morph",
         "lexical",
         "syntax",
