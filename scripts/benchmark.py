@@ -272,7 +272,8 @@ def compare_speed(texts: list[str], tools: dict[str, Library]) -> None:
     print("| :------ | :-------------- | :------------------------- |")
     sentencizer = spacy.blank("en")
     sentencizer.add_pipe("sentencizer")
-    tools = {**tools, "textacy, sentencizer": tools["textacy"]._replace(prepare=sentencizer)}
+    # Before textacy, which leaves the words of the same texts in the cache of pyphen
+    tools = {"textacy, sentencizer": tools["textacy"]._replace(prepare=sentencizer), **tools}
     parts = [texts[start::6] for start in range(6)]
     for name, tool in tools.items():
         speeds = []

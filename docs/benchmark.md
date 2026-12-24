@@ -48,15 +48,15 @@ On the 558 texts of `OneStopEnglish`, given the words of enTS, LexicalRichness r
 
 ## Speed
 
-Thousands of characters per second on an Apple M3 Pro with Python 3.11, the median of three passes, each over 787 or 788 excerpts of CLEAR of its own (0.8 million characters); two runs differ by up to 4%, textacy with the sentencizer by 20%. The common formulas are the first seven of the table above.
+Thousands of characters per second on an Apple M3 Pro with Python 3.11, the median of four runs of the script; a run takes the median of three passes, each over 787 or 788 excerpts of CLEAR of its own (0.8 million characters). The runs lie within 10% of the median, but for one with 18% less for enTS and 27% less for textacy with the sentencizer. The common formulas are the first seven of the table above.
 
 | Library | Common formulas | With Dale-Chall and Spache |
 | :------ | :-------------- | :------------------------- |
-| enTS | 2250 | 437 |
-| textstat | 2404 | 2064 |
+| enTS | 2020 | 450 |
+| textstat | 2420 | 2080 |
 | textacy | 50 | - |
-| textacy, sentencizer | 1213 | - |
-| py-readability-metrics | 320 | 327 |
+| textacy, sentencizer | 990 | - |
+| py-readability-metrics | 320 | 330 |
 
 For Dale-Chall and Spache enTS analyzes the text with enMorph to find the lemma of a word in the list; textstat looks up the form. textacy takes the sentences from the parser of the spaCy model, and in the second row from the rules of `sentencizer` in a blank pipeline.
 

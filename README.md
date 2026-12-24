@@ -111,12 +111,12 @@ More in the [documentation](https://sergeyshk.github.io/enTS/cli/).
 
 The libraries compute the readability formulas with the same coefficients, but count sentences and syllables in their own ways. On the 4,724 excerpts of the CLEAR corpus the syllables are checked against the transcriptions of Wiktionary, the formulas against the judgements of teachers:
 
-| Library | Right syllables, running words | Words outside CMUdict | Dale-Chall: Spearman's ρ with teachers | Thousand characters per second |
-| :------ | :----------------------------- | :-------------------- | :------------------------------------- | :----------------------------- |
-| enTS | 99.8% | 92% | 0.59 | 2250, with the word lists 437 |
-| textstat | 99.7% | 58% | 0.54 | 2404, with the word lists 2064 |
-| textacy | 88.9% | 52% | - | 50, without the parse 1213 |
-| py-readability-metrics | 95.0% | 79% | 0.58 | 320, with the word lists 327 |
+| Library | Right syllables, running words | Right syllables, words outside CMUdict | Dale-Chall: Spearman's ρ with teachers | Thousand characters per second |
+| :------ | :----------------------------- | :------------------------------------- | :------------------------------------- | :----------------------------- |
+| enTS | 99.8% | 92% | 0.59 | 2020, with the word lists 450 |
+| textstat | 99.7% | 58% | 0.54 | 2420, with the word lists 2080 |
+| textacy | 88.9% | 52% | - | 50, without the parse 990 |
+| py-readability-metrics | 95.0% | 79% | 0.58 | 320, with the word lists 330 |
 
 The other formulas, the lexical diversity against LexicalRichness, the method and the run are on the [comparison](https://sergeyshk.github.io/enTS/benchmark/) page.
 
