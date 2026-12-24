@@ -8,16 +8,22 @@ sentence_lengths_plot(source, *, window=10, inset=True, ax=None, labels=None, se
 
 The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/visualizers/sentences/) core; the lengths are those of [`sentence_lengths`](#sentence_lengths). The default labels are those of `VISUALIZER_LABELS` in `anyts.constants`; `labels` replaces any of them.
 
+The first 2000 words of *A Tale of Two Cities* by Dickens from the [collection of literature](../datasets/englishliterature.md):
+
 ``` python
+from ents.corpus import split_windows
+from ents.datasets import EnglishLiterature
 from ents.visualizers import sentence_lengths_plot
 
-text = (
-    "The cat was at the window. It watched the birds, but the birds flew away. "
-    "Asleep? Tomorrow it will be at the window again, and it will watch the birds "
-    "until they fly away. Dr. Smith says that cats sleep for about fifteen hours a day."
-)
-sentence_lengths_plot(text, window=2)
+el = EnglishLiterature()
+el.download()
+text = next(el.get_texts(title="A Tale of Two Cities"))
+sentence_lengths_plot(split_windows(text, window=2000)[0])
 ```
+
+![Sentence lengths](../img/sentences.png){: .center }
+
+After the four lines of the headings comes the opening sentence of 119 words, *It was the best of times, it was the worst of times*; the longest, of 223 words, lists the crimes of the year. The average falls with the talk on the Dover road in the second chapter.
 
 ## Parameters
 
@@ -51,13 +57,18 @@ Raises:
     ``` python
     from ents.visualizers import sentence_lengths
 
-    sentence_lengths('"Are you coming?" she asked. "Yes."')
+    text = (
+        "The cat was at the window. It watched the birds, but the birds flew away. "
+        "Asleep? Tomorrow it will be at the window again, and it will watch the birds "
+        "until they fly away. Dr. Smith says that cats sleep for about fifteen hours a day."
+    )
     sentence_lengths(text)
+    sentence_lengths('"Are you coming?" she asked. "Yes."')
     ```
 
 === "Result"
 
     ```
-    [5, 1]
     [6, 9, 1, 18, 12]
+    [5, 1]
     ```

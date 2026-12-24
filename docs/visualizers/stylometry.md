@@ -32,46 +32,78 @@ The functions are those of the [anyTS](https://sergeyshk.github.io/anyTS/visuali
 
 --8<-- "visualizers/stylometry.md:mendenhall_plot"
 
+Three novels by H. G. Wells and three by Henry James from the [collection of literature](../datasets/englishliterature.md):
+
 ``` python
 import matplotlib.pyplot as plt
 
 from ents import WordsExtractor
-from ents.corpus import delta, rolling_delta, zeta, zeta_segments
-from ents.visualizers import (
-    delta_histogram_plot,
-    dendrogram_plot,
-    mds_plot,
-    mendenhall_plot,
-    pca_plot,
-    rolling_delta_plot,
-    zeta_scatter_plot,
-)
+from ents.corpus import delta
+from ents.datasets import EnglishLiterature
+from ents.visualizers import dendrogram_plot, mds_plot, mendenhall_plot, pca_plot
 
-texts = {
-    "A": (
-        "The cat was at the window and watched the birds. "
-        "The birds flew away and the cat slept at the window."
-    ),
-    "B": "The dog was on the floor and slept. Then the dog ate and slept on the floor again.",
-    "C": "Tomorrow the cat will go back to the window and watch the birds, but the dog will sleep.",
-}
+el = EnglishLiterature()
+el.download()
+wells = ("The War of the Worlds", "The Time Machine", "Tono-Bungay")
+james = ("Washington Square", "The Turn of the Screw", "The Ambassadors")
 we = WordsExtractor(lowercase=True)
-corpus = {name: we.extract(text) for name, text in texts.items()}
-distances = delta(corpus, n_mfw=5)
+novels = {title: we.extract(next(el.get_texts(title=title))) for title in wells + james}
+distances = delta(novels, n_mfw=200, variant="cosine")
 
-fig, axes = plt.subplots(2, 2, figsize=(12, 10))
-dendrogram_plot(distances, ax=axes[0, 0])
-mds_plot(distances, ax=axes[0, 1])
-pca_plot(corpus, n_mfw=5, ax=axes[1, 0])
-mendenhall_plot(corpus, ax=axes[1, 1])
+# Dendrogram and principal components
+fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+dendrogram_plot(distances, ax=left)
+pca_plot(novels, n_mfw=200, ax=right)
 
-scores = zeta(corpus["A"], corpus["B"], segment_size=5)
-preferred = [score.word for score in scores if score.zeta > 0]
-avoided = [score.word for score in scores if score.zeta < 0]
-fig, axes = plt.subplots(1, 3, figsize=(18, 5))
-delta_histogram_plot(distances, {"A": "cat", "B": "dog", "C": "cat"}, bins=5, ax=axes[0])
-rolling_delta_plot(
-    rolling_delta(corpus, corpus["A"] + corpus["B"], window=6, step=3, n_mfw=10), ax=axes[1]
-)
-zeta_scatter_plot(zeta_segments(corpus, preferred, avoided, segment_size=5), ax=axes[2])
+# Multidimensional scaling and Mendenhall curves
+fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+mds_plot(distances, ax=left)
+mendenhall_plot({title: novels[title] for title in (wells[0], james[0], james[2])}, ax=right)
 ```
+
+![Dendrogram and principal components](../img/stylometry.png){: .center }
+
+![Multidimensional scaling and Mendenhall curves](../img/mds_mendenhall.png){: .center }
+
+Cosine Delta over the 200 most frequent words tells the authors apart: the dendrogram joins the novels of each author before it joins the two groups, and the first principal component puts Wells on one side and James on the other. The Mendenhall curves are close to each other; James has more words of two to four letters.
+
+Four works each by Doyle, Dickens and Woolf: the distances between all twelve, rolling Delta over *A Study in Scarlet* followed by *Mrs. Dalloway* with the other works of the three authors as the reference, and the segments by the markers of Zeta of Doyle against Woolf:
+
+``` python
+from ents.corpus import rolling_delta, zeta, zeta_segments
+from ents.visualizers import delta_histogram_plot, rolling_delta_plot, zeta_scatter_plot
+
+corpus, authors = {}, {}
+for author in ("Doyle", "Dickens", "Woolf"):
+    for record in el.get_records(author=author, genre="prose", limit=4):
+        corpus[record["title"]] = we.extract(record["text"])
+        authors[record["title"]] = author
+unseen = ("A Study in Scarlet", "Mrs. Dalloway")
+known = {author: [] for author in authors.values()}
+for title, author in authors.items():
+    if title not in unseen:
+        known[author] += corpus[title]
+
+scores = zeta(known["Doyle"], known["Woolf"], segment_size=1000)
+preferred = [score.word for score in scores[:200]]
+avoided = [score.word for score in scores[-200:]]
+groups = {
+    "Doyle": known["Doyle"],
+    "Woolf": known["Woolf"],
+    **{title: corpus[title] for title in unseen},
+}
+
+fig, axes = plt.subplot_mosaic(
+    [["rolling", "rolling"], ["histogram", "zeta"]], figsize=(11, 9), layout="constrained"
+)
+rolling_delta_plot(
+    rolling_delta(known, corpus[unseen[0]] + corpus[unseen[1]], window=5000, step=1000),
+    ax=axes["rolling"],
+)
+delta_histogram_plot(delta(corpus, n_mfw=100, variant="cosine"), authors, ax=axes["histogram"])
+zeta_scatter_plot(zeta_segments(groups, preferred, avoided, segment_size=1000), ax=axes["zeta"])
+```
+
+![Rolling Delta, distances within and between authors and Zeta](../img/stylometry_authors.png){: .center }
+
+Rolling Delta finds not only the border of the two novels, at the word 43,554. Doyle is the nearest author while Watson tells the story; the tale of Utah in the second part, from the word 21,905 to the word 36,921, is nearer to Dickens or to Woolf. All the distances within the authors but one are smaller than any distance between them, and on the markers of Zeta most segments of the two unseen novels fall among those of their authors.
