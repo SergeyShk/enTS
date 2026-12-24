@@ -89,6 +89,7 @@ docs = [
     "mkdocs-material[imaging]>=9.5",
     "pymdown-extensions>=10.0",
 ]
+examples = ["jupyterlab>=4.3", "nbmake>=1.5", "nbstripout>=0.8", "pyents[viz]"]
 dev = [
     { include-group = "test" },
     { include-group = "lint" },

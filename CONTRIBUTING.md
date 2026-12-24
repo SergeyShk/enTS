@@ -49,8 +49,9 @@ The pull request description answers two questions: what was done and why. If it
 - `ents/` - the package.
 - `tests/` - tests mirroring the package; `tests/test_docs.py` checks the sections of anyTS the pages include.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - its navigation.
-- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion.
+- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion, the comparison of the outputs of the notebooks with the committed ones.
 - `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).
-- `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand).
+- `examples/` - notebooks with examples; their dependencies are a group of their own (`uv sync --group examples`), after a change the notebooks run with `make notebooks`, and the outputs stay in the files.
+- `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand), the notebooks (`examples.yml`, every week and by hand; it fails when an output has changed).
 
 The version lives in `pyproject.toml`; releases are made through GitHub Releases, changes are described in the release notes, there is no separate CHANGELOG file.

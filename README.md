@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://huggingface.co/spaces/SergeyShk/enTS">Demo</a> ·
   <a href="https://sergeyshk.github.io/enTS/">Documentation</a> ·
+  <a href="https://sergeyshk.github.io/enTS/examples/">Examples</a> ·
   <a href="https://pypi.org/project/pyents/">PyPI</a>
 </p>
 
@@ -21,6 +22,7 @@
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
   <a href="https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/sergeyshk/enTS.svg" alt="License"></a>
   <a href="https://huggingface.co/spaces/SergeyShk/enTS"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Spaces-demo-blue" alt="Demo on Hugging Face Spaces"></a>
+  <a href="https://colab.research.google.com/github/SergeyShk/enTS/blob/master/examples/01_text_walkthrough.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
   <a href="https://doi.org/10.5281/zenodo.25426631"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25426631.svg" alt="DOI"></a>
 </p>
 
@@ -28,7 +30,7 @@
 
 **enTS** computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, verse, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies. The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://github.com/SergeyShk/anyTS) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
-Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/enTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments.
+Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/enTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments. The [notebooks](https://sergeyshk.github.io/enTS/examples/) show the library on its datasets: a short story through all the tools, texts by level, prose authors, verse and corpus measures.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/pipeline.svg" alt="How enTS computes the statistics" width="760">
