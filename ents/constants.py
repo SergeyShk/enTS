@@ -146,8 +146,8 @@ LEVEL_NORMS: dict[str, dict[int, dict[str, tuple[float, float]]]] = {
         },
         9: {
             "words_per_sent": (18.3, 25.6),
-            "letters_per_word": (4.36, 4.84),
-            "p_smog_complex_words": (0.099, 0.168),
+            "letters_per_word": (4.39, 4.84),
+            "p_smog_complex_words": (0.094, 0.168),
             "mtld": (59, 92),
             "consensus_grade": (9.0, 14.0),
         },

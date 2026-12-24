@@ -624,7 +624,7 @@ The `ents.constants.LEVEL_NORMS` table holds the usual ranges of five features i
 | `fiction` | 9-12 | 33 | 14.2-26.2 | 4.2-4.4 | 0.051-0.105 | 79-108 | 6.0-11.0 |
 | `informational` | 1-5 | 22 | 8.8-14.2 | 3.99-4.38 | 0.031-0.094 | 51-80 | 4.5-7.0 |
 | `informational` | 6-8 | 19 | 16.9-19.8 | 4.28-4.91 | 0.089-0.153 | 57-94 | 8.8-11.5 |
-| `informational` | 9-12 | 57 | 18.3-25.6 | 4.36-4.84 | 0.099-0.168 | 59-92 | 9.0-14.0 |
+| `informational` | 9-12 | 57 | 18.3-25.6 | 4.39-4.84 | 0.094-0.168 | 59-92 | 9.0-14.0 |
 
 The consensus grade of a text is not the grade of its readers: it runs above the grade in primary school and below it in the fiction of high school, so compare it with the norm of the stage. The texts for grades 1-5 include those for beginning readers, with about 8 words a sentence and a consensus grade of 3. The fiction of high school is mostly classics, from Cervantes to Morrison. The features of a text shorter than 100 words, MTLD above all, are not comparable with the norms.
 
@@ -691,18 +691,18 @@ How the metrics agree with the people who level texts, on three collections (the
 | :----- | :---------- | :---- | :------------- |
 | [`flesch_reading_ease`](#flesch_reading_ease) | 0.60 | 0.56 | 97 % |
 | [`flesch_kincaid_grade`](#flesch_kincaid_grade) | 0.61 | 0.55 | 98 % |
-| [`coleman_liau_index`](#coleman_liau_index) | 0.50 | 0.49 | 90 % |
+| [`coleman_liau_index`](#coleman_liau_index) | 0.51 | 0.49 | 90 % |
 | [`automated_readability_index`](#automated_readability_index) | 0.58 | 0.52 | 98 % |
 | [`smog_index`](#smog_index) | 0.61 | 0.57 | 96 % |
 | [`gunning_fog_index`](#gunning_fog_index) | 0.62 | 0.56 | 97 % |
-| [`forcast`](#forcast) | 0.48 | 0.42 | 77 % |
+| [`forcast`](#forcast) | 0.47 | 0.42 | 77 % |
 | [`linsear_write`](#linsear_write) | 0.60 | 0.51 | 97 % |
 | [`powers_sumner_kearl`](#powers_sumner_kearl) | 0.61 | 0.57 | 98 % |
 | [`eflaw`](#eflaw) | 0.58 | 0.40 | 95 % |
 | [`strain_index`](#strain_index) | 0.60 | 0.52 | 97 % |
 | [`elf`](#elf) | 0.61 | 0.58 | 98 % |
 | [`wheeler_smith`](#wheeler_smith) | 0.59 | 0.55 | 98 % |
-| [`dale_chall`](#dale_chall) | 0.57 | 0.59 | 100 % |
+| [`dale_chall`](#dale_chall) | 0.58 | 0.59 | 100 % |
 | [`spache`](#spache) | 0.58 | 0.57 | 99 % |
 | [`p_unfamiliar_3000`](#dale_chall) | 0.51 | 0.54 | 98 % |
 | [`p_unfamiliar_769`](#spache) | 0.42 | 0.49 | 98 % |
@@ -710,4 +710,4 @@ How the metrics agree with the people who level texts, on three collections (the
 | [`rix`](#rix) | 0.61 | 0.59 | 98 % |
 | [`consensus_grade`](#consensus_grade) | 0.58 | 0.55 | 73 % |
 
-The metrics order the versions of one text almost without errors, and texts on different subjects only roughly. Of the formulas Dale-Chall, RIX and ELF agree with the teachers best, FORCAST, EFLAW and Coleman-Liau worst; on the 162 texts of Common Core a difference under 0.1 is within the error. The consensus grade, rounded to halves, gives two versions the same grade in a quarter of the articles and reverses the order in one article.
+Most metrics order the versions of one text almost without errors, except FORCAST and Coleman-Liau, and texts on different subjects only roughly. Of the formulas Dale-Chall, RIX and ELF agree with the teachers best, FORCAST, EFLAW and Coleman-Liau worst; the 162 texts of Common Core are too few to rank metrics with close values. The consensus grade, rounded to halves, gives two versions the same grade in a quarter of the articles and reverses the order in one article.
