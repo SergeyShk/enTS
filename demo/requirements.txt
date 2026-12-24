@@ -1,0 +1,2 @@
+pyents[viz]
+gradio>=6.33.0,<7
