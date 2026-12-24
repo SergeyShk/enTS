@@ -70,7 +70,9 @@ The advanced and the elementary versions of the same newspaper articles, from th
     {'n_adv': 428, 'n_elem': 240, 'n_texts_adv': 186, 'n_texts_elem': 184}
     ```
 
-Of the 209 features 117 tell the levels apart after Holm's correction, 57 of them with a large effect. The advanced sentences are longer, 21 words against 17, and have more participles, a quarter of the verb forms against 14%, more passives and phrasal verbs; the vocabulary is richer. The elementary texts repeat themselves more: a third of their content words have occurred before in the text (`cohesion_p_given`), against 23%. The modal verbs and the density of the connectors do not tell the levels apart. The intermediate texts, compared in the same way, are closer to the advanced ones: 68 features differ, none with a large effect, against 90 and 32 for the elementary ones. Two halves of the advanced texts differ in no feature.
+Of the 209 features 117 tell the levels apart after Holm's correction, 57 of them with a large effect. The advanced sentences are longer, 21 words against 17, and have more participles, a quarter of the verb forms against 14%, more passives and phrasal verbs; the vocabulary is richer. The elementary texts repeat themselves more: a third of their content words have occurred before in the text (`cohesion_p_given`), against 23%. The modal verbs and the density of the connectors do not tell the levels apart. The intermediate texts, compared in the same way, are closer to the advanced ones: 68 features differ, none with a large effect, against 90 and 32 for the elementary ones.
+
+Some features differ by chance: of 200 random divisions of the advanced texts in two, 44 give at least one, since the windows of one text are not [independent](#statistics); with one window per text it is 4.
 
 ## Parameters
 
@@ -96,7 +98,7 @@ Raises:
 text_features(text, *, syntax=True)
 ```
 
-Returns 209 features of a text prefixed by their source, 161 with `syntax=False`; an undefined feature is `nan`.
+Returns 209 features of a text prefixed by their source, 159 with `syntax=False`; an undefined feature is `nan`.
 
 | Prefix | Features | Source |
 | :----- | :------- | :----- |
@@ -113,7 +115,7 @@ Two sets of `ents.corpus.compare` name the features left out: `REDUNDANT_FEATURE
 
 The parts of speech and the features of a single value - polarity, poss, reflex, voice - are shares of all the words (`morph_polarity_Neg` is the share of the negations), the other features shares of the words that carry them (`morph_tense_Past` is the past among the tenses). A value that does not occur in a window gives 0, a feature absent from the window altogether (no numerals - no type of a numeral) gives `nan`.
 
-`functools.partial(text_features, syntax=False)` passed in `features` compares about twice as fast.
+`functools.partial(text_features, syntax=False)` passed in `features` compares about twice as fast. Without the parse the features `cohesion_` read no tree, so their values differ from those with it, and `cohesion_aspect_repetition` and `cohesion_temporal_cohesion` are left out.
 
 The shares of spaces, letters and punctuation marks count the characters as they are: indents and double spaces reflect the typesetting of a file and not the text. In a corpus from different sources collapse them beforehand, for instance with `re.sub(r"[^\S\n]+", " ", text)`.
 

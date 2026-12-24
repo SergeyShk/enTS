@@ -31,9 +31,7 @@ from ..utils import _annotated, iter_text_words, parse_document
 from ..visualizers.sentences import sentence_lengths
 
 Features = Callable[[str], Mapping[str, float]]
-# Core features, the unmarked value of a two-valued feature, the markers that follow
-# from the shares of the moods, of the verb forms and of the modal verbs, and FORCAST, linear in
-# the monosyllabic words
+# Complements of other values, markers that follow from the shares, and FORCAST (monosyllables)
 REDUNDANT_FEATURES = anyts.corpus.compare.REDUNDANT_FEATURES | frozenset(
     {
         "morph_definite_Def",
@@ -47,6 +45,8 @@ REDUNDANT_FEATURES = anyts.corpus.compare.REDUNDANT_FEATURES | frozenset(
         "readability_forcast",
     }
 )
+# The aspect of a predicate is read from its auxiliaries in the tree
+_ASPECT_FEATURES = frozenset({"cohesion_aspect_repetition", "cohesion_temporal_cohesion"})
 
 
 def split_windows(
@@ -108,7 +108,8 @@ def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
         syntax_ - SyntaxStats. The parts of speech and the features of one value
         are shares of all the words, the other features shares of the words that
         carry them. The features that follow from others are left out
-        (REDUNDANT_FEATURES)
+        (REDUNDANT_FEATURES). Without the syntax the cohesion reads no tree: its
+        values differ, and those of the aspect are left out
 
     Arguments:
         text (str): Text string
@@ -172,6 +173,8 @@ def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
         for key, value in stats.items()
     } | sentence_rhythm(sentence_lengths(document))
     left_out = REDUNDANT_FEATURES | WINDOW_UNSTABLE_DIVERSITY
+    if not syntax:
+        left_out |= _ASPECT_FEATURES
     return {key: value for key, value in features.items() if key not in left_out}
 
 

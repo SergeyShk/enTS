@@ -3,12 +3,21 @@ from math import isnan
 import numpy as np
 import pytest
 
-from ents import CohesionStats, SyntaxStats
+from ents import CohesionStats, DiversityStats, MorphStats, ReadabilityStats, SyntaxStats
 from ents.constants import MORPHOLOGY_MARKERS_DESC, MORPHOLOGY_VALUES, SYNTAX_STATS_DESC
-from ents.corpus import compare_corpora, corpus_features, split_windows, text_features
-from ents.corpus.compare import COMPARISON_COLUMNS, REDUNDANT_FEATURES
+from ents.corpus import (
+    compare_corpora,
+    corpus_features,
+    sentence_rhythm,
+    split_windows,
+    text_features,
+)
+from ents.corpus.compare import (
+    COMPARISON_COLUMNS,
+    REDUNDANT_FEATURES,
+    WINDOW_UNSTABLE_DIVERSITY,
+)
 from ents.exceptions import ParameterError, SourceError, SourceTypeError
-from ents.utils import parse_document
 
 text = (
     "The cat sat by the window. It watched the birds, but the birds flew away. "
@@ -82,13 +91,11 @@ def test_text_features():
     features = text_features(text, syntax=False)
     prefixes = {key.split("_", 1)[0] for key in features}
     assert prefixes == {"basic", "readability", "diversity", "morph", "sents", "punct", "cohesion"}
-    assert len(features) == 161
+    assert len(features) == 159
     assert all(isinstance(value, float) for value in features.values())
-    # The cohesion but the overlaps between paragraphs, which the windows cut
-    assert sum(key.startswith("cohesion_") for key in features) == 30
-    assert not any(key.endswith("_para") for key in features)
     assert features["sents_mean"] == 31 / 4
     assert features["basic_letters_per_word"] == 121 / 31
+    assert features["basic_syllables_per_word"] == 38 / 31
     assert features["punct_period"] == 4 / 31 * 1000
     # Features that follow from others or from the size of the window are left out
     for repeated in ("readability_reading_time", "basic_p_unique_words", "basic_words_per_sent"):
@@ -120,19 +127,48 @@ def test_text_features_morphology():
     assert features["morph_tense_Past"] == features["morph_pron_type_Int"] == 0.5
 
 
+@pytest.mark.parametrize(
+    ("prefix", "cls"),
+    [
+        ("readability", ReadabilityStats),
+        ("diversity", DiversityStats),
+        ("cohesion", CohesionStats),
+        ("syntax", SyntaxStats),
+    ],
+)
+def test_text_features_are_the_statistics_of_the_classes(prefix, cls):
+    features = text_features(text)
+    left_out = REDUNDANT_FEATURES | WINDOW_UNSTABLE_DIVERSITY
+    stats = {
+        key: value
+        for name, value in cls(text).get_stats().items()
+        if (key := f"{prefix}_{name}") not in left_out and not name.endswith("_para")
+    }
+    found = {key: value for key, value in features.items() if key.startswith(f"{prefix}_")}
+    assert found == pytest.approx(stats, nan_ok=True)
+
+
+def test_text_features_of_the_markers_and_the_rhythm():
+    source = "You can't go. She was slowly being taken there. It is late. He has gone, I'm told."
+    features = text_features(source)
+    for name, value in MorphStats(source).get_markers().items():
+        if (key := f"morph_{name}") not in REDUNDANT_FEATURES:
+            assert features[key] == value > 0, key
+    rhythm = sentence_rhythm([3, 6, 3, 5])
+    assert {key: features[key] for key in rhythm} == rhythm
+
+
 def test_text_features_syntax():
-    """The syntax adds the statistics of the tree, the rest stays"""
+    """Without the syntax there are no statistics of the tree, and the cohesion reads none"""
     features = text_features(text)
     plain = text_features(text, syntax=False)
     syntax = {key for key in features if key.startswith("syntax_")}
     assert syntax == {f"syntax_{key}" for key in SYNTAX_STATS_DESC}
-    assert set(features) - set(plain) == syntax
+    aspect = {"cohesion_aspect_repetition", "cohesion_temporal_cohesion"}
+    assert set(features) - set(plain) == syntax | aspect
     assert len(features) == 209
-    kept = {key: value for key, value in plain.items() if key.startswith(("basic", "punct"))}
-    assert {key: features[key] for key in kept} == kept
-    document = parse_document(text)
-    assert features["syntax_clauses_per_sent"] == SyntaxStats(document).clauses_per_sent
-    assert features["cohesion_p_given"] == CohesionStats(document).p_given
+    kept = {key: value for key, value in plain.items() if not key.startswith("cohesion_")}
+    assert {key: features[key] for key in kept} == pytest.approx(kept, nan_ok=True)
 
 
 def test_corpus_features():

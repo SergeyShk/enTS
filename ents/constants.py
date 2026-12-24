@@ -1083,8 +1083,7 @@ SOUND_SPELLINGS = {
     "ʃ": "sh, ti, ci, ss", "t": "t", "tʃ": "ch, t", "θ": "th", "v": "v", "w": "w, wh, qu", "z": "s, z",
     "ʒ": "s, g",
 }  # fmt: skip
-# Values of the morphological features in English; the features of one value, as the negative
-# polarity, are read as shares of all the words
+# Values of the morphological features in English
 MORPHOLOGY_VALUES = {
     "pos": (
         "NOUN", "PROPN", "ADJ", "ADV", "VERB", "AUX", "PRON", "DET", "NUM", "ADP", "CCONJ",
