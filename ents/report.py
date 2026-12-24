@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, ClassVar
 
 import anyts.report
@@ -16,7 +16,7 @@ from .readability_stats import ReadabilityStats
 from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
-from .utils import _annotated, get_document, parse_document
+from .utils import parse_document
 from .visualizers.highlight import HighlightedText
 
 if TYPE_CHECKING:
@@ -106,19 +106,6 @@ class Report(anyts.report.Report):
     highlight_class = HighlightedText
 
     def parse(self, source: str | Document) -> Document:
-        """The document of anySeg with the annotations the classes read (_document_for)"""
-        return _document_for(source, self.classes.values())
-
-
-def _document_for(source: str | Document, classes: Iterable[type[Stats]]) -> Document:
-    """The document of a source for the classes: with the tree of enSyntax for the syntax and the
-    cohesion, a string with the analyses of enMorph for the classes that read them"""
-    classes = tuple(classes)
-    if any(issubclass(cls, SyntaxStats | CohesionStats) for cls in classes):
+        """The document of anySeg with the tree of enSyntax, which the highlighted text reads
+        whatever the classes are"""
         return parse_document(source)
-    if isinstance(source, str) and any(
-        issubclass(cls, ReadabilityStats | StyleStats | MorphStats | LexicalStats)
-        for cls in classes
-    ):
-        return _annotated(source)
-    return get_document(source)

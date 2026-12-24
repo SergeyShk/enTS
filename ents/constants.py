@@ -1071,15 +1071,15 @@ LONG_SENT_WORD_FACTOR = 26
 HIGHLIGHT_COMPLEX_SYL_FACTOR = 4
 # Frequencies of the consonant sounds among all sounds in EnglishLiterature (transcribe)
 CONSONANT_FREQUENCIES = {
-    "n": 0.0696, "t": 0.0684, "r": 0.0668, "d": 0.0482, "s": 0.0464, "l": 0.0388, "ð": 0.0303,
-    "m": 0.0301, "z": 0.0273, "k": 0.0260, "w": 0.0226, "h": 0.0218, "v": 0.0197, "f": 0.0181,
+    "n": 0.0696, "t": 0.0684, "r": 0.0669, "d": 0.0482, "s": 0.0464, "l": 0.0388, "ð": 0.0303,
+    "m": 0.0301, "z": 0.0273, "k": 0.0261, "w": 0.0226, "h": 0.0218, "v": 0.0197, "f": 0.0181,
     "p": 0.0179, "b": 0.0177, "ŋ": 0.0107, "g": 0.0083, "ʃ": 0.0081, "j": 0.0068, "tʃ": 0.0058,
     "θ": 0.0048, "dʒ": 0.0045, "ʒ": 0.0004,
 }  # fmt: skip
 # Letters that write a consonant sound, for the notes of the highlighting
 SOUND_SPELLINGS = {
-    "b": "b", "d": "d", "ð": "th", "dʒ": "j, g", "f": "f, ph", "g": "g", "h": "h", "j": "y",
+    "b": "b", "d": "d", "ð": "th", "dʒ": "j, g", "f": "f, ph", "g": "g", "h": "h", "j": "u, y, i",
     "k": "c, k, q", "l": "l", "m": "m", "n": "n", "ŋ": "ng, n", "p": "p", "r": "r", "s": "s, c",
-    "ʃ": "sh, ti", "t": "t", "tʃ": "ch, t", "θ": "th", "v": "v", "w": "w, wh", "z": "s, z",
+    "ʃ": "sh, ti, ci, ss", "t": "t", "tʃ": "ch, t", "θ": "th", "v": "v", "w": "w, wh, qu", "z": "s, z",
     "ʒ": "s, g",
 }  # fmt: skip

@@ -12,7 +12,7 @@ import pytest
 import ents
 from ents.cli import Command
 from ents.datasets import FreqDict
-from ents.utils import _annotated, parse_document
+from ents.utils import _annotated, _get_morph_analyzer, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
@@ -85,9 +85,23 @@ def test_analyzed_when_read(capsys, monkeypatch, text_file, name, expected):
         return lambda text: calls.append(function.__name__) or function(text)
 
     for function in (_annotated, parse_document):
-        monkeypatch.setattr(f"ents.report.{function.__name__}", spy(function))
+        monkeypatch.setattr(f"ents.cli.{function.__name__}", spy(function))
     assert Command().run(["stats", "-s", name, text_file]) == 0
     assert calls == expected
+
+
+def test_a_report_is_analyzed_once(monkeypatch, text_file):
+    calls = []
+    analyzer = _get_morph_analyzer()
+
+    class Spy:
+        def annotate(self, document):
+            calls.append(document)
+            return analyzer.annotate(document)
+
+    monkeypatch.setattr("ents.utils._get_morph_analyzer", Spy)
+    assert Command().run(["report", "-s", "style", text_file]) == 0
+    assert len(calls) == 1
 
 
 def test_default_classes(capsys):
@@ -136,7 +150,14 @@ def test_report(tmp_path, text_file):
     assert ">Example<" in page
     for heading in ("Basic statistics", "Sentences", "Highlighted text", "Plots"):
         assert f">{heading}<" in page
-    assert "Water content (%)" in page
+    header = re.search(r"<tr><th>#</th>.*</tr>", page)[0]
+    assert re.findall(r"<th>([^<]*)</th>", header)[2:] == [
+        "Characters",
+        "Words",
+        "Syllables",
+        "Flesch reading ease",
+        "Water content (%)",
+    ]
 
 
 def test_report_of_verse(capsys, text_file):

@@ -12,9 +12,9 @@ highlight(source, *, layers=None, long_sent_word_factor=26, complex_syl_factor=4
 
 The function `highlight` returns a `HighlightedText` object of enTS with the layers of the statistics of the library:
 
-| Group | Layer | What it marks | Statistic |
+| Group | Layer | What it marks | Counted by |
 | :---- | :---- | :------------ | :-------- |
-| Readability | `long_sents` | Sentences of `long_sent_word_factor` words or more | [BasicStats](../stats/basic_stats.md) |
+| Readability | `long_sents` | Sentences of `long_sent_word_factor` words or more | - |
 | | `complex_words` | Words of `complex_syl_factor` syllables or more | [BasicStats](../stats/basic_stats.md) |
 | | `rare_words` | Words with a lemma beyond the 10,000 most frequent ones | [LexicalStats](../stats/lexical_stats.md#bands) |
 | Syntax | `passive` | Passive verb forms with their auxiliary `be` or `get`; the note marks a passive without an agent | [SyntaxStats](../stats/syntax_stats.md#passive) |
@@ -32,7 +32,7 @@ The function `highlight` returns a `HighlightedText` object of enTS with the lay
 | | `connectors` | Discourse markers, the class and the kind in the note | [CohesionStats](../stats/cohesion_stats.md#connectors) |
 | Phonics | `alliteration` | Repetitions of a consonant sound in neighbouring words; the note gives the sound and the letters that write it | - |
 
-The layers of `HIGHLIGHT_DEFAULT_LAYERS` are on by default: long sentences, complex words, the passive, chains of `of`, noun strings, split predicates and clichés; `layers="all"` turns on every layer. A string is analyzed by [enMorph](https://github.com/SergeyShk/enMorph); for the layers of the group "Syntax" and `connectors` a string and a `Document` without a dependency parse are parsed too ([`parse_document`](../document.md#parse_document)).
+The layers of `HIGHLIGHT_DEFAULT_LAYERS` are on by default: long sentences, complex words, the passive, chains of `of`, noun strings, split predicates and clichés; `layers="all"` turns on every layer. For the layers of the group "Syntax" and `connectors` a string and a `Document` without a dependency parse are parsed ([`parse_document`](../document.md#parse_document)).
 
 A sentence is long from 26 words: the [style guide of GOV.UK](https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/) advises to break up the sentences longer than 25. A word is complex from four syllables; `complex_syl_factor=3`, the bound of `BasicStats`, shows the words of `n_complex_words`.
 
@@ -115,9 +115,9 @@ In Jupyter the object `ht` displays like this (hover over a fragment to see its 
 .ents-hl-split_predicates { border-bottom: 2px solid #dc2626; }
 .ents-hl-connectors { border-bottom: 2px dashed #2563eb; }
 .ents-hl-alliteration { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: #db2777; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-</style><div class="ents-highlight-legend"><span><span class="ents-hl ents-hl-long_sents">Long sentences</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-complex_words">Complex words</span><span class="ents-highlight-count">5</span></span><span><span class="ents-hl ents-hl-passive">Passive</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-of_chains">Chains of of</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-noun_strings">Noun strings</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-split_predicates">Split predicates</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-cliches">Clichés</span><span class="ents-highlight-count">1</span></span></div><div class="ents-highlight-text">The draft of the rules, prepared during the summer, <span class="ents-hl ents-hl-passive" title="passive with be">was approved</span> by the council without debate. It looks at the <span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of">growth of the </span><span class="ents-hl ents-hl-complex_words ents-hl-of_chains" title="complex word, 4 syllables; chain of 3 complements with of">efficiency</span><span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of"> of the use of public resources</span>, following the advice of the <span class="ents-hl ents-hl-noun_strings" title="string of 4 nouns">staff safety training committee</span>. <span class="ents-hl ents-hl-long_sents ents-hl-cliches" title="long sentence, 41 words; cliché: &quot;in the near future&quot;">In the near future</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> the </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">representatives</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the regional </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 4 syllables">authorities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> will </span><span class="ents-hl ents-hl-long_sents ents-hl-split_predicates" title="long sentence, 41 words; split predicate: carry review">carry out a </span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains ents-hl-split_predicates" title="long sentence, 41 words; chain of 2 complements with of; split predicate: carry review">review</span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains" title="long sentence, 41 words; chain of 2 complements with of"> of the questions of funding</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> and of the division of </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 6 syllables">responsibilities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> between the agencies, because each of them stands by its own </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">interpretation</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the agreement.</span> However, the board has <span class="ents-hl ents-hl-split_predicates" title="split predicate: make decision">made a decision</span> to put off the vote until the next meeting.</div></div>
+</style><div class="ents-highlight-legend"><span><span class="ents-hl ents-hl-long_sents">Long sentences</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-complex_words">Complex words</span><span class="ents-highlight-count">5</span></span><span><span class="ents-hl ents-hl-passive">Passive</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-of_chains">Chains of of</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-noun_strings">Noun strings</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-split_predicates">Split predicates</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-cliches">Clichés</span><span class="ents-highlight-count">1</span></span></div><div class="ents-highlight-text">The draft of the rules, prepared during the summer, <span class="ents-hl ents-hl-passive" title="passive with be">was approved</span> by the council without debate. It looks at the <span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of">growth of the </span><span class="ents-hl ents-hl-complex_words ents-hl-of_chains" title="complex word, 4 syllables; chain of 3 complements with of">efficiency</span><span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of"> of the use of public resources</span>, following the advice of the <span class="ents-hl ents-hl-noun_strings" title="string of 4 nouns">staff safety training committee</span>. <span class="ents-hl ents-hl-long_sents ents-hl-cliches" title="long sentence, 41 words; cliché: &quot;in the near future&quot;">In the near future</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> the </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">representatives</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the regional </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 4 syllables">authorities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> will </span><span class="ents-hl ents-hl-long_sents ents-hl-split_predicates" title="long sentence, 41 words; split predicate: carry out review">carry out a </span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains ents-hl-split_predicates" title="long sentence, 41 words; chain of 2 complements with of; split predicate: carry out review">review</span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains" title="long sentence, 41 words; chain of 2 complements with of"> of the questions of funding</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> and of the division of </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 6 syllables">responsibilities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> between the agencies, because each of them stands by its own </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">interpretation</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the agreement.</span> However, the board has <span class="ents-hl ents-hl-split_predicates" title="split predicate: make decision">made a decision</span> to put off the vote until the next meeting.</div></div>
 
-The layers of the words alone leave a string unparsed and are quicker:
+The other layers leave a string unparsed and are quicker; `rare_words` and `verbal_nouns` read the analyses of [enMorph](https://github.com/SergeyShk/enMorph):
 
 === "Code"
 
@@ -195,11 +195,7 @@ The fragments of every layer are found by a function of `ents.visualizers.highli
 
 ### Sentences and words { #words }
 
-``` {.python .signature}
-find_long_sents(sents, long_sent_word_factor)
-```
-
-The layer `long_sents`: the sentences of `long_sent_word_factor` words or more.
+--8<-- "visualizers/highlight.md:find_long_sents"
 
 ``` {.python .signature}
 find_complex_words(words, complex_syl_factor)
@@ -223,12 +219,10 @@ The layer `verbal_nouns`: the words tagged `NOUN` whose lemma is derived from a 
 find_rare_words(doc)
 ```
 
-The layer `rare_words`: the words `p_beyond_top10000` of [`LexicalStats`](../stats/lexical_stats.md#bands) counts, without the numbers, the abbreviations with periods and the single letters.
+The layer `rare_words`: the words `p_beyond_top10000` of [`LexicalStats`](../stats/lexical_stats.md#bands) counts, without the numbers, the abbreviations with periods and the words of one or two letters.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `sents` | `list[Sent]` | - | Sentences with their positions and numbers of words |
-| `long_sent_word_factor` | `int` | - | Minimum number of words of a long sentence |
 | `words` | `list[Word]` | - | Words with their positions; with their parts of speech and lemmas for `find_verbal_nouns` |
 | `complex_syl_factor` | `int` | - | Minimum number of syllables of a complex word |
 | `stopwords` | `list[str]` / `set[str]` | `None` | List or set of stopwords |
@@ -236,7 +230,7 @@ The layer `rare_words`: the words `p_beyond_top10000` of [`LexicalStats`](../sta
 
 Raises:
 
-- `ParameterError` - a number of words or syllables that is not an integer of at least one;
+- `ParameterError` - a number of syllables that is not an integer of at least one;
 - `SourceTypeError` - stopwords that are not a list or a set of strings.
 
 === "Code"
@@ -404,7 +398,7 @@ Raises:
 find_passive(doc)
 ```
 
-The layer `passive`: every [passive form](../stats/syntax_stats.md#passive) with its auxiliary; the note tells the passive with `get` from the one with `be` and marks a passive without an agent.
+The layer `passive`: every [passive form](../stats/syntax_stats.md#passive) with its auxiliary; the note names the auxiliary, `be` or `get`, and marks a passive without an agent.
 
 ``` {.python .signature}
 find_participle_clauses(doc)

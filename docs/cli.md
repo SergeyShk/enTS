@@ -15,7 +15,7 @@ ents report text.txt -t "My text" -o report.html
 
 --8<-- "cli.md:Command"
 
-In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when `readability`, `style`, `morph` or `lexical` is among them and parsed by enSyntax when `syntax` or `cohesion` is. The classes of `-s` are:
+In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when `readability`, `style`, `morph` or `lexical` is among them and parsed by enSyntax when `syntax` or `cohesion` is; `ents report` always parses it, for the highlighted text. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |

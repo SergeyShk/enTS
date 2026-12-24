@@ -29,7 +29,6 @@ from ents.visualizers.highlight import (
     find_phrase_highlights,
     find_stopwords,
     get_stem_sounds,
-    plural,
 )
 
 TEXT = (
@@ -116,26 +115,28 @@ def test_a_document_without_the_annotation_of_a_layer():
 
 
 @pytest.mark.parametrize(
-    ("layers", "parses"),
+    ("layers", "expected"),
     [
-        (["long_sents", "cliches", "rare_words", "verbal_nouns"], 0),
-        ("alliteration", 0),
-        ("connectors", 1),
-        (["cliches", "passive"], 1),
-        (None, 1),
+        (["long_sents", "complex_words", "cliches"], []),
+        ("alliteration", []),
+        (["cliches", "rare_words"], ["morphology"]),
+        ("verbal_nouns", ["morphology"]),
+        ("connectors", ["tree"]),
+        (["rare_words", "passive"], ["tree"]),
+        ("all", ["tree"]),
+        (None, ["tree"]),
     ],
 )
-def test_only_the_layers_of_the_tree_parse(monkeypatch, layers, parses):
-    calls = []
-
-    def parse(source):
-        calls.append(source)
-        return parse_document(source)
-
+def test_only_the_annotations_of_the_layers(monkeypatch, layers, expected):
     module = importlib.import_module("ents.visualizers.highlight")
-    monkeypatch.setattr(module, "parse_document", parse)
+    calls = []
+    for name, what in (("_annotated", "morphology"), ("parse_document", "tree")):
+        function = getattr(module, name)
+        monkeypatch.setattr(
+            module, name, lambda source, f=function, w=what: calls.append(w) or f(source)
+        )
     highlight(TEXT, layers=layers)
-    assert len(calls) == parses
+    assert calls == expected
 
 
 def test_counts_of_the_statistics(ht, doc, freq_dict):
@@ -148,6 +149,7 @@ def test_counts_of_the_statistics(ht, doc, freq_dict):
     assert counts["passive"] == syntax.n_passive
     assert counts["participle_clauses"] == syntax.n_participle_clauses
     assert counts["gerund_clauses"] == syntax.n_gerund_clauses
+    assert counts["of_chains"] == syntax.n_of_chains
     assert counts["noun_strings"] == syntax.n_noun_strings
     assert counts["split_predicates"] == syntax.n_split_predicates
     assert counts["phrasal_verbs"] == syntax.n_phrasal_verbs
@@ -156,6 +158,7 @@ def test_counts_of_the_statistics(ht, doc, freq_dict):
     assert counts["cliches"] == len(markers["cliches"])
     assert counts["parentheticals"] == len(markers["parentheticals"])
     assert counts["connectors"] == CohesionStats(doc).n_connectors
+    assert counts["stopwords"] == round(style.water * len(style.forms) / 100)
 
 
 @pytest.mark.parametrize(
@@ -191,8 +194,22 @@ def test_passive_with_an_agent():
     assert notes(ht, "passive") == ["passive with be"]
 
 
-def test_chains_of_one_complement():
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("The house was built and sold.", ["passive with be, no agent"] * 2),
+        ("The staff safety training committee chair resigned.", ["passive, no agent"]),
+    ],
+)
+def test_auxiliary_of_the_passive(text, expected):
+    assert notes(highlight(text, layers="passive"), "passive") == expected
+
+
+def test_of_chains():
     assert not highlight("The use of the funds.", layers="of_chains").highlights
+    text = "The growth of the efficiency of the use of resources and of time is slow."
+    ht = highlight(text, layers="of_chains")
+    assert notes(ht, "of_chains") == ["chain of 3 complements with of"]
 
 
 def test_connectors():
@@ -219,11 +236,11 @@ def test_cliches_of_a_list():
 
 def test_parentheticals_of_the_words():
     """An expression that counts set off by marks is left out without the document"""
-    text = "It is, of course, late. Of course it is late."
+    text = "It is, indeed, late."
     words = words_of(text)
     marked = find_parentheticals(words, document=get_document(text))
-    assert len(marked) == len(StyleStats(text).markers()["parentheticals"])
-    assert len(find_parentheticals(words)) <= len(marked)
+    assert [(item.start, item.end) for item in marked] == [(7, 13)]
+    assert find_parentheticals(words) == []
 
 
 def test_alliteration():
@@ -246,9 +263,9 @@ def test_calc_alliteration_runs():
     assert calc_alliteration_runs(["full", "fathom", "five"]) == [(0, 3, "f")]
     # The sounds count and not the letters
     assert calc_alliteration_runs(["photo", "of", "the", "fathom", "phone"]) == [(0, 5, "f")]
-    assert calc_alliteration_runs(["knight", "kneels", "keep"]) == []
+    assert calc_alliteration_runs(["knee", "knight", "keep", "king"]) == []
     # Neither the endings nor the frequent sounds repeat
-    assert calc_alliteration_runs(["dogs", "bring", "pies"]) == []
+    assert calc_alliteration_runs(["boys", "keys", "birds", "trees"]) == []
     assert calc_alliteration_runs(["nine", "new", "names"]) == []
 
 
@@ -279,11 +296,6 @@ def test_to_html(ht):
 def test_repr(ht):
     assert isinstance(ht, HighlightedText)
     assert repr(ht) == f"HighlightedText(counts={ht.counts})"
-
-
-def test_plural():
-    assert plural(1, "word") == "1 word"
-    assert plural(3, "word") == "3 words"
 
 
 def test_sents_of_a_document():

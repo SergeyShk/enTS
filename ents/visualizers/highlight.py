@@ -8,11 +8,12 @@ import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD
 from anyts.document import TreeWord, get_tree
 from anyts.syntax_stats import get_children, get_phrase, get_words, is_root, phrase_len
-from anyts.utils import check_words, has_words, in_order, is_number, is_punctuation, unchecked
+from anyts.utils import check_words, has_words, in_order, is_number, unchecked
 from anyts.visualizers.highlight import (
     Highlight as Highlight,
     Sent as Sent,
     Word as Word,
+    find_long_sents as find_long_sents,
     find_words,
     tokens_span,
 )
@@ -46,7 +47,9 @@ from ..syllables import count_syllables
 from ..syntax_stats import (
     PARTICLE_DEP,
     PASSIVE_AUX_DEP,
+    _calc_of_chains,
     _noun_strings,
+    _passive_auxiliaries,
     _phrasal_lemma,
     find_split_predicates,
     is_agentless,
@@ -84,8 +87,8 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
     Class for highlighting a text by layers, in the manner of the style checkers
 
     Description:
-        Every layer marks the fragments a statistic of the library counts:
-            long_sents - sentences of long_sent_word_factor words or more (BasicStats)
+        The layers, with the class that counts the same fragments:
+            long_sents - sentences of long_sent_word_factor words or more
             complex_words - words of complex_syl_factor syllables or more (BasicStats)
             rare_words - words with a lemma beyond the embedded top 10000 (LexicalStats)
             passive - passive verb forms with their auxiliary be or get (SyntaxStats)
@@ -103,11 +106,11 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
             connectors - discourse markers, with the class and the kind in the note
                 (CohesionStats)
             alliteration - repetitions of a consonant sound in neighbouring words,
-                unlikely by the frequencies of the English sounds (PhonStats)
-        HIGHLIGHT_LAYER_GROUPS groups the layers. A string is analyzed by
-        enMorph, and for the syntactic layers and the connectors a string and a
-        Document without a dependency parse are parsed (parse_document); for
-        rare_words and verbal_nouns a Document must carry the parts of speech.
+                unlikely by the frequencies of the English sounds
+        HIGHLIGHT_LAYER_GROUPS groups the layers. For the syntactic layers and
+        the connectors a string and a Document without a dependency parse are
+        parsed (parse_document); for rare_words and verbal_nouns a string is
+        analyzed by enMorph, and a Document must carry the parts of speech.
         By default the layers of HIGHLIGHT_DEFAULT_LAYERS are on. A word is
         complex from 4 syllables here; complex_syl_factor=3 shows the words of
         n_complex_words. The result shows in Jupyter as HTML with a legend
@@ -199,15 +202,19 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
             if isinstance(layers, Iterable) and not isinstance(layers, str | Sequence)
             else layers
         )
-        self._tree = _needs_tree(self.default_layers if chosen is None else chosen)
+        read = _layer_names(self.default_layers if chosen is None else chosen)
+        self._needs_tree = not read.isdisjoint(TREE_LAYERS)
+        self._needs_morphology = not read.isdisjoint(HIGHLIGHT_LAYER_ANNOTATIONS)
         super().__init__(source, layers=chosen)
 
     def parse(self, source: str | Document) -> Document:
-        """The document of anySeg, a string with the analyses of enMorph in the context of its
-        sentences; for the layers that read the tree its parse (ents.utils.parse_document)"""
-        if self._tree:
+        """The document of anySeg with the annotations the layers read: the tree of enSyntax
+        (ents.utils.parse_document), the analyses of enMorph for a string"""
+        if self._needs_tree:
             return parse_document(source)
-        return _annotated(source) if isinstance(source, str) else get_document(source)
+        if self._needs_morphology and isinstance(source, str):
+            return _annotated(source)
+        return get_document(source)
 
     def find(
         self, layer: str, words: Sequence[Word], sents: Sequence[Sent], doc: Document
@@ -243,14 +250,12 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         return finders[layer]()
 
 
-def _needs_tree(layers: object) -> bool:
-    """Whether the layers read the dependency tree: the syntactic layers and the connectors; the
-    core checks wrong layers"""
+def _layer_names(layers: object) -> frozenset[str]:
+    """Names of the layers turned on; the core checks wrong ones"""
     if isinstance(layers, str):
-        return layers == "all" or layers in TREE_LAYERS
-    return isinstance(layers, Sequence) and any(
-        isinstance(layer, str) and layer in TREE_LAYERS for layer in layers
-    )
+        return frozenset(HIGHLIGHT_LAYERS_DESC if layers == "all" else (layers,))
+    names = layers if isinstance(layers, Sequence) else ()
+    return frozenset(name for name in names if isinstance(name, str))
 
 
 def highlight(
@@ -305,42 +310,6 @@ def highlight(
     )
 
 
-def plural(n: int, noun: str) -> str:
-    """
-    Writing a number with its noun in the singular or the plural
-
-    Arguments:
-        n (int): Number
-        noun (str): Noun in the singular, whose plural adds s
-
-    Returns:
-        str: Number with the noun
-    """
-    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
-
-
-def find_long_sents(sents: Iterable[Sent], long_sent_word_factor: int) -> list[Highlight]:
-    """
-    Finding the long sentences
-
-    Description:
-        The find_long_sents of the core with the note of the number of words
-
-    Arguments:
-        sents (list[Sent]): Sentences with their positions and numbers of words
-        long_sent_word_factor (int): Minimum number of words of a long sentence
-
-    Returns:
-        list[Highlight]: Fragments of the layer long_sents
-
-    Raises:
-        ParameterError: If the number of words is not an integer of at least one
-    """
-    return anyts.visualizers.highlight.find_long_sents(
-        sents, long_sent_word_factor, note=lambda n: f"long sentence, {plural(n, 'word')}"
-    )
-
-
 def find_complex_words(words: Iterable[Word], complex_syl_factor: int) -> list[Highlight]:
     """
     Finding the complex words
@@ -359,10 +328,7 @@ def find_complex_words(words: Iterable[Word], complex_syl_factor: int) -> list[H
         ParameterError: If the number of syllables is not an integer of at least one
     """
     return anyts.visualizers.highlight.find_complex_words(
-        words,
-        complex_syl_factor,
-        count_syllables,
-        note=lambda n: f"complex word, {plural(n, 'syllable')}",
+        words, complex_syl_factor, count_syllables
     )
 
 
@@ -401,7 +367,7 @@ def find_rare_words(doc: Document) -> list[Highlight]:
     Description:
         The words whose lemma is beyond the 10,000 most frequent ones (get_rank), as
         p_beyond_top10000 of LexicalStats counts them: no numbers, abbreviations with
-        periods or single letters
+        periods or words of one or two letters
 
     Arguments:
         doc (Document): Document with the parts of speech
@@ -701,8 +667,8 @@ def find_passive(doc: Document) -> list[Highlight]:
 
     Description:
         A form of is_passive is highlighted with its auxiliary (was built, got
-        fired); the note tells the passive with get from the one with be, and a
-        passive without an agent
+        fired); the note names the auxiliary, its own or shared with the verb
+        before it (was built and sold), and marks a passive without an agent
 
     Arguments:
         doc (Document): Document with a dependency parse
@@ -715,7 +681,9 @@ def find_passive(doc: Document) -> list[Highlight]:
         if not _is_passive(token):
             continue
         auxiliaries = [child for child in token.children if child.deprel == PASSIVE_AUX_DEP]
-        note = "passive with get" if _is_get_passive(token) else "passive with be"
+        note = "passive"
+        if _passive_auxiliaries(token):
+            note += " with get" if _is_get_passive(token) else " with be"
         if _is_agentless(token):
             note += ", no agent"
         highlights.append(Highlight(*tokens_span([token, *auxiliaries]), "passive", note))
@@ -730,7 +698,7 @@ def _find_clauses(
         Highlight(
             *tokens_span(_get_phrase(token)),
             layer,
-            f"{label}, {plural(_phrase_len(token), 'word')}",
+            f"{label}, {_phrase_len(token)} words",
         )
         for token in _get_words(get_tree(doc).words)
         if is_clause(token)
@@ -821,21 +789,18 @@ def find_noun_strings(doc: Document) -> list[Highlight]:
         list[Highlight]: Fragments of the layer noun_strings
     """
     return [
-        Highlight(*tokens_span(nouns), "noun_strings", f"string of {plural(len(nouns), 'noun')}")
+        Highlight(*tokens_span(nouns), "noun_strings", f"string of {len(nouns)} nouns")
         for nouns in _noun_strings(_get_words(get_tree(doc).words))
     ]
 
 
-def _of_chain(token: TreeWord) -> tuple[list[TreeWord], int]:
-    """The words of a chain from its first complement and its length"""
+def _of_chain(token: TreeWord) -> list[TreeWord]:
+    """The words of a chain from its first complement"""
     tokens = [token]
-    depth = 1
     for child in _get_children(token):
         if _is_of_modifier(child):
-            child_tokens, child_depth = _of_chain(child)
-            tokens += child_tokens
-            depth = max(depth, child_depth + 1)
-    return tokens, depth
+            tokens += _of_chain(child)
+    return tokens
 
 
 def find_of_chains(doc: Document) -> list[Highlight]:
@@ -852,18 +817,15 @@ def find_of_chains(doc: Document) -> list[Highlight]:
     Returns:
         list[Highlight]: Fragments of the layer of_chains
     """
-    highlights = []
-    for token in _get_words(get_tree(doc).words):
-        if not _is_of_modifier(token):
-            continue
-        head = token.head or token
-        if not _is_root(token) and not is_punctuation(head.form) and _is_of_modifier(head):
-            continue
-        chain, depth = _of_chain(token)
-        if depth >= 2:
-            note = f"chain of {plural(depth, 'complement')} with of"
-            highlights.append(Highlight(*tokens_span([head, *chain]), "of_chains", note))
-    return highlights
+    return [
+        Highlight(
+            *tokens_span([token.head or token, *_of_chain(token)]),
+            "of_chains",
+            f"chain of {length} complements with of",
+        )
+        for token in _get_words(get_tree(doc).words)
+        for length in _calc_of_chains([token])
+    ]
 
 
 # Finders of the layers read from the dependency tree of a document
