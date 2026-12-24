@@ -8,12 +8,10 @@ import pkgutil
 
 import ents
 
-# Parameters with a default that are data, not options: they stay positional
-DATA_WITH_DEFAULTS = {"ents.readability_stats.ReadabilityStats.describe_level": {"stat"}}
-
 
 def _public_callables():
-    """Public functions, constructors and methods of the modules of the package, by full name"""
+    """Public functions, constructors and methods defined in the modules of the package, by full
+    name; the inherited and re-exported ones are the core's"""
     for info in pkgutil.walk_packages(ents.__path__, "ents."):
         module = importlib.import_module(info.name)
         for name, value in vars(module).items():
@@ -33,15 +31,15 @@ def _public_callables():
 
 
 def test_options_are_keyword_only():
-    """A parameter with a default is passed by name, apart from the data of DATA_WITH_DEFAULTS"""
+    """A parameter with a default is passed by name"""
     positional = {}
     for name, function in _public_callables():
-        found = {
+        found = [
             parameter.name
             for parameter in inspect.signature(function).parameters.values()
             if parameter.kind is inspect.Parameter.POSITIONAL_OR_KEYWORD
             and parameter.default is not inspect.Parameter.empty
-        } - DATA_WITH_DEFAULTS.get(name, set())
+        ]
         if found:
-            positional[name] = sorted(found)
+            positional[name] = found
     assert positional == {}

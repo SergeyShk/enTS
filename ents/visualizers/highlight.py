@@ -536,7 +536,8 @@ def find_connector_highlights(
         of the core
 
     Arguments:
-        words (list[Word]): Words with their positions
+        words (list[Word]): Words with their parts of speech, which drop the prepositions
+            (until noon)
         sents (list[Sent]): Sentences with their positions
         document (Document): Document of the words, with a dependency parse for the
             rules by its tree (is_connector_blocked)

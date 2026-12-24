@@ -298,7 +298,7 @@ The layer `connectors`: the connectors [`CohesionStats`](../stats/cohesion_stats
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `words` | `list[Word]` | - | Words with their positions |
+| `words` | `list[Word]` | - | Words with their positions; with their parts of speech for `find_connector_highlights`, which drops the prepositions by them (*until noon*) |
 | `phrases` | `list[str]` / `set[str]` | - | Phrases, words separated by spaces |
 | `layer` | `str` | - | Layer of the highlighting |
 | `label` | `str` | - | Label of the fragment in the note |
