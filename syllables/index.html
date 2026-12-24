@@ -892,6 +892,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#syllabify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Division into syllables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#word_stress" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1163,6 +1174,34 @@
     
   
     Style metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/phon_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phonostatistics
   
 
     
@@ -1868,6 +1907,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#syllabify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Division into syllables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#word_stress" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1921,7 +1971,7 @@
 
 
 <h1 id="syllables-and-stress">Syllables and stress<a class="headerlink" href="#syllables-and-stress" title="Permanent link">&para;</a></h1>
-<p>The <code>ents.syllables</code> module counts the syllables of an English word and finds its stress by the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a>, built into the library: 126,052 words in the American pronunciation. A word takes its first pronunciation in the dictionary. A word the dictionary lacks is analyzed by its parts and by a spelling rule.</p>
+<p>The <code>ents.syllables</code> module counts the syllables of an English word, divides it into them and finds its stress by the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a>, built into the library: 126,052 words in the American pronunciation. A word takes its first pronunciation in the dictionary. A word the dictionary lacks is analyzed by its parts and by a spelling rule.</p>
 <h2 id="count_syllables">Syllable count<a class="headerlink" href="#count_syllables" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">count_syllables</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
@@ -2004,6 +2054,78 @@
 </div>
 </div>
 </div>
+<h2 id="syllabify">Division into syllables<a class="headerlink" href="#syllabify" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">syllabify</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>The written syllables of a word. The sounds of its pronunciation are divided first, then its letters by the sounds they stand for:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">the consonants between two vowels go to the next syllable as far as a word may begin with them</td>
+<td style="text-align: left;">se-cret, coun-try</td>
+</tr>
+<tr>
+<td style="text-align: left;">a stressed short vowel keeps one of them</td>
+<td style="text-align: left;">cit-y, sys-tem</td>
+</tr>
+<tr>
+<td style="text-align: left;">an <code>s</code> before a consonant stays after a vowel</td>
+<td style="text-align: left;">dis-play</td>
+</tr>
+<tr>
+<td style="text-align: left;">a silent <code>e</code> ends its syllable</td>
+<td style="text-align: left;">hope-less</td>
+</tr>
+<tr>
+<td style="text-align: left;">every syllable has a letter of a doubled consonant</td>
+<td style="text-align: left;">hap-py</td>
+</tr>
+</tbody>
+</table>
+<p>The division follows the sounds, not the suffixes, so it differs from the hyphenation of a dictionary in words such as rea-so-ning. The syllables are in lower case, without hyphens and digits. They are as many as <a href="#count_syllables"><code>count_syllables</code></a> finds, but a word that is not read by its letters (<code>Dr.</code>, <code>BMW</code>) is one piece.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>word</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Word</td>
+</tr>
+</tbody>
+</table>
+<p>Returns an empty list for a word without syllables.</p>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a word that is not a string.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syllables</span><span class="w"> </span><span class="kn">import</span> <span class="n">syllabify</span>
+
+<span class="n">syllabify</span><span class="p">(</span><span class="s2">"beautiful"</span><span class="p">),</span> <span class="n">syllabify</span><span class="p">(</span><span class="s2">"happiness"</span><span class="p">),</span> <span class="n">syllabify</span><span class="p">(</span><span class="s2">"well-known"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>(['beau', 'ti', 'ful'], ['hap', 'pi', 'ness'], ['well', 'known'])
+</code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="word_stress">Word stress<a class="headerlink" href="#word_stress" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">word_stress</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
@@ -2031,7 +2153,7 @@
 <tr>
 <td style="text-align: left;">any other</td>
 <td style="text-align: left;">the third syllable from the end, the first one of a shorter word</td>
-<td style="text-align: left;"><strong>man</strong>-splain-ing</td>
+<td style="text-align: left;"><strong>man</strong>-splai-ning</td>
 </tr>
 </tbody>
 </table>
@@ -2059,7 +2181,7 @@
 <ul>
 <li><code>SourceTypeError</code> - a word that is not a string.</li>
 </ul>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syllables</span><span class="w"> </span><span class="kn">import</span> <span class="n">word_stress</span>
@@ -2100,7 +2222,7 @@
 <ul>
 <li><code>SourceTypeError</code> - a word that is not a string.</li>
 </ul>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syllables</span><span class="w"> </span><span class="kn">import</span> <span class="n">word_stresses</span>
@@ -2172,7 +2294,7 @@
 <ul>
 <li><code>SourceTypeError</code> - a word that is not a string.</li>
 </ul>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Code</label><label for="__tabbed_5_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syllables</span><span class="w"> </span><span class="kn">import</span> <span class="n">stress_type</span>
