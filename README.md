@@ -90,13 +90,18 @@ The statistics by the [frequency dictionary](https://sergeyshk.github.io/enTS/da
 
 All the statistics of a class come as the dictionary `get_stats()` and the table `print_stats()`, those of every sentence, line or paragraph as the table `BasicStats.by_parts(text, kind="sentences")` with a row per part, and so for the other classes, but for `DiversityStats`, which counts a whole text, and `CohesionStats`, which takes lines and paragraphs.
 
-The same statistics without Python - with the command `ents` (a table, JSON or CSV, by parts of a text):
+The same statistics without Python - with the command `ents` (a table, JSON or CSV, by parts of a text) and an HTML report in one page:
 
 ```bash
 ents download  # the frequency dictionary, once
 ents stats text.txt
 ents stats -f json -p sentences text.txt
+ents report text.txt -o report.html
 ```
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SergeyShk/enTS/master/docs/img/cli.gif" alt="The ents command in a terminal" width="640">
+</p>
 
 More in the [documentation](https://sergeyshk.github.io/enTS/cli/).
 
