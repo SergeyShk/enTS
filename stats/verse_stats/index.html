@@ -1,0 +1,2978 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A library for extracting statistics from texts in English">
+      
+      
+      
+        <link rel="canonical" href="https://sergeyshk.github.io/enTS/stats/verse_stats/">
+      
+      
+        <link rel="prev" href="../phon_stats/">
+      
+      
+        <link rel="next" href="../morph_stats/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Verse statistics - enTS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Verse statistics - enTS" />
+<meta property="og:description" content="A library for extracting statistics from texts in English" />
+<meta property="og:image" content="https://sergeyshk.github.io/enTS/assets/images/social/stats/verse_stats.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://sergeyshk.github.io/enTS/stats/verse_stats/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Verse statistics - enTS" />
+<meta property="twitter:description" content="A library for extracting statistics from texts in English" />
+<meta property="twitter:image" content="https://sergeyshk.github.io/enTS/assets/images/social/stats/verse_stats.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verse-statistics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="enTS" class="md-header__button md-logo" aria-label="enTS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            enTS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Verse statistics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SergeyShk/enTS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../extractors/sentences/" class="md-tabs__link">
+          
+  
+  
+  Extraction
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../document/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Document parse
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../syllables/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Syllables and stress
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../familiar_words/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Familiar words
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cli/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Command line
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../basic_stats/" class="md-tabs__link">
+          
+  
+  
+  Statistics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../corpus/keyness/" class="md-tabs__link">
+          
+  
+  
+  Corpus measures
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../datasets/freqdict/" class="md-tabs__link">
+          
+  
+  
+  Datasets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../visualizers/zipf/" class="md-tabs__link">
+          
+  
+  
+  Visualizers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="enTS" class="md-nav__button md-logo" aria-label="enTS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    enTS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SergeyShk/enTS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extraction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extractors/char_ngrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Character N-gram extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../document/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../syllables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllables and stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../familiar_words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Familiar words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basic_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../readability_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readability metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unadapted_readability_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulas of other languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diversity_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical diversity metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../style_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Style metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phon_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phonostatistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verse statistics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verse statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meter and feet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyrrhics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stress profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rhyme_scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rhyme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strophes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strophes and form
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clausulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Line endings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accentuate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accentuation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split_stanzas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stanzas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../morph_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Morphological statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lexical_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical sophistication statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syntax_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntactic statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cohesion_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cohesion statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus measures
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corpus measures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/keyness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keywords
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/collocations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collocations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/dispersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word dispersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/kwic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KWIC concordance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corpus/stylometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stylometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datasets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/freqdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequency dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualizers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visualizers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/zipf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zipf's law
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/fingerprinting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Literature fingerprinting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/word_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/corpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/stylometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stylometric plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulary growth and frequency spectrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentence lengths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualizers/verse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rhythm of the lines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meter and feet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyrrhics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stress profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rhyme_scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rhyme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strophes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strophes and form
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clausulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Line endings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accentuate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accentuation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split_stanzas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stanzas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="verse-statistics">Verse statistics<a class="headerlink" href="#verse-statistics" title="Permanent link">&para;</a></h1>
+<div class="signature highlight"><pre><span></span><code><span class="n">VerseStats</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</code></pre></div>
+<p>The verse statistics of a text: the meter and the feet of the lines, the stresses, the endings of the lines, the rhyme with its scheme, the strophes and the form of a poem. The data source is a text with its line breaks or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>; the statistics are computed when the object is created.</p>
+<p>The meter of English verse is accentual-syllabic: a line is a row of feet, each with one strong place, the ictus. The text is split into lines and stanzas (by blank lines), the words take their syllables and stresses from <a href="../../syllables/"><code>ents.syllables</code></a>, and every line is fitted to a meter (<a href="#algorithm">algorithm</a>). A text with letters but without English words gives empty statistics - <code>n_lines</code> 0, meter <code>None</code>, shares <code>nan</code>.</p>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a source that is neither a string nor a <code>Document</code>;</li>
+<li><code>SourceError</code> - a source without letters (empty, digits and punctuation only).</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Code</label><label for="__tabbed_1_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">VerseStats</span>
+
+<span class="c1"># William Shakespeare, Sonnet 18</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""Shall I compare thee to a summer's day?</span>
+<span class="s2">Thou art more lovely and more temperate:</span>
+<span class="s2">Rough winds do shake the darling buds of May,</span>
+<span class="s2">And summer's lease hath all too short a date;</span>
+<span class="s2">Sometime too hot the eye of heaven shines,</span>
+<span class="s2">And often is his gold complexion dimm'd;</span>
+<span class="s2">And every fair from fair sometime declines,</span>
+<span class="s2">By chance or nature's changing course untrimm'd;</span>
+<span class="s2">But thy eternal summer shall not fade,</span>
+<span class="s2">Nor lose possession of that fair thou ow'st;</span>
+<span class="s2">Nor shall death brag thou wander'st in his shade,</span>
+<span class="s2">When in eternal lines to time thou grow'st:</span>
+<span class="s2">So long as men can breathe or eyes can see,</span>
+<span class="s2">So long lives this, and this gives life to thee."""</span>
+
+<span class="n">vs</span> <span class="o">=</span> <span class="n">VerseStats</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">print_stats</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>                Statistic                |  Value   
+----------------------------------------------------
+Number of lines                          |    14    
+Number of stanzas                        |    1     
+Meter                                    |  iambic  
+Number of feet                           |    5     
+Share of feet that depart from the meter |   0.01   
+Share of ictuses without a stress        |   0.09   
+Share of rhymed lines                    |   1.00   
+Share of masculine endings               |   1.00   
+Share of feminine endings                |   0.00   
+Share of dactylic endings                |   0.00   
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>lines</code></td>
+<td style="text-align: left;"><code>tuple[str]</code></td>
+<td style="text-align: left;">Lines with English words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stanzas</code></td>
+<td style="text-align: left;"><code>tuple[tuple[str, ...], ...]</code></td>
+<td style="text-align: left;">Lines by stanza</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>syllables</code></td>
+<td style="text-align: left;"><code>tuple[tuple[str, ...], ...]</code></td>
+<td style="text-align: left;">Syllables of every line as the verse reads them, two read as one marked with <code>‿</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stresses</code></td>
+<td style="text-align: left;"><code>tuple[tuple[int, ...], ...]</code></td>
+<td style="text-align: left;">Indices of the stressed syllables of every line in <code>syllables</code>, from zero</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>patterns</code></td>
+<td style="text-align: left;"><code>tuple[str, ...]</code></td>
+<td style="text-align: left;">Patterns of the lines of <code>+</code> (a stressed syllable) and <code>-</code> (an unstressed one)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mean_line_len</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">Mean length of a line in syllables</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c_stressed_vowels</code></td>
+<td style="text-align: left;"><code>dict[str, int]</code></td>
+<td style="text-align: left;">Distribution of the vowels of the stressed syllables, in the symbols of <a href="../phon_stats/#transcribe"><code>transcribe</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c_feet</code></td>
+<td style="text-align: left;"><code>dict[int, int]</code></td>
+<td style="text-align: left;">Distribution of the lines by the number of feet (<a href="#meter">meter</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stress_profile</code></td>
+<td style="text-align: left;"><code>tuple[float, ...]</code></td>
+<td style="text-align: left;">Share of the stressed ictuses by their number in the line (<a href="#pyrrhics">stress profile</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rhyme_schemes</code></td>
+<td style="text-align: left;"><code>tuple[str, ...]</code></td>
+<td style="text-align: left;">Rhyme schemes of the stanzas (<a href="#rhyme_scheme">rhyme</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c_rhymes</code></td>
+<td style="text-align: left;"><code>dict[str, int]</code></td>
+<td style="text-align: left;">Distribution of the rhymed lines by the kind of the rhyme: <code>perfect</code>, <code>imperfect</code> (<a href="#rhyme_scheme">rhyme</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>strophes</code></td>
+<td style="text-align: left;"><code>tuple[str / None, ...]</code></td>
+<td style="text-align: left;">Names of the stanzas, <code>VERSE_STROPHES</code> (<a href="#strophes">strophes</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>form</code></td>
+<td style="text-align: left;"><code>str / None</code></td>
+<td style="text-align: left;">Form of the poem (<a href="#strophes">strophes</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c_clausulas</code></td>
+<td style="text-align: left;"><code>dict[str, int]</code></td>
+<td style="text-align: left;">Distribution of the endings of the lines by type (<a href="#clausulas">endings</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The stresses are those of the reading, not of the meter: <code>patterns</code> shows where a line departs from it. <a href="../../visualizers/verse/"><code>rhythm_plot</code></a> draws the patterns.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">vs</span><span class="o">.</span><span class="n">syllables</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">patterns</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">stresses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">mean_line_len</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>('and', 'ev‿er', 'y', 'fair', 'from', 'fair', 'some', 'time', 'de', 'clines')
+('-+-+---+-+', '-+-+---+-+', '++-+-+-+-+', '-+-+-+-+-+')
+(1, 3, 7, 9)
+10.0
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>Every metric is an attribute of the object; <code>get_stats</code> gives the metrics of the table, while the distributions, the schemes and the names of the cards are attributes only.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Measures</th>
+<th style="text-align: left;">Range</th>
+<th style="text-align: left;">Higher means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>n_lines</code>, <code>n_stanzas</code></td>
+<td style="text-align: left;">Number of the lines with English words and of the stanzas</td>
+<td style="text-align: left;">0 and above</td>
+<td style="text-align: left;">A longer text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#meter"><code>meter</code></a></td>
+<td style="text-align: left;">Meter</td>
+<td style="text-align: left;"><code>VERSE_METERS</code>, <code>None</code> without a meter</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#meter"><code>n_feet</code></a></td>
+<td style="text-align: left;">Most common number of feet of a line</td>
+<td style="text-align: left;">1 and above, <code>None</code> without a meter</td>
+<td style="text-align: left;">Longer lines</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#meter"><code>p_deviations</code></a></td>
+<td style="text-align: left;">Share of the feet that depart from the meter</td>
+<td style="text-align: left;">0-1, <code>nan</code> without a meter</td>
+<td style="text-align: left;">A freer rhythm</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#pyrrhics"><code>p_pyrrhics</code></a></td>
+<td style="text-align: left;">Share of the ictuses without a stress</td>
+<td style="text-align: left;">0-1, <code>nan</code> without a meter</td>
+<td style="text-align: left;">A lighter rhythm</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#rhyme_scheme"><code>p_rhymed</code></a></td>
+<td style="text-align: left;">Share of the rhymed lines</td>
+<td style="text-align: left;">0-1, <code>nan</code> without lines</td>
+<td style="text-align: left;">More rhymes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#clausulas"><code>p_masculine</code></a>, <a href="#clausulas"><code>p_feminine</code></a>, <a href="#clausulas"><code>p_dactylic</code></a></td>
+<td style="text-align: left;">Shares of the masculine, feminine and dactylic endings</td>
+<td style="text-align: left;">0-1, <code>nan</code> without lines</td>
+<td style="text-align: left;">More endings of the type</td>
+</tr>
+</tbody>
+</table>
+<div class="metric-card">
+<h3 id="meter">Meter and feet<a class="headerlink" href="#meter" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>meter</code> · <code>n_feet</code> · <code>c_feet</code> · <code>p_deviations</code> · Tarlinskaja, 1976</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">detect_meter</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</code></pre></div>
+<p>The meter that fits the lines of the text best (<code>VERSE_METERS</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Meter</th>
+<th style="text-align: left;">Foot</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>iambic</code></td>
+<td style="text-align: left;"><code>-+</code></td>
+<td style="text-align: left;">The curfew tolls the knell of parting day</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>trochaic</code></td>
+<td style="text-align: left;"><code>+-</code></td>
+<td style="text-align: left;">Once upon a midnight dreary, while I pondered, weak and weary</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>anapestic</code></td>
+<td style="text-align: left;"><code>--+</code></td>
+<td style="text-align: left;">Not a creature was stirring, not even a mouse</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dactylic</code></td>
+<td style="text-align: left;"><code>+--</code></td>
+<td style="text-align: left;">Just for a handful of silver he left us</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>amphibrachic</code></td>
+<td style="text-align: left;"><code>-+-</code></td>
+<td style="text-align: left;">Perhaps may induce you to read my petition</td>
+</tr>
+</tbody>
+</table>
+<p><code>n_feet</code> is the most common number of feet: an iambic meter of 5 feet is the iambic pentameter. <code>c_feet</code> is the distribution of the lines, two numbers in a ballad stanza. <code>p_deviations</code> is the share of the feet that depart from the meter: an inverted foot, a missing or an extra syllable.</p>
+<p>The meter is <code>None</code> when the departures cost more than <code>VERSE_MAX_COSTS</code>, as in free verse, the lines are longer than eight feet on average (<code>VERSE_MAX_LINE_FEET</code>), as the paragraphs of prose are, or the text has less than six feet (<code>VERSE_MIN_FEET</code>). The other statistics of such a text read its lines by the nearest meter.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Text of a poem</td>
+</tr>
+</tbody>
+</table>
+<p>The errors are those of <code>VerseStats</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Code</label><label for="__tabbed_3_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.verse_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_meter</span>
+
+<span class="c1"># Edgar Allan Poe, The Raven</span>
+<span class="n">detect_meter</span><span class="p">(</span><span class="s2">"Once upon a midnight dreary, while I pondered, weak and weary"</span><span class="p">)</span>
+
+<span class="c1"># Samuel Taylor Coleridge, The Rime of the Ancient Mariner</span>
+<span class="n">mariner</span> <span class="o">=</span> <span class="s2">"""Day after day, day after day,</span>
+<span class="s2">We stuck, nor breath nor motion;</span>
+<span class="s2">As idle as a painted ship</span>
+<span class="s2">Upon a painted ocean."""</span>
+<span class="n">vs_mariner</span> <span class="o">=</span> <span class="n">VerseStats</span><span class="p">(</span><span class="n">mariner</span><span class="p">)</span>
+<span class="n">vs_mariner</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">vs_mariner</span><span class="o">.</span><span class="n">n_feet</span><span class="p">,</span> <span class="n">vs_mariner</span><span class="o">.</span><span class="n">c_feet</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">n_feet</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">p_deviations</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>'trochaic'
+('iambic', 4, {3: 2, 4: 2})
+('iambic', 5, 0.014)
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="pyrrhics">Stress profile<a class="headerlink" href="#pyrrhics" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>p_pyrrhics</code> · <code>stress_profile</code> · Tarlinskaja, 1976</p>
+<p><code>p_pyrrhics</code> is the share of the ictuses that fall on a syllable without a stress, as the third one of <em>Shall I compare thee <strong>to</strong> a summer's day</em>:</p>
+<div class="arithmatex">\[
+\frac{\textrm{Number of ictuses without a stress}}{\textrm{Number of ictuses}}
+\]</div>
+<p><code>stress_profile</code> is the share of the stressed ictuses by their number in the line. The last ictus counts as stressed.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">round</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">p_pyrrhics</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">share</span> <span class="ow">in</span> <span class="n">vs</span><span class="o">.</span><span class="n">stress_profile</span><span class="p">]</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>0.086
+[0.86, 1.0, 0.79, 0.93, 1.0]
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="rhyme_scheme">Rhyme<a class="headerlink" href="#rhyme_scheme" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>p_rhymed</code> · <code>rhyme_schemes</code> · <code>c_rhymes</code></p>
+<div class="signature highlight"><pre><span></span><code><span class="n">rhyme_scheme</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</code></pre></div>
+<p>The rhyme scheme of a poem: the schemes of the stanzas separated by spaces, <code>-</code> for an unrhymed line. The letters go in the order of the rhymes of the whole poem; when the 26 letters run out, the letter of the rhyme that ended first is taken again.</p>
+<p>A line rhymes from the vowel of its last ictus on with a line at most <code>RHYME_WINDOW</code> (4) lines away, across the stanzas too. The kind of the rhyme is in <code>c_rhymes</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rhyme</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>perfect</code></td>
+<td style="text-align: left;">the same sounds</td>
+<td style="text-align: left;">day - May, water - daughter</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>imperfect</code></td>
+<td style="text-align: left;">the same letters</td>
+<td style="text-align: left;">love - prove</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">two near vowels (<code>VERSE_NEAR_VOWELS</code>) before the same sounds</td>
+<td style="text-align: left;">heaven - given</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">the last consonants differ in voice only</td>
+<td style="text-align: left;">this - is</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">an unstressed <code>y</code> with the vowel of <code>eye</code></td>
+<td style="text-align: left;">symmetry - eye</td>
+</tr>
+</tbody>
+</table>
+<p>The near vowels are those that rhyme in the poets of the 15th-20th centuries. The sounds are the ones of today's American pronunciation, so a rhyme that history has broken may be missed.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Text of a poem</td>
+</tr>
+</tbody>
+</table>
+<p>The errors are those of <code>VerseStats</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Code</label><label for="__tabbed_5_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.verse_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">rhyme_scheme</span>
+
+<span class="c1"># Percy Bysshe Shelley, Ode to the West Wind</span>
+<span class="n">west_wind</span> <span class="o">=</span> <span class="s2">"""Make me thy lyre, even as the forest is:</span>
+<span class="s2">What if my leaves are falling like its own!</span>
+<span class="s2">The tumult of thy mighty harmonies</span>
+
+<span class="s2">Will take from both a deep, autumnal tone,</span>
+<span class="s2">Sweet though in sadness. Be thou, Spirit fierce,</span>
+<span class="s2">My spirit! Be thou me, impetuous one!"""</span>
+<span class="n">rhyme_scheme</span><span class="p">(</span><span class="n">west_wind</span><span class="p">)</span>
+<span class="n">VerseStats</span><span class="p">(</span><span class="n">west_wind</span><span class="p">)</span><span class="o">.</span><span class="n">c_rhymes</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">rhyme_schemes</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">p_rhymed</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>'ABA B-B'
+{'perfect': 2, 'imperfect': 3}
+(('ABABCDCDEFEFGG',), 1.0)
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="strophes">Strophes and form<a class="headerlink" href="#strophes" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>strophes</code> · <code>form</code></p>
+<p>A stanza is named by its meter, the feet of its lines and its rhyme scheme (<code>VERSE_STROPHES</code>, the first that fits), <code>None</code> if no strophe fits:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Strophe</th>
+<th style="text-align: left;">Meter</th>
+<th style="text-align: left;">Feet</th>
+<th style="text-align: left;">Schemes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">heroic couplet</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">aa</td>
+</tr>
+<tr>
+<td style="text-align: left;">couplet</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">aa</td>
+</tr>
+<tr>
+<td style="text-align: left;">tercet</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">aaa, a-a</td>
+</tr>
+<tr>
+<td style="text-align: left;">elegiac stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">abab</td>
+</tr>
+<tr>
+<td style="text-align: left;">In Memoriam stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">abba</td>
+</tr>
+<tr>
+<td style="text-align: left;">rubaiyat stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">aa-a</td>
+</tr>
+<tr>
+<td style="text-align: left;">ballad stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">4-3-4-3</td>
+<td style="text-align: left;">-a-a, abab</td>
+</tr>
+<tr>
+<td style="text-align: left;">short meter</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">3-3-4-3</td>
+<td style="text-align: left;">-a-a, abab</td>
+</tr>
+<tr>
+<td style="text-align: left;">quatrain</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">abab, abba, aabb, -a-a, aa-a, aaaa, a--a</td>
+</tr>
+<tr>
+<td style="text-align: left;">limerick</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">3-3-2-2-3</td>
+<td style="text-align: left;">aabba</td>
+</tr>
+<tr>
+<td style="text-align: left;">quintain</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">ababb, abaab, aabba, abbab, ababa, abbaa, abbba</td>
+</tr>
+<tr>
+<td style="text-align: left;">Venus and Adonis stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">ababcc</td>
+</tr>
+<tr>
+<td style="text-align: left;">Burns stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">4-4-4-2-4-2</td>
+<td style="text-align: left;">aaabab</td>
+</tr>
+<tr>
+<td style="text-align: left;">sestet</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">ababcc, aabccb, aabbcc, abcabc, ababab, abbacc, -a-a-a, abccba</td>
+</tr>
+<tr>
+<td style="text-align: left;">rhyme royal</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">ababbcc</td>
+</tr>
+<tr>
+<td style="text-align: left;">ottava rima</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">abababcc</td>
+</tr>
+<tr>
+<td style="text-align: left;">octave</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">ababcdcd, aabbccdd, abbacddc, abbaabba, -a-a-b-b, aaabcccb</td>
+</tr>
+<tr>
+<td style="text-align: left;">Spenserian stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">5, the last line 6</td>
+<td style="text-align: left;">ababbcbcc</td>
+</tr>
+<tr>
+<td style="text-align: left;">Onegin stanza</td>
+<td style="text-align: left;">iambic</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">ababccddeffegg</td>
+</tr>
+</tbody>
+</table>
+<p>The form of a poem is a sonnet of 14 lines of iambic pentameter - <code>Shakespearean sonnet</code> (ABAB CDCD EFEF GG), <code>Petrarchan sonnet</code> (ABBA ABBA and a sestet of two or three rhymes) or <code>Spenserian sonnet</code> (ABAB BCBC CDCD EE); <code>heroic couplets</code> and <code>blank verse</code>, the rhymed and the unrhymed iambic pentameter from 6 lines on; <code>terza rima</code> (ABA BCB CDC); otherwise the strophe of all its stanzas, <code>None</code> for different ones.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Code</label><label for="__tabbed_6_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">vs</span><span class="o">.</span><span class="n">form</span>
+<span class="n">vs_mariner</span><span class="o">.</span><span class="n">strophes</span><span class="p">,</span> <span class="n">vs_mariner</span><span class="o">.</span><span class="n">form</span>
+
+<span class="c1"># Edward Lear, A Book of Nonsense</span>
+<span class="n">limerick</span> <span class="o">=</span> <span class="n">VerseStats</span><span class="p">(</span><span class="s2">"""There was an Old Man with a beard,</span>
+<span class="s2">Who said, 'It is just as I feared!</span>
+<span class="s2">Two Owls and a Hen,</span>
+<span class="s2">Four Larks and a Wren,</span>
+<span class="s2">Have all built their nests in my beard!'"""</span><span class="p">)</span>
+<span class="n">limerick</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">limerick</span><span class="o">.</span><span class="n">c_feet</span><span class="p">,</span> <span class="n">limerick</span><span class="o">.</span><span class="n">form</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>'Shakespearean sonnet'
+(('ballad stanza',), 'ballad stanza')
+('anapestic', {2: 2, 3: 3}, 'limerick')
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="metric-card">
+<h3 id="clausulas">Line endings<a class="headerlink" href="#clausulas" title="Permanent link">&para;</a></h3>
+<p class="metric-meta"><code>p_masculine</code> · <code>p_feminine</code> · <code>p_dactylic</code> · <code>c_clausulas</code></p>
+<p>The type of the ending of a line by the syllables after its last ictus: <code>masculine</code> - none, <code>feminine</code> - one, <code>dactylic</code> - two, <code>hyperdactylic</code> - more (<code>VERSE_CLAUSULAS</code>, as <a href="../../syllables/#stress_type"><code>stress_type</code></a> of a word). <code>c_clausulas</code> is the distribution of the lines by type, and the shares are taken over all the lines.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Code</label><label for="__tabbed_7_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">vs_mariner</span><span class="o">.</span><span class="n">c_clausulas</span>
+<span class="n">vs_mariner</span><span class="o">.</span><span class="n">p_masculine</span><span class="p">,</span> <span class="n">vs_mariner</span><span class="o">.</span><span class="n">p_feminine</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>{'masculine': 2, 'feminine': 2}
+(0.5, 0.5)
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<p><code>accentuate()</code> returns the text with the stresses marked: an acute accent (U+0301) is put after the vowel letter of every stressed syllable. Only the lines with English words are returned, the stanzas separated by a blank line.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Code</label><label for="__tabbed_8_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">vs_mariner</span><span class="o">.</span><span class="n">accentuate</span><span class="p">())</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>Dáy áfter dáy, dáy áfter dáy,
+We stúck, nor bréath nor mótion;
+As ídle as a páinted shíp
+Upón a páinted ócean.
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The methods <code>get_stats</code>, <code>to_dataframe</code>, <a href="../basic_stats/#by_parts"><code>by_parts</code></a> (by stanzas only - the blocks between blank lines), <code>print_stats</code> and <code>describe</code> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core. The verse statistics have no scales, so <code>describe</code> gives <code>None</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Code</label><label for="__tabbed_9_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">vs</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>{'n_lines': 14,
+ 'n_stanzas': 1,
+ 'meter': 'iambic',
+ 'n_feet': 5,
+ 'p_deviations': 0.014285714285714285,
+ 'p_pyrrhics': 0.08571428571428572,
+ 'p_rhymed': 1.0,
+ 'p_masculine': 1.0,
+ 'p_feminine': 0.0,
+ 'p_dactylic': 0.0}
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="algorithm">Algorithm<a class="headerlink" href="#algorithm" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Syllables.</strong> The words take the syllables and the stresses of the <a href="../../syllables/">pronouncing dictionary</a>. A word that the dictionary also gives with a syllable more (<em>temperate</em>, <em>beloved</em>) is read in full or short, an apostrophe for a vowel leaves it out (<em>heav'n</em>, <em>wander'st</em>), an accent marks an <code>e</code> that is read (<em>fixèd</em>).</li>
+<li><strong>Stresses.</strong> Articles, possessive pronouns, short prepositions and conjunctions (<code>VERSE_PROCLITICS</code>) have no stress; other pronouns, auxiliary verbs and longer function words (<code>VERSE_WEAK_WORDS</code>) are stressed on an ictus only; the rest keep their own.</li>
+<li><strong>Fitting.</strong> Every line is fitted to each meter: the ictuses are the syllables that make the sum of the costs the smallest - of a stressed syllable off an ictus, an unstressed one on it, a missing and an extra syllable, an inverted foot, an ending unusual for the meter, two syllables read as one (<em>ev‿ery</em>, <em>many‿a</em>).</li>
+<li><strong>The meter.</strong> The meter with the smallest sum over the text wins. A line that differs in the number of feet from more than two thirds of the lines of its place in the stanzas is fitted again, a line of another number of feet at an extra cost.</li>
+</ol>
+<p>On the 1,057 lines of 73 poems of <a href="https://prosody.lib.virginia.edu/">For Better For Verse</a> with the scansion of its editors, the number of feet is right for 94% of the lines, the stress for 92% of the syllables, and <code>meter</code> for 57 of the poems; 9 poems have none, 7 another one. <a href="https://github.com/quadrismegistus/prosodic">prosodic</a> 3.10.0 without eSpeak reads 775 of these lines: its number of feet is right for 82% of them and its stress for 91% of the syllables, ours for 94% and 93%.</p>
+<p>On the 93,031 lines of 1,320 English poems of the <a href="https://github.com/sravanareddy/rhymedata">Chicago Rhyming Poetry Corpus</a>, 96% of the pairs of rhyming lines we find are its pairs, we find 88% of its pairs, and the scheme of a stanza is the same in 67% of the stanzas. 93% of these poems have a meter; of 351 documents of prose of the English treebanks GUM and EWT 24 have one, all of them texts of one to five lines.</p>
+<p>On the 3,702 poems of the <a href="https://www.eighteenthcenturypoetry.org/">Eighteenth-Century Poetry Archive</a> with one kind of foot in the annotation of its editor, the meter is the same for 97% of the poems, and we find 90% of its 114,281 pairs of rhyming lines. The costs and the near vowels were chosen on the first two corpora, the cost of an iambus at the start of an anapestic line on the third.</p>
+<h2 id="accentuate">Accentuation<a class="headerlink" href="#accentuate" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">accentuate</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</code></pre></div>
+<p>Marks the stresses of a text by the dictionary: an acute accent (U+0301) is put after the vowel letter of the stressed syllable of every word but those of <code>VERSE_PROCLITICS</code>. The meter is not taken into account; for a poem the <code>VerseStats.accentuate</code> method serves. A text that is not a string raises <code>SourceTypeError</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Text</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Code</label><label for="__tabbed_10_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.verse_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">accentuate</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">accentuate</span><span class="p">(</span><span class="s2">"The statistics of the photographer are in the photograph"</span><span class="p">))</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>The statístics of the photógrapher áre in the phótograph
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="split_stanzas">Stanzas<a class="headerlink" href="#split_stanzas" title="Permanent link">&para;</a></h2>
+<div class="signature highlight"><pre><span></span><code><span class="n">split_stanzas</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</code></pre></div>
+<p>Splits a text into stanzas and lines: the stanzas are separated by blank lines, and the lines without an English word (numbers, asterisks, other alphabets) and the roman numerals of the parts of a poem (<code>II</code>, <code>IV.</code>) are left out. The text is normalized to NFC. A text that is not a string raises <code>SourceTypeError</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Text of a poem</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Code</label><label for="__tabbed_11_2">Result</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.verse_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_stanzas</span>
+
+<span class="n">split_stanzas</span><span class="p">(</span><span class="s2">"We stuck, nor breath nor motion;</span><span class="se">\n\n</span><span class="s2">* * *</span><span class="se">\n\n</span><span class="s2">As idle as a painted ship"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>[['We stuck, nor breath nor motion;'], ['As idle as a painted ship']]
+</code></pre></div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/SergeyShk" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/sshkarin/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+      
+    
+  </body>
+</html>

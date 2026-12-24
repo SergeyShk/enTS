@@ -1203,6 +1203,34 @@
   
   
     <li class="md-nav__item">
+      <a href="stats/verse_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verse statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="stats/morph_stats/" class="md-nav__link">
         
   
@@ -1843,6 +1871,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="visualizers/verse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rhythm of the lines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1931,7 +1987,7 @@
 
 <h1 id="english-texts-statistics-ents">English Texts Statistics (enTS)<a class="headerlink" href="#english-texts-statistics-ents" title="Permanent link">&para;</a></h1>
 <p><img alt="enTS" src="img/ents.svg" /></p>
-<p><strong>enTS</strong> computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.</p>
+<p><strong>enTS</strong> computes statistics of English texts: basic statistics, readability, lexical diversity, style, phonostatistics, verse, morphology, lexical sophistication, syntax, cohesion and corpus measures - by published formulas with the coefficients and the scales of their authors, and by the parts of speech and the features of Universal Dependencies.</p>
 <p>The source is a string or an <a href="https://github.com/SergeyShk/anySeg">anySeg</a> document; the language-independent part comes from the <a href="https://sergeyshk.github.io/anyTS/">anyTS</a> core, the lemmas and the morphology from the <a href="https://github.com/SergeyShk/enMorph">enMorph</a> analyzer, the dependency tree from the <a href="https://github.com/SergeyShk/enSyntax">enSyntax</a> parser.</p>
 <p><img alt="How enTS computes the statistics" src="img/pipeline.svg" /></p>
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
@@ -1986,6 +2042,12 @@
 <p><a href="stats/phon_stats/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Phonostatistics</a></p>
 </li>
 <li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3z"/></svg></span> <strong>Verse</strong></p>
+<hr />
+<p>The scansion of accentual-syllabic verse: the meter and the feet, the stress profile, the endings of the lines, the rhyme with its scheme, the strophes and the form from the ballad stanza to the sonnet</p>
+<p><a href="stats/verse_stats/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Verse statistics</a></p>
+</li>
+<li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21.4 11.6-9-9C12 2.2 11.5 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .5.2 1 .6 1.4l9 9c.4.4.9.6 1.4.6s1-.2 1.4-.6l7-7c.4-.4.6-.9.6-1.4s-.2-1-.6-1.4M13 20l-9-9V4h7l9 9M6.5 5C7.3 5 8 5.7 8 6.5S7.3 8 6.5 8 5 7.3 5 6.5 5.7 5 6.5 5m3.6 3.9 1.4-1.4L17 13l-1.4 1.4zm-2.5 2.5L9 10l4 4-1.4 1.4z"/></svg></span> <strong>Morphological statistics</strong></p>
 <hr />
 <p>The parts of speech and fifteen grammatical features of Universal Dependencies, with the markers of English: the modal verbs, the non-finite forms, the passive participles, the forms of <code>be</code>, the contractions, the adverbs in <code>-ly</code></p>
@@ -2018,7 +2080,7 @@
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h2v18h18v2H2zm7 8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m4-8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5 10a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3"/></svg></span> <strong>Visualization</strong></p>
 <hr />
-<p>Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth and sentence lengths</p>
+<p>Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth, sentence lengths and the rhythm of verse</p>
 <p><a href="visualizers/zipf/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Visualizers</a></p>
 </li>
 <li>

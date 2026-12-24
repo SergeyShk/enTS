@@ -1178,6 +1178,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../stats/verse_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verse statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stats/morph_stats/" class="md-nav__link">
         
   
@@ -1818,6 +1846,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualizers/verse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rhythm of the lines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1990,9 +2046,13 @@ ents<span class="w"> </span>report<span class="w"> </span>text.txt<span class="w
 <td style="text-align: left;"><code>cohesion</code></td>
 <td style="text-align: left;"><a href="../stats/cohesion_stats/"><code>CohesionStats</code></a></td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>verse</code></td>
+<td style="text-align: left;"><a href="../stats/verse_stats/"><code>VerseStats</code></a>, only by its name in <code>-s</code></td>
+</tr>
 </tbody>
 </table>
-<p>Without <code>-s</code> all ten are counted; with <code>-p</code> all but <code>diversity</code>, which counts a whole text, and <code>cohesion</code> by sentences.</p>
+<p>Without <code>-s</code> all but <code>verse</code> are counted; with <code>-p</code> all but <code>diversity</code>, which counts a whole text, and <code>cohesion</code> by sentences.</p>
 <p><code>ents download</code> downloads the <a href="../datasets/freqdict/">frequency dictionary</a> <code>freq_dict</code> for <code>lexical</code>; without it the class is not counted, its error names this command, and <code>ents stats</code> and <code>ents report</code> exit with 1.</p>
 <p><code>ents report</code> writes the <a href="https://sergeyshk.github.io/anyTS/report/">HTML report</a> of the core with these classes.</p>
 
