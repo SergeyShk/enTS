@@ -613,3 +613,101 @@ The stages are those of the United States (`anyts.constants.GRADE_AGE_LEVELS` an
 ### Band of a scale { #scale_level }
 
 --8<-- "stats/readability_stats.md:scale_level"
+
+## Norms of the school stages { #level_norms }
+
+The `ents.constants.LEVEL_NORMS` table holds the usual ranges of five features in the texts for the readers of a [school stage](#grade_to_age): the quartiles, so half of the texts of the stage lie outside a range. The texts are the prose for independent reading, 100 words and longer, of [Appendix B](https://edu.wyoming.gov/downloads/standards/ela_appendix_b.pdf) of the Common Core State Standards (2010), the exemplars that educators chose for the grades: stories (`fiction`) and essays, speeches, documents and popular science (`informational`). A stage has norms of a genre from 10 texts on, so the fiction of grades 6-8, with 9 texts, has none.
+
+| Genre | Grades | Texts | Words per sentence | Letters per word | Share of words of 3+ syllables | MTLD | Consensus grade |
+| :---- | :----- | :---- | :----------------- | :--------------- | :----------------------------- | :--- | :-------------- |
+| `fiction` | 1-5 | 22 | 8.5-15.0 | 3.82-4.28 | 0.021-0.05 | 55-86 | 4.0-7.0 |
+| `fiction` | 9-12 | 33 | 14.2-26.2 | 4.2-4.4 | 0.051-0.105 | 79-108 | 6.0-11.0 |
+| `informational` | 1-5 | 22 | 8.8-14.2 | 3.99-4.38 | 0.031-0.094 | 51-80 | 4.5-7.0 |
+| `informational` | 6-8 | 19 | 16.9-19.8 | 4.28-4.91 | 0.089-0.153 | 57-94 | 8.8-11.5 |
+| `informational` | 9-12 | 57 | 18.3-25.6 | 4.36-4.84 | 0.099-0.168 | 59-92 | 9.0-14.0 |
+
+The consensus grade of a text is not the grade of its readers: it runs above the grade in primary school and below it in the fiction of high school, so compare it with the norm of the stage. The texts for grades 1-5 include those for beginning readers, with about 8 words a sentence and a consensus grade of 3. The fiction of high school is mostly classics, from Cervantes to Morrison. The features of a text shorter than 100 words, MTLD above all, are not comparable with the norms.
+
+``` {.python .signature}
+level_features(source)
+```
+
+The features of a text that have norms: words per sentence, letters per word, the share of words of three or more syllables, MTLD and the consensus grade, without the numbers. The features of a `Document` are those of its text. A source that is neither a string nor a `Document` raises `SourceTypeError`, a source without words `SourceError`.
+
+``` {.python .signature}
+level_norms(grade, *, genre='fiction')
+```
+
+The norms of the stage of a grade by feature, or `None` for a stage without norms.
+
+``` {.python .signature}
+describe_level_norm(stat, value, grade, *, genre='fiction')
+```
+
+The value of a feature against the norm: below it, within it (the quartiles included) or above it, the bands of `ents.constants.LEVEL_NORM_BANDS`; `None` for a stage without norms and for `nan`. An unknown feature raises `UnknownStatError`, and a grade that is not a finite number, a value that is not a number and an unknown genre raise `ParameterError`.
+
+| Parameter | Type | Default | Description |
+| :-------- | :--- | :------ | :---------- |
+| `source` | `str` / `Document` | - | Data source (a string or a Document object) |
+| `stat` | `str` | - | Name of a feature of `ents.constants.LEVEL_NORMS_DESC` |
+| `value` | `float` | - | Value of the feature |
+| `grade` | `float` | - | Grade of the reader |
+| `genre` | `str` | `'fiction'` | Genre of the norms: `fiction` or `informational` |
+
+=== "Code"
+
+    ``` python
+    from ents.datasets import EnglishLiterature
+    from ents.readability_stats import describe_level_norm, level_features, level_norms
+
+    level_norms(4)["words_per_sent"], level_norms(7)
+    level_norms(7, genre="informational")["consensus_grade"]
+    text = next(EnglishLiterature().get_texts(title="Wizard of Oz"))
+    features = level_features(text)
+    {stat: describe_level_norm(stat, value, 4) for stat, value in features.items()}
+    ```
+
+=== "Result"
+
+    ```
+    ((8.5, 15.0), None)
+    (8.8, 11.5)
+    {'words_per_sent': 'above the norm of the stage',
+     'letters_per_word': 'within the norm of the stage',
+     'p_smog_complex_words': 'within the norm of the stage',
+     'mtld': 'within the norm of the stage',
+     'consensus_grade': 'within the norm of the stage'}
+    ```
+
+## Check on levelled texts { #levelled_texts }
+
+How the metrics agree with the people who level texts, on three collections (the correlation of the reading ease with the opposite sign):
+
+- Common Core - the rank correlation with the grades of the 162 texts of the [norms](#level_norms) and of the fiction of grades 6-8;
+- CLEAR - the rank correlation with the judgements of teachers on 4,724 excerpts for grades 3-12 ([Crossley et al. 2022](https://doi.org/10.3758/s13428-022-01802-x));
+- OneStopEnglish - the share of the 186 articles of the [dataset](../datasets/onestopenglish.md) whose elementary, intermediate and advanced versions the metric puts in this order.
+
+| Metric | Common Core | CLEAR | OneStopEnglish |
+| :----- | :---------- | :---- | :------------- |
+| [`flesch_reading_ease`](#flesch_reading_ease) | 0.60 | 0.56 | 97 % |
+| [`flesch_kincaid_grade`](#flesch_kincaid_grade) | 0.61 | 0.55 | 98 % |
+| [`coleman_liau_index`](#coleman_liau_index) | 0.50 | 0.49 | 90 % |
+| [`automated_readability_index`](#automated_readability_index) | 0.58 | 0.52 | 98 % |
+| [`smog_index`](#smog_index) | 0.61 | 0.57 | 96 % |
+| [`gunning_fog_index`](#gunning_fog_index) | 0.62 | 0.56 | 97 % |
+| [`forcast`](#forcast) | 0.48 | 0.42 | 77 % |
+| [`linsear_write`](#linsear_write) | 0.60 | 0.51 | 97 % |
+| [`powers_sumner_kearl`](#powers_sumner_kearl) | 0.61 | 0.57 | 98 % |
+| [`eflaw`](#eflaw) | 0.58 | 0.40 | 95 % |
+| [`strain_index`](#strain_index) | 0.60 | 0.52 | 97 % |
+| [`elf`](#elf) | 0.61 | 0.58 | 98 % |
+| [`wheeler_smith`](#wheeler_smith) | 0.59 | 0.55 | 98 % |
+| [`dale_chall`](#dale_chall) | 0.57 | 0.59 | 100 % |
+| [`spache`](#spache) | 0.58 | 0.57 | 99 % |
+| [`p_unfamiliar_3000`](#dale_chall) | 0.51 | 0.54 | 98 % |
+| [`p_unfamiliar_769`](#spache) | 0.42 | 0.49 | 98 % |
+| [`lix`](#lix) | 0.61 | 0.57 | 98 % |
+| [`rix`](#rix) | 0.61 | 0.59 | 98 % |
+| [`consensus_grade`](#consensus_grade) | 0.58 | 0.55 | 73 % |
+
+The metrics order the versions of one text almost without errors, and texts on different subjects only roughly. Of the formulas Dale-Chall, RIX and ELF agree with the teachers best, FORCAST, EFLAW and Coleman-Liau worst; on the 162 texts of Common Core a difference under 0.1 is within the error. The consensus grade, rounded to halves, gives two versions the same grade in a quarter of the articles and reverses the order in one article.

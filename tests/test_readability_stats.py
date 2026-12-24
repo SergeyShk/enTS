@@ -1,16 +1,39 @@
 import inspect
 import pickle
-from math import isnan
+import re
+from math import inf, isnan, nan
+from pathlib import Path
 
 import anyts.basic_stats
 import anyts.readability_stats
 import anyts.unadapted_readability_stats
 import pytest
+from anyseg import Document
 
 import ents.readability_stats
-from ents import BasicStats, ParameterError, ReadabilityStats, SourceError, SourceTypeError
-from ents.constants import READABILITY_GRADE_STATS, READABILITY_STATS_DESC
-from ents.readability_stats import calc_dale_chall, calc_spache
+from ents import (
+    BasicStats,
+    DiversityStats,
+    ParameterError,
+    ReadabilityStats,
+    SourceError,
+    SourceTypeError,
+    UnknownStatError,
+)
+from ents.constants import (
+    LEVEL_NORM_BANDS,
+    LEVEL_NORMS,
+    LEVEL_NORMS_DESC,
+    READABILITY_GRADE_STATS,
+    READABILITY_STATS_DESC,
+)
+from ents.readability_stats import (
+    calc_dale_chall,
+    calc_spache,
+    describe_level_norm,
+    level_features,
+    level_norms,
+)
 from ents.utils import _annotated, get_document, parse_document
 
 TEXT = "There are three kinds of lies: lies, damned lies, and statistics"
@@ -212,3 +235,123 @@ def test_reexports():
     for name in functions:
         assert getattr(ents.readability_stats, name) is getattr(core, name), name
     assert ents.readability_stats.calc_forcast is anyts.unadapted_readability_stats.calc_forcast
+
+
+def test_level_features():
+    """The features are those of the words and the sentences of the formulas, without the numbers"""
+    text = SAMPLES[0][0]
+    bs = BasicStats(text)
+    features = level_features(text)
+    assert list(features) == list(LEVEL_NORMS_DESC)
+    assert features == pytest.approx(
+        {
+            "words_per_sent": bs.n_words / bs.n_sents,
+            "letters_per_word": bs.n_letters / bs.n_words,
+            "p_smog_complex_words": bs.count_words_by_syllables(3) / bs.n_words,
+            "mtld": DiversityStats(text).mtld,
+            "consensus_grade": ReadabilityStats(text).consensus_grade,
+        }
+    )
+    numbers = level_features(
+        "The cat sat on the mat in 1998. The dog slept in the garden in 1999."
+    )
+    assert numbers == level_features("The cat sat on the mat in. The dog slept in the garden in.")
+
+
+def test_level_features_of_document():
+    """A Document is read by its text, as the texts of the norms, not by its own sentences"""
+    text = "Mr. Smith sleeps at home. The dog barks."
+    tokens = get_document(text).tokens
+    document = Document.from_tokens(
+        text,
+        [token.start for token in tokens],
+        [token.end for token in tokens],
+        sentence_starts=[0, 1, 6],
+    )
+    assert BasicStats(document).n_sents != BasicStats(text).n_sents
+    assert level_features(document) == level_features(text)
+
+
+@pytest.mark.parametrize(("source", "error"), [("...", SourceError), (5, SourceTypeError)])
+def test_level_features_errors(source, error):
+    with pytest.raises(error):
+        level_features(source)
+
+
+@pytest.mark.parametrize(
+    ("grade", "fiction", "informational"),
+    [
+        (-2, 1, 1),
+        (1, 1, 1),
+        (5.4, 1, 1),
+        (5.5, None, 6),
+        (8, None, 6),
+        (8.5, 9, 9),
+        (12.4, 9, 9),
+        (12.5, None, None),
+        (25, None, None),
+    ],
+)
+def test_level_norms(grade, fiction, informational):
+    """The norms are those of the stage of grade_to_age"""
+    assert level_norms(grade) == LEVEL_NORMS["fiction"].get(fiction)
+    norms = level_norms(grade, genre="informational")
+    assert norms == LEVEL_NORMS["informational"].get(informational)
+
+
+def test_level_norms_data():
+    for norms in (norms for genre in LEVEL_NORMS.values() for norms in genre.values()):
+        assert list(norms) == list(LEVEL_NORMS_DESC)
+        assert all(low < high for low, high in norms.values())
+    norms = level_norms(2)
+    norms["words_per_sent"] = (1, 2)
+    assert level_norms(2)["words_per_sent"] == (8.5, 15.0)
+
+
+@pytest.mark.parametrize("grade", [nan, inf, "3", True])
+def test_level_norms_grade_errors(grade):
+    with pytest.raises(ParameterError, match="The grade must be a"):
+        level_norms(grade)
+
+
+@pytest.mark.parametrize("genre", ["textbook", None, ["fiction"]])
+def test_level_norms_genre_errors(genre):
+    message = r"^Unknown genre of the norms: .+'fiction', 'informational'"
+    with pytest.raises(ParameterError, match=message):
+        level_norms(2, genre=genre)
+    with pytest.raises(ParameterError, match=message):
+        describe_level_norm("words_per_sent", 12, 2, genre=genre)
+
+
+def test_describe_level_norm():
+    below, within, above = LEVEL_NORM_BANDS
+    assert describe_level_norm("words_per_sent", 8.4, 2) == below
+    assert describe_level_norm("words_per_sent", 8.5, 2) == within
+    assert describe_level_norm("words_per_sent", 15, 2) == within
+    assert describe_level_norm("words_per_sent", 15.1, 2) == above
+    assert describe_level_norm("words_per_sent", 15.1, 9) == within
+    assert describe_level_norm("words_per_sent", 15.1, 9, genre="informational") == below
+    assert describe_level_norm("mtld", inf, 2) == above
+    assert describe_level_norm("mtld", nan, 2) is None
+    assert describe_level_norm("words_per_sent", 15, 7) is None
+    with pytest.raises(UnknownStatError, match=r"^Unknown statistic: n_words"):
+        describe_level_norm("n_words", 12, 7)
+    for value in ("12", True, None):
+        with pytest.raises(ParameterError, match=r"^The value must be a number, not"):
+            describe_level_norm("words_per_sent", value, 7)
+
+
+def test_level_norms_page():
+    """The table of the page holds the norms of LEVEL_NORMS"""
+    page = Path(__file__).parent.parent / "docs" / "stats" / "readability_stats.md"
+    rows = re.findall(
+        r"^\| `(fiction|informational)` \| (\d+)-\d+ \| \d+ \| (.+) \|$",
+        page.read_text(encoding="utf-8"),
+        re.MULTILINE,
+    )
+    table = {(genre, int(low)): ranges.split(" | ") for genre, low, ranges in rows}
+    assert table == {
+        (genre, low): [f"{q1}-{q3}" for q1, q3 in norms.values()]
+        for genre, stages in LEVEL_NORMS.items()
+        for low, norms in stages.items()
+    }

@@ -4,7 +4,7 @@
 OneStopEnglish(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
-The [OneStopEnglish](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) corpus of Sowmya Vajjala and Ivana Lučić: 186 newspaper articles, each rewritten by teachers for three levels of learners of English, 558 texts and 379,000 words. The texts of an article tell the same story in simpler and in harder words, so the collection suits the checking of readability formulas and the study of text simplification.
+The [OneStopEnglish](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) corpus of Sowmya Vajjala and Ivana Lučić: 186 newspaper articles, each rewritten by teachers for three levels of learners of English, 558 texts and 379,000 words. The texts of an article tell the same story in simpler and in harder words, so the collection suits the [checking of readability formulas](../stats/readability_stats.md#levelled_texts) and the study of text simplification.
 
 | Level | Key | Texts | Words | Words in a text |
 | :---- | :-- | :---- | :---- | :-------------- |

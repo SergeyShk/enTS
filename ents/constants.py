@@ -108,6 +108,64 @@ UNADAPTED_READABILITY_STATS_DESC = {
     if stat not in _READABILITY_FORMULAS
 }
 
+# Norms of the features of level_features by the genre and the first grade of a stage of
+# GRADE_AGE_LEVELS: the quartiles (q1, q3) in the prose of 100 words and more that Appendix B of
+# the Common Core State Standards (2010) gives to the readers of the grades, for the stages with
+# 10 such texts and more
+LEVEL_NORMS: dict[str, dict[int, dict[str, tuple[float, float]]]] = {
+    "fiction": {
+        1: {
+            "words_per_sent": (8.5, 15.0),
+            "letters_per_word": (3.82, 4.28),
+            "p_smog_complex_words": (0.021, 0.05),
+            "mtld": (55, 86),
+            "consensus_grade": (4.0, 7.0),
+        },
+        9: {
+            "words_per_sent": (14.2, 26.2),
+            "letters_per_word": (4.2, 4.4),
+            "p_smog_complex_words": (0.051, 0.105),
+            "mtld": (79, 108),
+            "consensus_grade": (6.0, 11.0),
+        },
+    },
+    "informational": {
+        1: {
+            "words_per_sent": (8.8, 14.2),
+            "letters_per_word": (3.99, 4.38),
+            "p_smog_complex_words": (0.031, 0.094),
+            "mtld": (51, 80),
+            "consensus_grade": (4.5, 7.0),
+        },
+        6: {
+            "words_per_sent": (16.9, 19.8),
+            "letters_per_word": (4.28, 4.91),
+            "p_smog_complex_words": (0.089, 0.153),
+            "mtld": (57, 94),
+            "consensus_grade": (8.8, 11.5),
+        },
+        9: {
+            "words_per_sent": (18.3, 25.6),
+            "letters_per_word": (4.36, 4.84),
+            "p_smog_complex_words": (0.099, 0.168),
+            "mtld": (59, 92),
+            "consensus_grade": (9.0, 14.0),
+        },
+    },
+}
+LEVEL_NORMS_DESC = {
+    "words_per_sent": "Words per sentence",
+    "letters_per_word": "Letters per word",
+    "p_smog_complex_words": "Share of words of three or more syllables",
+    "mtld": "Lexical diversity MTLD",
+    "consensus_grade": "Consensus grade",
+}
+LEVEL_NORM_BANDS = (
+    "below the norm of the stage",
+    "within the norm of the stage",
+    "above the norm of the stage",
+)
+
 # Morphological features of the statistics, by the name of the statistic: the features of the
 # core that the UD treebanks of English annotate
 MORPHOLOGY_FEATURES = {
