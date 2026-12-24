@@ -20,4 +20,4 @@ rhythm_plot(VerseStats(sonnet).patterns, PATTERN_STRESSED)
 
 ![Rhythm of the lines](../img/rhythm.png){: .center }
 
-Ten of the lines are regular iambic pentameters; lines 6, 7, 8 and 10 depart from the meter.
+In ten of the lines the weak and the strong syllables alternate strictly; lines 6, 7, 8 and 10 have a stress on a weak syllable, and line 8 none on its first strong one.

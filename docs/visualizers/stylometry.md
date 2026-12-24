@@ -67,7 +67,7 @@ mendenhall_plot({title: novels[title] for title in (wells[0], james[0], james[2]
 
 Cosine Delta over the 200 most frequent words tells the authors apart: the dendrogram joins the novels of each author before it joins the two groups, and the first principal component puts Wells on one side and James on the other. The Mendenhall curves are close to each other; James has more words of two to four letters.
 
-Four works each by Doyle, Dickens and Woolf: the distances between all twelve, rolling Delta over *A Study in Scarlet* followed by *Mrs. Dalloway* with the other three works of every author as the reference, and the segments by the markers of Zeta of Doyle against Woolf:
+Four works each by Doyle, Dickens and Woolf: the distances between all twelve, rolling Delta over *A Study in Scarlet* followed by *Mrs. Dalloway* with the other works of the three authors as the reference, and the segments by the markers of Zeta of Doyle against Woolf:
 
 ``` python
 from ents.corpus import rolling_delta, zeta, zeta_segments

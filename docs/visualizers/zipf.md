@@ -24,7 +24,7 @@ ax.figure.savefig("zipf.png")
 
 ![Zipf's law](../img/zipf.png){: .center }
 
-On logarithmic axes the frequencies fall close to a straight line. The Zipf-Mandelbrot fit follows the list from the twelfth lemma on; the eleven most frequent ones lie above it.
+On logarithmic axes the frequencies fall close to a straight line. The eleven most frequent lemmas lie above the Zipf-Mandelbrot fit, the next ones below it; from about the two hundredth on it follows the list.
 
 ## Parameters
 
