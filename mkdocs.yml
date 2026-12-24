@@ -12,6 +12,7 @@ nav:
       - About: index.md
       - Installation: installation.md
       - Examples: examples.md
+      - Comparison with other libraries: benchmark.md
       - Exceptions: exceptions.md
       - Authors: authors.md
     - Extraction:

@@ -107,6 +107,19 @@ ents report text.txt -o report.html
 
 More in the [documentation](https://sergeyshk.github.io/enTS/cli/).
 
+## Comparison with other libraries
+
+The libraries compute the readability formulas with the same coefficients, but count sentences and syllables in their own ways. The syllables are checked against the transcriptions of Wiktionary on the words that the CMU Pronouncing Dictionary lacks, the formulas against the judgements of teachers on the 4,724 excerpts of the CLEAR corpus:
+
+| Library | Right syllables | Flesch-Kincaid: Spearman's ρ with teachers | Dale-Chall: Spearman's ρ with teachers | Thousand characters per second |
+| :------ | :-------------- | :----------------------------------------- | :------------------------------------- | :----------------------------- |
+| enTS | 91% | 0.55 | 0.59 | 2674, with the word lists 463 |
+| textstat | 57% | 0.53 | 0.54 | 2686, with the word lists 2341 |
+| textacy | 51% | 0.54 | - | 58 |
+| py-readability-metrics | 78% | 0.55 | 0.58 | 339, with the word lists 342 |
+
+The other formulas, the lexical diversity against LexicalRichness, the method and the run are on the [comparison](https://sergeyshk.github.io/enTS/benchmark/) page.
+
 ## Features
 
 ### Object extraction
