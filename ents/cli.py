@@ -73,18 +73,18 @@ class Command(anyts.cli.Command):
         return _document_for(text, (self.stats_classes[name] for name in self.names))
 
 
-def _document_for(source: str | Document, classes: Iterable[type[Stats]]) -> Document:
-    """The document of a source for the classes: with the tree of enSyntax for the syntax and the
-    cohesion, a string with the analyses of enMorph for the classes that read them"""
+def _document_for(text: str, classes: Iterable[type[Stats]]) -> Document:
+    """The document of a text for the classes: with the tree of enSyntax for the syntax and the
+    cohesion, with the analyses of enMorph for the other classes that read them"""
     classes = tuple(classes)
     if any(issubclass(cls, SyntaxStats | CohesionStats) for cls in classes):
-        return parse_document(source)
-    if isinstance(source, str) and any(
+        return parse_document(text)
+    if any(
         issubclass(cls, ReadabilityStats | StyleStats | MorphStats | LexicalStats)
         for cls in classes
     ):
-        return _annotated(source)
-    return get_document(source)
+        return _annotated(text)
+    return get_document(text)
 
 
 def main() -> None:
