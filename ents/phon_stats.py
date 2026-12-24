@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from functools import lru_cache
 from itertools import chain, pairwise
 from typing import TYPE_CHECKING
@@ -186,9 +186,14 @@ def syllable_sounds(word: str) -> tuple[tuple[str, ...], ...]:
 @lru_cache(maxsize=CACHE_SIZE)
 def _syllable_sounds(key: str) -> tuple[tuple[str, ...], ...]:
     """Sounds of every syllable of a lower-cased word - see syllable_sounds"""
+    return _hear(_divide(key))
+
+
+def _hear(divided: Iterable[tuple[str, Sequence[str]]]) -> tuple[tuple[str, ...], ...]:
+    """Sounds in the IPA of the syllables of a word"""
     syllables: list[list[str]] = []
     last = ""
-    for written, phones in _divide(key):
+    for written, phones in divided:
         sounds = [sound for phone in phones for sound in _sounds(phone)]
         # The r of ER begins a syllable with a stressed vowel: di-rec-tor, but cov-er-up
         if last.startswith("ER") and phones[0][-1] in "12" and written[:1] in ("r", ""):

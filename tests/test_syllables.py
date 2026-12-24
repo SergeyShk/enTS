@@ -247,6 +247,72 @@ def test_syllabify(word, expected):
 
 
 @pytest.mark.parametrize(
+    ("word", "syllables", "stress"),
+    [
+        # An apostrophe for a vowel
+        ("confin'd", 2, 1),
+        ("ally'd", 2, 1),
+        ("betray'd", 2, 1),
+        ("obey'd", 2, 1),
+        ("descry'd", 2, 1),
+        ("canopy'd", 3, 0),
+        ("lib'ral", 2, 0),
+        ("I'le", 1, 0),
+        ("more'n", 2, 0),
+        ("tow'ry", 2, 0),
+        ("pray'r", 1, 0),
+        ("wand'red", 2, 0),
+        ("reveng'd", 2, 1),
+        ("interposed", 3, 2),
+        ("masoned", 2, 0),
+        ("devilled", 2, 0),
+        ("hived", 1, 0),
+        ("aped", 1, 0),
+        ("agree'd", 2, 1),
+        ("hayseed", 2, 0),
+        ("ravish'd", 2, 0),
+        ("ravished", 2, 0),
+        ("toolshed", 2, 0),
+        # A form in -ed
+        ("affectioned", 3, 1),
+        ("portended", 3, 1),
+        ("repos'd", 2, 1),
+        ("o'erthrown", 2, 1),
+        ("o'erwhelm'd", 2, 1),
+        ("heav'n", 1, 0),
+        ("pow'r", 1, 0),
+        ("ev'ry", 2, 0),
+        ("untrimm'd", 2, 1),
+        ("e'er", 1, 0),
+        ("where'er", 2, 1),
+        ("whene'er", 2, 1),
+        ("whate'er", 2, 1),
+        ("whatsoe'er", 3, 2),
+        # The e with an accent is read
+        ("fixèd", 2, 0),
+        ("belovéd", 3, 1),
+        ("wantèd", 2, 0),
+        # A prefix before a word of the dictionary
+        ("untamed", 2, 1),
+        ("reworded", 3, 1),
+        ("misnamed", 2, 1),
+        ("unequalled", 3, 1),
+        # A plural before a prefix
+        ("mischiefs", 2, 0),
+        ("prefaces", 3, 0),
+        # The British spelling
+        ("organised", 3, 0),
+        ("analyse", 3, 0),
+        ("civilisation", 5, 3),
+        ("favourable", 4, 0),
+        ("unravelling", 4, 1),
+    ],
+)
+def test_spellings(word, syllables, stress):
+    assert (count_syllables(word), word_stress(word)) == (syllables, stress)
+
+
+@pytest.mark.parametrize(
     "function", [count_syllables, syllabify, word_stress, word_stresses, stress_type]
 )
 def test_word_type(function):

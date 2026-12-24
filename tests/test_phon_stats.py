@@ -87,6 +87,7 @@ def test_sound_classes():
         ("FBI", "ɛ f b i aɪ"),
         ("datasheet", "d eɪ t ə ʃ i t"),
         ("gamification", "g ə m ə f ə k eɪ ʃ ə n"),
+        ("tilled", "t ɪ l d"),
         # No sounds
         ("CSS", ""),
         ("2020", ""),

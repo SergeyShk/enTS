@@ -28,6 +28,7 @@ nav:
       - Lexical diversity metrics: stats/diversity_stats.md
       - Style metrics: stats/style_stats.md
       - Phonostatistics: stats/phon_stats.md
+      - Verse statistics: stats/verse_stats.md
       - Morphological statistics: stats/morph_stats.md
       - Lexical sophistication statistics: stats/lexical_stats.md
       - Syntactic statistics: stats/syntax_stats.md
@@ -48,6 +49,7 @@ nav:
       - Stylometric plots: visualizers/stylometry.md
       - Vocabulary growth and frequency spectrum: visualizers/vocabulary.md
       - Sentence lengths: visualizers/sentences.md
+      - Rhythm of the lines: visualizers/verse.md
 
 theme:
   name: material

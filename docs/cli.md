@@ -29,8 +29,9 @@ In enTS a text is split into sentences and tokens by anySeg once for all the cla
 | `lexical` | [`LexicalStats`](stats/lexical_stats.md) |
 | `syntax` | [`SyntaxStats`](stats/syntax_stats.md) |
 | `cohesion` | [`CohesionStats`](stats/cohesion_stats.md) |
+| `verse` | [`VerseStats`](stats/verse_stats.md), only by its name in `-s` |
 
-Without `-s` all ten are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
+Without `-s` all but `verse` are counted; with `-p` all but `diversity`, which counts a whole text, and `cohesion` by sentences.
 
 `ents download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, its error names this command, and `ents stats` and `ents report` exit with 1.
 
