@@ -2741,7 +2741,7 @@
 <div class="signature highlight"><pre><span></span><code><span class="n">find_verbal_nouns</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>verbal_nouns</code>: the words tagged <code>NOUN</code> whose lemma is derived from a verb.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_rare_words</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_rare_words</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>rare_words</code>: the words <code>p_beyond_top10000</code> of <a href="../../stats/lexical_stats/#bands"><code>LexicalStats</code></a> counts, without the numbers, the abbreviations with periods and the words of one or two letters.</p>
 <table>
@@ -2758,7 +2758,7 @@
 <td style="text-align: left;"><code>words</code></td>
 <td style="text-align: left;"><code>list[Word]</code></td>
 <td style="text-align: left;">-</td>
-<td style="text-align: left;">Words with their positions; with their parts of speech and lemmas for <code>find_verbal_nouns</code></td>
+<td style="text-align: left;">Words with their positions; with their parts of speech for <code>find_rare_words</code>, with their lemmas too for <code>find_verbal_nouns</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>complex_syl_factor</code></td>
@@ -2772,12 +2772,6 @@
 <td style="text-align: left;"><code>None</code></td>
 <td style="text-align: left;">List or set of stopwords</td>
 </tr>
-<tr>
-<td style="text-align: left;"><code>doc</code></td>
-<td style="text-align: left;"><code>Document</code></td>
-<td style="text-align: left;">-</td>
-<td style="text-align: left;">Document with the parts of speech</td>
-</tr>
 </tbody>
 </table>
 <p>Raises:</p>
@@ -2788,7 +2782,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">iter_text_words</span><span class="p">,</span> <span class="n">parse_document</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">iter_text_words</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers.highlight</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Sent</span><span class="p">,</span>
     <span class="n">Word</span><span class="p">,</span>
@@ -2803,7 +2797,7 @@
 <span class="n">find_long_sents</span><span class="p">([</span><span class="n">Sent</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">Sent</span><span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">2</span><span class="p">)],</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">find_complex_words</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">find_stopwords</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
-<span class="n">find_rare_words</span><span class="p">(</span><span class="n">parse_document</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="n">find_rare_words</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2830,9 +2824,9 @@
 <div class="signature highlight"><pre><span></span><code><span class="n">find_parentheticals</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">document</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The layer <code>parentheticals</code>: the phrases of <code>PARENTHETICALS</code>; those of <code>SET_OFF_PARENTHETICALS</code> count where marks set them off in the document, as in <a href="../../stats/style_stats/#parentheticals"><code>StyleStats</code></a>, and are left out without it.</p>
-<div class="signature highlight"><pre><span></span><code><span class="n">find_connector_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">document</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">find_connector_highlights</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">sents</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">document</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>The layer <code>connectors</code>: the connectors <a href="../../stats/cohesion_stats/#connectors"><code>CohesionStats</code></a> finds in every sentence, without those <a href="../../stats/cohesion_stats/#is_connector_blocked"><code>is_connector_blocked</code></a> drops.</p>
+<p>The layer <code>connectors</code>: the connectors <a href="../../stats/cohesion_stats/#connectors"><code>CohesionStats</code></a> finds in every sentence, without those <a href="../../stats/cohesion_stats/#is_connector_blocked"><code>is_connector_blocked</code></a> drops. Without the document neither its tree nor the marks between the words are read.</p>
 <table>
 <thead>
 <tr>
@@ -2847,7 +2841,7 @@
 <td style="text-align: left;"><code>words</code></td>
 <td style="text-align: left;"><code>list[Word]</code></td>
 <td style="text-align: left;">-</td>
-<td style="text-align: left;">Words with their positions</td>
+<td style="text-align: left;">Words with their positions; with their parts of speech for <code>find_connector_highlights</code>, which drops the prepositions by them (<em>until noon</em>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>phrases</code></td>

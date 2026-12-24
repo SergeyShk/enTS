@@ -670,6 +670,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2129,6 +2140,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2178,6 +2200,8 @@ uv<span class="w"> </span>sync<span class="w"> </span>--all-groups
 <p>The <a href="../datasets/englishliterature/">corpus of literature</a>, the <a href="../datasets/eighteenthcenturypoetry/">poems</a>, the <a href="../datasets/onestopenglish/">texts by level</a> and the <a href="../datasets/freqdict/">frequency dictionary</a> are downloaded once by their <code>download()</code> method; the statistics of <a href="../stats/lexical_stats/"><code>LexicalStats</code></a> by the dictionary and <a href="../corpus/keyness/"><code>keyness</code></a> against it need <code>FreqDict().download()</code> or the command <a href="../cli/"><code>ents download</code></a>. The archives go to <code>texts</code> and <code>dicts</code> in the directory <code>ents_data</code> next to the installed package (<code>ents.constants.DEFAULT_DATA_DIR</code>). Where that directory cannot be written, pass another one in <code>data_dir</code> (<code>FreqDict(data_dir="...")</code>) or set the environment variable <code>ENTS_DATA_DIR</code> before the package is imported:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENTS_DATA_DIR</span><span class="o">=</span>~/ents_data
 </code></pre></div>
+<h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
+<p>From 1.0 enTS follows <a href="https://semver.org/">semantic versioning</a> by the rules of the anyTS core, <a href="https://sergeyshk.github.io/anyTS/versions/">Versions and compatibility</a>: they hold for what the pages of this documentation describe and for the command <code>ents</code>. The numbers of a statistic may also shift with a new version of enMorph or enSyntax; the release notes name such shifts. The number of the records of a dataset may change too, and a record of a corpus is identified by its <code>id</code>. The default data directory does not change.</p>
 
 
 

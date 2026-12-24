@@ -2217,7 +2217,7 @@
 </div>
 </div>
 <h2 id="load_dale_list">Lists<a class="headerlink" href="#load_dale_list" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">load_dale_list</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">load_dale_list</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
 </code></pre></div>
 <p>Loads a list in lower case: 3000 words known in reading to at least 80% of the pupils of the fourth grade (1948) or 769 easy words (1931). The words are those of the articles, which are in the public domain in the United States.</p>
 <table>
@@ -2247,7 +2247,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.familiar_words</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dale_list</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">load_dale_list</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">load_dale_list</span><span class="p">(</span><span class="mi">769</span><span class="p">)),</span> <span class="s2">"owner"</span> <span class="ow">in</span> <span class="n">load_dale_list</span><span class="p">()</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">load_dale_list</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">load_dale_list</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">769</span><span class="p">)),</span> <span class="s2">"owner"</span> <span class="ow">in</span> <span class="n">load_dale_list</span><span class="p">()</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

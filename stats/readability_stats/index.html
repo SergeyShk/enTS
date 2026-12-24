@@ -2776,7 +2776,7 @@ Reading time (min)           |   0.05
 <p>The four metrics over the lists of familiar words need the parts of speech and the lemmas: a string is analyzed by <a href="https://github.com/SergeyShk/enMorph">enMorph</a> when one of them is first read, and for a <code>Document</code> without them they are <code>nan</code>. They read the text itself, not the words and the sentences of the extractors.</p>
 <p>The object keeps the basic statistics of the text in <code>bs</code>, the name of the preset in <code>preset</code>, read-only, and the coefficients of the preset by formula in <code>coefficients</code>, a copy that can be changed for one object. A ready <code>BasicStats(text)</code> counts the numbers as words; the formulas of <code>ReadabilityStats(text)</code> come from <code>BasicStats(text, filter_nums=True)</code>, as a number has no syllables, and the reading time counts the numbers left out.</p>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
-<p>A formula is computed by the function of its card on the counts of <code>bs</code>, and Dale-Chall and Spache, which count the numbers as words, on those of <code>BasicStats(text)</code>. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from <code>coefficients</code>, the coefficients of their authors (the preset <code>original</code> of <code>anyts.constants.READABILITY_PRESETS</code>); the other formulas have none. A formula of counts gives <code>nan</code> when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises <code>ParameterError</code>. The formulas made for German and Italian are computed by the <a href="../unadapted_readability_stats/"><code>UnadaptedReadabilityStats</code></a> class.</p>
+<p>A formula is computed by the function of its card on the counts of <code>bs</code>, and Dale-Chall and Spache, which count the numbers as words, on those of <code>BasicStats(text)</code>. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from <code>coefficients</code>, the coefficients of their authors (the preset <code>original</code> of <code>ents.constants.READABILITY_PRESETS</code>); the other formulas have none. A formula of counts gives <code>nan</code> when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises <code>ParameterError</code>. The formulas made for German and Italian are computed by the <a href="../unadapted_readability_stats/"><code>UnadaptedReadabilityStats</code></a> class.</p>
 <table>
 <thead>
 <tr>
@@ -3815,7 +3815,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 </tr>
 </tbody>
 </table>
-<p>These bands, <code>anyts.constants.LIX_LEVELS</code>, are the scale of <code>describe_level</code> and <code>describe</code>; its last band is open above.</p>
+<p>These bands, <code>ents.constants.LIX_LEVELS</code>, are the scale of <code>describe_level</code> and <code>describe</code>; its last band is open above.</p>
 </div>
 <div class="metric-card">
 <h3 id="rix">RIX readability index<a class="headerlink" href="#rix" title="Permanent link">&para;</a></h3>
@@ -3918,7 +3918,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 </tr>
 </tbody>
 </table>
-<p>These bands, <code>anyts.constants.RIX_LEVELS</code>, are the scale of <code>describe_level</code> and <code>describe</code>.</p>
+<p>These bands, <code>ents.constants.RIX_LEVELS</code>, are the scale of <code>describe_level</code> and <code>describe</code>.</p>
 </div>
 <div class="metric-card">
 <h3 id="consensus_grade">Consensus grade<a class="headerlink" href="#consensus_grade" title="Permanent link">&para;</a></h3>
@@ -3971,7 +3971,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 <div class="signature highlight"><pre><span></span><code><span class="n">flesch_reading_ease_to_grade</span><span class="p">(</span><span class="n">flesch_reading_ease</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">grades</span><span class="o">=</span><span class="p">((</span><span class="mi">90</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">)),</span> <span class="n">below</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>Conversion of the Flesch reading ease into years of schooling for the consensus grade: the grade of the first band whose lower bound the value reaches, or <code>below</code> under the last bound; values above 100 belong to the first band. A reading ease or a <code>below</code> that is not a finite number raises <code>ParameterError</code>, and so do <code>grades</code> that are empty or not pairs of finite numbers with descending bounds.</p>
-<p>The bands are those of <code>text_standard</code> of textstat after the table of Flesch (1948): 90-100 - 5, 80-90 - 6, 70-80 - 7, 60-70 - 8.5, 50-60 - 10, 40-50 - 11, 30-40 - 12, below 30 - 13 (<code>anyts.constants.READING_EASE_GRADES</code>).</p>
+<p>The bands are those of <code>text_standard</code> of textstat after the table of Flesch (1948): 90-100 - 5, 80-90 - 6, 70-80 - 7, 60-70 - 8.5, 50-60 - 10, 40-50 - 11, 30-40 - 12, below 30 - 13 (<code>ents.constants.READING_EASE_GRADES</code>).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Code</label><label for="__tabbed_4_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3999,7 +3999,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 \frac{\textrm{Number of words}}{\textrm{wpm}}
 \]</div>
 <p>A number of words that is not a non-negative integer and a speed that is not a positive number raise <code>ParameterError</code>.</p>
-<p>The default speed is the silent reading speed of adults in English, 238 words per minute, and the norm <code>adult</code> of <code>reading_time_by_norm</code> gives 183 words per minute aloud and 238 silently (<code>READING_SPEED_NORMS</code> of <code>anyts.constants</code>).</p>
+<p>The default speed is the silent reading speed of adults in English, 238 words per minute, and the norm <code>adult</code> of <code>reading_time_by_norm</code> gives 183 words per minute aloud and 238 silently (<code>READING_SPEED_NORMS</code> of <code>ents.constants</code>).</p>
 <table>
 <thead>
 <tr>
@@ -4080,7 +4080,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 </div>
 <p>The methods <code>to_dataframe</code> and <a href="../basic_stats/#by_parts"><code>by_parts</code></a> are those of the <a href="https://sergeyshk.github.io/anyTS/stats/stats/">statistics interface</a> of the anyTS core.</p>
 <h2 id="scales">Scales<a class="headerlink" href="#scales" title="Permanent link">&para;</a></h2>
-<p><code>describe_level</code> reads the reading ease by the school levels of Flesch (<code>anyts.constants.READING_EASE_LEVELS</code>, How to Write Plain English, 1979), Dale-Chall by the grades of its <a href="#dale_chall">correction table</a>, LIX by the text types of Björnsson and RIX by the grades of Anderson; <code>describe</code> reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of <a href="#grade_to_age"><code>grade_to_age</code></a>, and the other metrics have no scale.</p>
+<p><code>describe_level</code> reads the reading ease by the school levels of Flesch (<code>ents.constants.READING_EASE_LEVELS</code>, How to Write Plain English, 1979), Dale-Chall by the grades of its <a href="#dale_chall">correction table</a>, LIX by the text types of Björnsson and RIX by the grades of Anderson; <code>describe</code> reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of <a href="#grade_to_age"><code>grade_to_age</code></a>, and the other metrics have no scale.</p>
 <table>
 <thead>
 <tr>
@@ -4127,7 +4127,7 @@ r = \frac{\textrm{Easy words} + 3 \times \textrm{Hard words}}{\textrm{Sentences}
 <div class="signature highlight"><pre><span></span><code><span class="n">grade_to_age</span><span class="p">(</span><span class="n">grade</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">'elementary school, grades 1-5'</span><span class="p">,</span> <span class="s1">'6-11 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">'middle school, grades 6-8'</span><span class="p">,</span> <span class="s1">'11-14 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="s1">'high school, grades 9-12'</span><span class="p">,</span> <span class="s1">'14-18 years'</span><span class="p">),</span> <span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">'college'</span><span class="p">,</span> <span class="s1">'18-22 years'</span><span class="p">)),</span> <span class="n">above</span><span class="o">=</span><span class="p">(</span><span class="s1">'graduate school'</span><span class="p">,</span> <span class="s1">'over 22 years'</span><span class="p">),</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 <p>The school stage and reader age by the value of a grade formula: the value is rounded half up and falls into the first stage whose last year it does not exceed, values below 1 into the first stage; above the last stage lies <code>above</code>. A grade that is not a finite number, stages that are not quadruples of two whole years and two strings in ascending order of the years and an <code>above</code> that is not a pair of strings raise <code>ParameterError</code>.</p>
-<p>The stages are those of the United States (<code>anyts.constants.GRADE_AGE_LEVELS</code> and <code>POSTGRADUATE_LEVEL</code>):</p>
+<p>The stages are those of the United States (<code>ents.constants.GRADE_AGE_LEVELS</code> and <code>POSTGRADUATE_LEVEL</code>):</p>
 <table>
 <thead>
 <tr>
