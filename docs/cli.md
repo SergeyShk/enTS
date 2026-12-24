@@ -11,6 +11,8 @@ cat text.txt | ents stats -f json
 ents report text.txt -t "My text" -o report.html
 ```
 
+![The ents command in a terminal](img/cli.gif)
+
 ## Command { #Command }
 
 --8<-- "cli.md:Command"
