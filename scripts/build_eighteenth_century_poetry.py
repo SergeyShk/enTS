@@ -48,7 +48,9 @@ SKIPPED = {
     )
 }  # fmt: skip
 QUOTES = {f"{TEI}q", f"{TEI}quote"}
-CONTAINERS = {f"{TEI}{name}" for name in ("body", "floatingText", "sp", "spGrp")} | QUOTES
+CONTAINERS = {
+    f"{TEI}{name}" for name in ("body", "floatingText", "postscript", "sp", "spGrp")
+} | QUOTES
 # Marks of the transcription: a division of a word, an illegible character
 MARKS = re.compile(r"\s*[¦▪]\s*")
 # "Gray, Thomas, 1716-1771.": the years of life in the source of a poem, not "fl. 1790-1806"

@@ -15,9 +15,9 @@ A collection of English-language literature in the public domain: 200 works by 1
 
 By the country of the author: England (101), the United States (58), Ireland (22), Scotland (15), Australia (2), Canada (2). Every work is in the public domain both in the United States, where it was published before 1931, and in the countries that protect it for the life of the author and 70 years, as the author died before 1956. The collection suits authorship attribution and the comparison of genres, of periods and of the English of Britain and of America.
 
-The texts are those of [Standard Ebooks](https://standardebooks.org), cut to the work itself, with the preludes, introductions, epilogues and appendices the author wrote as its parts: without title pages, epigraphs, dedications, prefaces and introductions to the editions, lists of characters, notes, glossaries, indices and texts of other persons.
+The texts are those of [Standard Ebooks](https://standardebooks.org), cut to the work itself, with the preludes, introductions, epilogues and appendices the author wrote as its parts: without title pages, epigraphs, dedications, prefaces and introductions to the editions, lists of characters, notes, glossaries, indices and texts of other persons, and without the essay in prose that closes *Leaves of Grass*.
 
-The years are those of the first publication, in a magazine or in a book, from the first part to the last one. The years of a volume of collected poems are those of the poems published in the life of the poet or in the first posthumous collections; the volume may also hold poems first printed later. The text may be that of a later edition revised by the author: *The Origin of Species* of 1872, *Frankenstein* of 1831, *The Portrait of a Lady* of 1908, *Erewhon* of 1901, *In the Midst of Life* of 1909.
+The years are those of the first publication, in a magazine or in a book, from the first part to the last one. The years of a volume of collected poems are those of the poems published in the life of the poet or in the first posthumous collections; the volume may also hold poems first printed later. The text may be that of a later edition revised by the author: *Paradise Lost* of 1674, *Frankenstein* of 1831, *The Sketchbook of Geoffrey Crayon* of 1848, *The Origin of Species* of 1872, *Culture and Anarchy* of 1882, *Erewhon* of 1901, *The Portrait of a Lady* of 1908, *The Ambassadors* and *In the Midst of Life* of 1909. *Typee* follows the edition of Arthur Stedman of 1892, made after the death of the author.
 
 The archive (27 MB) is kept in the repository of the library and downloaded once into the data directory.
 
@@ -116,7 +116,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | L. M. Montgomery | Anne of Green Gables | `prose` | 1908 | Canada |
     | Frank Norris | McTeague | `prose` | 1899 | United States |
     | Edgar Allan Poe | Short Fiction | `prose` | 1832-1849 | United States |
-    | Edgar Allan Poe | The Narrative of Arthur Gordon Pym of Nantucket | `prose` | 1838 | United States |
+    | Edgar Allan Poe | The Narrative of Arthur Gordon Pym of Nantucket | `prose` | 1837-1838 | United States |
     | Ann Radcliffe | The Italian | `prose` | 1797 | England |
     | Samuel Johnson | The History of Rasselas, Prince of Abyssinia | `prose` | 1759 | England |
     | Walter Scott | Ivanhoe | `prose` | 1819 | Scotland |

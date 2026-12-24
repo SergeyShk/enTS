@@ -306,6 +306,14 @@ def test_syllabify(word, expected):
         ("civilisation", 5, 3),
         ("favourable", 4, 0),
         ("unravelling", 4, 1),
+        ("behavioural", 4, 1),
+        ("offences", 3, 1),
+        ("ageing", 2, 0),
+        # A preposition of two letters after an adverb of a place
+        ("whereof", 2, 1),
+        # Two vowels, but one after q
+        ("vacuity", 4, 1),
+        ("obliquity", 4, 1),
     ],
 )
 def test_spellings(word, syllables, stress):

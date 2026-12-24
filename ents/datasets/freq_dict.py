@@ -295,6 +295,7 @@ class FreqDict(Dataset):
 
         Raises:
             DownloadError: If the archive cannot be downloaded or fails the checksum
+            DataFileError: If the archive cannot be extracted
         """
         missing = not self._filepath.is_file()
         fetch_archive(

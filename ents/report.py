@@ -4,6 +4,7 @@ from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, ClassVar
 
 import anyts.report
+from anyts.constants import COMPLEX_SYL_FACTOR
 from anyts.stats import Stats
 
 from .basic_stats import BasicStats
@@ -47,6 +48,13 @@ STATS_TITLES: Mapping[str, str] = {
     "cohesion": "Cohesion statistics",
     "verse": "Verse statistics",
 }
+
+
+class _ReportText(HighlightedText):
+    """The highlighted text of the report, its complex words those of the tables"""
+
+    def __init__(self, source: str | Document):
+        super().__init__(source, complex_syl_factor=COMPLEX_SYL_FACTOR)
 
 
 class Report(anyts.report.Report):
@@ -103,7 +111,7 @@ class Report(anyts.report.Report):
         ("readability", "flesch_reading_ease"),
         ("style", "water"),
     )
-    highlight_class = HighlightedText
+    highlight_class = _ReportText
 
     def parse(self, source: str | Document) -> Document:
         """The document of anySeg with the tree of enSyntax, which the highlighted text reads

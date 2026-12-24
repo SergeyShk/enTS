@@ -594,7 +594,7 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## License
 
-[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain, the frequency dictionary of Google Books Ngram and its list of lemmas - [CC BY 3.0](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the poems of ECPA and the texts of OneStopEnglish, downloaded separately, - [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+[MIT](https://github.com/SergeyShk/enTS/blob/master/LICENSE.txt); the CMU Pronouncing Dictionary built into the library - [BSD 2-Clause](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md), the word lists of Dale - public domain, the frequency dictionary of Google Books Ngram and its list of lemmas - [CC BY 3.0](https://github.com/SergeyShk/enTS/blob/master/ents/resources/README.md); of the datasets downloaded separately, the works of English literature - public domain, the poems of ECPA and the texts of OneStopEnglish - [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Citation
 

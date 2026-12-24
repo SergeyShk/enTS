@@ -69,7 +69,8 @@ ELISION = "‿"
 # stressed on an ictus alone, a word of one syllable, the primary stress of a longer word and of
 # a weak one, the secondary stress, an unstressed syllable next to a stressed one and apart from it
 ARTICLE, PROCLITIC, WEAK, SINGLE, PRIMARY, WEAK_PRIMARY, SECONDARY, NEXT, APART = range(9)
-STRESSED_KINDS = frozenset({SINGLE, PRIMARY, WEAK_PRIMARY, SECONDARY})
+STRESSED_KINDS = frozenset({SINGLE, PRIMARY, SECONDARY})
+WEAK_KINDS = frozenset({WEAK, WEAK_PRIMARY})
 # Costs of a syllable of a kind on an ictus and off it
 ICTUS_COSTS = (2.5, 0.8, 0.8, 0.0, 0.0, 0.3, 0.3, 2.0, 1.0)
 WEAK_COSTS = (0.0, 0.0, 0.0, 1.0, 4.0, 2.0, 1.0, 0.0, 0.0)
@@ -103,11 +104,23 @@ INVERSION_COSTS = (1.2, 2.0, 3.5)
 FEET_COST = 2.0
 FEET_SHARE = 2 / 3
 MAX_LINE_COST = 20.0
+# The rhyme of the sonnets, . for a line that rhymes with none of the lines given by a letter
 SONNET_SCHEMES = {
-    "Shakespearean sonnet": re.compile("ababcdcdefefgg"),
-    "Spenserian sonnet": re.compile("ababbcbccdcdee"),
-    "Petrarchan sonnet": re.compile("abbaabba[c-e]{6}"),
+    "Shakespearean sonnet": "ababcdcdefefgg",
+    "Spenserian sonnet": "ababbcbccdcdee",
+    "Petrarchan sonnet": "abbaabba......",
 }
+# The fewest lines of a scheme that may miss a rhyme, and the most lines without one
+MIN_LONG_SCHEME = 6
+MAX_MISSED_LINES = 2
+# Schemes with lines without a rhyme of their own, and one that other octaves with a missed rhyme
+# look like
+EXACT_SCHEMES = frozenset({"-a-a-a", "-a-a-b-b", "ababcdcd"})
+# The least shares of the lines of heroic couplets that rhyme with a line next to them and that
+# stand in pairs, not in triplets, and the largest share of the rhymed lines of blank verse
+MIN_COUPLETS = 0.8
+MIN_PAIRS = 0.5
+MAX_BLANK_RHYMED = 0.2
 # The fewest lines of heroic couplets and of blank verse
 MIN_FORM_LINES = 6
 
@@ -195,11 +208,12 @@ class _Ending(NamedTuple):
 
 @dataclass(slots=True)
 class _Line:
-    """Line of verse: its words by their first syllable, its syllables and the pauses before them"""
+    """Line of verse: its words with their places in it and first syllables, its syllables and the
+    pauses before them"""
 
     text: str
     stanza: int
-    words: list[tuple[re.Match[str], int]] = field(default_factory=list)
+    words: list[tuple[int, str, int]] = field(default_factory=list)
     kinds: list[int] = field(default_factory=list)
     joins: list[int] = field(default_factory=list)
     pauses: set[int] = field(default_factory=set)
@@ -423,8 +437,8 @@ class VerseStats(Stats):
         stanzas: dict[int, list[str]] = {}
         for line, stressed in zip(self._lines, self._stressed, strict=True):
             words = [
-                (match, [index - first for index in stressed if index >= first])
-                for match, first in line.words
+                (start, word, [index - first for index in stressed if index >= first])
+                for start, word, first in line.words
             ]
             stanzas.setdefault(line.stanza, []).append(_accentuate(line.text, words))
         return "\n\n".join("\n".join(lines) for lines in stanzas.values())
@@ -516,7 +530,7 @@ def _parse_lines(text: str) -> list[_Line]:
                     or (reading.sounds[0][0] == "h" and reading.kinds[0] in (PROCLITIC, WEAK))
                 ):
                     line.joins.append(size - 1)
-                line.words.append((match, size))
+                line.words.append((match.start(), match.group(), size))
                 line.kinds += reading.kinds
                 line.joins += [size + index for index in sorted(reading.joins)]
                 line.written += reading.written
@@ -689,14 +703,32 @@ def _ending(line: _Line, scansion: _Scansion) -> _Ending:
     if sounds[place] in ("aɪ", "aʊ", "ɔɪ") and sounds[place + 1 : place + 3] == ["ə", "r"]:
         # The dictionary has fire in two syllables and lyre in one
         del sounds[place + 1]
-    letters = "".join(char for own in line.written[last:] for char in own if char.isalpha())
-    start = next((index for index, letter in enumerate(letters) if letter in VOWELS), 0)
+    if sounds[-1] == "n" and sounds[-2] not in VOWEL_SOUNDS and sounds[-2] != "r":
+        # heav'n as heaven
+        sounds.insert(-1, "ə")
+    first, *others = ("".join(filter(str.isalpha, own)) for own in line.written[last:])
+    start = _vowel_letter(first, line.sounds[last]) or 0
     return _Ending(
         sounds[place],
         line.kinds[last] in (NEXT, APART),
         tuple(sounds[place + 1 :]),
-        letters[start:],
+        first[start:] + "".join(others),
     )
+
+
+def _vowel_letter(syllable: str, sounds: Sequence[str]) -> int | None:
+    """Place of the first letter of the vowel in a syllable: not the y of yes, nor the u of quick,
+    guess, build and suite"""
+    place = next((index for index, letter in enumerate(syllable) if letter in VOWELS), None)
+    if place is None or syllable[place + 1 : place + 2] not in {*VOWELS}:
+        return place
+    before = syllable[:place][-1:]
+    is_silent = syllable[place] == "u" and (
+        before == "q"
+        or (before in ("b", "g") and "u" not in sounds)
+        or (before == "s" and "w" in sounds)
+    )
+    return place + (is_silent or (syllable[place] == "y" and not before))
 
 
 def _rhyme(first: _Ending, second: _Ending) -> str | None:
@@ -777,7 +809,7 @@ def _stressed(line: _Line, scansion: _Scansion) -> list[int]:
         index
         for index, kind in enumerate(line.kinds)
         if kind in STRESSED_KINDS
-        or (index in ictuses and (kind == WEAK or index == scansion.ictuses[-1]))
+        or (index in ictuses and (kind in WEAK_KINDS or index == scansion.ictuses[-1]))
     ]
 
 
@@ -841,16 +873,36 @@ def _relabel(groups: Sequence[int | None]) -> str:
     return "".join(scheme)
 
 
+def _agrees(scheme: str, pattern: str) -> bool:
+    """Whether the rhymes of a long scheme are those of a pattern, one or two lines without a rhyme"""
+    if len(scheme) != len(pattern) or scheme.count("-") > MAX_MISSED_LINES:
+        return False
+    pairs = {(own, other) for own, other in zip(scheme, pattern, strict=True) if own != "-"}
+    named = {own: other for own, other in pairs if other != "."}
+    free = {own for own, other in pairs if other == "."}
+    n_named = sum(other != "." for _, other in pairs)
+    return len(named) == len({*named.values()}) == n_named and not free & named.keys()
+
+
 def _strophe(meter: str | None, sizes: Sequence[int], groups: Sequence[int | None]) -> str | None:
-    """Name of a stanza by its meter, the feet of its lines and its rhyme (VERSE_STROPHES)"""
+    """Name of a stanza by its meter, the feet of its lines and its rhyme (VERSE_STROPHES), that of
+    a long one also with a rhyme missed"""
     scheme = _relabel(groups)
+    named = []
     for name, (own_meter, feet, schemes) in VERSE_STROPHES.items():
-        if scheme not in schemes or own_meter not in (None, meter):
-            continue
         if isinstance(feet, int):
             feet = (feet,) * len(sizes)
-        if feet is None or (meter is not None and feet == tuple(sizes)):
+        if own_meter in (None, meter) and (
+            feet is None or (meter is not None and feet == tuple(sizes))
+        ):
+            named.append((name, schemes))
+    for name, schemes in named:
+        if scheme in schemes:
             return name
+    if len(scheme) >= MIN_LONG_SCHEME:
+        for name, schemes in named:
+            if any(_agrees(scheme, own) for own in schemes if own not in EXACT_SCHEMES):
+                return name
     return None
 
 
@@ -860,27 +912,30 @@ def _form(verse: VerseStats, groups: Sequence[int | None]) -> str | None:
 
     Description:
         A sonnet has 14 lines of iambic pentameter, one of the three kinds by
-        its scheme. The iambic pentameter is also of the heroic couplets, nine
-        in ten of the lines rhymed in pairs, and of the blank verse, at most
-        a fifth of the lines rhymed (from MIN_FORM_LINES lines on). Terza rima
-        is ABA BCB CDC. Otherwise the strophe of all the stanzas, None for
-        different ones
+        its scheme. The iambic pentameter is also of the heroic couplets, four
+        in five of the lines rhymed with a line next to them and half of them
+        in pairs, and of the blank verse, at most a fifth of the lines rhymed
+        (from MIN_FORM_LINES lines on). Terza rima is ABA BCB CDC. Otherwise
+        the strophe of all the stanzas, None for different ones
     """
     size = verse.n_lines
-    if verse.meter == "iambic" and verse.n_feet == 5:
+    strophe = verse.strophes[0] if len(set(verse.strophes)) == 1 else None
+    if verse.meter == "iambic" and verse.c_feet.get(5, 0) >= FEET_SHARE * size:
         if size == 14:
             scheme = _relabel(groups)
             for name, pattern in SONNET_SCHEMES.items():
-                if pattern.fullmatch(scheme):
+                if _agrees(scheme, pattern):
                     return name
         if size >= MIN_FORM_LINES:
-            pairs = [
-                groups[number] is not None and groups[number] == groups[number + 1]
-                for number in range(0, size - 1, 2)
-            ]
-            if size % 2 == 0 and sum(pairs) >= 0.9 * len(pairs):
+            runs = [len([*run]) for group, run in groupby(groups) if group is not None]
+            if (
+                sum(run for run in runs if run > 1) >= MIN_COUPLETS * size
+                and sum(run for run in runs if run % 2 == 0) >= MIN_PAIRS * size
+                # AABBA has the shares of the couplets
+                and strophe != "quintain"
+            ):
                 return "heroic couplets"
-            if verse.p_rhymed <= 0.2:
+            if verse.p_rhymed <= MAX_BLANK_RHYMED:
                 return "blank verse"
     if size >= 7 and all(
         groups[number] is not None
@@ -890,36 +945,36 @@ def _form(verse: VerseStats, groups: Sequence[int | None]) -> str | None:
         for number in range(0, size - 3, 3)
     ):
         return "terza rima"
-    return verse.strophes[0] if len(set(verse.strophes)) == 1 else None
+    return strophe
 
 
-def _accentuate(text: str, words: Sequence[tuple[re.Match[str], Sequence[int]]]) -> str:
-    """A text with an acute accent after the vowel of the given syllables of its words"""
+def _accentuate(text: str, words: Sequence[tuple[int, str, Sequence[int]]]) -> str:
+    """A text with an acute accent after the vowel of the given syllables of its words, each with
+    its place"""
     pieces = []
     position = 0
-    for match, stressed in words:
+    for first, written, stressed in words:
         # The letters as the syllables have them, without diacritics and ligatures, by their places
         letters = [
             (letter, place)
-            for place, char in enumerate(match.group(), match.start())
+            for place, char in enumerate(written, first)
             for letter in _plain(_key(char))
         ]
         word = "".join(letter for letter, _ in letters)
         end = 0
-        for index, syllable in enumerate(_read_word(_key(match.group())).written):
+        reading = _read_word(_key(written))
+        for index, (syllable, sounds) in enumerate(
+            zip(reading.written, reading.sounds, strict=True)
+        ):
             start = word.find(_plain(syllable), end) if syllable else -1
             if start < 0:
                 break
             end = start + len(syllable)
             if index not in stressed:
                 continue
-            vowels = [
-                place
-                for place in range(start, end)
-                if word[place] in VOWELS and word[max(place - 1, 0) : place + 1] != "qu"
-            ]
-            if vowels:
-                place = letters[vowels[0]][1]
+            vowel = _vowel_letter(word[start:end], sounds)
+            if vowel is not None:
+                place = letters[start + vowel][1]
                 if ACUTE not in unicodedata.normalize("NFD", text[place]):
                     pieces.append(text[position : place + 1] + ACUTE)
                     position = place + 1
@@ -953,7 +1008,7 @@ def accentuate(text: str) -> str:
         word = match.group().lower().replace("’", "'")
         marks = _stresses(_key(word))
         if word not in VERSE_PROCLITICS and marks:
-            words.append((match, [marks.rfind("1")]))
+            words.append((match.start(), match.group(), [marks.rfind("1")]))
     return _accentuate(text, words)
 
 

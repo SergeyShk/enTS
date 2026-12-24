@@ -243,6 +243,13 @@ def test_parentheticals_of_the_words():
     assert find_parentheticals(words) == []
 
 
+def test_parentheticals_as_in_the_style_stats():
+    """The phrases are read as written: "minds. You" is no form of "mind you" """
+    text = "A certain order of minds. “You see,” said the magistrate."
+    assert spans(highlight(text, layers="parentheticals"), "parentheticals") == ["You see"]
+    assert StyleStats(text).markers()["parentheticals"] == ("you see",)
+
+
 def test_alliteration():
     line = "Full fathom five thy father lies; Of his bones are coral made."
     ht = highlight(line, layers="alliteration")

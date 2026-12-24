@@ -1,6 +1,8 @@
+import pickle
 import unicodedata
 from collections import Counter
 from math import isnan
+from types import SimpleNamespace
 
 import pytest
 
@@ -13,10 +15,12 @@ from ents.verse_stats import (
     PATTERN_STRESSED,
     _ending,
     _fit,
+    _form,
     _parse_lines,
     _read_word,
     _relabel,
     _rhyme,
+    _strophe,
     accentuate,
     detect_meter,
     rhyme_scheme,
@@ -103,6 +107,29 @@ Good nature and good sense must ever join;
 To err is human, to forgive, divine.
 A little learning is a dangerous thing;
 Drink deep, or taste not the Pierian spring."""
+# John Dryden, To the Memory of Mr. Oldham: a triplet among the couplets
+TRIPLET = """A noble error, and but seldom made,
+When poets are by too much force betray'd.
+Thy generous fruits, though gather'd ere their prime
+Still show'd a quickness; and maturing time
+But mellows what we write to the dull sweets of rhyme.
+Once more, hail and farewell; farewell thou young,
+But ah too short, Marcellus of our tongue;"""
+# John Milton: present does not rhyme with spent by the dictionary
+PETRARCHAN = """When I consider how my light is spent,
+Ere half my days, in this dark world and wide,
+And that one Talent which is death to hide
+Lodged with me useless, though my Soul more bent
+To serve therewith my Maker, and present
+My true account, lest he returning chide;
+Doth God exact day-labour, light denied?
+I fondly ask. But patience, to prevent
+That murmur, soon replies, God doth not need
+Either man's work or his own gifts; who best
+Bear his mild yoke, they serve him best. His state
+Is Kingly. Thousands at his bidding speed
+And post o'er Land and Ocean without rest:
+They also serve who only stand and wait."""
 STROPHES = {
     # Thomas Gray, Elegy Written in a Country Churchyard
     "elegiac stanza": """The curfew tolls the knell of parting day,
@@ -223,7 +250,7 @@ def test_syllables(sonnet):
         (BALLAD, "iambic", 4, ("++-+++-+", "-+-+-+-", "-+---+-+", "-+-+-+-")),
         (
             ANAPEST, "anapestic", 4,
-            ("--+-++--+--+", "--+--+--+--+", "-+--+--+--+", "-+-++--+--+"),
+            ("--+--+--+--+", "--+--+--+--+", "-+--+--+--+", "-+-++--+--+"),
         ),
         (
             DACTYL, "dactylic", 4,
@@ -316,8 +343,11 @@ def test_elision_between_words():
     [
         ("day", "may", "perfect"),
         ("water", "daughter", "perfect"),
+        ("heav'n", "leaven", "perfect"),
         # The same letters
         ("love", "prove", "imperfect"),
+        ("youth", "mouth", "imperfect"),
+        ("quay", "day", "imperfect"),
         # Near vowels before the same sounds
         ("heaven", "given", "imperfect"),
         # Near consonants
@@ -326,6 +356,7 @@ def test_elision_between_words():
         ("eye", "symmetry", "imperfect"),
         ("day", "night", None),
         ("cat", "dog", None),
+        ("imbue", "me", None),
     ],
 )
 def test_rhyme(first, second, kind):
@@ -409,7 +440,66 @@ def test_strophe_schemes():
             assert not isinstance(feet, tuple) or len(feet) == len(scheme), name
 
 
+@pytest.mark.parametrize(
+    ("scheme", "strophe"),
+    [
+        ("abab-bcc", "ottava rima"),
+        ("ababa-cc", "ottava rima"),
+        ("ababa---", None),
+        ("ababbabb", None),
+        # The octave of two quatrains is named by all its rhymes only
+        ("ababcdcd", "octave"),
+        ("abab-c-c", None),
+        # A quatrain without a rhyme is another one
+        ("a--a", "quatrain"),
+        ("aa--", None),
+    ],
+)
+def test_strophe_with_a_missed_rhyme(scheme, strophe):
+    groups = [None if letter == "-" else ord(letter) for letter in scheme]
+    assert _strophe("iambic", (5,) * len(scheme), groups) == strophe
+
+
+@pytest.mark.parametrize(
+    ("scheme", "c_feet", "strophe", "form"),
+    [
+        # Couplets with a rhyme missed, up to a fifth of the lines
+        ("aabbccddeeffgghhii--", {5: 20}, None, "heroic couplets"),
+        ("aabbccdd--", {5: 10}, None, "heroic couplets"),
+        ("aabbcc--dd--", {5: 12}, None, None),
+        # Triplets are not couplets, two couplets of one rhyme are
+        ("aabbcccddd", {5: 10}, None, None),
+        ("aaaabbbbcc", {5: 10}, None, "heroic couplets"),
+        ("aaabbb", {5: 6}, "tercet", "tercet"),
+        ("aabbaccddc", {5: 10}, "quintain", "quintain"),
+        # Lines of different lengths
+        ("aabbccddee", {4: 4, 5: 6}, None, None),
+        ("----------", {3: 5, 5: 5}, None, None),
+        ("aa--------", {5: 10}, None, "blank verse"),
+        ("aa--b--b--", {5: 10}, None, None),
+        ("abab-d-defefgg", {5: 14}, None, "Shakespearean sonnet"),
+        ("abab-d-def-fgg", {5: 14}, None, None),
+        # The sestet has no rhyme of the octave
+        ("abbaabbaacdacd", {5: 14}, None, None),
+    ],
+)
+def test_form_by_the_scheme(scheme, c_feet, strophe, form):
+    groups = [None if letter == "-" else ord(letter) for letter in scheme]
+    verse = SimpleNamespace(
+        n_lines=len(scheme),
+        meter="iambic",
+        c_feet=c_feet,
+        strophes=(strophe,),
+        p_rhymed=1 - scheme.count("-") / len(scheme),
+    )
+    assert _form(verse, groups) == form
+
+
 def test_forms():
+    assert VerseStats(TRIPLET).form == "heroic couplets"
+    petrarchan = VerseStats(PETRARCHAN)
+    assert petrarchan.rhyme_schemes == ("ABBA-BBACDECDE",)
+    assert petrarchan.form == "Petrarchan sonnet"
     assert VerseStats(BLANK_VERSE).form == "blank verse"
     assert VerseStats(COUPLETS).form == "heroic couplets"
     assert VerseStats(TERZA_RIMA).form == "terza rima"
@@ -490,6 +580,20 @@ def test_accentuate_words():
     )
 
 
+def test_accentuate_the_letter_of_the_vowel():
+    """Not the y of yes, nor the u of quick, guess, build and suite"""
+    words = "Yéars, yóu, beyónd, rhýthm, squád, guéss, guý, buíld, persuáde, súit, árgue, imbúe"
+    assert nfc(accentuate(words.translate(str.maketrans("éóýáíú", "eoyaiu")))) == words
+
+
+def test_accentuate_weak_words():
+    """A longer function word is stressed on an ictus only"""
+    vs = VerseStats(
+        "The stockings were hung by the chimney with care\n'Twas the night before Christmas"
+    )
+    assert nfc(vs.accentuate()).split("\n")[1] == "'Twas the níght before Chrístmas"
+
+
 @pytest.mark.parametrize("function", [accentuate, split_stanzas, detect_meter, rhyme_scheme])
 def test_text_functions_check_the_text(function):
     with pytest.raises(SourceTypeError):
@@ -514,6 +618,12 @@ def test_document_source():
     vs = VerseStats(get_document(BALLAD))
     assert vs.get_stats() == VerseStats(BALLAD).get_stats()
     assert vs.lines == VerseStats(BALLAD).lines
+
+
+def test_pickle(sonnet):
+    copy = pickle.loads(pickle.dumps(sonnet))
+    assert copy.get_stats() == sonnet.get_stats()
+    assert copy.accentuate() == sonnet.accentuate()
 
 
 def test_by_parts():

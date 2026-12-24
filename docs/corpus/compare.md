@@ -6,7 +6,7 @@ compare_corpora(a, b, *, window=1000, features=None, labels=('A', 'B'), n_bootst
 
 Compares two corpora of English texts by every feature of a text at once: which statistics tell the corpora apart, and by how much. For single words [`keyness`](keyness.md) does the same, for the distances between texts - [`delta`](stylometry.md#delta).
 
-The texts are cut in a row into windows of exactly `window` words by [`split_windows`](#split_windows), so the windows of all texts have one length; an incomplete remainder at the end of a text and a text shorter than a window are dropped unless `min_words` allows shorter windows. The features of every window are computed by [`text_features`](#text_features) or a function of one's own, and the tables of the two corpora are compared by [`compare_features`](#compare_features) of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/compare/) core.
+The texts are cut in a row into windows of exactly `window` words by [`split_windows`](#split_windows), so the windows of all texts have one length; an incomplete remainder at the end of a text and a text shorter than a window are dropped unless `min_words` allows shorter windows. With `window=None` or a small `min_words` the texts differ in length, and the features that grow or fall with it - the lexical diversity, the share of given words, the longest chains - tell the lengths apart as well as the corpora. The features of every window are computed by [`text_features`](#text_features) or a function of one's own, and the tables of the two corpora are compared by [`compare_features`](#compare_features) of the [anyTS](https://sergeyshk.github.io/anyTS/corpus/compare/) core.
 
 The advanced and the elementary versions of the same newspaper articles, from the [texts by level](../datasets/onestopenglish.md):
 
@@ -134,7 +134,7 @@ Raises:
 corpus_features(texts, *, window=1000, features=text_features, min_words=None)
 ```
 
-Returns the table of the features of the windows indexed by (number of the text, number of the window), for classifiers of one's own as well. Texts without words and windows shorter than `min_words` are skipped. `compare_corpora` is `corpus_features` for each corpus followed by `compare_features`, so the features of several corpora can be computed once and compared in pairs.
+Returns the table of the features of the windows indexed by (number of the text, number of the window), for classifiers of one's own as well. Texts without words but numbers and windows shorter than `min_words` are skipped. `compare_corpora` is `corpus_features` for each corpus followed by `compare_features`, so the features of several corpora can be computed once and compared in pairs.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

@@ -18,6 +18,7 @@ from ents.corpus.compare import (
     WINDOW_UNSTABLE_DIVERSITY,
 )
 from ents.exceptions import ParameterError, SourceError, SourceTypeError
+from ents.utils import get_document
 
 text = (
     "The cat sat by the window. It watched the birds, but the birds flew away. "
@@ -206,6 +207,24 @@ def test_corpus_features():
 def test_corpus_features_of_a_function_giving_no_numbers(found, message):
     with pytest.raises(SourceTypeError, match=f"mapping of numbers by name, {message}$"):
         corpus_features([text], window=None, features=lambda chunk: found)
+
+
+def test_corpus_features_skip_the_texts_without_words():
+    """A text of numbers has words for the windows, but not for the statistics"""
+    table = corpus_features(["Great place!", "!!!", "10/10", "It was good."], window=None)
+    assert list(table.index) == [(0, 0), (3, 0)]
+    with pytest.raises(SourceError, match="no window of enough words"):
+        corpus_features(["10/10", "5"], window=None)
+
+
+def test_corpus_features_keep_the_errors_of_the_function():
+    """A window the function refuses is not left out"""
+    with pytest.raises(SourceError, match="no parts of speech"):
+        corpus_features(
+            [text],
+            window=None,
+            features=lambda chunk: MorphStats(get_document(chunk)).get_markers(),
+        )
 
 
 def test_corpus_features_with_a_missing_value():
