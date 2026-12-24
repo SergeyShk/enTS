@@ -1,9 +1,20 @@
 import importlib
 import importlib.metadata
+import importlib.util
+import re
 import subprocess
 import sys
+import time
+from pathlib import Path
+from unittest.mock import MagicMock
+
+import pytest
+from packaging.requirements import Requirement
 
 import ents
+import ents.datasets
+
+ROOT = Path(__file__).parent.parent
 
 
 def test_version():
@@ -75,3 +86,51 @@ def test_kwic_loads_no_pandas():
         "print(' '.join(sorted(sys.modules)))"
     ).split()
     assert "pandas" not in loaded
+
+
+def test_demo_gradio_version():
+    """The Space installs Gradio by sdk_version, which meets the requirement of demo/requirements.txt"""
+    readme = (ROOT / "demo" / "README.md").read_text(encoding="utf-8")
+    sdk_version = re.search(r"^sdk_version: (\S+)$", readme, re.MULTILINE)[1]
+    requirements = (ROOT / "demo" / "requirements.txt").read_text(encoding="utf-8").split("\n")
+    (gradio,) = (Requirement(line) for line in requirements if line.startswith("gradio"))
+    assert gradio.specifier.contains(sdk_version)
+
+
+@pytest.fixture
+def demo(monkeypatch, freq_dict):
+    """The module of the demo with gradio stubbed"""
+    pytest.importorskip("matplotlib")
+    monkeypatch.setitem(sys.modules, "gradio", MagicMock())
+    monkeypatch.setattr(ents.datasets, "FreqDict", lambda: freq_dict)
+    spec = importlib.util.spec_from_file_location("ents_demo", ROOT / "demo" / "app.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_demo_computes_its_examples(demo):
+    for text in demo.EXAMPLES.values():
+        result = demo.compute(text, demo.DEFAULT_LAYERS)
+        assert result["text"] == text
+        assert result["readable"] and result["enough_sents"]
+        assert not result["lexical"].empty and not result["keywords"].empty
+        assert '<span class="ents-hl' in result["highlight"]
+    sonnet = demo.compute(demo.EXAMPLES["Sonnet"], [])["verse"].set_index("Metric")["Value"]
+    assert (sonnet["Meter"], sonnet["Number of feet"]) == ("iambic", "5")
+
+
+def test_demo_computes_other_texts(demo):
+    """A text without English words and a text of long runs of marks"""
+    result = demo.compute("Привет, мир!", demo.DEFAULT_LAYERS)
+    assert not result["readable"] and result["summary"] == demo.NO_WORDS_NOTE
+    text = "Hello, " + "!?" * 5000 + " " + "_" * 5000 + " world."
+    start = time.perf_counter()
+    result = demo.compute(text, [])
+    assert time.perf_counter() - start < 10
+    assert result["text"] == text
+    for text in ("", " \n", "12 34"):
+        with pytest.raises(
+            ValueError, match=r"^(Paste a text to analyze|The data source has no words)$"
+        ):
+            demo.compute(text, [])

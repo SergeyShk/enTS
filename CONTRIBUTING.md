@@ -49,6 +49,7 @@ The pull request description answers two questions: what was done and why. If it
 - `tests/` - tests mirroring the package; `tests/test_docs.py` checks the sections of anyTS the pages include.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - its navigation.
 - `scripts/` - the download of the anyTS pages of the documentation and the build of the frequency dictionary.
-- `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`).
+- `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).
+- `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand).
 
 The version lives in `pyproject.toml`; releases are made through GitHub Releases, changes are described in the release notes, there is no separate CHANGELOG file.
