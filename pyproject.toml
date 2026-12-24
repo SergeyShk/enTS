@@ -100,7 +100,6 @@ dev = [
 target-version = "py311"
 line-length = 99
 src = ["ents", "tests", "demo", "scripts"]
-extend-include = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = [
