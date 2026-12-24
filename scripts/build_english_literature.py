@@ -6,21 +6,21 @@ in the countries of life plus 70 years (the author died before 1956). The texts 
 Standard Ebooks (https://standardebooks.org), transcriptions of Project Gutenberg and
 others with a modern typography and light modern spelling, whose contributors give their
 work to the public domain (CC0 1.0). Every book is a repository of
-https://github.com/standardebooks, cloned once into a cache without its images. Only the
-body of a work is kept, by the semantic markup of the book: no title pages, dedications,
-epigraphs, prefaces and introductions, lists of characters, notes, glossaries and
-appendices, apart from the parts of EXTRA. The paragraphs and the stanzas are separated
-by a blank line, the lines of verse by a line break; a speech of a play goes after the name
-of its character on a line of its own, the stage directions are in brackets.
+https://github.com/standardebooks, fetched at a fixed commit into a cache without its images.
+Kept is the body of a work, by the semantic markup of the book, and the parts of EXTRA; the
+title pages, epigraphs, dedications, prefaces and introductions to the editions, lists of
+characters, notes, glossaries, indices, later appendices and texts of other persons are left
+out. The paragraphs and the stanzas are separated by a blank line, the lines of verse by
+a line break; a speech of a play goes after the names of its characters on a line of their
+own, the stage directions are in brackets.
 
 Usage:
     uv run python scripts/build_english_literature.py CACHE_DIR OUTPUT_DIR
 
 The archive is written deterministically (sorted names, zero times and owners),
-so a rebuild from the same cache gives the same SHA-256; the list of works has the commit of
-every book. A published archive is never replaced: a new build raises VERSION in the module of
-the dataset, goes to ents/datasets/data under the new name, and its checksum goes to
-ARCHIVE_SHA256.
+so a rebuild gives the same SHA-256. A published archive is never replaced: a new build
+raises VERSION in the module of the dataset, goes to ents/datasets/data under the new name,
+and its checksum goes to ARCHIVE_SHA256.
 """
 
 import io
@@ -38,11 +38,12 @@ ROOT = f"{NAME}_v{VERSION}"
 URL = "https://github.com/standardebooks/{book}.git"
 COLUMNS = ("file", "genre", "author", "title", "year_from", "year_to", "country", "book", "commit")
 
-# Book of Standard Ebooks, genre, author key, title, first and last year of the first
-# publication (in a magazine or in a book), country of the author
+# Book of Standard Ebooks and its commit, genre, author key, title, first and last year of the
+# first publication (in a magazine or in a book), country of the author
 WORKS = [
     (
         "daniel-defoe_the-life-and-adventures-of-robinson-crusoe",
+        "0e163b0669fae119cf7450aa3cfc847a978966b1",
         "prose",
         "defoe",
         "Robinson Crusoe",
@@ -50,9 +51,19 @@ WORKS = [
         1719,
         "England",
     ),
-    ("daniel-defoe_moll-flanders", "prose", "defoe", "Moll Flanders", 1722, 1722, "England"),
+    (
+        "daniel-defoe_moll-flanders",
+        "8b43178d03835f2e11700d90f5f70405cc989172",
+        "prose",
+        "defoe",
+        "Moll Flanders",
+        1722,
+        1722,
+        "England",
+    ),
     (
         "jonathan-swift_gullivers-travels",
+        "be4a1b631da29fda52c10348361f8916cf623d32",
         "prose",
         "swift",
         "Gulliver's Travels",
@@ -62,6 +73,7 @@ WORKS = [
     ),
     (
         "henry-fielding_the-history-of-tom-jones-a-foundling",
+        "46c6ebbb8bbff4cff8f30049491ad616936fdbaf",
         "prose",
         "fielding",
         "The History of Tom Jones, a Foundling",
@@ -71,6 +83,7 @@ WORKS = [
     ),
     (
         "samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+        "a55c334bcf9866bc94f88a5998b5f2e1fe808bb9",
         "prose",
         "samuel_johnson",
         "The History of Rasselas, Prince of Abyssinia",
@@ -80,6 +93,7 @@ WORKS = [
     ),
     (
         "laurence-sterne_the-life-and-opinions-of-tristram-shandy-gentleman",
+        "a945430c425c7b7d8b1006873a7137b985cc9eb0",
         "prose",
         "sterne",
         "The Life and Opinions of Tristram Shandy, Gentleman",
@@ -89,6 +103,7 @@ WORKS = [
     ),
     (
         "horace-walpole_the-castle-of-otranto",
+        "eda03e801abf925afd79bdce3e41bb0b29ac1a1c",
         "prose",
         "walpole",
         "The Castle of Otranto",
@@ -98,6 +113,7 @@ WORKS = [
     ),
     (
         "oliver-goldsmith_the-vicar-of-wakefield",
+        "0b50b660fcdfd80863358c5dfca4262a7568abbf",
         "prose",
         "goldsmith",
         "The Vicar of Wakefield",
@@ -105,9 +121,19 @@ WORKS = [
         1766,
         "Ireland",
     ),
-    ("ann-radcliffe_the-italian", "prose", "radcliffe", "The Italian", 1797, 1797, "England"),
+    (
+        "ann-radcliffe_the-italian",
+        "ff5545f3461340092f624c88e42c21a63f8e254a",
+        "prose",
+        "radcliffe",
+        "The Italian",
+        1797,
+        1797,
+        "England",
+    ),
     (
         "maria-edgeworth_castle-rackrent",
+        "0095ebf1d247a738547caea903461a3a9535137a",
         "prose",
         "edgeworth",
         "Castle Rackrent",
@@ -117,6 +143,7 @@ WORKS = [
     ),
     (
         "jane-austen_sense-and-sensibility",
+        "e6aa99ad084e9c04464657f289be38852d9641b9",
         "prose",
         "austen",
         "Sense and Sensibility",
@@ -126,6 +153,7 @@ WORKS = [
     ),
     (
         "jane-austen_pride-and-prejudice",
+        "91ffbebc833e7e4d06730afbb81a6024dc92e7cc",
         "prose",
         "austen",
         "Pride and Prejudice",
@@ -133,13 +161,59 @@ WORKS = [
         1813,
         "England",
     ),
-    ("jane-austen_emma", "prose", "austen", "Emma", 1815, 1815, "England"),
-    ("jane-austen_northanger-abbey", "prose", "austen", "Northanger Abbey", 1817, 1817, "England"),
-    ("jane-austen_persuasion", "prose", "austen", "Persuasion", 1817, 1817, "England"),
-    ("walter-scott_ivanhoe", "prose", "scott", "Ivanhoe", 1819, 1819, "Scotland"),
-    ("mary-shelley_frankenstein", "prose", "shelley", "Frankenstein", 1818, 1818, "England"),
+    (
+        "jane-austen_emma",
+        "68be953da29805a3f0474027f65727c917064c03",
+        "prose",
+        "austen",
+        "Emma",
+        1815,
+        1815,
+        "England",
+    ),
+    (
+        "jane-austen_northanger-abbey",
+        "04dd8991635862573deae71bd05f6e8c0a06a720",
+        "prose",
+        "austen",
+        "Northanger Abbey",
+        1817,
+        1817,
+        "England",
+    ),
+    (
+        "jane-austen_persuasion",
+        "bfb6a80fb30d5f5925fcaffc451bb80ac18a9e07",
+        "prose",
+        "austen",
+        "Persuasion",
+        1817,
+        1817,
+        "England",
+    ),
+    (
+        "walter-scott_ivanhoe",
+        "b1b7b54a255fa8eeed7febc108925cb35a8705f8",
+        "prose",
+        "scott",
+        "Ivanhoe",
+        1819,
+        1819,
+        "Scotland",
+    ),
+    (
+        "mary-shelley_frankenstein",
+        "ada1de28360d7392f761c68af9fea2bc9bb4f3a5",
+        "prose",
+        "shelley",
+        "Frankenstein",
+        1818,
+        1818,
+        "England",
+    ),
     (
         "washington-irving_the-sketchbook-of-geoffrey-crayon-gent",
+        "460b98b672a87dcb6bb40cffe802e83662b8b349",
         "prose",
         "irving",
         "The Sketchbook of Geoffrey Crayon, Gent.",
@@ -149,6 +223,7 @@ WORKS = [
     ),
     (
         "james-fenimore-cooper_the-last-of-the-mohicans",
+        "3a59bba664cfa4740a601837d49d0b3545dffca3",
         "prose",
         "cooper",
         "The Last of the Mohicans",
@@ -158,6 +233,7 @@ WORKS = [
     ),
     (
         "edgar-allan-poe_short-fiction",
+        "e6c92d42e9835729b12ab9ad5a822abb38c91f02",
         "prose",
         "poe",
         "Short Fiction",
@@ -167,6 +243,7 @@ WORKS = [
     ),
     (
         "edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+        "53b6f2bcbf8dc1def55f275c72172fe3654e6496",
         "prose",
         "poe",
         "The Narrative of Arthur Gordon Pym of Nantucket",
@@ -174,9 +251,19 @@ WORKS = [
         1838,
         "United States",
     ),
-    ("charles-dickens_oliver-twist", "prose", "dickens", "Oliver Twist", 1837, 1839, "England"),
+    (
+        "charles-dickens_oliver-twist",
+        "67f11fe3c47929935889ceccd635438abf6cb9b7",
+        "prose",
+        "dickens",
+        "Oliver Twist",
+        1837,
+        1839,
+        "England",
+    ),
     (
         "charles-dickens_a-christmas-carol",
+        "c869b75c7c9c89bb5dcc26cfea1f819dd57709f2",
         "prose",
         "dickens",
         "A Christmas Carol",
@@ -184,9 +271,19 @@ WORKS = [
         1843,
         "England",
     ),
-    ("charles-dickens_hard-times", "prose", "dickens", "Hard Times", 1854, 1854, "England"),
+    (
+        "charles-dickens_hard-times",
+        "7f8b62267f9a7619a96d5de3079d93712d895c08",
+        "prose",
+        "dickens",
+        "Hard Times",
+        1854,
+        1854,
+        "England",
+    ),
     (
         "charles-dickens_a-tale-of-two-cities",
+        "2591bde1e3645c89e0687cea9bc30b23f491b063",
         "prose",
         "dickens",
         "A Tale of Two Cities",
@@ -196,6 +293,7 @@ WORKS = [
     ),
     (
         "charles-dickens_great-expectations",
+        "deff5fe62fd63779be728da541874268a0ba6458",
         "prose",
         "dickens",
         "Great Expectations",
@@ -205,6 +303,7 @@ WORKS = [
     ),
     (
         "william-makepeace-thackeray_the-luck-of-barry-lyndon",
+        "af14d7ea6fb9664061fe885d0de72d4fbaf18bf9",
         "prose",
         "thackeray",
         "The Luck of Barry Lyndon",
@@ -214,6 +313,7 @@ WORKS = [
     ),
     (
         "william-makepeace-thackeray_vanity-fair",
+        "c859c45e87b8f3f0d553a57ebd787d1be684104a",
         "prose",
         "thackeray",
         "Vanity Fair",
@@ -223,6 +323,7 @@ WORKS = [
     ),
     (
         "charlotte-bronte_jane-eyre",
+        "6a2cb554ef80e6fd0882dcecab4fc06ce2298526",
         "prose",
         "charlotte_bronte",
         "Jane Eyre",
@@ -232,6 +333,7 @@ WORKS = [
     ),
     (
         "emily-bronte_wuthering-heights",
+        "69a0452a15a67f9c0f3119efe53115adb269d738",
         "prose",
         "emily_bronte",
         "Wuthering Heights",
@@ -239,12 +341,49 @@ WORKS = [
         1847,
         "England",
     ),
-    ("anne-bronte_agnes-grey", "prose", "anne_bronte", "Agnes Grey", 1847, 1847, "England"),
-    ("elizabeth-gaskell_cranford", "prose", "gaskell", "Cranford", 1851, 1853, "England"),
-    ("herman-melville_typee", "prose", "melville", "Typee", 1846, 1846, "United States"),
-    ("herman-melville_moby-dick", "prose", "melville", "Moby Dick", 1851, 1851, "United States"),
+    (
+        "anne-bronte_agnes-grey",
+        "b331185979bd45b86bac666479d4259696b91e30",
+        "prose",
+        "anne_bronte",
+        "Agnes Grey",
+        1847,
+        1847,
+        "England",
+    ),
+    (
+        "elizabeth-gaskell_cranford",
+        "01b7dd7f4c9d1debdd400f25cfe912e9f1e621c7",
+        "prose",
+        "gaskell",
+        "Cranford",
+        1851,
+        1853,
+        "England",
+    ),
+    (
+        "herman-melville_typee",
+        "84f7e7396abe453f80f1797580fec88ab53f821a",
+        "prose",
+        "melville",
+        "Typee",
+        1846,
+        1846,
+        "United States",
+    ),
+    (
+        "herman-melville_moby-dick",
+        "3303b6a7dccbcb9e341819ba4cc840b38b36907f",
+        "prose",
+        "melville",
+        "Moby Dick",
+        1851,
+        1851,
+        "United States",
+    ),
     (
         "nathaniel-hawthorne_the-scarlet-letter",
+        "21475b7268ee95147bd3e42f8d10abfd287fbd9c",
         "prose",
         "hawthorne",
         "The Scarlet Letter",
@@ -254,6 +393,7 @@ WORKS = [
     ),
     (
         "nathaniel-hawthorne_the-house-of-the-seven-gables",
+        "4174f4f50d0f83844881963a93f2b79ac3ff93d9",
         "prose",
         "hawthorne",
         "The House of the Seven Gables",
@@ -263,6 +403,7 @@ WORKS = [
     ),
     (
         "harriet-beecher-stowe_uncle-toms-cabin",
+        "8c4a95f7c632bcec75b598bd2e7039ad7457e3ef",
         "prose",
         "stowe",
         "Uncle Tom's Cabin",
@@ -270,10 +411,29 @@ WORKS = [
         1852,
         "United States",
     ),
-    ("anthony-trollope_the-warden", "prose", "trollope", "The Warden", 1855, 1855, "England"),
-    ("george-macdonald_phantastes", "prose", "macdonald", "Phantastes", 1858, 1858, "Scotland"),
+    (
+        "anthony-trollope_the-warden",
+        "c0b132dc125b62c31f71fcda0af1f3476850e04e",
+        "prose",
+        "trollope",
+        "The Warden",
+        1855,
+        1855,
+        "England",
+    ),
+    (
+        "george-macdonald_phantastes",
+        "37db2982d83d3fe7f2e5a624dc8f411a87aa0380",
+        "prose",
+        "macdonald",
+        "Phantastes",
+        1858,
+        1858,
+        "Scotland",
+    ),
     (
         "george-macdonald_the-princess-and-the-goblin",
+        "e6063570d209c530c4d4c0d81ff7c693a5831129",
         "prose",
         "macdonald",
         "The Princess and the Goblin",
@@ -281,11 +441,39 @@ WORKS = [
         1871,
         "Scotland",
     ),
-    ("george-eliot_silas-marner", "prose", "eliot", "Silas Marner", 1861, 1861, "England"),
-    ("george-eliot_middlemarch", "prose", "eliot", "Middlemarch", 1871, 1872, "England"),
-    ("wilkie-collins_the-moonstone", "prose", "collins", "The Moonstone", 1868, 1868, "England"),
+    (
+        "george-eliot_silas-marner",
+        "15982d3197e8a06ab7f938be59529ec424e5742f",
+        "prose",
+        "eliot",
+        "Silas Marner",
+        1861,
+        1861,
+        "England",
+    ),
+    (
+        "george-eliot_middlemarch",
+        "2e392f168d49b54abfca7c2731a52847c5e96863",
+        "prose",
+        "eliot",
+        "Middlemarch",
+        1871,
+        1872,
+        "England",
+    ),
+    (
+        "wilkie-collins_the-moonstone",
+        "f5d95ead09e1be3bbfdbd1de783dc5058846732a",
+        "prose",
+        "collins",
+        "The Moonstone",
+        1868,
+        1868,
+        "England",
+    ),
     (
         "lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+        "22e95777836f210049106f953983af7fc13cf40a",
         "prose",
         "carroll",
         "Alice's Adventures in Wonderland",
@@ -295,6 +483,7 @@ WORKS = [
     ),
     (
         "lewis-carroll_through-the-looking-glass_john-tenniel",
+        "9a3cdfa780f3fb806df38414a2691f1ee8ba2458",
         "prose",
         "carroll",
         "Through the Looking-Glass",
@@ -304,6 +493,7 @@ WORKS = [
     ),
     (
         "louisa-may-alcott_little-women",
+        "279cdbb9a6885afd1b1321d8c1b687d6448199cf",
         "prose",
         "alcott",
         "Little Women",
@@ -311,9 +501,19 @@ WORKS = [
         1869,
         "United States",
     ),
-    ("samuel-butler_erewhon", "prose", "butler", "Erewhon", 1872, 1872, "England"),
+    (
+        "samuel-butler_erewhon",
+        "5853301625fb221e61e20f60eaa714a0e9a14d90",
+        "prose",
+        "butler",
+        "Erewhon",
+        1872,
+        1872,
+        "England",
+    ),
     (
         "samuel-butler_the-way-of-all-flesh",
+        "58bcca92c228ccc28b7b144e0d982ae3057fccd7",
         "prose",
         "butler",
         "The Way of All Flesh",
@@ -323,6 +523,7 @@ WORKS = [
     ),
     (
         "thomas-hardy_far-from-the-madding-crowd",
+        "0709d2384a1cd650c8d6b014b68b0bceef75f69a",
         "prose",
         "hardy",
         "Far from the Madding Crowd",
@@ -332,6 +533,7 @@ WORKS = [
     ),
     (
         "thomas-hardy_the-mayor-of-casterbridge",
+        "8a7d601fdd2576f93940170a2a23a82848a7eefe",
         "prose",
         "hardy",
         "The Mayor of Casterbridge",
@@ -341,6 +543,7 @@ WORKS = [
     ),
     (
         "thomas-hardy_tess-of-the-durbervilles",
+        "e18ca22e77232796dc7c693fb629dfd6d66311eb",
         "prose",
         "hardy",
         "Tess of the d'Urbervilles",
@@ -348,9 +551,19 @@ WORKS = [
         1891,
         "England",
     ),
-    ("thomas-hardy_jude-the-obscure", "prose", "hardy", "Jude the Obscure", 1894, 1895, "England"),
+    (
+        "thomas-hardy_jude-the-obscure",
+        "3d7f0e8209723023818c5c543847f9b3b3c03d76",
+        "prose",
+        "hardy",
+        "Jude the Obscure",
+        1894,
+        1895,
+        "England",
+    ),
     (
         "mark-twain_the-adventures-of-tom-sawyer",
+        "ec755afdc6639a0141da9418a1b9574b73487752",
         "prose",
         "twain",
         "The Adventures of Tom Sawyer",
@@ -360,6 +573,7 @@ WORKS = [
     ),
     (
         "mark-twain_the-adventures-of-huckleberry-finn",
+        "bc5d473a5c0b7191279372c6ea87ed1a4501389c",
         "prose",
         "twain",
         "The Adventures of Huckleberry Finn",
@@ -369,6 +583,7 @@ WORKS = [
     ),
     (
         "mark-twain_a-connecticut-yankee-in-king-arthurs-court",
+        "e382d15d4c3b79fdbed216deb38a3b5ea53a5929",
         "prose",
         "twain",
         "A Connecticut Yankee in King Arthur's Court",
@@ -378,6 +593,7 @@ WORKS = [
     ),
     (
         "henry-james_washington-square",
+        "6a28b8ecce920078f3a90adc0f256eb1aff043a9",
         "prose",
         "henry_james",
         "Washington Square",
@@ -387,6 +603,7 @@ WORKS = [
     ),
     (
         "henry-james_the-portrait-of-a-lady",
+        "3bb099a6273d1ef9e8f6b9b607b9a0ed56b349ea",
         "prose",
         "henry_james",
         "The Portrait of a Lady",
@@ -396,6 +613,7 @@ WORKS = [
     ),
     (
         "henry-james_the-turn-of-the-screw",
+        "881a0bf3da13af3044fbb07252cdf080a1ee2d84",
         "prose",
         "henry_james",
         "The Turn of the Screw",
@@ -405,6 +623,7 @@ WORKS = [
     ),
     (
         "henry-james_the-ambassadors",
+        "60512e12d1ec47423fe2bdbeb20c11f6e7bffb71",
         "prose",
         "henry_james",
         "The Ambassadors",
@@ -414,6 +633,7 @@ WORKS = [
     ),
     (
         "robert-louis-stevenson_treasure-island",
+        "5fcd77dc7a3814c11d258ad2364b9303c387b687",
         "prose",
         "stevenson",
         "Treasure Island",
@@ -423,6 +643,7 @@ WORKS = [
     ),
     (
         "robert-louis-stevenson_kidnapped",
+        "bf2f8246d22a6220e04e05d4ca6828c9a823c45c",
         "prose",
         "stevenson",
         "Kidnapped",
@@ -432,6 +653,7 @@ WORKS = [
     ),
     (
         "robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+        "f20c867f2cd7cb5fc772a2760ab442d9de6e9817",
         "prose",
         "stevenson",
         "The Strange Case of Dr. Jekyll and Mr. Hyde",
@@ -441,6 +663,7 @@ WORKS = [
     ),
     (
         "william-dean-howells_the-rise-of-silas-lapham",
+        "abe71f097beaea1bc4db8b3f4d085a3223db8b62",
         "prose",
         "howells",
         "The Rise of Silas Lapham",
@@ -450,6 +673,7 @@ WORKS = [
     ),
     (
         "h-rider-haggard_king-solomons-mines",
+        "cd704b0dcc8892cd90f11263f064272e7ad59898",
         "prose",
         "haggard",
         "King Solomon's Mines",
@@ -457,9 +681,19 @@ WORKS = [
         1885,
         "England",
     ),
-    ("h-rider-haggard_she", "prose", "haggard", "She", 1886, 1887, "England"),
+    (
+        "h-rider-haggard_she",
+        "20c3f144e96a2eac121575738c6d1e62987f4af1",
+        "prose",
+        "haggard",
+        "She",
+        1886,
+        1887,
+        "England",
+    ),
     (
         "arthur-conan-doyle_a-study-in-scarlet",
+        "0b147365ae9151d5c75d9bdce96b005ec8e98edc",
         "prose",
         "doyle",
         "A Study in Scarlet",
@@ -469,6 +703,7 @@ WORKS = [
     ),
     (
         "arthur-conan-doyle_the-adventures-of-sherlock-holmes",
+        "c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4",
         "prose",
         "doyle",
         "The Adventures of Sherlock Holmes",
@@ -478,6 +713,7 @@ WORKS = [
     ),
     (
         "arthur-conan-doyle_the-hound-of-the-baskervilles",
+        "fee16ecc2adbcbcfcb877ce61002c9cf7d21b45b",
         "prose",
         "doyle",
         "The Hound of the Baskervilles",
@@ -487,6 +723,7 @@ WORKS = [
     ),
     (
         "arthur-conan-doyle_the-lost-world",
+        "ef05575d9889153739ef2617f12245b5ee82e12a",
         "prose",
         "doyle",
         "The Lost World",
@@ -496,6 +733,7 @@ WORKS = [
     ),
     (
         "jerome-k-jerome_three-men-in-a-boat",
+        "e43c2d7a9e47234e9ff03685a8ae79e9f05afee0",
         "prose",
         "jerome",
         "Three Men in a Boat",
@@ -505,6 +743,7 @@ WORKS = [
     ),
     (
         "oscar-wilde_the-picture-of-dorian-gray",
+        "fddca514b83fea1926433e29546e1f814f7d1068",
         "prose",
         "wilde",
         "The Picture of Dorian Gray",
@@ -514,15 +753,17 @@ WORKS = [
     ),
     (
         "ambrose-bierce_in-the-midst-of-life",
+        "a1cf16b2cb7564f30d5bbce5a9117fd24a6c5efe",
         "prose",
         "bierce",
         "In the Midst of Life",
-        1891,
-        1891,
+        1878,
+        1897,
         "United States",
     ),
     (
         "george-gissing_new-grub-street",
+        "28e8f14506293cc59f6eb35c1a58427c6dcce70d",
         "prose",
         "gissing",
         "New Grub Street",
@@ -532,6 +773,7 @@ WORKS = [
     ),
     (
         "frances-ellen-watkins-harper_iola-leroy",
+        "1f98b6eb8ddb7cd84885dc130ff3095ccc62adf9",
         "prose",
         "harper",
         "Iola Leroy",
@@ -541,6 +783,7 @@ WORKS = [
     ),
     (
         "rudyard-kipling_the-jungle-book",
+        "0665450b449e4853e80f283c6d35775d4f8046e3",
         "prose",
         "kipling",
         "The Jungle Book",
@@ -548,10 +791,29 @@ WORKS = [
         1894,
         "England",
     ),
-    ("rudyard-kipling_kim", "prose", "kipling", "Kim", 1900, 1901, "England"),
-    ("h-g-wells_the-time-machine", "prose", "wells", "The Time Machine", 1895, 1895, "England"),
+    (
+        "rudyard-kipling_kim",
+        "57743af30d8c8d867025779e24dd5ba5475a824b",
+        "prose",
+        "kipling",
+        "Kim",
+        1900,
+        1901,
+        "England",
+    ),
+    (
+        "h-g-wells_the-time-machine",
+        "fbd98543d4195ffdd8dbb90facb4309223bcb147",
+        "prose",
+        "wells",
+        "The Time Machine",
+        1895,
+        1895,
+        "England",
+    ),
     (
         "h-g-wells_the-war-of-the-worlds",
+        "56688235f2d25f7380e745262eac558976940da8",
         "prose",
         "wells",
         "The War of the Worlds",
@@ -559,18 +821,29 @@ WORKS = [
         1898,
         "England",
     ),
-    ("h-g-wells_tono-bungay", "prose", "wells", "Tono-Bungay", 1908, 1909, "England"),
+    (
+        "h-g-wells_tono-bungay",
+        "904121f7c926349c2345e4fc481c35305a3f71c4",
+        "prose",
+        "wells",
+        "Tono-Bungay",
+        1908,
+        1909,
+        "England",
+    ),
     (
         "stephen-crane_the-red-badge-of-courage",
+        "d60b7a4a87bb2580c8b33789d5fb4b5ec82d6cda",
         "prose",
         "crane",
         "The Red Badge of Courage",
-        1895,
+        1894,
         1895,
         "United States",
     ),
     (
         "sarah-orne-jewett_the-country-of-the-pointed-firs",
+        "a53670ef9e911e53a953e86f2bc811438fd3ec58",
         "prose",
         "jewett",
         "The Country of the Pointed Firs",
@@ -580,18 +853,47 @@ WORKS = [
     ),
     (
         "henry-lawson_while-the-billy-boils",
+        "149b1481b741d8c7c3654141cb7ab3a739ea3251",
         "prose",
         "lawson",
         "While the Billy Boils",
-        1896,
+        1888,
         1896,
         "Australia",
     ),
-    ("bram-stoker_dracula", "prose", "stoker", "Dracula", 1897, 1897, "Ireland"),
-    ("kate-chopin_the-awakening", "prose", "chopin", "The Awakening", 1899, 1899, "United States"),
-    ("frank-norris_mcteague", "prose", "norris", "McTeague", 1899, 1899, "United States"),
+    (
+        "bram-stoker_dracula",
+        "e12bd01d16d938f8e0889e83584226fc7d42002d",
+        "prose",
+        "stoker",
+        "Dracula",
+        1897,
+        1897,
+        "Ireland",
+    ),
+    (
+        "kate-chopin_the-awakening",
+        "53452594eafd5e1766bc1323cd34a3ced0beeb28",
+        "prose",
+        "chopin",
+        "The Awakening",
+        1899,
+        1899,
+        "United States",
+    ),
+    (
+        "frank-norris_mcteague",
+        "6bf15218d1ef1b5d9d7df163632ccbb0d26fa44d",
+        "prose",
+        "norris",
+        "McTeague",
+        1899,
+        1899,
+        "United States",
+    ),
     (
         "l-frank-baum_the-wonderful-wizard-of-oz",
+        "d302aeba0373fcef5224c12e36728c477f22fbb8",
         "prose",
         "baum",
         "The Wonderful Wizard of Oz",
@@ -601,6 +903,7 @@ WORKS = [
     ),
     (
         "theodore-dreiser_sister-carrie",
+        "404ecd9ee15dd134fe638b3b3d4bdd9e5514f9d5",
         "prose",
         "dreiser",
         "Sister Carrie",
@@ -608,9 +911,19 @@ WORKS = [
         1900,
         "United States",
     ),
-    ("joseph-conrad_lord-jim", "prose", "conrad", "Lord Jim", 1899, 1900, "England"),
+    (
+        "joseph-conrad_lord-jim",
+        "9df72128e15d613b9058e0c85d0366a592c6658c",
+        "prose",
+        "conrad",
+        "Lord Jim",
+        1899,
+        1900,
+        "England",
+    ),
     (
         "joseph-conrad_the-secret-agent",
+        "24f2a8dc691462fc389b99f018edf3233cdd725f",
         "prose",
         "conrad",
         "The Secret Agent",
@@ -620,6 +933,7 @@ WORKS = [
     ),
     (
         "miles-franklin_my-brilliant-career",
+        "1bd884cc0b36edff75d5496e6e4c832998388148",
         "prose",
         "miles_franklin",
         "My Brilliant Career",
@@ -629,6 +943,7 @@ WORKS = [
     ),
     (
         "jack-london_the-call-of-the-wild",
+        "72ac0731dd311963f207a576fa28580e8f26640d",
         "prose",
         "london",
         "The Call of the Wild",
@@ -636,10 +951,29 @@ WORKS = [
         1903,
         "United States",
     ),
-    ("jack-london_white-fang", "prose", "london", "White Fang", 1906, 1906, "United States"),
-    ("jack-london_martin-eden", "prose", "london", "Martin Eden", 1908, 1909, "United States"),
+    (
+        "jack-london_white-fang",
+        "6a17d530b78c1813aa37b4931c25eec9ac0cf69c",
+        "prose",
+        "london",
+        "White Fang",
+        1906,
+        1906,
+        "United States",
+    ),
+    (
+        "jack-london_martin-eden",
+        "7056db521c5d8e12619e9d574749b7938d742467",
+        "prose",
+        "london",
+        "Martin Eden",
+        1908,
+        1909,
+        "United States",
+    ),
     (
         "edith-wharton_the-house-of-mirth",
+        "47e6128bb225ea478f0c85c92e5a8984cd766aec",
         "prose",
         "wharton",
         "The House of Mirth",
@@ -647,9 +981,19 @@ WORKS = [
         1905,
         "United States",
     ),
-    ("edith-wharton_ethan-frome", "prose", "wharton", "Ethan Frome", 1911, 1911, "United States"),
+    (
+        "edith-wharton_ethan-frome",
+        "f7e9b818c1b15e0186c90a39dd74a37e880cd5ca",
+        "prose",
+        "wharton",
+        "Ethan Frome",
+        1911,
+        1911,
+        "United States",
+    ),
     (
         "edith-wharton_the-age-of-innocence",
+        "33e101692c62d5da15dcc7bd77b2d7b54ad6d946",
         "prose",
         "wharton",
         "The Age of Innocence",
@@ -659,6 +1003,7 @@ WORKS = [
     ),
     (
         "arnold-bennett_the-old-wives-tale",
+        "c271dcaf9730b602b0547df56203448f87434f35",
         "prose",
         "bennett",
         "The Old Wives' Tale",
@@ -668,6 +1013,7 @@ WORKS = [
     ),
     (
         "g-k-chesterton_the-man-who-was-thursday",
+        "99b22a63aca699752b6b44cba92a0fbaf63d9de4",
         "prose",
         "chesterton",
         "The Man Who Was Thursday",
@@ -677,6 +1023,7 @@ WORKS = [
     ),
     (
         "g-k-chesterton_the-innocence-of-father-brown",
+        "ba851874b9747da9e49af40c29d9cf733d06e17a",
         "prose",
         "chesterton",
         "The Innocence of Father Brown",
@@ -686,6 +1033,7 @@ WORKS = [
     ),
     (
         "kenneth-grahame_the-wind-in-the-willows",
+        "719d61fdd8bc496b1ffb886f1fb759555e5e8375",
         "prose",
         "grahame",
         "The Wind in the Willows",
@@ -695,6 +1043,7 @@ WORKS = [
     ),
     (
         "l-m-montgomery_anne-of-green-gables",
+        "ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc",
         "prose",
         "montgomery",
         "Anne of Green Gables",
@@ -704,6 +1053,7 @@ WORKS = [
     ),
     (
         "frances-hodgson-burnett_the-secret-garden",
+        "092c49544e2120ebbd6f5f3a270bacb919285015",
         "prose",
         "burnett",
         "The Secret Garden",
@@ -711,9 +1061,19 @@ WORKS = [
         1911,
         "United States",
     ),
-    ("j-m-barrie_peter-and-wendy", "prose", "barrie", "Peter and Wendy", 1911, 1911, "Scotland"),
+    (
+        "j-m-barrie_peter-and-wendy",
+        "fb6c76ae5fac83160f018f50074ce57acdd555af",
+        "prose",
+        "barrie",
+        "Peter and Wendy",
+        1911,
+        1911,
+        "Scotland",
+    ),
     (
         "james-weldon-johnson_the-autobiography-of-an-ex-colored-man",
+        "ea8358e2e6880e6ab9fa6a8519c62a7776846da7",
         "prose",
         "james_weldon_johnson",
         "The Autobiography of an Ex-Colored Man",
@@ -723,6 +1083,7 @@ WORKS = [
     ),
     (
         "stephen-leacock_sunshine-sketches-of-a-little-town",
+        "448d70729dc973225f2b835237507a42bc0d0e7a",
         "prose",
         "leacock",
         "Sunshine Sketches of a Little Town",
@@ -730,10 +1091,29 @@ WORKS = [
         1912,
         "Canada",
     ),
-    ("willa-cather_o-pioneers", "prose", "cather", "O Pioneers!", 1913, 1913, "United States"),
-    ("willa-cather_my-antonia", "prose", "cather", "My Ántonia", 1918, 1918, "United States"),
+    (
+        "willa-cather_o-pioneers",
+        "f3186bf023c8283df7b953b571f5d7b74a1d2bf5",
+        "prose",
+        "cather",
+        "O Pioneers!",
+        1913,
+        1913,
+        "United States",
+    ),
+    (
+        "willa-cather_my-antonia",
+        "a6c53ebd39612511fadf5930cd80ddaa3003d13a",
+        "prose",
+        "cather",
+        "My Ántonia",
+        1918,
+        1918,
+        "United States",
+    ),
     (
         "d-h-lawrence_sons-and-lovers",
+        "480215d71d84d4530bc4bf48408f5629c0d43261",
         "prose",
         "lawrence",
         "Sons and Lovers",
@@ -741,9 +1121,19 @@ WORKS = [
         1913,
         "England",
     ),
-    ("james-joyce_dubliners", "prose", "joyce", "Dubliners", 1914, 1914, "Ireland"),
+    (
+        "james-joyce_dubliners",
+        "cc85bb3d5856d30fbac8899e2f22e83c02f41f6b",
+        "prose",
+        "joyce",
+        "Dubliners",
+        1904,
+        1914,
+        "Ireland",
+    ),
     (
         "james-joyce_a-portrait-of-the-artist-as-a-young-man",
+        "4dd8152df59c37950e8c08bd816b72de13f2fc6c",
         "prose",
         "joyce",
         "A Portrait of the Artist as a Young Man",
@@ -751,18 +1141,29 @@ WORKS = [
         1915,
         "Ireland",
     ),
-    ("james-joyce_ulysses", "prose", "joyce", "Ulysses", 1918, 1922, "Ireland"),
+    (
+        "james-joyce_ulysses",
+        "b2b85187c949c1f478be9b7e2605e4bc4e8c119a",
+        "prose",
+        "joyce",
+        "Ulysses",
+        1918,
+        1922,
+        "Ireland",
+    ),
     (
         "ford-madox-ford_the-good-soldier",
+        "17855a62331ad6294df507410686319b6b6cd219",
         "prose",
         "ford",
         "The Good Soldier",
-        1915,
+        1914,
         1915,
         "England",
     ),
     (
         "charlotte-perkins-gilman_herland",
+        "b76d987fe3c55e949cb04ee683fd7f061e0cbeb0",
         "prose",
         "gilman",
         "Herland",
@@ -772,6 +1173,7 @@ WORKS = [
     ),
     (
         "booth-tarkington_the-magnificent-ambersons",
+        "349d96146ef1ac0dd24d418c37594b2cc8887e65",
         "prose",
         "tarkington",
         "The Magnificent Ambersons",
@@ -781,15 +1183,17 @@ WORKS = [
     ),
     (
         "sherwood-anderson_winesburg-ohio",
+        "b81d9db28a5ead3758c9fdd1ce0e22c1d6d1854f",
         "prose",
         "anderson",
         "Winesburg, Ohio",
-        1919,
+        1916,
         1919,
         "United States",
     ),
     (
         "f-scott-fitzgerald_this-side-of-paradise",
+        "64a54db9580a2b4587fad0f35229f209a611c373",
         "prose",
         "fitzgerald",
         "This Side of Paradise",
@@ -799,6 +1203,7 @@ WORKS = [
     ),
     (
         "f-scott-fitzgerald_the-great-gatsby",
+        "e20e2dea21971a51c56f64fb2614941e90c695a2",
         "prose",
         "fitzgerald",
         "The Great Gatsby",
@@ -806,11 +1211,39 @@ WORKS = [
         1925,
         "United States",
     ),
-    ("sinclair-lewis_babbitt", "prose", "lewis", "Babbitt", 1922, 1922, "United States"),
-    ("virginia-woolf_jacobs-room", "prose", "woolf", "Jacob's Room", 1922, 1922, "England"),
-    ("virginia-woolf_mrs-dalloway", "prose", "woolf", "Mrs. Dalloway", 1925, 1925, "England"),
+    (
+        "sinclair-lewis_babbitt",
+        "c6ca94df57c1ade8c8cdb02737d3b6c28bb7558f",
+        "prose",
+        "lewis",
+        "Babbitt",
+        1922,
+        1922,
+        "United States",
+    ),
+    (
+        "virginia-woolf_jacobs-room",
+        "6e05bc51cede008a6c8d6510d02dd620d024c532",
+        "prose",
+        "woolf",
+        "Jacob's Room",
+        1922,
+        1922,
+        "England",
+    ),
+    (
+        "virginia-woolf_mrs-dalloway",
+        "0bf67e500f4b8c878ef62395f303991b0af4cb2a",
+        "prose",
+        "woolf",
+        "Mrs. Dalloway",
+        1925,
+        1925,
+        "England",
+    ),
     (
         "virginia-woolf_to-the-lighthouse",
+        "cdd07910623bed8db6ae399ad8694cedf3b74b31",
         "prose",
         "woolf",
         "To the Lighthouse",
@@ -818,9 +1251,19 @@ WORKS = [
         1927,
         "England",
     ),
-    ("virginia-woolf_orlando", "prose", "woolf", "Orlando", 1928, 1928, "England"),
+    (
+        "virginia-woolf_orlando",
+        "0b29b469979315c046980a67a52751b66ddd8c77",
+        "prose",
+        "woolf",
+        "Orlando",
+        1928,
+        1928,
+        "England",
+    ),
     (
         "christopher-marlowe_the-tragical-history-of-doctor-faustus",
+        "3f09260092b98bedb6017bc8f620fa744adbdf32",
         "drama",
         "marlowe",
         "The Tragical History of Doctor Faustus",
@@ -830,6 +1273,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_romeo-and-juliet",
+        "b1b434c9160339efce959f048ff0685bbd0979ca",
         "drama",
         "shakespeare",
         "Romeo and Juliet",
@@ -839,6 +1283,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_richard-iii",
+        "b11bbff8547d893351e69613df825451a232c9b4",
         "drama",
         "shakespeare",
         "Richard III",
@@ -848,6 +1293,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_a-midsummer-nights-dream",
+        "05c031cce6cab5c7dd3d8ab8a96837eb06f5370d",
         "drama",
         "shakespeare",
         "A Midsummer Night's Dream",
@@ -857,6 +1303,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_the-merchant-of-venice",
+        "19b56e9425917a52594e7aa1e37e5d4ff99e7644",
         "drama",
         "shakespeare",
         "The Merchant of Venice",
@@ -866,6 +1313,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_much-ado-about-nothing",
+        "854c7fd77c5cc450d8e24f991825e210232ab55a",
         "drama",
         "shakespeare",
         "Much Ado About Nothing",
@@ -873,12 +1321,49 @@ WORKS = [
         1600,
         "England",
     ),
-    ("william-shakespeare_hamlet", "drama", "shakespeare", "Hamlet", 1603, 1603, "England"),
-    ("william-shakespeare_king-lear", "drama", "shakespeare", "King Lear", 1608, 1608, "England"),
-    ("william-shakespeare_othello", "drama", "shakespeare", "Othello", 1622, 1622, "England"),
-    ("william-shakespeare_macbeth", "drama", "shakespeare", "Macbeth", 1623, 1623, "England"),
+    (
+        "william-shakespeare_hamlet",
+        "00fae65b041f0498aff089018c43471c56151509",
+        "drama",
+        "shakespeare",
+        "Hamlet",
+        1603,
+        1603,
+        "England",
+    ),
+    (
+        "william-shakespeare_king-lear",
+        "76a580883e288fc0fe17b3e5cc50e75a2155a00a",
+        "drama",
+        "shakespeare",
+        "King Lear",
+        1608,
+        1608,
+        "England",
+    ),
+    (
+        "william-shakespeare_othello",
+        "1024c71bae082474064f693a9a7d6af0545da5a6",
+        "drama",
+        "shakespeare",
+        "Othello",
+        1622,
+        1622,
+        "England",
+    ),
+    (
+        "william-shakespeare_macbeth",
+        "7d62326f0b38887ac1b3267046b99170c391c61c",
+        "drama",
+        "shakespeare",
+        "Macbeth",
+        1623,
+        1623,
+        "England",
+    ),
     (
         "william-shakespeare_julius-caesar",
+        "05c2251e82128ef20696fd1273066f7766292dbc",
         "drama",
         "shakespeare",
         "Julius Caesar",
@@ -888,6 +1373,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_twelfth-night",
+        "a2b09def5e5079f44e895f8bc5467a0564e21584",
         "drama",
         "shakespeare",
         "Twelfth Night",
@@ -897,6 +1383,7 @@ WORKS = [
     ),
     (
         "william-shakespeare_the-tempest",
+        "62be1fb91c422361b116e6aa199d86483da0b3fc",
         "drama",
         "shakespeare",
         "The Tempest",
@@ -904,9 +1391,19 @@ WORKS = [
         1623,
         "England",
     ),
-    ("ben-jonson_the-alchemist", "drama", "jonson", "The Alchemist", 1612, 1612, "England"),
+    (
+        "ben-jonson_the-alchemist",
+        "2c691f6d47ad104775ff436206950a101ee58971",
+        "drama",
+        "jonson",
+        "The Alchemist",
+        1612,
+        1612,
+        "England",
+    ),
     (
         "john-webster_the-duchess-of-malfi",
+        "6a92be50c4f1e9c70be30cf1d181db861e864312",
         "drama",
         "webster",
         "The Duchess of Malfi",
@@ -916,6 +1413,7 @@ WORKS = [
     ),
     (
         "william-wycherley_the-country-wife",
+        "d56392fbc377024c247bb69f9c046fc2a4d8c0a3",
         "drama",
         "wycherley",
         "The Country Wife",
@@ -925,6 +1423,7 @@ WORKS = [
     ),
     (
         "william-congreve_the-way-of-the-world",
+        "6d32ac66f6331e92238b8e5e6e186f04bb4e64da",
         "drama",
         "congreve",
         "The Way of the World",
@@ -932,9 +1431,19 @@ WORKS = [
         1700,
         "England",
     ),
-    ("john-gay_the-beggars-opera", "drama", "gay", "The Beggar's Opera", 1728, 1728, "England"),
+    (
+        "john-gay_the-beggars-opera",
+        "6171c0864464e2b4f46e8bbf6e32aa629b81bc22",
+        "drama",
+        "gay",
+        "The Beggar's Opera",
+        1728,
+        1728,
+        "England",
+    ),
     (
         "oliver-goldsmith_she-stoops-to-conquer",
+        "fb7026b5a9b28420667f7d6cdcdced8e90ce9bb3",
         "drama",
         "goldsmith",
         "She Stoops to Conquer",
@@ -944,6 +1453,7 @@ WORKS = [
     ),
     (
         "richard-brinsley-sheridan_the-school-for-scandal",
+        "40b9ecad43ca79e0d95f8aa1067401c1ba38c326",
         "drama",
         "sheridan",
         "The School for Scandal",
@@ -953,6 +1463,7 @@ WORKS = [
     ),
     (
         "oscar-wilde_lady-windermeres-fan",
+        "e0d336aa2eade6234f01842387edc4c52b1e6030",
         "drama",
         "wilde",
         "Lady Windermere's Fan",
@@ -960,9 +1471,19 @@ WORKS = [
         1893,
         "Ireland",
     ),
-    ("oscar-wilde_an-ideal-husband", "drama", "wilde", "An Ideal Husband", 1899, 1899, "Ireland"),
+    (
+        "oscar-wilde_an-ideal-husband",
+        "da67b77567232e70080c892de7960cdde7fd0aa3",
+        "drama",
+        "wilde",
+        "An Ideal Husband",
+        1899,
+        1899,
+        "Ireland",
+    ),
     (
         "oscar-wilde_the-importance-of-being-earnest",
+        "4be5d9a1ff2fb28166a2e48fa06e06f855f91cd2",
         "drama",
         "wilde",
         "The Importance of Being Earnest",
@@ -972,6 +1493,7 @@ WORKS = [
     ),
     (
         "george-bernard-shaw_arms-and-the-man",
+        "47f35a9c30825afff7093f7c3a58b5663413f9ca",
         "drama",
         "shaw",
         "Arms and the Man",
@@ -981,6 +1503,7 @@ WORKS = [
     ),
     (
         "george-bernard-shaw_man-and-superman",
+        "692345e4487916723ac7a7241b50ccb826c2b0a0",
         "drama",
         "shaw",
         "Man and Superman",
@@ -988,11 +1511,39 @@ WORKS = [
         1903,
         "Ireland",
     ),
-    ("george-bernard-shaw_major-barbara", "drama", "shaw", "Major Barbara", 1907, 1907, "Ireland"),
-    ("george-bernard-shaw_pygmalion", "drama", "shaw", "Pygmalion", 1914, 1914, "Ireland"),
-    ("george-bernard-shaw_saint-joan", "drama", "shaw", "Saint Joan", 1924, 1924, "Ireland"),
+    (
+        "george-bernard-shaw_major-barbara",
+        "54f81339a55a1c72b615f505cc7ff04fd7dd519d",
+        "drama",
+        "shaw",
+        "Major Barbara",
+        1907,
+        1907,
+        "Ireland",
+    ),
+    (
+        "george-bernard-shaw_pygmalion",
+        "761c7069c8caaa93be4463feb82c9f5caab64208",
+        "drama",
+        "shaw",
+        "Pygmalion",
+        1914,
+        1914,
+        "Ireland",
+    ),
+    (
+        "george-bernard-shaw_saint-joan",
+        "d0bcf9cff55bd709b780cecdfb35179575b1b52e",
+        "drama",
+        "shaw",
+        "Saint Joan",
+        1924,
+        1924,
+        "Ireland",
+    ),
     (
         "j-m-synge_the-playboy-of-the-western-world",
+        "7ae78833a9edc053168972996646527a13d658b6",
         "drama",
         "synge",
         "The Playboy of the Western World",
@@ -1002,6 +1553,7 @@ WORKS = [
     ),
     (
         "eugene-oneill_the-hairy-ape",
+        "1c1a676e847a8cc7314b74caaa0ec44beaf95e43",
         "drama",
         "oneill",
         "The Hairy Ape",
@@ -1009,11 +1561,39 @@ WORKS = [
         1922,
         "United States",
     ),
-    ("william-shakespeare_poetry", "poems", "shakespeare", "Poetry", 1593, 1609, "England"),
-    ("john-donne_poetry", "poems", "donne", "Poetry", 1633, 1633, "England"),
-    ("john-milton_paradise-lost", "poems", "milton", "Paradise Lost", 1667, 1667, "England"),
+    (
+        "william-shakespeare_poetry",
+        "0f50face8b99754e9cf6301dfb11747da14dac75",
+        "poems",
+        "shakespeare",
+        "Poetry",
+        1593,
+        1609,
+        "England",
+    ),
+    (
+        "john-donne_poetry",
+        "250612e6dc1b0d4328b838be8eb614d79caa0b1d",
+        "poems",
+        "donne",
+        "Poetry",
+        1611,
+        1633,
+        "England",
+    ),
+    (
+        "john-milton_paradise-lost",
+        "e69643a53b454045149962fcccfa272c73efc093",
+        "poems",
+        "milton",
+        "Paradise Lost",
+        1667,
+        1667,
+        "England",
+    ),
     (
         "phillis-wheatley_poems-on-various-subjects-religious-and-moral",
+        "c1d1764a49822bc4ac0c26e64823bd6bef8f8749",
         "poems",
         "wheatley",
         "Poems on Various Subjects, Religious and Moral",
@@ -1021,12 +1601,49 @@ WORKS = [
         1773,
         "United States",
     ),
-    ("thomas-gray_poetry", "poems", "gray", "Poetry", 1747, 1775, "England"),
-    ("lord-byron_don-juan", "poems", "byron", "Don Juan", 1819, 1824, "England"),
-    ("john-keats_poetry", "poems", "keats", "Poetry", 1816, 1848, "England"),
-    ("edgar-allan-poe_poetry", "poems", "poe", "Poetry", 1827, 1849, "United States"),
+    (
+        "thomas-gray_poetry",
+        "85eb5324b62c5ff09c928b1cc2dceb234a649a5e",
+        "poems",
+        "gray",
+        "Poetry",
+        1747,
+        1775,
+        "England",
+    ),
+    (
+        "lord-byron_don-juan",
+        "55a1c8af43b8bfc5a40690a536d83f1a3ba25665",
+        "poems",
+        "byron",
+        "Don Juan",
+        1819,
+        1824,
+        "England",
+    ),
+    (
+        "john-keats_poetry",
+        "13e8f8e1c570f4b0aee54cf256e2ef1363ab82d7",
+        "poems",
+        "keats",
+        "Poetry",
+        1816,
+        1848,
+        "England",
+    ),
+    (
+        "edgar-allan-poe_poetry",
+        "7c0374f7e0d89844d4f56646a277c422579669eb",
+        "poems",
+        "poe",
+        "Poetry",
+        1827,
+        1849,
+        "United States",
+    ),
     (
         "elizabeth-barrett-browning_sonnets-from-the-portuguese",
+        "cff45ff479c529b9a48e9b0844a4d5e3d052861c",
         "poems",
         "browning",
         "Sonnets from the Portuguese",
@@ -1034,9 +1651,19 @@ WORKS = [
         1850,
         "England",
     ),
-    ("matthew-arnold_poetry", "poems", "arnold", "Poetry", 1840, 1887, "England"),
+    (
+        "matthew-arnold_poetry",
+        "c09d4d721637f9e8772448acc9e13ec6971d49d0",
+        "poems",
+        "arnold",
+        "Poetry",
+        1840,
+        1887,
+        "England",
+    ),
     (
         "walt-whitman_leaves-of-grass",
+        "9e140d7e4d25bbcfefb285dcff4cdf24b9a49aa6",
         "poems",
         "whitman",
         "Leaves of Grass",
@@ -1046,6 +1673,7 @@ WORKS = [
     ),
     (
         "alfred-lord-tennyson_idylls-of-the-king",
+        "d376d09ac1ecea968f525d2394dc36cf1df3aff1",
         "poems",
         "tennyson",
         "Idylls of the King",
@@ -1053,12 +1681,49 @@ WORKS = [
         1885,
         "England",
     ),
-    ("edward-lear_nonsense-books", "poems", "lear", "Nonsense Books", 1846, 1877, "England"),
-    ("oscar-wilde_poetry", "poems", "wilde", "Poetry", 1875, 1898, "Ireland"),
-    ("robert-louis-stevenson_poetry", "poems", "stevenson", "Poetry", 1881, 1896, "Scotland"),
-    ("w-b-yeats_poetry", "poems", "yeats", "Poetry", 1885, 1928, "Ireland"),
+    (
+        "edward-lear_nonsense-books",
+        "c00107d724fb1240b25a2c55d9d160b390219a3c",
+        "poems",
+        "lear",
+        "Nonsense Books",
+        1846,
+        1877,
+        "England",
+    ),
+    (
+        "oscar-wilde_poetry",
+        "69bf69b35020e0044984cb013983bf2e6460fa6b",
+        "poems",
+        "wilde",
+        "Poetry",
+        1875,
+        1898,
+        "Ireland",
+    ),
+    (
+        "robert-louis-stevenson_poetry",
+        "ae51be26d7404139008aa24fa55ca16eedc87a0f",
+        "poems",
+        "stevenson",
+        "Poetry",
+        1881,
+        1896,
+        "Scotland",
+    ),
+    (
+        "w-b-yeats_poetry",
+        "d040e3216d21dbc7f585961e3c1dd257b3647be5",
+        "poems",
+        "yeats",
+        "Poetry",
+        1885,
+        1928,
+        "Ireland",
+    ),
     (
         "edgar-lee-masters_spoon-river-anthology",
+        "1d97be7c13e82c6603c361cb0832c31c989c5703",
         "poems",
         "masters",
         "Spoon River Anthology",
@@ -1068,6 +1733,7 @@ WORKS = [
     ),
     (
         "james-weldon-johnson_poetry",
+        "152dc9437c74197b2b800a00568db8dd9b990dda",
         "poems",
         "james_weldon_johnson",
         "Poetry",
@@ -1075,11 +1741,39 @@ WORKS = [
         1927,
         "United States",
     ),
-    ("edward-thomas_poetry", "poems", "thomas", "Poetry", 1916, 1918, "England"),
-    ("wilfred-owen_poetry", "poems", "owen", "Poetry", 1918, 1920, "England"),
-    ("thomas-hobbes_leviathan", "publicism", "hobbes", "Leviathan", 1651, 1651, "England"),
+    (
+        "edward-thomas_poetry",
+        "0c6e9f9fcbea170c71a654347bc829922942b7db",
+        "poems",
+        "thomas",
+        "Poetry",
+        1916,
+        1918,
+        "England",
+    ),
+    (
+        "wilfred-owen_poetry",
+        "00cbe37becb6504e677de6c33766a566f6eeec2a",
+        "poems",
+        "owen",
+        "Poetry",
+        1918,
+        1920,
+        "England",
+    ),
+    (
+        "thomas-hobbes_leviathan",
+        "5fdabd041af5e0d4b8e2cb20184658367738fe7f",
+        "publicism",
+        "hobbes",
+        "Leviathan",
+        1651,
+        1651,
+        "England",
+    ),
     (
         "john-locke_two-treatises-of-government",
+        "c284d67f7ce2078f91c3a58b2f5780c411fc1a6c",
         "publicism",
         "locke",
         "Two Treatises of Government",
@@ -1089,6 +1783,7 @@ WORKS = [
     ),
     (
         "david-hume_an-enquiry-concerning-human-understanding",
+        "13d5bae33919925dbbafbb81debc18bcaf6dbb49",
         "publicism",
         "hume",
         "An Enquiry Concerning Human Understanding",
@@ -1098,6 +1793,7 @@ WORKS = [
     ),
     (
         "edmund-burke_reflections-on-the-revolution-in-france",
+        "72c574a8fa507eaaadb3fcf2b22fd6b2f0f597fd",
         "publicism",
         "burke",
         "Reflections on the Revolution in France",
@@ -1107,6 +1803,7 @@ WORKS = [
     ),
     (
         "thomas-paine_the-rights-of-man",
+        "545abe3bc6048f7827093e9f97e325be9b1e0544",
         "publicism",
         "paine",
         "The Rights of Man",
@@ -1116,6 +1813,7 @@ WORKS = [
     ),
     (
         "mary-wollstonecraft_a-vindication-of-the-rights-of-woman",
+        "987973f20be6cf2eb7e2082ee225e6c0433b9256",
         "publicism",
         "wollstonecraft",
         "A Vindication of the Rights of Woman",
@@ -1125,6 +1823,7 @@ WORKS = [
     ),
     (
         "benjamin-franklin_the-autobiography-of-benjamin-franklin",
+        "3c45b63bf58a3aeba58f9ab23add1f25f96b7238",
         "publicism",
         "benjamin_franklin",
         "The Autobiography of Benjamin Franklin",
@@ -1134,16 +1833,27 @@ WORKS = [
     ),
     (
         "thomas-de-quincey_confessions-of-an-english-opium-eater",
+        "99e71873dbcc79db5ce0ad82ca0cc596dc647a07",
         "publicism",
         "de_quincey",
         "Confessions of an English Opium-Eater",
         1821,
-        1821,
+        1822,
         "England",
     ),
-    ("william-hazlitt_table-talk", "publicism", "hazlitt", "Table-Talk", 1821, 1822, "England"),
+    (
+        "william-hazlitt_table-talk",
+        "981f65c07bdd51890831348ea62c908733208ce2",
+        "publicism",
+        "hazlitt",
+        "Table-Talk",
+        1820,
+        1822,
+        "England",
+    ),
     (
         "thomas-carlyle_sartor-resartus",
+        "b25a49c58f34e7b255c3557f5846c94681e6d250",
         "publicism",
         "carlyle",
         "Sartor Resartus",
@@ -1153,6 +1863,7 @@ WORKS = [
     ),
     (
         "charles-darwin_the-origin-of-species",
+        "89ee3f1a6fb4eaa9c67fc80444ec69d12e0b4716",
         "publicism",
         "darwin",
         "The Origin of Species",
@@ -1160,9 +1871,19 @@ WORKS = [
         1859,
         "England",
     ),
-    ("ralph-waldo-emerson_essays", "publicism", "emerson", "Essays", 1841, 1844, "United States"),
+    (
+        "ralph-waldo-emerson_essays",
+        "f548b7063f2efaabd86b9f809d22f893e561aa10",
+        "publicism",
+        "emerson",
+        "Essays",
+        1841,
+        1844,
+        "United States",
+    ),
     (
         "frederick-douglass_narrative-of-the-life-of-frederick-douglass",
+        "c6d67391bc74e7d685d346da5289221f22dc1da2",
         "publicism",
         "douglass",
         "Narrative of the Life of Frederick Douglass",
@@ -1170,11 +1891,39 @@ WORKS = [
         1845,
         "United States",
     ),
-    ("henry-david-thoreau_walden", "publicism", "thoreau", "Walden", 1854, 1854, "United States"),
-    ("john-stuart-mill_on-liberty", "publicism", "mill", "On Liberty", 1859, 1859, "England"),
-    ("john-ruskin_unto-this-last", "publicism", "ruskin", "Unto This Last", 1860, 1860, "England"),
+    (
+        "henry-david-thoreau_walden",
+        "73623f64b08fbb42c5c5fee2a057f3e5e8b69dfa",
+        "publicism",
+        "thoreau",
+        "Walden",
+        1854,
+        1854,
+        "United States",
+    ),
+    (
+        "john-stuart-mill_on-liberty",
+        "5de96a518ab9addd11626818b8a05b742626582c",
+        "publicism",
+        "mill",
+        "On Liberty",
+        1859,
+        1859,
+        "England",
+    ),
+    (
+        "john-ruskin_unto-this-last",
+        "46a5a10b777e7c5773e0ebca90985d5e700c51c7",
+        "publicism",
+        "ruskin",
+        "Unto This Last",
+        1860,
+        1860,
+        "England",
+    ),
     (
         "walter-bagehot_the-english-constitution",
+        "5d35e2322e2e317b6b7926a9019554fe32332b5e",
         "publicism",
         "bagehot",
         "The English Constitution",
@@ -1184,6 +1933,7 @@ WORKS = [
     ),
     (
         "matthew-arnold_culture-and-anarchy",
+        "6bf0db535fea9b0d48d3cfc63c9bce707622bbf4",
         "publicism",
         "arnold",
         "Culture and Anarchy",
@@ -1193,6 +1943,7 @@ WORKS = [
     ),
     (
         "jacob-riis_how-the-other-half-lives",
+        "1a731b3347805122085d2ebaab8915c5df911329",
         "publicism",
         "riis",
         "How the Other Half Lives",
@@ -1202,6 +1953,7 @@ WORKS = [
     ),
     (
         "booker-t-washington_up-from-slavery",
+        "8c2a43f371e9ebff52aaed0bfc6b7fbbbb84950c",
         "publicism",
         "washington",
         "Up from Slavery",
@@ -1211,6 +1963,7 @@ WORKS = [
     ),
     (
         "hilaire-belloc_the-path-to-rome",
+        "70621995e62d8240344efbf6dd00f57a80627e6c",
         "publicism",
         "belloc",
         "The Path to Rome",
@@ -1220,6 +1973,7 @@ WORKS = [
     ),
     (
         "william-james_the-varieties-of-religious-experience",
+        "49bc41d08ba6647cb55cc4b8a744d545d23184d5",
         "publicism",
         "william_james",
         "The Varieties of Religious Experience",
@@ -1227,9 +1981,19 @@ WORKS = [
         1902,
         "United States",
     ),
-    ("g-k-chesterton_heretics", "publicism", "chesterton", "Heretics", 1905, 1905, "England"),
+    (
+        "g-k-chesterton_heretics",
+        "3f0fb59e8afc5db537edcf2e2269957ef16a667c",
+        "publicism",
+        "chesterton",
+        "Heretics",
+        1905,
+        1905,
+        "England",
+    ),
     (
         "joseph-conrad_the-mirror-of-the-sea",
+        "f5c2ffaf2eb7b040dba8a63a44fe7775de8fcb57",
         "publicism",
         "conrad",
         "The Mirror of the Sea",
@@ -1239,15 +2003,17 @@ WORKS = [
     ),
     (
         "ambrose-bierce_the-devils-dictionary",
+        "cab12c8b87fa66ff44d4344f314923613f5a7406",
         "publicism",
         "bierce",
         "The Devil's Dictionary",
-        1906,
+        1881,
         1911,
         "United States",
     ),
     (
         "henry-adams_the-education-of-henry-adams",
+        "dc32a27154004a77a51b583b6d41fee1eac579e3",
         "publicism",
         "adams",
         "The Education of Henry Adams",
@@ -1257,6 +2023,7 @@ WORKS = [
     ),
     (
         "jane-addams_twenty-years-at-hull-house",
+        "a04a3170c4c29df82bf5a92c6dc6de8bdb8a2857",
         "publicism",
         "addams",
         "Twenty Years at Hull-House",
@@ -1266,6 +2033,7 @@ WORKS = [
     ),
     (
         "lytton-strachey_eminent-victorians",
+        "4e8e19adf3e00f68922774f5ab35fd4435eead23",
         "publicism",
         "strachey",
         "Eminent Victorians",
@@ -1274,28 +2042,63 @@ WORKS = [
         "England",
     ),
 ]
-# Parts outside of the body that belong to the work
+# Parts outside of the body that the author wrote as parts of the work
 EXTRA = {
+    "ben-jonson_the-alchemist": ("argument",),
+    "bram-stoker_dracula": ("preface",),
+    "charles-darwin_the-origin-of-species": ("preamble", "introduction"),
     "edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket": ("prologue",),
-    "nathaniel-hawthorne_the-scarlet-letter": ("introduction",),
+    "edward-lear_nonsense-books": ("epigraph",),
+    "frederick-douglass_narrative-of-the-life-of-frederick-douglass": ("appendix",),
+    "george-bernard-shaw_man-and-superman": ("appendix-1", "appendix-2"),
+    "george-eliot_middlemarch": ("preface",),
+    "h-rider-haggard_king-solomons-mines": ("introduction",),
+    "h-rider-haggard_she": ("introduction",),
+    "herman-melville_moby-dick": ("etymology", "extracts"),
+    "jacob-riis_how-the-other-half-lives": ("introduction", "appendix"),
+    "james-weldon-johnson_poetry": ("afterword",),
+    "jonathan-swift_gullivers-travels": ("introduction", "preface"),
+    "alfred-lord-tennyson_idylls-of-the-king": ("dedication",),
+    "arthur-conan-doyle_the-lost-world": ("foreword",),
+    "lewis-carroll_alices-adventures-in-wonderland_john-tenniel": ("epigraph",),
+    "lewis-carroll_through-the-looking-glass_john-tenniel": ("epigraph",),
+    "lord-byron_don-juan": ("dedication",),
+    "maria-edgeworth_castle-rackrent": ("preface",),
+    "mark-twain_the-adventures-of-huckleberry-finn": ("notice", "preface"),
     "mark-twain_the-adventures-of-tom-sawyer": ("conclusion",),
-    "willa-cather_my-antonia": ("prologue",),
+    "mary-wollstonecraft_a-vindication-of-the-rights-of-woman": ("introduction",),
+    "matthew-arnold_culture-and-anarchy": ("introduction",),
+    "miles-franklin_my-brilliant-career": ("introduction",),
+    "nathaniel-hawthorne_the-scarlet-letter": ("introduction",),
     "oliver-goldsmith_she-stoops-to-conquer": ("epilogue-1",),
+    "robert-louis-stevenson_kidnapped": ("afterword",),
+    "robert-louis-stevenson_treasure-island": ("epigraph",),
+    "rudyard-kipling_the-jungle-book": ("epigraph",),
+    "thomas-de-quincey_confessions-of-an-english-opium-eater": ("appendix",),
+    "thomas-hobbes_leviathan": ("introduction",),
+    "thomas-paine_the-rights-of-man": ("introduction-2", "appendix"),
+    "walt-whitman_leaves-of-grass": ("epigraph",),
+    "walter-scott_ivanhoe": ("dedication",),
+    "willa-cather_my-antonia": ("prologue",),
+    "william-james_the-varieties-of-religious-experience": ("afterword",),
 }
 
 XHTML = "{http://www.w3.org/1999/xhtml}"
 OPF = "{http://www.idpf.org/2007/opf}"
 TYPE = "{http://www.idpf.org/2007/ops}type"
 HEADINGS = {f"{XHTML}{name}" for name in ("hgroup", "h1", "h2", "h3", "h4", "h5", "h6")}
-BLOCKS = {f"{XHTML}{name}" for name in ("p", "li", "dt", "dd", "caption", "footer", "header")}
+BLOCKS = {
+    f"{XHTML}{name}"
+    for name in ("p", "li", "dt", "dd", "caption", "figcaption", "footer", "header")
+}
 CONTAINERS = {
     f"{XHTML}{name}"
     for name in (
-        "article", "blockquote", "div", "dl", "ol", "section", "table", "tbody", "tfoot", "thead",
-        "tr", "ul",
+        "article", "blockquote", "div", "dl", "figure", "ol", "section", "table", "tbody", "tfoot",
+        "thead", "tr", "ul",
     )
 }  # fmt: skip
-SKIPPED = {f"{XHTML}{name}" for name in ("figure", "img", "rt", "nav")}
+SKIPPED = {f"{XHTML}{name}" for name in ("img", "rt", "nav")}
 SKIPPED_TYPES = {
     "backlink", "bibliography", "endnotes", "noteref", "z3998:annotation",
     "z3998:dramatis-personae", "z3998:editorial-note", "z3998:introductory-note",
@@ -1310,24 +2113,20 @@ TYPOGRAPHY = str.maketrans(
 )  # fmt: skip
 
 
-def fetch(book: str, cache: Path) -> Path:
-    """Directory of a book, cloned once into the cache without its images"""
-    path = cache / book
+def fetch(book: str, commit: str, cache: Path) -> Path:
+    """Directory of a book at a commit, fetched once into the cache without its images"""
+    path = cache / f"{book}-{commit}"
     if not (path / "src" / "epub" / "content.opf").is_file():
-        clone = ["git", "clone", "--quiet", "--depth=1", "--filter=blob:none", "--sparse"]
-        subprocess.run([*clone, URL.format(book=book), str(path)], check=True)
         files = ("/src/epub/text/*", "/src/epub/content.opf")
-        sparse = ["git", "-C", str(path), "sparse-checkout", "set", "--no-cone"]
-        subprocess.run([*sparse, *files], check=True)
+        url = URL.format(book=book)
+        subprocess.run(["git", "init", "--quiet", str(path)], check=True)
+        for command in (
+            ("sparse-checkout", "set", "--no-cone", *files),
+            ("fetch", "--quiet", "--depth=1", "--filter=blob:none", url, commit),
+            ("checkout", "--quiet", commit),
+        ):
+            subprocess.run(["git", "-C", str(path), *command], check=True)
     return path
-
-
-def commit(path: Path) -> str:
-    """Commit of the clone of a book"""
-    result = subprocess.run(
-        ["git", "-C", str(path), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
-    )
-    return result.stdout.strip()
 
 
 def types(element: ET.Element) -> set[str]:
@@ -1335,9 +2134,15 @@ def types(element: ET.Element) -> set[str]:
     return set((element.get(TYPE) or "").split())
 
 
+def is_skipped(element: ET.Element) -> bool:
+    """An element without a text of the work: a picture, a note, an apparatus"""
+    is_picture = element.tag == f"{XHTML}figure" and element.find(f".//{XHTML}img") is not None
+    return is_picture or element.tag in SKIPPED or bool(types(element) & SKIPPED_TYPES)
+
+
 def inline(element: ET.Element, is_direction: bool = False) -> str:
     """Text of an element, the line breaks of its verse kept"""
-    if element.tag in SKIPPED or types(element) & SKIPPED_TYPES:
+    if is_skipped(element):
         return ""
     if element.tag == f"{XHTML}br":
         return "\n"
@@ -1364,6 +2169,7 @@ def row(element: ET.Element) -> str:
     texts = ["\n".join(blocks(cell)) for cell in cells]
     if any("z3998:persona" in types(cell) for cell in cells):
         name, *speech = texts
+        name = ", ".join(name.split("\n"))
         lines = [f"{name.upper().rstrip('.')}."] if name else []
         return "\n".join(lines + [text for text in speech if text])
     texts = [text for text in texts if text]
@@ -1372,9 +2178,24 @@ def row(element: ET.Element) -> str:
     return "\t".join(text.replace("\n", " ") for text in texts)
 
 
+def join_speeches(body: ET.Element) -> None:
+    """Giving a speech of several characters in the rows of a table one row with their names"""
+    for table in body.iter(f"{XHTML}tbody"):
+        speaker = None
+        for line in list(table):
+            name, *speech = line
+            is_persona = "z3998:persona" in types(name)
+            is_joint = line.get("class") == "together" and not any(map(inline, speech))
+            if is_persona and is_joint and speaker is not None:
+                ET.SubElement(speaker, f"{XHTML}br").tail = inline(name)
+                table.remove(line)
+            elif is_persona:
+                speaker = name
+
+
 def blocks(element: ET.Element) -> list[str]:
     """Paragraphs, stanzas and headings of an element"""
-    if element.tag in SKIPPED or types(element) & SKIPPED_TYPES:
+    if is_skipped(element):
         return []
     if element.tag in HEADINGS:
         parts = [part for part in element if part.tag in HEADINGS or part.tag == f"{XHTML}p"]
@@ -1409,6 +2230,7 @@ def read(path: Path, book: str) -> str:
         assert body is not None
         is_body = "bodymatter" in types(body) and file.stem != "halftitlepage"
         if is_body or file.stem in EXTRA.get(book, ()):
+            join_speeches(body)
             texts += blocks(body)
     return "\n\n".join(texts) + "\n"
 
@@ -1432,17 +2254,17 @@ def main(cache: Path, output: Path) -> None:
     files: dict[str, bytes] = {}
     rows = []
     for work in WORKS:
-        book, genre, key, title, year_from, year_to, country = work
-        path = fetch(book, cache)
+        book, commit, genre, key, title, year_from, year_to, country = work
+        path = fetch(book, commit, cache)
         name = f"{genre}/{key}/{book.split('_')[1]}.txt"
         files[f"{ROOT}/{name}"] = read(path, book).encode("utf-8")
         described = (genre, AUTHORS[key], title, year_from, year_to, country)
-        fields = (name, *described, book, commit(path))
+        fields = (name, *described, book, commit)
         rows.append(((GENRES.index(genre), key, year_from, name), "\t".join(map(str, fields))))
     lines = ["\t".join(COLUMNS), *(line for _, line in sorted(rows))]
     files[f"{ROOT}/metadata.tsv"] = ("\n".join(lines) + "\n").encode("utf-8")
     pack(files, output / f"{ROOT}.tar.xz")
-    print(len(WORKS), "works,", len({work[2] for work in WORKS}), "authors")
+    print(len(WORKS), "works,", len({work[3] for work in WORKS}), "authors")
 
 
 if __name__ == "__main__":

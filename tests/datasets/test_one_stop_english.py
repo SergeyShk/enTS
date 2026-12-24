@@ -73,6 +73,16 @@ def test_records(records):
     for record in records:
         assert not re.search(r"\n\n| \n|\n |[\ufb00-\ufb04\ufeff]", record["text"]), record["id"]
         assert record["text"] == record["text"].strip()
+        # Split ligatures ("scientifi c"), but not "wi-fi is" and "Sufi and"
+        assert not re.search(r"(?<!-)\b(?!Sufi)\w*f[il] [a-z]", record["text"]), record["id"]
+
+
+def test_corrections(dataset):
+    assert all("BB King" in text for text in dataset.get_texts(title="BB King"))
+    shark = {record["level"]: record["text"] for record in dataset.get_records(title="shark")}
+    assert shark["advanced"].startswith("Opposition to Western Australia’s shark cull has")
+    turner = next(dataset.get_texts(title="Turner", level="advanced"))
+    assert "\nTurner was born in 1775 in London" in turner
 
 
 def test_levels(dataset):
@@ -80,7 +90,7 @@ def test_levels(dataset):
         level: sum(len(text.split()) for text in dataset.get_texts(level=level))
         for level in dataset.levels
     }
-    assert words == {"elementary": 99_344, "intermediate": 126_036, "advanced": 152_946}
+    assert words == {"elementary": 99_562, "intermediate": 126_110, "advanced": 153_383}
 
 
 @pytest.mark.parametrize(

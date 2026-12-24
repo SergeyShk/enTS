@@ -83,12 +83,12 @@ def test_records(records):
         text = record["text"]
         assert record["title"] and record["author"]
         assert text and text == text.strip(), record["id"]
-        assert not re.search(r"\n{3}| \n|\n |</?[a-z]+>", text), record["id"]
-        assert record["birth"] is None or 1650 <= record["birth"] <= 1790
+        assert not re.search(r"\n{3}| \n|\n |</?[a-z]+>|[¦▪]", text), record["id"]
+        assert record["birth"] is None or 1650 <= record["birth"] <= 1777
         if record["birth"] and record["death"]:
             assert record["birth"] < record["death"]
     lines = sum(1 for record in records for line in record["text"].split("\n") if line)
-    assert lines == 336_380
+    assert lines == 336_332
 
 
 def test_annotation(records):
@@ -98,6 +98,24 @@ def test_annotation(records):
         assert all(re.fullmatch(r"[A-Z]+|-", label) for label in record["rhyme"])
     assert sum(bool(record["meter"]) for record in records) == 3437
     assert sum(bool(record["rhyme"]) for record in records) == 3336
+
+
+@pytest.mark.parametrize(
+    ("author", "years"),
+    [
+        ("Charles Wesley", (1707, 1788)),
+        ("Lucy Terry", (1730, 1821)),
+        ("Rebekah Carmichael", (None, None)),
+    ],
+)
+def test_years_of_life(dataset, author, years):
+    record = next(dataset.get_records(author=author))
+    assert (record["birth"], record["death"]) == years
+
+
+def test_divided_word(dataset):
+    text = next(dataset.get_texts(author="Charlotte Lennox", title="Philander"))
+    assert "whose wondrous form" in text
 
 
 def test_elegy(dataset):

@@ -4,7 +4,7 @@
 EighteenthCenturyPoetry(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
-A collection of English poems from the [Eighteenth-Century Poetry Archive](https://www.eighteenthcenturypoetry.org) (ECPA) of Alexander Huber: 3,720 poems by poets born between 1650 and 1790, 336,380 lines, 2.4 million words. The editor of the archive gave the poems their meter, their rhyme scheme and the tags of their stanza and genre, so the collection suits the study of verse and the checking of a scansion against the annotation of an editor.
+A collection of English poems from the [Eighteenth-Century Poetry Archive](https://www.eighteenthcenturypoetry.org) (ECPA) of Alexander Huber: 3,720 poems by poets born between 1650 and 1777, 336,332 lines, 2.4 million words. The editor of the archive gave the poems their meter, their rhyme scheme and the tags of their stanza and genre, so the collection suits the study of verse and the checking of a scansion against the annotation of an editor.
 
 The meter is given for 3,437 poems and the rhyme scheme for 3,336. The tags number 130, those of the meter (`iamb`, 3,342 poems, `anapaest`, 244, `trochee`, 121), of the length of the line (`tetrameter`, 2,113, `pentameter`, 1,752), of the stanza and the form (`couplet`, 1,478, `quatrain`, 1,027, `sonnet`, 209, `blankverse`, 129) and of the genre (`ode`, 391, `ballad`, 129) among them.
 
@@ -122,7 +122,7 @@ The filters are combined; `author="E. Rowe"` finds Elizabeth Rowe. An `author`, 
     ```
 
 !!! warning "The pattern is that of the poem, not of the line"
-    The editor gives the meter the poem is written in, with no inversions or missing stresses of the single lines, and gives it once for all its stanzas: a poem in couplets or in blank verse has the pattern of one line. A poem of irregular meter or rhyme has an empty `meter` or `rhyme`.
+    The editor gives the meter the poem is written in, with no inversions or missing stresses of the single lines, and gives it once for all its stanzas; a poem whose lines all have one pattern may have it once, so `meter` can be shorter than `rhyme`. A poem of irregular meter or rhyme has an empty `meter` or `rhyme`.
 
 !!! note "Sources of the poems"
     The poems keep the spelling and the capitals of the editions the archive transcribes, most of them of the eighteenth century. A few poems stand twice, by two editions.

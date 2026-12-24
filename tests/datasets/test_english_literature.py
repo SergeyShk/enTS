@@ -198,6 +198,11 @@ def test_layout(literature):
     assert (
         "\n\nOf Man’s first disobedience, and the fruit\nOf that forbidden Tree, whose mortal taste\n"
     ) in paradise
+    hamlet = next(literature.get_texts(title="Hamlet"))
+    assert "\n\nCORNELIUS, VOLTIMAND.\nIn that and all things will we show our duty." in hamlet
+    # A prelude is a part of the work, a table stands in a figure
+    assert next(literature.get_texts(title="Middlemarch")).startswith("Prelude\n\nWho that cares")
+    assert "\n\nTable I\n\n" in next(literature.get_texts(title="Rights of Man"))
 
 
 @pytest.mark.parametrize(

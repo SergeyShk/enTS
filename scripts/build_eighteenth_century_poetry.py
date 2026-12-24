@@ -7,9 +7,9 @@ clone of its repository at a pinned commit, one zip per poem. Every poem in vers
 record: the identifier, the author with the years of life, the title, the lines with the
 stanzas separated by a blank line, and the annotation of the editor of ECPA - the metrical
 pattern, the rhyme scheme and the tags of the meter, the stanza and the genre. The
-headings, epigraphs, arguments, names of the speakers and notes are left out; a line
-divided between speakers is one line; a gap of the source is an ellipsis. Works with more
-prose than verse are left out.
+headings, epigraphs, arguments, names of the speakers, stage directions, notes and passages in
+prose with their quotations are left out; a line divided between speakers is one line; a gap
+of the source is an ellipsis. Works with more prose than verse are left out.
 
 Usage:
     uv run python scripts/build_eighteenth_century_poetry.py CACHE_DIR OUTPUT_DIR
@@ -47,14 +47,17 @@ SKIPPED = {
         "stage", "trailer",
     )
 }  # fmt: skip
-CONTAINERS = {f"{TEI}{name}" for name in ("body", "floatingText", "q", "quote", "sp", "spGrp")}
-# "Gray, Thomas, 1716-1771.": the years of life in the source of a poem
-LIFE = re.compile(r"(\d{4})\??\s*[-–]\s*(?:ca?\. ?)?(\d{4})")
-DEATH = re.compile(r"\bd\. ?(\d{4})")
+QUOTES = {f"{TEI}q", f"{TEI}quote"}
+CONTAINERS = {f"{TEI}{name}" for name in ("body", "floatingText", "sp", "spGrp")} | QUOTES
+# Marks of the transcription: a division of a word, an illegible character
+MARKS = re.compile(r"\s*[¦▪]\s*")
+# "Gray, Thomas, 1716-1771.": the years of life in the source of a poem, not "fl. 1790-1806"
+LIFE = re.compile(r"(?<!fl\. )\b(\d{4})\??\s*[-–]\s*(?:ca?\. ?)?(\d{4})")
+DEATH = re.compile(r"(?:\b|y)d\. ?(\d{4})")
 # "aut_GrayTh1716": the year of birth in the identifier of an author
 BIRTH = re.compile(r"_(?!Anon)[A-Za-z]+(\d{4})$")
-# The year of the book, not of the birth of the pseudonymous author
-NOT_BIRTHS = {"aut_CarsCh1763"}
+# The year of the first book, not of the birth of the author
+NOT_BIRTHS = {"aut_CarmRe1790", "aut_CarsCh1763"}
 # "Elizabeth Rowe (née Singer)"
 BRACKETS = re.compile(r"\([^)]*\)")
 PATTERN = re.compile(r"(?:\(-\)|[+|-])+")
@@ -70,9 +73,10 @@ International License (https://creativecommons.org/licenses/by-sa/4.0/), its TEI
 the version 3.0 of the same licence; this dataset is distributed under the version 4.0.
 
 Changes: the TEI files are converted to JSON Lines, one poem per line, with the fields id,
-author, birth, death, title, text, meter, rhyme and tags. The headings, epigraphs, arguments,
-names of the speakers and notes are left out of the text, and the parts of a line divided
-between speakers are joined. The metrical patterns, the rhyme schemes and the tags are the
+author, birth, death, title, text, meter, rhyme and tags. The headings, dedications, epigraphs,
+arguments, names of the speakers, stage directions, notes and passages in prose with their
+quotations are left out of the text; the parts of a line divided between speakers and of a word
+divided at the end of a printed line are joined. The metrical patterns, the rhyme schemes and the tags are the
 annotation of ECPA: the pattern is divided into its lines, the labels of the scheme are in
 upper case, with - for x, and an irregular pattern or scheme is empty. The years of life are
 those of the statement of the source and of the identifiers of the authors. {kept} of the
@@ -103,7 +107,7 @@ def inline(element: ET.Element) -> str:
     if element.tag == f"{TEI}c":
         return "".join(element.itertext()) or " "
     if element.tag == f"{TEI}lb":
-        return " "
+        return "" if element.get("type") == "hyphenInWord" else " "
     if not len(element):
         return element.text or ""
     pieces = [element.text or ""] if (element.text or "").strip() else []
@@ -119,9 +123,10 @@ def stanzas(work: ET.Element) -> list[list[str]]:
     found: list[list[str]] = [[]]
 
     def walk(element: ET.Element) -> None:
+        is_prose = element.find(f"{TEI}p") is not None
         for child in element:
             if child.tag == f"{TEI}l":
-                line = " ".join(inline(child).split())
+                line = " ".join(MARKS.sub("", inline(child)).split())
                 if child.get("part") in ("M", "F") and any(found):
                     last = next(lines for lines in reversed(found) if lines)
                     last[-1] += f" {line}"
@@ -131,7 +136,7 @@ def stanzas(work: ET.Element) -> list[list[str]]:
                 found.append([])
                 walk(child)
                 found.append([])
-            elif child.tag in CONTAINERS:
+            elif child.tag in CONTAINERS and not (is_prose and child.tag in QUOTES):
                 walk(child)
 
     walk(work)
@@ -191,16 +196,15 @@ def life(key: str, author: str, sources: set[str]) -> tuple[int | None, int | No
     match = BIRTH.search(key)
     birth = int(match[1]) if match and key not in NOT_BIRTHS else None
     surname = author.split(",")[0].split()[-1]
-    for source in sorted(sources):
-        if surname not in source:
-            continue
-        for years in LIFE.finditer(source):
-            # The statement may name other persons and differ from the identifier by some years
-            if birth is None or abs(int(years[1]) - birth) < 10:
-                return birth or int(years[1]), int(years[2])
-        if death := DEATH.search(source):
-            return birth, int(death[1])
-    return birth, None
+    named = [source for source in sorted(sources) if surname in source]
+    # A statement may name other persons and differ from the identifier by some years
+    lives = [(int(years[1]), int(years[2])) for source in named for years in LIFE.finditer(source)]
+    lives = [years for years in lives if birth is None or abs(years[0] - birth) < 10]
+    if lives:
+        first, last = min(lives, key=lambda years: abs(years[0] - (birth or years[0])))
+        return birth or first, last
+    deaths = [int(death[1]) for source in named if (death := DEATH.search(source))]
+    return birth, deaths[0] if deaths else None
 
 
 def main(cache: Path, output: Path) -> None:

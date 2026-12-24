@@ -546,7 +546,7 @@ The works of the literature come with the genre, the author, the title, the year
 >>> for record in el.get_records(author="twain"):
 ...     print(record["title"], record["year_from"], len(record["text"]))
 The Adventures of Tom Sawyer 1876 385319
-The Adventures of Huckleberry Finn 1884 559893
+The Adventures of Huckleberry Finn 1884 560744
 A Connecticut Yankee in King Arthur's Court 1889 632947
 ```
 

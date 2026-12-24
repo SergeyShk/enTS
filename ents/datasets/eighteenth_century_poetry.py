@@ -45,7 +45,7 @@ class EighteenthCenturyPoetry(Dataset):
     Collection of English poems of the Eighteenth-Century Poetry Archive (ECPA)
 
     Description:
-        3,720 poems by poets born between 1650 and 1790. The editor of ECPA
+        3,720 poems by poets born between 1650 and 1777. The editor of ECPA
         gave the poems their metrical pattern (+ for a stressed syllable, -
         for an unstressed one, | between the feet), their rhyme scheme (- for
         a line that rhymes with no other) and the tags of their meter, stanza

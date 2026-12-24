@@ -22,10 +22,10 @@ VERSION = 1
 META = {
     "url": "https://github.com/nishkalavallabhi/OneStopEnglishCorpus",
     "description": "OneStopEnglish: articles rewritten for three levels of learners of English",
-    "author": "Vajjala S., Lučić A.",
+    "author": "Vajjala S., Lučić I.",
     "license": "CC BY-SA 4.0",
     "citation": (
-        "Vajjala S., Lučić A. OneStopEnglish corpus: A new corpus for automatic readability "
+        "Vajjala S., Lučić I. OneStopEnglish corpus: A new corpus for automatic readability "
         "assessment and text simplification. Proceedings of the Thirteenth Workshop on "
         "Innovative Use of NLP for Building Educational Applications, 2018, 297-304. "
         "https://aclanthology.org/W18-0535"

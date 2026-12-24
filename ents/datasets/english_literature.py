@@ -172,9 +172,9 @@ class EnglishLiterature(Dataset):
         200 works by 125 authors from England, Scotland, Ireland, the United
         States, Australia and Canada, from the 1590s to the 1920s, in four
         genres: prose, poems, drama and publicism. The texts are those of
-        Standard Ebooks, cut to the body of the work (no title pages,
-        prefaces, lists of characters or notes); their spelling is lightly
-        modernized (today for to-day). Every work is in the public domain
+        Standard Ebooks, cut to the work itself (no title pages, prefaces,
+        lists of characters or notes); their spelling is lightly modernized
+        (today for to-day). Every work is in the public domain
         both in the United States (published before 1931) and in the
         countries of life plus 70 years (the author died before 1956). The
         years are those of the first publication, in a magazine or in a
@@ -203,7 +203,7 @@ class EnglishLiterature(Dataset):
         ('Macbeth', 1623, 'England', 'macbeth.txt')
         >>> for record in el.get_records(author="twain", year_from=1880):
         ...     print(record["title"], record["year_from"], len(record["text"]))
-        The Adventures of Huckleberry Finn 1884 559893
+        The Adventures of Huckleberry Finn 1884 560744
         A Connecticut Yankee in King Arthur's Court 1889 632947
 
     Arguments:

@@ -4,18 +4,18 @@
 OneStopEnglish(*, data_dir=DEFAULT_DATASET_DIR)
 ```
 
-The [OneStopEnglish](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) corpus of Sowmya Vajjala and Ana Lučić: 186 newspaper articles, each rewritten by teachers for three levels of learners of English, 558 texts and 378,000 words. The texts of an article tell the same story in simpler and in harder words, so the collection suits the checking of readability formulas and the study of text simplification.
+The [OneStopEnglish](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) corpus of Sowmya Vajjala and Ivana Lučić: 186 newspaper articles, each rewritten by teachers for three levels of learners of English, 558 texts and 379,000 words. The texts of an article tell the same story in simpler and in harder words, so the collection suits the checking of readability formulas and the study of text simplification.
 
 | Level | Key | Texts | Words | Words in a text |
 | :---- | :-- | :---- | :---- | :-------------- |
-| Elementary | `elementary` | 186 | 99,344 | 534 |
-| Intermediate | `intermediate` | 186 | 126,036 | 678 |
-| Advanced | `advanced` | 186 | 152,946 | 822 |
+| Elementary | `elementary` | 186 | 99,562 | 535 |
+| Intermediate | `intermediate` | 186 | 126,110 | 678 |
+| Advanced | `advanced` | 186 | 153,383 | 825 |
 
 The archive (0.4 MB, a JSON Lines file) is kept in the repository of the library and downloaded once into the data directory.
 
 !!! quote "Licence and attribution"
-    The corpus is distributed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/), and so is this dataset; the archive carries a `README.txt` with the source and the changes. Cite the source as: Vajjala S., Lučić A. [OneStopEnglish corpus: A new corpus for automatic readability assessment and text simplification](https://aclanthology.org/W18-0535). Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications, 2018, 297-304.
+    The corpus is distributed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/), and so is this dataset; the archive carries a `README.txt` with the source and the changes. Cite the source as: Vajjala S., Lučić I. [OneStopEnglish corpus: A new corpus for automatic readability assessment and text simplification](https://aclanthology.org/W18-0535). Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications, 2018, 297-304.
 
 Raises:
 
@@ -113,9 +113,9 @@ The filters are combined. An unknown level, a `title` that is not a string, a le
 === "Result"
 
     ```
-    elementary 9.3
+    elementary 9.2
     intermediate 10.7
-    advanced 12.0
+    advanced 12.1
     ```
 
 !!! note "Titles"

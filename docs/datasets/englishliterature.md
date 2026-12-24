@@ -15,7 +15,9 @@ A collection of English-language literature in the public domain: 200 works by 1
 
 By the country of the author: England (101), the United States (58), Ireland (22), Scotland (15), Australia (2), Canada (2). Every work is in the public domain both in the United States, where it was published before 1931, and in the countries that protect it for the life of the author and 70 years, as the author died before 1956. The collection suits authorship attribution and the comparison of genres, of periods and of the English of Britain and of America.
 
-The texts are those of [Standard Ebooks](https://standardebooks.org), cut to the body of the work: without title pages, dedications, prefaces, lists of characters and notes. The years are those of the first publication, in a magazine or in a book, from the first part to the last one; a volume of collected poems has the years of its first and last poems.
+The texts are those of [Standard Ebooks](https://standardebooks.org), cut to the work itself, with the preludes, introductions, epilogues and appendices the author wrote as its parts: without title pages, epigraphs, dedications, prefaces and introductions to the editions, lists of characters, notes, glossaries, indices and texts of other persons.
+
+The years are those of the first publication, in a magazine or in a book, from the first part to the last one. The years of a volume of collected poems are those of the poems published in the life of the poet or in the first posthumous collection; the volume may also hold poems first printed later. The text may be that of a later edition revised by the author: *The Origin of Species* of 1872, *Frankenstein* of 1831, *The Portrait of a Lady* of 1908, *Erewhon* of 1901, *In the Midst of Life* of 1909.
 
 The archive (27 MB) is kept in the repository of the library and downloaded once into the data directory.
 
@@ -24,7 +26,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Author | Work | Genre | Years | Country |
     | :----- | :--- | :---- | :---- | :------ |
     | Louisa May Alcott | Little Women | `prose` | 1868-1869 | United States |
-    | Sherwood Anderson | Winesburg, Ohio | `prose` | 1919 | United States |
+    | Sherwood Anderson | Winesburg, Ohio | `prose` | 1916-1919 | United States |
     | Anne Brontë | Agnes Grey | `prose` | 1847 | England |
     | Jane Austen | Sense and Sensibility | `prose` | 1811 | England |
     | Jane Austen | Pride and Prejudice | `prose` | 1813 | England |
@@ -34,7 +36,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | J. M. Barrie | Peter and Wendy | `prose` | 1911 | Scotland |
     | L. Frank Baum | The Wonderful Wizard of Oz | `prose` | 1900 | United States |
     | Arnold Bennett | The Old Wives' Tale | `prose` | 1908 | England |
-    | Ambrose Bierce | In the Midst of Life | `prose` | 1891 | United States |
+    | Ambrose Bierce | In the Midst of Life | `prose` | 1878-1897 | United States |
     | Frances Hodgson Burnett | The Secret Garden | `prose` | 1910-1911 | United States |
     | Samuel Butler | Erewhon | `prose` | 1872 | England |
     | Samuel Butler | The Way of All Flesh | `prose` | 1903 | England |
@@ -50,7 +52,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Joseph Conrad | Lord Jim | `prose` | 1899-1900 | England |
     | Joseph Conrad | The Secret Agent | `prose` | 1906-1907 | England |
     | James Fenimore Cooper | The Last of the Mohicans | `prose` | 1826 | United States |
-    | Stephen Crane | The Red Badge of Courage | `prose` | 1895 | United States |
+    | Stephen Crane | The Red Badge of Courage | `prose` | 1894-1895 | United States |
     | Daniel Defoe | Robinson Crusoe | `prose` | 1719 | England |
     | Daniel Defoe | Moll Flanders | `prose` | 1722 | England |
     | Charles Dickens | Oliver Twist | `prose` | 1837-1839 | England |
@@ -70,7 +72,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Henry Fielding | The History of Tom Jones, a Foundling | `prose` | 1749 | England |
     | F. Scott Fitzgerald | This Side of Paradise | `prose` | 1920 | United States |
     | F. Scott Fitzgerald | The Great Gatsby | `prose` | 1925 | United States |
-    | Ford Madox Ford | The Good Soldier | `prose` | 1915 | England |
+    | Ford Madox Ford | The Good Soldier | `prose` | 1914-1915 | England |
     | Elizabeth Gaskell | Cranford | `prose` | 1851-1853 | England |
     | Charlotte Perkins Gilman | Herland | `prose` | 1915 | United States |
     | George Gissing | New Grub Street | `prose` | 1891 | England |
@@ -95,12 +97,12 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Jerome K. Jerome | Three Men in a Boat | `prose` | 1889 | England |
     | Sarah Orne Jewett | The Country of the Pointed Firs | `prose` | 1896 | United States |
     | James Joyce | A Portrait of the Artist as a Young Man | `prose` | 1914-1915 | Ireland |
-    | James Joyce | Dubliners | `prose` | 1914 | Ireland |
+    | James Joyce | Dubliners | `prose` | 1904-1914 | Ireland |
     | James Joyce | Ulysses | `prose` | 1918-1922 | Ireland |
     | Rudyard Kipling | The Jungle Book | `prose` | 1893-1894 | England |
     | Rudyard Kipling | Kim | `prose` | 1900-1901 | England |
     | D. H. Lawrence | Sons and Lovers | `prose` | 1913 | England |
-    | Henry Lawson | While the Billy Boils | `prose` | 1896 | Australia |
+    | Henry Lawson | While the Billy Boils | `prose` | 1888-1896 | Australia |
     | Stephen Leacock | Sunshine Sketches of a Little Town | `prose` | 1912 | Canada |
     | Sinclair Lewis | Babbitt | `prose` | 1922 | United States |
     | Jack London | The Call of the Wild | `prose` | 1903 | United States |
@@ -148,7 +150,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Matthew Arnold | Poetry | `poems` | 1840-1887 | England |
     | Elizabeth Barrett Browning | Sonnets from the Portuguese | `poems` | 1850 | England |
     | Lord Byron | Don Juan | `poems` | 1819-1824 | England |
-    | John Donne | Poetry | `poems` | 1633 | England |
+    | John Donne | Poetry | `poems` | 1611-1633 | England |
     | Thomas Gray | Poetry | `poems` | 1747-1775 | England |
     | James Weldon Johnson | Poetry | `poems` | 1900-1927 | United States |
     | John Keats | Poetry | `poems` | 1816-1848 | England |
@@ -201,16 +203,16 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Walter Bagehot | The English Constitution | `publicism` | 1865-1867 | England |
     | Hilaire Belloc | The Path to Rome | `publicism` | 1902 | England |
     | Benjamin Franklin | The Autobiography of Benjamin Franklin | `publicism` | 1791-1868 | United States |
-    | Ambrose Bierce | The Devil's Dictionary | `publicism` | 1906-1911 | United States |
+    | Ambrose Bierce | The Devil's Dictionary | `publicism` | 1881-1911 | United States |
     | Edmund Burke | Reflections on the Revolution in France | `publicism` | 1790 | Ireland |
     | Thomas Carlyle | Sartor Resartus | `publicism` | 1833-1834 | Scotland |
     | G. K. Chesterton | Heretics | `publicism` | 1905 | England |
     | Joseph Conrad | The Mirror of the Sea | `publicism` | 1904-1906 | England |
     | Charles Darwin | The Origin of Species | `publicism` | 1859 | England |
-    | Thomas De Quincey | Confessions of an English Opium-Eater | `publicism` | 1821 | England |
+    | Thomas De Quincey | Confessions of an English Opium-Eater | `publicism` | 1821-1822 | England |
     | Frederick Douglass | Narrative of the Life of Frederick Douglass | `publicism` | 1845 | United States |
     | Ralph Waldo Emerson | Essays | `publicism` | 1841-1844 | United States |
-    | William Hazlitt | Table-Talk | `publicism` | 1821-1822 | England |
+    | William Hazlitt | Table-Talk | `publicism` | 1820-1822 | England |
     | Thomas Hobbes | Leviathan | `publicism` | 1651 | England |
     | David Hume | An Enquiry Concerning Human Understanding | `publicism` | 1748 | Scotland |
     | John Locke | Two Treatises of Government | `publicism` | 1689 | England |
@@ -308,12 +310,12 @@ The filters are combined; `author="bronte"` finds the three sisters, `author="G.
 === "Result"
 
     ```
-    Inscriptions
-
-    One’s-Self I Sing
-
-    One’s-self I sing, a simple separate person,
-    Yet utter the word Democratic, the word En-Masse.
+    Come, said my Soul,
+    Such verses for my Body let us write, (for we are one,)
+    That should I after death invisibly return,
+    Or, long, long hence, in other spheres,
+    There to some group of mates the chants resuming,
+    (Tallying Earth’s soil, trees, winds, tumultuous waves,)
     ```
 
 `get_records` with the same parameters extracts the records (with headers) from the dataset. Record fields: `id` - record key, the path of the text in the dataset (`drama/shakespeare/macbeth.txt`), `genre` - genre, `author` - author, `title` - title, `year_from` and `year_to` - the years of the first publication, `country` - the country of the author, `text` - text, `file` - path to the file. The records go by genre in the order of `genres`, within a genre by the folder of the author and by year.
@@ -338,7 +340,7 @@ The filters are combined; `author="bronte"` finds the three sisters, `author="G.
     ```
 
 !!! note "Layout of the texts"
-    A paragraph is a line, and the paragraphs, the stanzas and the headings are separated by blank lines; a poem gives a line to a verse. In the plays the name of the character in capitals stands on the line before the speech, the stage directions in parentheses. The quotation marks and the apostrophes are curly.
+    A paragraph is a line, and the paragraphs, the stanzas and the headings are separated by blank lines; a poem gives a line to a verse. In the plays the name of the character in capitals stands on the line before the speech, the names of several speakers with commas between them, the stage directions in parentheses. The quotation marks and the apostrophes are curly.
 
 !!! warning "The spelling is lightly modernized"
     Standard Ebooks brings the spelling and the hyphenation to those of today (`today` for `to-day`, `someone` for `some one`) and keeps the vocabulary, the grammar and the national spelling of the author.
