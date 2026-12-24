@@ -60,6 +60,7 @@ POS_TAGS = (
 # o'clock), and letters with periods between them (u.s, ph.d); lemma_key cuts the last period
 _LETTER = "[a-zß-öø-ž]"
 WORD_PATTERN = re.compile(rf"'?{_LETTER}+(?:'{_LETTER}+)*|(?:{_LETTER}{{1,2}}\.)+{_LETTER}{{1,2}}")
+_POSSESSIVE = re.compile(r"(?<=.)'s$|(?<=s)'$")
 # Roman numerals, which enMorph would inflect in lower case (iii - iius)
 ROMAN_NUMERAL = re.compile(r"m{0,3}(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|v?i{0,3})")
 # The lemmas of enMorph that are one lemma of the dictionary: the possessive her is not told
@@ -97,13 +98,13 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         The word goes to lower case and then to its lemma by lemmatize with the
         part of speech, so a capitalized word at the start of a sentence finds
         its lemma; a proper noun and a Roman numeral keep their form in lower
-        case. A verb and an auxiliary take the first analysis of either (is -
-        be), as Google Books tags both as verbs, but a participle that is mostly
-        an adjective is counted as one and keeps its form (pleased). The
-        possessive her and hers are counted under she. The last period of an
-        abbreviation is cut (Mr. - mr, U.S. - u.s), but an initial (J.) keeps it.
-        The dictionary is built with this function and the parts of speech of
-        Google Books
+        case. The ending of the possessive is cut (Adams's - adams). A verb and
+        an auxiliary take the first analysis of either (is - be), as Google Books
+        tags both as verbs, but a participle that is mostly an adjective is
+        counted as one and keeps its form (pleased). The possessive her and hers
+        are counted under she. The last period of an abbreviation is cut (Mr. -
+        mr, U.S. - u.s), but an initial (J.) keeps it. The dictionary is built
+        with this function and the parts of speech of Google Books
 
     Arguments:
         word (str): Word form in any case
@@ -126,7 +127,7 @@ def lemma_key(word: str, *, pos: str = "") -> str:
         ('adam', 'adams')
     """
     check_word(word)
-    form = fold_form(word).replace("’", "'")
+    form = _POSSESSIVE.sub("", fold_form(word).replace("’", "'"))
     if (
         pos == "PROPN"
         or form in _OWN_LEMMA

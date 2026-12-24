@@ -182,6 +182,8 @@ def test_bad_filters(freq_dict, bad_filter):
         ("Adams", "", "adam"),
         ("Adams", "PROPN", "adams"),
         ("O’Brien", "PROPN", "o'brien"),
+        ("O’Brien’s", "PROPN", "o'brien"),
+        ("Adams'", "PROPN", "adams"),
         ("roads", "NOUN", "road"),
         ("crises", "NOUN", "crisis"),
         ("et", "CCONJ", "et"),
@@ -189,6 +191,8 @@ def test_bad_filters(freq_dict, bad_filter):
         ("awaken", "VERB", "awaken"),
         ("liter", "", "liter"),
         ("Maria", "", "maria"),
+        ("Maria’s", "", "maria"),
+        ("LII's", "", "lii"),
     ],
 )
 def test_lemma_key(freq_dict, word, pos, key):

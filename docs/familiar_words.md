@@ -52,7 +52,7 @@ Raises:
 ## Lists { #load_dale_list }
 
 ``` {.python .signature}
-load_dale_list(size=3000)
+load_dale_list(*, size=3000)
 ```
 
 Loads a list in lower case: 3000 words known in reading to at least 80% of the pupils of the fourth grade (1948) or 769 easy words (1931). The words are those of the articles, which are in the public domain in the United States.
@@ -70,7 +70,7 @@ Raises:
     ``` python
     from ents.familiar_words import load_dale_list
 
-    len(load_dale_list()), len(load_dale_list(769)), "owner" in load_dale_list()
+    len(load_dale_list()), len(load_dale_list(size=769)), "owner" in load_dale_list()
     ```
 
 === "Result"

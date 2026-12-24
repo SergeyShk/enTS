@@ -66,7 +66,7 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv add pyents
 ```
 
-The plots need matplotlib and graphviz of the extra `viz`: `pip install "pyents[viz]"`. The distribution on PyPI is `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/).
+The plots need matplotlib and graphviz of the extra `viz`: `pip install "pyents[viz]"`. The distribution on PyPI is `pyents`, the package it installs is `ents`. More in the [documentation](https://sergeyshk.github.io/enTS/installation/), with what a version promises in [Compatibility](https://sergeyshk.github.io/enTS/installation/#compatibility).
 
 The statistics by the [frequency dictionary](https://sergeyshk.github.io/enTS/datasets/freqdict/) need it downloaded once with `ents download` or `FreqDict().download()`. The datasets go to the directory `ents_data` next to the installed package, or to the one passed in `data_dir` or set in `ENTS_DATA_DIR` before the package is imported.
 

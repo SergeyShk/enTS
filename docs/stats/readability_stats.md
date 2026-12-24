@@ -64,7 +64,7 @@ The object keeps the basic statistics of the text in `bs`, the name of the prese
 
 ## Metrics
 
-A formula is computed by the function of its card on the counts of `bs`, and Dale-Chall and Spache, which count the numbers as words, on those of `BasicStats(text)`. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from `coefficients`, the coefficients of their authors (the preset `original` of `anyts.constants.READABILITY_PRESETS`); the other formulas have none. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises `ParameterError`. The formulas made for German and Italian are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
+A formula is computed by the function of its card on the counts of `bs`, and Dale-Chall and Spache, which count the numbers as words, on those of `BasicStats(text)`. The Flesch reading ease, Flesch-Kincaid, Coleman-Liau, ARI, SMOG and Gunning fog take their coefficients from `coefficients`, the coefficients of their authors (the preset `original` of `ents.constants.READABILITY_PRESETS`); the other formulas have none. A formula of counts gives `nan` when the number of words or of sentences it divides by is zero, and a count that is not an integer or is negative raises `ParameterError`. The formulas made for German and Italian are computed by the [`UnadaptedReadabilityStats`](unadapted_readability_stats.md) class.
 
 | Metric | Measures | Range | Higher means |
 | :----- | :------- | :---- | :----------- |
@@ -426,7 +426,7 @@ Source: Spache, G. A new readability formula for primary-grade reading materials
 
 --8<-- "stats/readability_stats.md:calc_lix"
 
-These bands, `anyts.constants.LIX_LEVELS`, are the scale of `describe_level` and `describe`; its last band is open above.
+These bands, `ents.constants.LIX_LEVELS`, are the scale of `describe_level` and `describe`; its last band is open above.
 
 </div>
 
@@ -439,7 +439,7 @@ These bands, `anyts.constants.LIX_LEVELS`, are the scale of `describe_level` and
 
 --8<-- "stats/readability_stats.md:calc_rix"
 
-These bands, `anyts.constants.RIX_LEVELS`, are the scale of `describe_level` and `describe`.
+These bands, `ents.constants.RIX_LEVELS`, are the scale of `describe_level` and `describe`.
 
 </div>
 
@@ -462,7 +462,7 @@ flesch_reading_ease_to_grade(flesch_reading_ease, *, grades=((90, 5), (80, 6), (
 
 --8<-- "stats/readability_stats.md:flesch_reading_ease_to_grade"
 
-The bands are those of `text_standard` of textstat after the table of Flesch (1948): 90-100 - 5, 80-90 - 6, 70-80 - 7, 60-70 - 8.5, 50-60 - 10, 40-50 - 11, 30-40 - 12, below 30 - 13 (`anyts.constants.READING_EASE_GRADES`).
+The bands are those of `text_standard` of textstat after the table of Flesch (1948): 90-100 - 5, 80-90 - 6, 70-80 - 7, 60-70 - 8.5, 50-60 - 10, 40-50 - 11, 30-40 - 12, below 30 - 13 (`ents.constants.READING_EASE_GRADES`).
 
 === "Code"
 
@@ -495,7 +495,7 @@ calc_reading_time(n_words, *, wpm=238, messages=MESSAGES)
 
 --8<-- "stats/readability_stats.md:calc_reading_time"
 
-The default speed is the silent reading speed of adults in English, 238 words per minute, and the norm `adult` of `reading_time_by_norm` gives 183 words per minute aloud and 238 silently (`READING_SPEED_NORMS` of `anyts.constants`).
+The default speed is the silent reading speed of adults in English, 238 words per minute, and the norm `adult` of `reading_time_by_norm` gives 183 words per minute aloud and 238 silently (`READING_SPEED_NORMS` of `ents.constants`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -565,7 +565,7 @@ The methods `to_dataframe` and [`by_parts`](basic_stats.md#by_parts) are those o
 
 ## Scales { #scales }
 
-`describe_level` reads the reading ease by the school levels of Flesch (`anyts.constants.READING_EASE_LEVELS`, How to Write Plain English, 1979), Dale-Chall by the grades of its [correction table](#dale_chall), LIX by the text types of Björnsson and RIX by the grades of Anderson; `describe` reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of [`grade_to_age`](#grade_to_age), and the other metrics have no scale.
+`describe_level` reads the reading ease by the school levels of Flesch (`ents.constants.READING_EASE_LEVELS`, How to Write Plain English, 1979), Dale-Chall by the grades of its [correction table](#dale_chall), LIX by the text types of Björnsson and RIX by the grades of Anderson; `describe` reads the grade formulas of the consensus grade and the consensus grade itself by the school stages of [`grade_to_age`](#grade_to_age), and the other metrics have no scale.
 
 | Reading ease | Level |
 | :----------- | :---- |
@@ -586,7 +586,7 @@ grade_to_age(grade, *, levels=((1, 5, 'elementary school, grades 1-5', '6-11 yea
 
 --8<-- "stats/readability_stats.md:grade_to_age"
 
-The stages are those of the United States (`anyts.constants.GRADE_AGE_LEVELS` and `POSTGRADUATE_LEVEL`):
+The stages are those of the United States (`ents.constants.GRADE_AGE_LEVELS` and `POSTGRADUATE_LEVEL`):
 
 | Grade | Stage | Age |
 | :---- | :---- | :-- |

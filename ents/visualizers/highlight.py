@@ -60,7 +60,14 @@ from ..syntax_stats import (
     is_passive,
     is_phrasal_verb,
 )
-from ..utils import _annotated, get_document, is_verbal_noun, lemmatize, parse_document
+from ..utils import (
+    _annotated,
+    _first_word,
+    get_document,
+    is_verbal_noun,
+    lemmatize,
+    parse_document,
+)
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -236,7 +243,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         finders: dict[str, Callable[[], list[Highlight]]] = {
             "long_sents": lambda: find_long_sents(sents, self._long_sent_word_factor),
             "complex_words": lambda: find_complex_words(words, self._complex_syl_factor),
-            "rare_words": lambda: find_rare_words(doc),
+            "rare_words": lambda: find_rare_words(words),
             "stopwords": lambda: find_stopwords(words, stopwords=self._stopwords),
             "verbal_nouns": lambda: find_verbal_nouns(words),
             "compound_prepositions": lambda: find_compound_prepositions(words),
@@ -360,29 +367,33 @@ def find_stopwords(
     )
 
 
-def find_rare_words(doc: Document) -> list[Highlight]:
+def find_rare_words(words: Iterable[Word]) -> list[Highlight]:
     """
     Finding the rare words
 
     Description:
-        The words whose lemma is beyond the 10,000 most frequent ones (get_rank), as
-        p_beyond_top10000 of LexicalStats counts them: no numbers, abbreviations with
-        periods or words of one or two letters
+        The words whose lemma by their part of speech is beyond the 10,000 most frequent
+        ones (get_rank), as p_beyond_top10000 of LexicalStats counts them: no numbers,
+        abbreviations with periods or words of one or two letters
 
     Arguments:
-        doc (Document): Document with the parts of speech
+        words (list[Word]): Words with their parts of speech
 
     Returns:
         list[Highlight]: Fragments of the layer rare_words
     """
-    return [
-        Highlight(word.start, word.end, "rare_words", "rare word: beyond the top 10000")
-        for word in get_tree(doc).words
-        if has_words(word.form)
-        and not is_number(word.form.removesuffix("."), pattern=NUMBER_PATTERN)
-        and get_rank(_dictionary_lemma(word.form, word.upos or "")) is None
-        and not _is_out_of_bands(word.form, None)
-    ]
+
+    def is_rare(word: Word) -> bool:
+        # The part of speech of a contraction is that of its first word
+        form = _first_word(word.text)[0]
+        return (
+            has_words(form)
+            and not is_number(form.removesuffix("."), pattern=NUMBER_PATTERN)
+            and get_rank(_dictionary_lemma(form, word.pos or "")) is None
+            and not _is_out_of_bands(form, None)
+        )
+
+    return find_words(words, is_rare, "rare_words", note="rare word: beyond the top 10000")
 
 
 def find_verbal_nouns(words: Iterable[Word]) -> list[Highlight]:
@@ -513,18 +524,20 @@ def find_parentheticals(
 
 
 def find_connector_highlights(
-    words: Sequence[Word], sents: Sequence[Sent], *, document: Document
+    words: Sequence[Word], sents: Sequence[Sent], *, document: Document | None = None
 ) -> list[Highlight]:
     """
     Finding the connectors
 
     Description:
         The connectors that CohesionStats finds inside every sentence; the note gives
-        the class and the kind of the connector. The find_connector_highlights of the
-        core
+        the class and the kind of the connector. Without the document the marks between
+        the words and the rules by the tree are not read. The find_connector_highlights
+        of the core
 
     Arguments:
-        words (list[Word]): Words with their positions
+        words (list[Word]): Words with their parts of speech, which drop the prepositions
+            (until noon)
         sents (list[Sent]): Sentences with their positions
         document (Document): Document of the words, with a dependency parse for the
             rules by its tree (is_connector_blocked)
@@ -532,18 +545,23 @@ def find_connector_highlights(
     Returns:
         list[Highlight]: Fragments of the layer connectors
     """
-    # The words of a contraction have one place, and a connector starts at the first
-    firsts: dict[int, TreeWord] = {}
-    for word in get_tree(document).words:
-        firsts.setdefault(word.start, word)
     return anyts.visualizers.highlight.find_connector_highlights(
         words,
         sents,
         CohesionStats.connector_matcher(),
         note=lambda found: f'connector "{found.text}": {found.cls}, {found.kind}',
-        text=document.text,
-        blocked=lambda word: _is_connector_blocked(firsts[word.start]),
+        text=None if document is None else document.text,
+        blocked=None if document is None else _blocked_words(document),
     )
+
+
+def _blocked_words(doc: Document) -> Callable[[Word], bool]:
+    """Whether no connector starts at a word of a document"""
+    # The words of a contraction have one place, and a connector starts at the first
+    firsts: dict[int, TreeWord] = {}
+    for word in get_tree(doc).words:
+        firsts.setdefault(word.start, word)
+    return lambda word: _is_connector_blocked(firsts[word.start])
 
 
 def get_stem_sounds(word: str) -> tuple[str, ...]:

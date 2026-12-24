@@ -104,6 +104,7 @@ def read_letters(word: str, nuclei: Sequence[int], stress: int) -> list[str]:
 def align(
     word: str,
     phones: Sequence[str],
+    *,
     costs: Mapping[str, Mapping[Phones, int]] | None = None,
     nuclei: frozenset[int] | None = None,
 ) -> list[Phones] | None:

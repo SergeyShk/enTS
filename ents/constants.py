@@ -108,6 +108,18 @@ UNADAPTED_READABILITY_STATS_DESC = {
     if stat not in _READABILITY_FORMULAS
 }
 
+# The original coefficients and scales of the formulas, the school stages and the reading speeds
+# are those of the core
+READABILITY_PRESETS = anyts.constants.READABILITY_PRESETS
+READING_EASE_GRADES = anyts.constants.READING_EASE_GRADES
+READING_EASE_LEVELS = anyts.constants.READING_EASE_LEVELS
+LIX_LEVELS = anyts.constants.LIX_LEVELS
+RIX_LEVELS = anyts.constants.RIX_LEVELS
+GRADE_AGE_LEVELS = anyts.constants.GRADE_AGE_LEVELS
+POSTGRADUATE_LEVEL = anyts.constants.POSTGRADUATE_LEVEL
+READING_SPEED_WPM = anyts.constants.READING_SPEED_WPM
+READING_SPEED_NORMS = anyts.constants.READING_SPEED_NORMS
+
 # Norms of the features of level_features by the genre and the first grade of a stage of
 # GRADE_AGE_LEVELS: the quartiles (q1, q3) in the prose of 100 words and more that Appendix B of
 # the Common Core State Standards (2010) gives to the readers of the grades, for the stages with
