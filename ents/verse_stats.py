@@ -930,7 +930,7 @@ def _form(verse: VerseStats, groups: Sequence[int | None]) -> str | None:
             runs = [len([*run]) for group, run in groupby(groups) if group is not None]
             if (
                 sum(run for run in runs if run > 1) >= MIN_COUPLETS * size
-                and 2 * runs.count(2) >= MIN_PAIRS * size
+                and sum(run for run in runs if run % 2 == 0) >= MIN_PAIRS * size
                 # AABBA has the shares of the couplets
                 and strophe != "quintain"
             ):

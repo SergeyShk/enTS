@@ -467,8 +467,9 @@ def test_strophe_with_a_missed_rhyme(scheme, strophe):
         ("aabbccddeeffgghhii--", {5: 20}, None, "heroic couplets"),
         ("aabbccdd--", {5: 10}, None, "heroic couplets"),
         ("aabbcc--dd--", {5: 12}, None, None),
-        # Triplets are not couplets
-        ("aabbcccdddd", {5: 11}, None, None),
+        # Triplets are not couplets, two couplets of one rhyme are
+        ("aabbcccddd", {5: 10}, None, None),
+        ("aaaabbbbcc", {5: 10}, None, "heroic couplets"),
         ("aaabbb", {5: 6}, "tercet", "tercet"),
         ("aabbaccddc", {5: 10}, "quintain", "quintain"),
         # Lines of different lengths

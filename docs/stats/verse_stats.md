@@ -288,7 +288,12 @@ A stanza is named by its meter, the feet of its lines and its rhyme scheme (`VER
 | Spenserian stanza | iambic | 5, the last line 6 | ababbcbcc |
 | Onegin stanza | iambic | 4 | ababccddeffegg |
 
-The form of a poem is a sonnet of 14 lines of iambic pentameter - `Shakespearean sonnet` (ABAB CDCD EFEF GG), `Petrarchan sonnet` (ABBA ABBA and a sestet of two or three rhymes) or `Spenserian sonnet` (ABAB BCBC CDCD EE); `heroic couplets` and `blank verse`, from 6 lines on, at least two thirds of them in iambic pentameter: the lines of the first rhyme with a line next to them in four cases of five, at least half of them in pairs and not in triplets, those of the second in one case of five at most; `terza rima` (ABA BCB CDC); otherwise the strophe of all its stanzas, `None` for different ones.
+The form of a poem is one of these, otherwise the strophe of all its stanzas, `None` for different ones:
+
+- a sonnet, 14 lines of iambic pentameter: `Shakespearean sonnet` (ABAB CDCD EFEF GG), `Petrarchan sonnet` (ABBA ABBA and a sestet of two or three rhymes) or `Spenserian sonnet` (ABAB BCBC CDCD EE);
+- `heroic couplets`, from 6 lines on, at least two thirds of them in iambic pentameter: at least four in five of the lines rhyme with a line next to them, at least half of the lines stand in pairs and not in triplets, and the stanzas are not quintains;
+- `blank verse`, of the same length and meter: at most a fifth of the lines are rhymed;
+- `terza rima` (ABA BCB CDC).
 
 A sonnet and a stanza of six lines or more keep the name when up to two lines are left without a rhyme (ABBA-BBACDECDE); only ababcdcd, -a-a-a and -a-a-b-b are matched exactly.
 
