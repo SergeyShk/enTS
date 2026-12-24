@@ -10,9 +10,11 @@ import pytest
 import ents.visualizers
 from ents.cli import Command
 from ents.exceptions import MissingDependencyError
+from ents.report import Report
+from ents.utils import get_document
 
 # Functions of the package that draw nothing
-NOT_PLOTS = {"sentence_lengths"}
+NOT_PLOTS = {"highlight", "sentence_lengths"}
 
 
 @pytest.fixture
@@ -44,6 +46,21 @@ def test_plot_without_viz(no_viz, name):
 
 def test_sentence_lengths_without_viz(no_viz):
     assert ents.visualizers.sentence_lengths("The cat sleeps. The dog barks.") == [3, 3]
+
+
+def test_report_without_viz(no_viz):
+    text = "The cat was seen. The dog barks."
+    report = Report(text, stats_classes={"basic": ents.BasicStats})
+    page = report.to_html()
+    assert "ents-hl-passive" in page
+    assert "<svg" not in page and report.texts["plots"] not in page
+
+
+def test_report_parses_the_document():
+    """The highlighted text reads the tree whatever the classes are"""
+    document = get_document("The cat was seen. The dog barks.")
+    page = Report(document, stats_classes={"style": ents.StyleStats}).to_html()
+    assert "ents-hl-passive" in page
 
 
 def test_command_without_viz(no_viz, tmp_path):

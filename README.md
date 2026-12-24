@@ -45,10 +45,8 @@
 * **[Cohesion statistics](https://sergeyshk.github.io/enTS/stats/cohesion_stats/)** - the overlap of the nouns, the arguments and the content words between the sentences and the paragraphs, the givenness and the temporal cohesion in the manner of Coh-Metrix and TAACO, and 293 connectors by class: causal, adversative, concessive, temporal, additive, conditional and reformulative
 * **[Corpus measures](https://sergeyshk.github.io/enTS/corpus/keyness/)** - keywords and key n-grams against a reference corpus, collocations, the dispersion of a word over the parts of a text, a KWIC concordance and the stylometry of authorship: Burrows's Delta with its variants and rolling Delta, Zeta, Kilgarriff's chi-square, the Mendenhall curve, the profile of the function words
 * **[Datasets](https://sergeyshk.github.io/enTS/datasets/englishliterature/)** - English-language literature in the public domain: 200 works by 125 authors in four genres; 3,720 poems of the eighteenth century with the meter and the rhyme given by an editor; 186 articles in three levels of difficulty; a frequency dictionary of 90,359 lemmas by Google Books Ngram
-* **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths, the rhythm of verse
+* **[Visualizers](https://sergeyshk.github.io/enTS/visualizers/zipf/)** - Zipf's law, literature fingerprinting, a word tree, lexical dispersion and keywords, a network of collocations, a dendrogram, PCA and MDS by Delta, the distances within and between authors, rolling Delta and Zeta, the Mendenhall curves, vocabulary growth and the frequency spectrum, sentence lengths, the rhythm of verse, and the highlighting of the fragments the statistics count, such as complex words and passives
 * **[Command line](https://sergeyshk.github.io/enTS/cli/)** - the command `ents`: the statistics of text files as a table, JSON or CSV, for the whole text or by sentences, lines and paragraphs, and an HTML report of a text in one page
-
-The report of enTS comes in 0.3.
 
 ## Installation
 

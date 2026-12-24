@@ -136,7 +136,7 @@ The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) docum
 
     ---
 
-    Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth, sentence lengths and the rhythm of verse
+    Zipf's law, literature fingerprinting, a word tree, plots of the corpus measures and of stylometry, vocabulary growth, sentence lengths, the rhythm of verse and the [highlighting of a text](visualizers/highlight.md) by the fragments the statistics count
 
     [:octicons-arrow-right-24: Visualizers](visualizers/zipf.md)
 

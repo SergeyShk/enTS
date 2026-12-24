@@ -1,6 +1,6 @@
 [project]
 name = "pyents"
-version = "0.3.0.dev3"
+version = "0.3.0.dev4"
 description = "English Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"

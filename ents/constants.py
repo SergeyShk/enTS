@@ -988,3 +988,98 @@ VERSE_STROPHES: dict[str, tuple[str | None, tuple[int, ...] | int | None, tuple[
     "Spenserian stanza": ("iambic", (5, 5, 5, 5, 5, 5, 5, 5, 6), ("ababbcbcc",)),
     "Onegin stanza": ("iambic", 4, ("ababccddeffegg",)),
 }  # fmt: skip
+
+# Layers of the highlighting (HighlightedText) in the order of drawing, with their legends
+HIGHLIGHT_LAYERS_DESC = {
+    "long_sents": "Long sentences",
+    "complex_words": "Complex words",
+    "rare_words": "Rare words",
+    "passive": "Passive",
+    "participle_clauses": "Participial clauses",
+    "gerund_clauses": "Gerund clauses",
+    "of_chains": "Chains of of",
+    "noun_strings": "Noun strings",
+    "split_predicates": "Split predicates",
+    "phrasal_verbs": "Phrasal verbs",
+    "verbal_nouns": "Verbal nouns",
+    "compound_prepositions": "Compound prepositions",
+    "cliches": "Clichés",
+    "stopwords": "Stopwords",
+    "parentheticals": "Parenthetical expressions",
+    "connectors": "Connectors",
+    "alliteration": "Alliteration",
+}
+HIGHLIGHT_LAYER_GROUPS = {
+    "Readability": ("long_sents", "complex_words", "rare_words"),
+    "Syntax": (
+        "passive", "participle_clauses", "gerund_clauses", "of_chains", "noun_strings",
+        "split_predicates", "phrasal_verbs",
+    ),
+    "Officialese": ("verbal_nouns", "compound_prepositions", "cliches"),
+    "Style": ("stopwords", "parentheticals", "connectors"),
+    "Phonics": ("alliteration",),
+}  # fmt: skip
+HIGHLIGHT_DEFAULT_LAYERS = (
+    "long_sents",
+    "complex_words",
+    "passive",
+    "of_chains",
+    "noun_strings",
+    "split_predicates",
+    "cliches",
+)
+# Annotations of a Document a layer needs; a string gets them all
+HIGHLIGHT_LAYER_ANNOTATIONS = {
+    "rare_words": ("upos",),
+    "passive": ("deprel", "upos", "lemma"),
+    "participle_clauses": ("deprel", "upos", "lemma"),
+    "gerund_clauses": ("deprel", "upos", "lemma"),
+    "of_chains": ("deprel",),
+    "noun_strings": ("deprel", "upos"),
+    "split_predicates": ("deprel", "upos", "lemma"),
+    "phrasal_verbs": ("deprel", "upos"),
+    "verbal_nouns": ("upos", "lemma"),
+}
+# CSS declarations of the layers; a later one wins where the backgrounds of layers overlap
+HIGHLIGHT_LAYER_STYLES = {
+    "long_sents": "background: #fef9c3;",
+    "stopwords": "background: #bae6fd;",
+    "complex_words": "background: #fed7aa;",
+    "rare_words": "background: #e5e7eb;",
+    "passive": "background: #fecaca;",
+    "verbal_nouns": "background: #e9d5ff;",
+    "compound_prepositions": "background: #a7f3d0;",
+    "cliches": "background: #fbcfe8;",
+    "phrasal_verbs": "background: #fde68a;",
+    "parentheticals": "background: #d9f99d;",
+    "participle_clauses": "border-bottom: 2px solid #7c3aed;",
+    "gerund_clauses": "border-bottom: 2px solid #0d9488;",
+    "of_chains": "border-bottom: 2px solid #b45309;",
+    "noun_strings": "border-bottom: 2px solid #1d4ed8;",
+    "split_predicates": "border-bottom: 2px solid #dc2626;",
+    "connectors": "border-bottom: 2px dashed #2563eb;",
+    "alliteration": (
+        "text-decoration-line: underline; text-decoration-style: dotted; "
+        "text-decoration-color: #db2777; text-decoration-thickness: 2px; "
+        "text-underline-offset: 3px;"
+    ),
+}
+# Number of words from which a sentence is long: the style guide of GOV.UK advises to break up
+# the sentences longer than 25 words
+LONG_SENT_WORD_FACTOR = 26
+# Number of syllables from which the highlighting marks a word as complex
+HIGHLIGHT_COMPLEX_SYL_FACTOR = 4
+# Frequencies of the consonant sounds among all sounds in EnglishLiterature (transcribe)
+CONSONANT_FREQUENCIES = {
+    "n": 0.0696, "t": 0.0684, "r": 0.0669, "d": 0.0482, "s": 0.0464, "l": 0.0388, "ð": 0.0303,
+    "m": 0.0301, "z": 0.0273, "k": 0.0261, "w": 0.0226, "h": 0.0218, "v": 0.0197, "f": 0.0181,
+    "p": 0.0179, "b": 0.0177, "ŋ": 0.0107, "g": 0.0083, "ʃ": 0.0081, "j": 0.0068, "tʃ": 0.0058,
+    "θ": 0.0048, "dʒ": 0.0045, "ʒ": 0.0004,
+}  # fmt: skip
+# Letters that write a consonant sound, for the notes of the highlighting
+SOUND_SPELLINGS = {
+    "b": "b", "d": "d", "ð": "th", "dʒ": "j, g", "f": "f, ph", "g": "g", "h": "h", "j": "u, y, i",
+    "k": "c, k, q", "l": "l", "m": "m", "n": "n", "ŋ": "ng, n", "p": "p", "r": "r", "s": "s, c",
+    "ʃ": "sh, ti, ci, ss", "t": "t", "tʃ": "ch, t", "θ": "th", "v": "v", "w": "w, wh, qu", "z": "s, z",
+    "ʒ": "s, g",
+}  # fmt: skip

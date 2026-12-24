@@ -53,6 +53,7 @@ nav:
       - Vocabulary growth and frequency spectrum: visualizers/vocabulary.md
       - Sentence lengths: visualizers/sentences.md
       - Rhythm of the lines: visualizers/verse.md
+      - Text highlighting: visualizers/highlight.md
 
 theme:
   name: material

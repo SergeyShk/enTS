@@ -1,10 +1,11 @@
-"""The command ents"""
+"""The command ents and the HTML report"""
 
 import json
 import re
 import runpy
 import sys
 from importlib.metadata import entry_points, version
+from importlib.util import find_spec
 
 import anyts
 import pytest
@@ -12,7 +13,7 @@ import pytest
 import ents
 from ents.cli import Command
 from ents.datasets import FreqDict
-from ents.utils import _annotated, parse_document
+from ents.utils import _annotated, _get_morph_analyzer, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
@@ -90,6 +91,20 @@ def test_analyzed_when_read(capsys, monkeypatch, text_file, name, expected):
     assert calls == expected
 
 
+def test_a_report_is_analyzed_once(monkeypatch, text_file):
+    calls = []
+    analyzer = _get_morph_analyzer()
+
+    class Spy:
+        def annotate(self, document):
+            calls.append(document)
+            return analyzer.annotate(document)
+
+    monkeypatch.setattr("ents.utils._get_morph_analyzer", Spy)
+    assert Command().run(["report", "-s", "style", text_file]) == 0
+    assert len(calls) == 1
+
+
 def test_default_classes(capsys):
     """Without --stats the verse statistics are not counted"""
     assert Command().run(["stats", "--help"]) == 0
@@ -134,7 +149,25 @@ def test_report(tmp_path, text_file):
     assert page.startswith('<!DOCTYPE html>\n<html lang="en">')
     assert not re.search(r"<script|<link|<img|(src|href)=\"(https?:)?//", page)
     assert ">Example<" in page
-    assert "Flesch reading ease" in page
+    for heading in ("Basic statistics", "Sentences", "Highlighted text"):
+        assert f">{heading}<" in page
+    assert (">Plots<" in page) is (find_spec("matplotlib") is not None)
+    header = re.search(r"<tr><th>#</th>.*</tr>", page)[0]
+    assert re.findall(r"<th>([^<]*)</th>", header)[2:] == [
+        "Characters",
+        "Words",
+        "Syllables",
+        "Flesch reading ease",
+        "Water content (%)",
+    ]
+
+
+def test_report_of_verse(capsys, text_file):
+    """The verse statistics are in the report only by name, with their heading"""
+    assert Command().run(["report", "-s", "basic", text_file]) == 0
+    assert ">Verse statistics<" not in capsys.readouterr().out
+    assert Command().run(["report", "-s", "basic,verse", text_file]) == 0
+    assert ">Verse statistics<" in capsys.readouterr().out
 
 
 def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):

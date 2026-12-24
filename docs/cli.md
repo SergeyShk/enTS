@@ -15,7 +15,7 @@ ents report text.txt -t "My text" -o report.html
 
 --8<-- "cli.md:Command"
 
-In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when `readability`, `style`, `morph` or `lexical` is among them and parsed by enSyntax when `syntax` or `cohesion` is. The classes of `-s` are:
+In enTS a text is split into sentences and tokens by anySeg once for all the classes, analyzed by enMorph when `readability`, `style`, `morph` or `lexical` is among them and parsed by enSyntax when `syntax` or `cohesion` is; `ents report` always parses it, for the highlighted text. The classes of `-s` are:
 
 | Name | Class |
 | :--- | :---- |
@@ -35,4 +35,28 @@ Without `-s` all but `verse` are counted; with `-p` all but `diversity`, which c
 
 `ents download` downloads the [frequency dictionary](datasets/freqdict.md) `freq_dict` for `lexical`; without it the class is not counted, its error names this command, and `ents stats` and `ents report` exit with 1.
 
-`ents report` writes the [HTML report](https://sergeyshk.github.io/anyTS/report/) of the core with these classes.
+## Report { #Report }
+
+--8<-- "report.md:Report"
+
+In enTS `Report` is in `ents.report`: its classes are those of the command but `verse`; the columns of the sentences are the characters, the words, the syllables, the Flesch reading ease and the water; the highlighting is [`HighlightedText`](visualizers/highlight.md) with its default layers.
+
+=== "Code"
+
+    ``` python
+    from ents.report import Report
+
+    report = Report(
+        "The cat sleeps on the windowsill. The dog barks in the yard.",
+        title="Two sentences",
+        skip_errors=True,
+    )
+    report.save("report.html")
+    report.stats["basic"].n_words, len(report.document.sentences)
+    ```
+
+=== "Result"
+
+    ```
+    (12, 2)
+    ```

@@ -846,20 +846,25 @@ def calc_noun_strings(words: Iterable[TreeWord]) -> list[int]:
         >>> calc_noun_strings(get_tree(document).words)
         [4]
     """
-    lengths = [
-        _count_compounds(word)
+    return [len(nouns) for nouns in _noun_strings(words)]
+
+
+def _noun_strings(words: Iterable[TreeWord]) -> list[list[TreeWord]]:
+    """The nouns of every noun string"""
+    compounds = (
+        _compound_nouns(word)
         for word in words
         if word.upos == "NOUN" and word.deprel != "compound"
-    ]
-    return [length for length in lengths if length >= MIN_NOUN_STRING_LEN]
+    )
+    return [nouns for nouns in compounds if len(nouns) >= MIN_NOUN_STRING_LEN]
 
 
-def _count_compounds(word: TreeWord) -> int:
-    """Number of the nouns of a compound with the word"""
-    count, stack = 0, [word]
+def _compound_nouns(word: TreeWord) -> list[TreeWord]:
+    """The word and the nouns of its compound"""
+    nouns, stack = [], [word]
     while stack:
         noun = stack.pop()
-        count += 1
+        nouns.append(noun)
         stack.extend(
             child
             for child in noun.children
@@ -867,7 +872,7 @@ def _count_compounds(word: TreeWord) -> int:
             and child.upos in ("NOUN", "PROPN")
             and child.index < noun.index
         )
-    return count
+    return nouns
 
 
 @_takes_word
