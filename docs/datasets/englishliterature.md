@@ -17,7 +17,7 @@ By the country of the author: England (101), the United States (58), Ireland (22
 
 The texts are those of [Standard Ebooks](https://standardebooks.org), cut to the work itself, with the preludes, introductions, epilogues and appendices the author wrote as its parts: without title pages, epigraphs, dedications, prefaces and introductions to the editions, lists of characters, notes, glossaries, indices and texts of other persons.
 
-The years are those of the first publication, in a magazine or in a book, from the first part to the last one. The years of a volume of collected poems are those of the poems published in the life of the poet or in the first posthumous collection; the volume may also hold poems first printed later. The text may be that of a later edition revised by the author: *The Origin of Species* of 1872, *Frankenstein* of 1831, *The Portrait of a Lady* of 1908, *Erewhon* of 1901, *In the Midst of Life* of 1909.
+The years are those of the first publication, in a magazine or in a book, from the first part to the last one. The years of a volume of collected poems are those of the poems published in the life of the poet or in the first posthumous collections; the volume may also hold poems first printed later. The text may be that of a later edition revised by the author: *The Origin of Species* of 1872, *Frankenstein* of 1831, *The Portrait of a Lady* of 1908, *Erewhon* of 1901, *In the Midst of Life* of 1909.
 
 The archive (27 MB) is kept in the repository of the library and downloaded once into the data directory.
 
@@ -96,8 +96,8 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | James Weldon Johnson | The Autobiography of an Ex-Colored Man | `prose` | 1912 | United States |
     | Jerome K. Jerome | Three Men in a Boat | `prose` | 1889 | England |
     | Sarah Orne Jewett | The Country of the Pointed Firs | `prose` | 1896 | United States |
-    | James Joyce | A Portrait of the Artist as a Young Man | `prose` | 1914-1915 | Ireland |
     | James Joyce | Dubliners | `prose` | 1904-1914 | Ireland |
+    | James Joyce | A Portrait of the Artist as a Young Man | `prose` | 1914-1915 | Ireland |
     | James Joyce | Ulysses | `prose` | 1918-1922 | Ireland |
     | Rudyard Kipling | The Jungle Book | `prose` | 1893-1894 | England |
     | Rudyard Kipling | Kim | `prose` | 1900-1901 | England |
@@ -164,7 +164,7 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Alfred, Lord Tennyson | Idylls of the King | `poems` | 1859-1885 | England |
     | Edward Thomas | Poetry | `poems` | 1916-1918 | England |
     | Phillis Wheatley | Poems on Various Subjects, Religious and Moral | `poems` | 1773 | United States |
-    | Walt Whitman | Leaves of Grass | `poems` | 1855-1892 | United States |
+    | Walt Whitman | Leaves of Grass | `poems` | 1855-1897 | United States |
     | Oscar Wilde | Poetry | `poems` | 1875-1898 | Ireland |
     | W. B. Yeats | Poetry | `poems` | 1885-1928 | Ireland |
     | William Congreve | The Way of the World | `drama` | 1700 | England |

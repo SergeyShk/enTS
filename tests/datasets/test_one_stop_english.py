@@ -75,6 +75,8 @@ def test_records(records):
         assert record["text"] == record["text"].strip()
         # Split ligatures ("scientifi c"), but not "wi-fi is" and "Sufi and"
         assert not re.search(r"(?<!-)\b(?!Sufi)\w*f[il] [a-z]", record["text"]), record["id"]
+        # Spaces before the marks ("Netflix , which"), but not "this ... this"
+        assert not re.search(r" (?!\.\.)[.,;:?!)”]+(\s|$)| ’s\b", record["text"]), record["id"]
 
 
 def test_corrections(dataset):
@@ -83,6 +85,13 @@ def test_corrections(dataset):
     assert shark["advanced"].startswith("Opposition to Western Australia’s shark cull has")
     turner = next(dataset.get_texts(title="Turner", level="advanced"))
     assert "\nTurner was born in 1775 in London" in turner
+    anita = next(dataset.get_texts(title="Anita", level="intermediate"))
+    assert "\nNow, however, questions are being asked about whether" in anita
+    vaping = next(dataset.get_texts(title="Vaping", level="advanced"))
+    assert vaping.endswith("We have to be careful not to stigmatize e-cigarettes.”")
+    # A hyphen lost at the end of a line
+    space = next(dataset.get_texts(title="NASA Astronaut", level="intermediate"))
+    assert "a 15-year-old space station" in space
 
 
 def test_levels(dataset):
@@ -90,7 +99,7 @@ def test_levels(dataset):
         level: sum(len(text.split()) for text in dataset.get_texts(level=level))
         for level in dataset.levels
     }
-    assert words == {"elementary": 99_562, "intermediate": 126_110, "advanced": 153_383}
+    assert words == {"elementary": 99_515, "intermediate": 126_097, "advanced": 153_356}
 
 
 @pytest.mark.parametrize(

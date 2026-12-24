@@ -1668,7 +1668,7 @@ WORKS = [
         "whitman",
         "Leaves of Grass",
         1855,
-        1892,
+        1897,
         "United States",
     ),
     (

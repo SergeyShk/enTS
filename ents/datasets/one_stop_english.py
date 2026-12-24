@@ -68,7 +68,7 @@ class OneStopEnglish(Dataset):
         ...     print(record["level"], len(record["text"].split()))
         elementary 417
         intermediate 591
-        advanced 772
+        advanced 770
 
     Arguments:
         data_dir (str|Path): Directory of the dataset

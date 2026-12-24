@@ -8,9 +8,9 @@ The [OneStopEnglish](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) c
 
 | Level | Key | Texts | Words | Words in a text |
 | :---- | :-- | :---- | :---- | :-------------- |
-| Elementary | `elementary` | 186 | 99,562 | 535 |
-| Intermediate | `intermediate` | 186 | 126,110 | 678 |
-| Advanced | `advanced` | 186 | 153,383 | 825 |
+| Elementary | `elementary` | 186 | 99,515 | 535 |
+| Intermediate | `intermediate` | 186 | 126,097 | 678 |
+| Advanced | `advanced` | 186 | 153,356 | 824 |
 
 The archive (0.4 MB, a JSON Lines file) is kept in the repository of the library and downloaded once into the data directory.
 
