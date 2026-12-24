@@ -6,6 +6,8 @@
 
 The source is a string or an [anySeg](https://github.com/SergeyShk/anySeg) document; the language-independent part comes from the [anyTS](https://sergeyshk.github.io/anyTS/) core, the lemmas and the morphology from the [enMorph](https://github.com/SergeyShk/enMorph) analyzer, the dependency tree from the [enSyntax](https://github.com/SergeyShk/enSyntax) parser.
 
+Try it without installing in the [demo on Hugging Face Spaces](https://huggingface.co/spaces/SergeyShk/enTS): paste a text and get its readability, the metrics, the plots and the highlighting of its fragments.
+
 ![How enTS computes the statistics](img/pipeline.svg)
 
 ## Features
