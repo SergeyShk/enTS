@@ -2306,39 +2306,48 @@
 </tbody>
 </table>
 <p>Collocations that are not a list raise <code>SourceTypeError</code>, no pair of two different words <code>SourceError</code>, and a <code>top_n</code> that is not an integer of at least one <code>ParameterError</code>.</p>
+<p>The plots of novels from the <a href="../../datasets/englishliterature/">collection of literature</a>, <em>The War of the Worlds</em> first of all:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">WordsExtractor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">STOPWORDS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">collocations</span><span class="p">,</span> <span class="n">keyness</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnglishLiterature</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">collocation_network</span><span class="p">,</span> <span class="n">dispersion_plot</span><span class="p">,</span> <span class="n">keyness_plot</span>
 
-<span class="n">we</span> <span class="o">=</span> <span class="n">WordsExtractor</span><span class="p">(</span><span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">we</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span>
-    <span class="s2">"The cat was at the window and watched the birds. The birds flew away and the cat "</span>
-    <span class="s2">"fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."</span>
-<span class="p">)</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="n">we</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span>
-    <span class="s2">"The dog was on the floor and slept. Then the dog ate and went back to sleep. "</span>
-    <span class="s2">"Tomorrow the dog will go for a walk."</span>
+<span class="n">el</span> <span class="o">=</span> <span class="n">EnglishLiterature</span><span class="p">()</span>
+<span class="n">el</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+<span class="n">wells</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The War of the Worlds"</span><span class="p">,</span> <span class="s2">"The Time Machine"</span><span class="p">,</span> <span class="s2">"Tono-Bungay"</span><span class="p">)</span>
+<span class="n">james</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Washington Square"</span><span class="p">,</span> <span class="s2">"The Turn of the Screw"</span><span class="p">,</span> <span class="s2">"The Ambassadors"</span><span class="p">)</span>
+<span class="n">novels</span> <span class="o">=</span> <span class="p">{</span><span class="n">title</span><span class="p">:</span> <span class="nb">next</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get_texts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">))</span> <span class="k">for</span> <span class="n">title</span> <span class="ow">in</span> <span class="n">wells</span> <span class="o">+</span> <span class="n">james</span><span class="p">}</span>
+
+<span class="c1"># Where the characters and the motifs of The War of the Worlds occur</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">WordsExtractor</span><span class="p">(</span><span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">novels</span><span class="p">[</span><span class="s2">"The War of the Worlds"</span><span class="p">])</span>
+<span class="n">dispersion_plot</span><span class="p">(</span>
+    <span class="n">words</span><span class="p">,</span> <span class="p">[</span><span class="s2">"martians"</span><span class="p">,</span> <span class="s2">"cylinder"</span><span class="p">,</span> <span class="s2">"ogilvy"</span><span class="p">,</span> <span class="s2">"artilleryman"</span><span class="p">,</span> <span class="s2">"brother"</span><span class="p">,</span> <span class="s2">"curate"</span><span class="p">,</span> <span class="s2">"weed"</span><span class="p">]</span>
 <span class="p">)</span>
 
-<span class="c1"># Where the words occur in the text</span>
-<span class="n">dispersion_plot</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="p">[</span><span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">,</span> <span class="s2">"birds"</span><span class="p">])</span>
-
-<span class="c1"># Keywords of the target against the reference</span>
+<span class="c1"># Keywords of Wells against Henry James, lemmas without stop words</span>
+<span class="n">we</span> <span class="o">=</span> <span class="n">WordsExtractor</span><span class="p">(</span><span class="n">use_lexemes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="n">STOPWORDS</span><span class="p">)</span>
+<span class="n">lemmas</span> <span class="o">=</span> <span class="p">{</span><span class="n">title</span><span class="p">:</span> <span class="n">we</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">novel</span><span class="p">)</span> <span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="n">novel</span> <span class="ow">in</span> <span class="n">novels</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">target</span> <span class="o">=</span> <span class="p">[</span><span class="n">lemma</span> <span class="k">for</span> <span class="n">title</span> <span class="ow">in</span> <span class="n">wells</span> <span class="k">for</span> <span class="n">lemma</span> <span class="ow">in</span> <span class="n">lemmas</span><span class="p">[</span><span class="n">title</span><span class="p">]]</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="p">[</span><span class="n">lemma</span> <span class="k">for</span> <span class="n">title</span> <span class="ow">in</span> <span class="n">james</span> <span class="k">for</span> <span class="n">lemma</span> <span class="ow">in</span> <span class="n">lemmas</span><span class="p">[</span><span class="n">title</span><span class="p">]]</span>
 <span class="n">keyness_plot</span><span class="p">(</span>
-    <span class="n">keyness</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
-    <span class="n">keyness</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
-    <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s2">"Cat"</span><span class="p">,</span> <span class="s2">"Dog"</span><span class="p">),</span>
+    <span class="n">keyness</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span>
+    <span class="n">keyness</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span>
+    <span class="n">labels</span><span class="o">=</span><span class="p">(</span><span class="s2">"Wells"</span><span class="p">,</span> <span class="s2">"James"</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="c1"># Network of the collocations without stop words</span>
-<span class="n">content</span> <span class="o">=</span> <span class="n">WordsExtractor</span><span class="p">(</span><span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="n">STOPWORDS</span><span class="p">)</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span>
-    <span class="s2">"The cat was at the window and watched the birds. The birds flew away and the cat "</span>
-    <span class="s2">"fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."</span>
+<span class="c1"># Network of the collocations of The War of the Worlds</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">collocation_network</span><span class="p">(</span>
+    <span class="n">collocations</span><span class="p">(</span>
+        <span class="n">lemmas</span><span class="p">[</span><span class="s2">"The War of the Worlds"</span><span class="p">],</span> <span class="n">window</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"log_likelihood"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">30</span>
+    <span class="p">)</span>
 <span class="p">)</span>
-<span class="n">graph</span> <span class="o">=</span> <span class="n">collocation_network</span><span class="p">(</span><span class="n">collocations</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">min_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
 <span class="n">graph</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"network"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">)</span>
 </code></pre></div>
+<p><img alt="Lexical dispersion" class="center" src="../../img/dispersion.png" /></p>
+<p><img alt="Chart of keywords" class="center" src="../../img/keyness.png" /></p>
+<p><img alt="Network of collocations" class="center" src="../../img/network.png" /></p>
+<p>The dispersion shows how the novel is built: the astronomer Ogilvy belongs to its beginning, the artilleryman comes twice, the chapters of the narrator's brother part the first meeting with the curate from the days with him in the ruined house, and the red weed grows in the second book. Beside the names of the characters, the keywords of James are <code>friend</code>, <code>miss</code> and <code>mrs.</code>; among those of Wells are <code>uncle</code>, all of it from <em>Tono-Bungay</em>, and <code>machine</code>, <code>hill</code> and <code>road</code>. The network gathers the weapons of the Martians - the heat ray, the black smoke, the fighting machines - and the places of the war: Horsell Common, Maybury Hill, Primrose Hill.</p>
 
 
 

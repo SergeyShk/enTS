@@ -2142,20 +2142,23 @@
 <p>Zipf's law (the rank-frequency law) is an empirical regularity of the frequencies of words in a natural language: with the words of a language, or of a long enough text, ordered by descending frequency, the frequency of the n-th word is roughly inversely proportional to its rank n. The second most frequent word occurs about half as often as the first, the third a third as often, and so on.</p>
 </div>
 <p>The functions are those of the <a href="https://sergeyshk.github.io/anyTS/visualizers/zipf/">anyTS</a> core. The default labels are those of <code>VISUALIZER_LABELS</code> in <code>anyts.constants</code>; <code>labels</code> replaces any of them, for instance <code>labels={"title": "Zipf's law of a story"}</code>.</p>
+<p>The lemmas of <em>The War of the Worlds</em> by H. G. Wells from the <a href="../../datasets/englishliterature/">collection of literature</a>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">WordsExtractor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnglishLiterature</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">zipf</span>
 
-<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"The cat was at the window and watched the birds. The birds flew away and the cat "</span>
-    <span class="s2">"fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."</span>
-<span class="p">)</span>
-<span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">WordsExtractor</span><span class="p">(</span><span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="n">el</span> <span class="o">=</span> <span class="n">EnglishLiterature</span><span class="p">()</span>
+<span class="n">el</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+<span class="n">text</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get_texts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"The War of the Worlds"</span><span class="p">))</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">WordsExtractor</span><span class="p">(</span><span class="n">use_lexemes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">filter_nums</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
 
-<span class="n">ax</span> <span class="o">=</span> <span class="n">zipf</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">n_labels</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">show_theory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">show_fit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">zipf</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">n_labels</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">show_theory</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">show_fit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"zipf.png"</span><span class="p">)</span>
 </code></pre></div>
+<p><img alt="Zipf's law" class="center" src="../../img/zipf.png" /></p>
+<p>On logarithmic axes the frequencies fall close to a straight line. The eleven most frequent lemmas lie above the Zipf-Mandelbrot fit, the next ones below it; from about the two hundredth on it follows the list.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

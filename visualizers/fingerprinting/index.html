@@ -2118,23 +2118,22 @@
 <p>Every text is cut into segments of <code>segment_len</code> words with a sliding step of a tenth of a segment, and a measure of lexical diversity is computed for every segment. All segments are <code>segment_len</code> words long, so the values are comparable: when the step leaves words after the last segment, one more ends with the text, and a text not longer than a segment is one segment.</p>
 <p>A text is a block of squares, its segments row by row, 8 rows high, or one column with at most 8 segments; a block wider than the drawing area wraps into rows of that width. The blocks go left to right and wrap within an area <code>2 · x_size</code> wide, which grows downwards from <code>2 · y_size</code> when they need more height. The colorbar runs from the smallest to the greatest finite value over all the texts; undefined values (<code>nan</code> on segments too short for the measure) and the empty cells of a block are light grey, unlike any value, zero included.</p>
 <p>The function is that of the <a href="https://sergeyshk.github.io/anyTS/visualizers/fingerprinting/">anyTS</a> core; the measures of <a href="../../stats/diversity_stats/">lexical diversity</a>, functions of a list of words such as <code>calc_ttr</code> or <code>calc_simpson_index</code>, serve as the <code>metric</code>. The default title is that of <code>VISUALIZER_LABELS</code> in <code>anyts.constants</code>; <code>labels</code> replaces it.</p>
-<p>The paragraphs of a text, one block each, by Simpson's index:</p>
+<p><em>Ulysses</em> by James Joyce from the <a href="../../datasets/englishliterature/">collection of literature</a>, a block for every 5000 words, by the type-token ratio, the default <code>metric</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">WordsExtractor</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ents.diversity_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_simpson_index</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">ents.extractors</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_paragraphs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_windows</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnglishLiterature</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">fingerprinting</span>
 
-<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"The cat was at the window and watched the birds. The birds flew away and the cat "</span>
-    <span class="s2">"fell asleep at the window.</span><span class="se">\n\n</span><span class="s2">"</span>
-    <span class="s2">"Tomorrow the cat will be at the window again and will watch the birds, and the birds "</span>
-    <span class="s2">"will fly away again.</span><span class="se">\n\n</span><span class="s2">"</span>
-    <span class="s2">"The dog was on the floor and slept. Then the dog ate and went back to sleep."</span>
-<span class="p">)</span>
+<span class="n">el</span> <span class="o">=</span> <span class="n">EnglishLiterature</span><span class="p">()</span>
+<span class="n">el</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+<span class="n">text</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get_texts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Ulysses"</span><span class="p">))</span>
+
 <span class="n">we</span> <span class="o">=</span> <span class="n">WordsExtractor</span><span class="p">(</span><span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="n">we</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">paragraph</span><span class="p">)</span> <span class="k">for</span> <span class="n">paragraph</span> <span class="ow">in</span> <span class="n">split_paragraphs</span><span class="p">(</span><span class="n">text</span><span class="p">)]</span>
-<span class="n">fingerprinting</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">segment_len</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="n">calc_simpson_index</span><span class="p">)</span>
+<span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="n">we</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">window</span><span class="p">)</span> <span class="k">for</span> <span class="n">window</span> <span class="ow">in</span> <span class="n">split_windows</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">5000</span><span class="p">)]</span>
+<span class="n">fingerprinting</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">segment_len</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">x_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">y_size</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
 </code></pre></div>
+<p><img alt="Literature fingerprinting" class="center" src="../../img/fingerprinting.png" /></p>
+<p>The blocks go in the order of the novel. The last four, the monologue of Molly Bloom, are among the darkest: her words repeat. The two brightest places are lists of words that do not: the medley of slang that ends the episode of the hospital, in the fifth block of the fourth row, and the inventory of the house Leopold Bloom dreams of, in the second block of the last row.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

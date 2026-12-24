@@ -2115,19 +2115,22 @@
 <div class="signature highlight"><pre><span></span><code><span class="n">wordtree</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_n</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_per_n</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </code></pre></div>
 <p>Building a <a href="https://www.weblyzard.com/word-tree/">word tree</a> of the contexts of a keyword: the N-grams of up to <code>max_n</code> words that start or end with the keyword are counted in every list of words, such as a sentence. Every level keeps the <code>max_per_n</code> most frequent N-grams that continue a kept shorter one, alphabetically when equal; they are joined into two trees, after the keyword and before it, the size of the font by frequency (<a href="https://www.cg.tuwien.ac.at/courses/InfoVis/HallOfFame/2011/Gruppe05/Homepage/Paper/wordtree-paper-wattenberg.pdf">Wattenberg and Viégas 2008</a>). Rendering needs the executables of <a href="https://graphviz.org/download/">Graphviz</a>.</p>
-<p>The function is that of the <a href="https://sergeyshk.github.io/anyTS/visualizers/word_tree/">anyTS</a> core. The sentences of a text come from <a href="../../extractors/sentences/"><code>SentsExtractor</code></a>, their words from <a href="../../extractors/words/"><code>WordsExtractor</code></a>:</p>
+<p>The function is that of the <a href="https://sergeyshk.github.io/anyTS/visualizers/word_tree/">anyTS</a> core. The sentences of a text come from <a href="../../extractors/sentences/"><code>SentsExtractor</code></a>, their words from <a href="../../extractors/words/"><code>WordsExtractor</code></a>.</p>
+<p>The tree of the sentences of <em>The War of the Worlds</em> by H. G. Wells from the <a href="../../datasets/englishliterature/">collection of literature</a>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentsExtractor</span><span class="p">,</span> <span class="n">WordsExtractor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnglishLiterature</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">wordtree</span>
 
-<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"The cat was at the window and watched the birds. The birds flew away and the cat "</span>
-    <span class="s2">"fell asleep at the window. Tomorrow the cat will be at the window again and will watch the birds."</span>
-<span class="p">)</span>
+<span class="n">el</span> <span class="o">=</span> <span class="n">EnglishLiterature</span><span class="p">()</span>
+<span class="n">el</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+<span class="n">text</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get_texts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"The War of the Worlds"</span><span class="p">))</span>
+
 <span class="n">we</span> <span class="o">=</span> <span class="n">WordsExtractor</span><span class="p">(</span><span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">sentences</span> <span class="o">=</span> <span class="p">[</span><span class="n">we</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">sentence</span><span class="p">)</span> <span class="k">for</span> <span class="n">sentence</span> <span class="ow">in</span> <span class="n">SentsExtractor</span><span class="p">()</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">text</span><span class="p">)]</span>
-<span class="n">graph</span> <span class="o">=</span> <span class="n">wordtree</span><span class="p">(</span><span class="n">sentences</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="n">max_n</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">wordtree</span><span class="p">(</span><span class="n">sentences</span><span class="p">,</span> <span class="s2">"martians"</span><span class="p">,</span> <span class="n">max_n</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">graph</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"wordtree"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">)</span>
 </code></pre></div>
+<p><img alt="Word tree" class="center" src="../../img/wordtree.png" /></p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

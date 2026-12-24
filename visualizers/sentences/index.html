@@ -2138,15 +2138,18 @@
 </code></pre></div>
 <p>The curve of the lengths of the sentences - the rhythm of a text: the length of every sentence in words, in order, the moving average over <code>window</code> sentences and an inset with the histogram of the lengths, a whole number of lengths per bar. Short and long sentences in turn are an editorial sign of a lively text, a flat curve of a monotonous one. The function takes the axes <code>ax</code> and returns <code>Axes</code>.</p>
 <p>The functions are those of the <a href="https://sergeyshk.github.io/anyTS/visualizers/sentences/">anyTS</a> core; the lengths are those of <a href="#sentence_lengths"><code>sentence_lengths</code></a>. The default labels are those of <code>VISUALIZER_LABELS</code> in <code>anyts.constants</code>; <code>labels</code> replaces any of them.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">sentence_lengths_plot</span>
+<p>The first 2000 words of <em>A Tale of Two Cities</em> by Dickens from the <a href="../../datasets/englishliterature/">collection of literature</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_windows</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnglishLiterature</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">sentence_lengths_plot</span>
 
-<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"The cat was at the window. It watched the birds, but the birds flew away. "</span>
-    <span class="s2">"Asleep? Tomorrow it will be at the window again, and it will watch the birds "</span>
-    <span class="s2">"until they fly away. Dr. Smith says that cats sleep for about fifteen hours a day."</span>
-<span class="p">)</span>
-<span class="n">sentence_lengths_plot</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">el</span> <span class="o">=</span> <span class="n">EnglishLiterature</span><span class="p">()</span>
+<span class="n">el</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+<span class="n">text</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">el</span><span class="o">.</span><span class="n">get_texts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"A Tale of Two Cities"</span><span class="p">))</span>
+<span class="n">sentence_lengths_plot</span><span class="p">(</span><span class="n">split_windows</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">2000</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 </code></pre></div>
+<p><img alt="Sentence lengths" class="center" src="../../img/sentences.png" /></p>
+<p>After the four lines of the headings comes the opening sentence of 119 words, <em>It was the best of times, it was the worst of times</em>; the longest, of 223 words, lists the crimes of the year. The average falls with the talk on the Dover road in the second chapter.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2217,13 +2220,18 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">sentence_lengths</span>
 
-<span class="n">sentence_lengths</span><span class="p">(</span><span class="s1">'"Are you coming?" she asked. "Yes."'</span><span class="p">)</span>
+<span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"The cat was at the window. It watched the birds, but the birds flew away. "</span>
+    <span class="s2">"Asleep? Tomorrow it will be at the window again, and it will watch the birds "</span>
+    <span class="s2">"until they fly away. Dr. Smith says that cats sleep for about fifteen hours a day."</span>
+<span class="p">)</span>
 <span class="n">sentence_lengths</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">sentence_lengths</span><span class="p">(</span><span class="s1">'"Are you coming?" she asked. "Yes."'</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>[5, 1]
-[6, 9, 1, 18, 12]
+<div class="highlight"><pre><span></span><code>[6, 9, 1, 18, 12]
+[5, 1]
 </code></pre></div>
 </div>
 </div>

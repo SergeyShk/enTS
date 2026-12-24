@@ -1,3 +1,8 @@
+.center {
+    display: block;
+    margin: 0 auto;
+}
+
 .md-typeset .contact {
     height: 40px;
 }
