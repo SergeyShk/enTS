@@ -116,6 +116,7 @@ def test_demo_computes_its_examples(demo):
         assert result["readable"] and result["enough_sents"]
         assert not result["lexical"].empty and not result["keywords"].empty
         assert '<span class="ents-hl' in result["highlight"]
+        assert len(demo.analyze(text, demo.DEFAULT_LAYERS)) == len(demo.outputs)
     sonnet = demo.compute(demo.EXAMPLES["Sonnet"], [])["verse"].set_index("Metric")["Value"]
     assert (sonnet["Meter"], sonnet["Number of feet"]) == ("iambic", "5")
 

@@ -1,2 +1,2 @@
-pyents[viz]==0.3.0
+pyents[viz]
 gradio>=6.33.0,<7
