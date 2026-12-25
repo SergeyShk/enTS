@@ -184,6 +184,8 @@ def test_rules_are_of_the_dictionary():
         ("Is it so? To do so is wrong. He who so loved her came.", []),
         ("Doing so would be wrong. I will do anything for so kind a master.", []),
         ("He came and would so arrange it.", ["and"]),
+        ("They do so vote, and they go home.", ["and"]),
+        ("What can we do so that all are safe? The work was done so we went home.", ["so that", "so"]),
         ("He came and did so overwhelm her. If that were so we should know it.", ["and", "if"]),
         ("He was restrained from so doing. They were as yet too breathless to speak.", []),
         ("Very well indeed! Indeed, he left. But indeed, it was late.", ["indeed", "but", "indeed"]),

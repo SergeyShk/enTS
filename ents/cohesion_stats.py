@@ -485,11 +485,19 @@ def _is_inside_clause(word: TreeWord) -> bool:
     """Whether so stands inside its clause and opens none: it so fell out, to do so"""
     if not _follows_word(word) or _form_after(word, -1) in COORDINATORS:
         return False
-    if _form_after(word, -1) in DO_FORMS or _ends_clause(word):
+    if _is_do_so(word) or _ends_clause(word):
         return True
     return word.head is not None and any(
         child.index < word.index and _relation(child) in ("nsubj", "aux", "cop", "mark", "case")
         for child in word.head.children
+    )
+
+
+def _is_do_so(word: TreeWord) -> bool:
+    """Whether so is the object of do: in doing so, but what can be done so that it works"""
+    verb = word.tree.words[word.index - 1]
+    return verb.form.lower() in DO_FORMS and not any(
+        child.index < verb.index and child.deprel in ("obj", "aux:pass") for child in verb.children
     )
 
 
