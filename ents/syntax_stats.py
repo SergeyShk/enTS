@@ -30,7 +30,7 @@ from anyts.syntax_stats import (
     phrase_len as phrase_len,
     subtree_len as subtree_len,
 )
-from anyts.utils import check_tree_word, fold_form, has_feature, safe_divide, unchecked
+from anyts.utils import check_tree_word, has_feature, safe_divide, unchecked
 
 from .constants import (
     GERUND_PERIPHRASIS_VERBS,
@@ -45,7 +45,14 @@ from .constants import (
     SUBORDINATING_MARKS,
     SYNTAX_STATS_DESC,
 )
-from .utils import _first_conjunct, _takes_word, _takes_words, is_verbal_noun, parse_document
+from .utils import (
+    _first_conjunct,
+    _fold,
+    _takes_word,
+    _takes_words,
+    is_verbal_noun,
+    parse_document,
+)
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -909,7 +916,7 @@ def is_negation(word: TreeWord) -> bool:
     """
     if word.upos in ("CCONJ", "SCONJ"):
         return False
-    return _has_feature(word, "Polarity", "Neg") or fold_form(word.form) in NEGATION_WORDS
+    return _has_feature(word, "Polarity", "Neg") or _fold(word.form) in NEGATION_WORDS
 
 
 @_takes_word

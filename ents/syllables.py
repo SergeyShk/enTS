@@ -59,7 +59,6 @@ BRITISH = (
     (re.compile(r"our(?=(?:|s|ed|ing|able|ites?|ers?|ful|less|ly|y|al(?:ly)?|is[mt]s?)$)"), "or"),
     (re.compile(r"ll(?=(?:ed|ing|ers?|ors?|ous)$)"), "l"),
     (re.compile(r"(?<=en)c(?=es?$)"), "s"),
-    (re.compile(r"(?<=[^n]g)e(?=ing$)"), ""),
 )
 # Old spellings and their modern letters: confest, controul, surprize, musick, fixt
 OLD_SPELLINGS = (
@@ -69,6 +68,10 @@ OLD_SPELLINGS = (
     (re.compile(r"(?<=[aeiou])ck$"), "c"),
     (re.compile(r"(?<=[kpx])t$"), "ed"),
 )
+# Prefixes that stand before a word of the dictionary itself: imprecation has no im- and pre-
+LAST_PREFIXES = frozenset({"en", "im", "in"})
+# Words of in- and im- with the stress on it
+FRONT_STRESSED = re.compile(r"impost|in(dolence|grate|gress|most|rush|step)s?")
 # Endings of an adverb and of its adjective, with the last sounds of the adjective that change:
 # heroically, steadily, tolerably
 ADVERB_ENDINGS = (
@@ -78,6 +81,16 @@ ADVERB_ENDINGS = (
 )
 # Old endings of a verb and their sounds: growest, cometh, grow'st
 OLD_VERB_ENDINGS = (("est", "IH0 S T"), ("eth", "IH0 TH"), ("'st", "S T"))
+# Stems of verbs with another word in -e beside them: can'st is no cane, singeth no singe
+SHORT_VERBS = frozenset(
+    {"bid", "can", "cut", "had", "met", "put", "run", "sat", "sing", "sit", "win"}
+)
+# The last sounds of a past form in -ed
+PAST_SOUNDS = re.compile(r"( [AI]H0)? [DT]$")
+# A stem of a verb in -le
+SYLLABIC_L = re.compile(r"[^aeiouylr]l$")
+# Shortest stem before the ending of an adverb or of an old verb: hest is no he with -est
+MIN_STEM = 2
 # An abbreviation without a vowel letter, with the -s of the plural, and a Roman numeral
 ABBREVIATION = re.compile(r"(?<![^\W_])([B-DF-HJ-NP-TV-XZ]{2,5})(['’]?s)?(?![^\W_])")
 ROMAN_NUMERAL = re.compile(r"[IVXLC]+")
@@ -85,6 +98,7 @@ ROMAN_NUMERAL = re.compile(r"[IVXLC]+")
 TITLES = {
     "dr": "doctor",
     "dr.": "doctor",
+    "drs.": "doctors",
     "gen.": "general",
     "col.": "colonel",
     "capt": "captain",
@@ -171,7 +185,7 @@ def count_syllables(word: str) -> int:
         (Stillman's, Hamas's), a word with a hyphen, a period or a digit is
         the sum of its runs of letters, a run of letters glued to a digit
         (21st, 1990s) has none, a run missing from the dictionary is a word of
-        it with -s, -ed or the old -est and -eth (intuitions, growest), with an
+        it with -s, -ed, -ing or the old -est and -eth (intuitions, growest), with an
         apostrophe for a vowel (confin'd), with a prefix (untamed), with -ly
         (sublimely) or in the British or an old spelling (organise, surprize),
         the compound of two words of it of at least four letters (datasheet)
@@ -328,7 +342,8 @@ def _spell(match: re.Match[str]) -> str:
     key = letters.lower()
     if key in TITLES or key in _cmudict() or ROMAN_NUMERAL.fullmatch(letters):
         return match.group()
-    return ".".join(letters) + ending
+    # The last period tells PS from the plural of P
+    return ".".join(letters) + (ending or ".")
 
 
 @lru_cache(maxsize=CACHE_SIZE)
@@ -386,9 +401,8 @@ def _derive(run: str, start: int) -> list[Part] | None:
     end = start + len(run)
     if phones := _restore(run):
         return [Part(start, end, phones)]
-    # A form of a word of the dictionary: intuitions, affectioned, PhDs
-    if word.endswith("s") and not word.endswith("ss") and (base := _look_up(word[:-1])):
-        return [Part(start, end, _add_s(base))]
+    if phones := _look_up_form(word):
+        return [Part(start, end, phones)]
     if not _nuclei(word):
         return []
     if phones := _look_up_variant(word) or _look_up_old_verb(run):
@@ -397,8 +411,6 @@ def _derive(run: str, start: int) -> list[Part] | None:
         adverb, preposition = (str(_look_up(part)) for part in match.groups())
         middle = start + match.end(1)
         return [Part(start, middle, adverb.replace("1", "2")), Part(middle, end, preposition)]
-    if run.endswith(("'d", "ed")) and (base := _past_base(run)):
-        return [Part(start, end, _add_ed(base))]
     best = None
     # The ending of a verb in -ish is no shed: ravished
     splits = 0 if word.endswith("ished") else len(word) - MIN_COMPOUND_PART + 1
@@ -427,9 +439,69 @@ def _has_free_stress(key: str) -> bool:
     return WORD_PARTS.fullmatch(word) is not None and _derive(word, 0) is None
 
 
-def _look_up_variant(word: str) -> str | None:
+def _look_up_form(word: str) -> str | None:
+    """The sounds of a word of the dictionary with -s, -ed or -ing: intuitions, furies, envied"""
+    if word.endswith("s") and not word.endswith("ss"):
+        base = _look_up(word[:-1])
+        if base is None and word.endswith("ies"):
+            base = _look_up(f"{word[:-3]}y")
+        elif base is None and word.endswith("es"):
+            base = _look_up(word[:-2])
+            if base and word[-3] != "o" and base.split()[-1] not in SIBILANT_PHONES:
+                return None
+        return _add_s(base) if base else None
+    if word.endswith("ed") and not VOWELS.isdisjoint(word[:-2]):
+        base = _look_up_stem(word[:-2])
+        return _add_ed(base) if base else None
+    if word.endswith("ing") and not VOWELS.isdisjoint(word[:-3]):
+        stem = word[:-3]
+        base = _look_up(stem) if stem.endswith("e") else _look_up_verb(stem)
+        if base and SYLLABIC_L.search(stem):
+            # Handle, but handling
+            base = base.replace(" AH0 L", " L")
+        return f"{base} IH0 NG" if base else None
+    return None
+
+
+def _look_up_verb(stem: str) -> str | None:
+    """The sounds of the verb of the dictionary before -ing and the old endings: those of its past
+    form, for the word itself may be a noun (present)"""
+    base = _look_up_stem(stem)
+    past = PAST_SOUNDS.sub("", _look_up(f"{stem}ed") or "")
+    lengths = {
+        len(phones.translate(_NO_PHONES))
+        for phones in (base, _look_up(stem))
+        if phones is not None
+    }
+    # Not the name Sayed for say
+    return past if past and len(past.translate(_NO_PHONES)) in lengths else base
+
+
+def _look_up_stem(stem: str) -> str | None:
+    """The sounds of the word of the dictionary before -ed: reveng(ed), mason(ed), envi(ed),
+    fre(ed)"""
+    if stem.endswith("ee"):
+        return _look_up(stem)
+    if stem.endswith("e"):
+        return _look_up(f"{stem}e")
+    if stem.endswith("i"):
+        return _look_up(f"{stem[:-1]}y")
+    base, silent = _look_up(stem), _look_up(f"{stem}e")
+    if stem[-1:] == stem[-2:-1]:
+        short = _look_up(stem[:-1])
+        # The verb revel, not the name Revell
+        if stem.endswith("ll") and short and short.translate(_NO_PHONES).endswith("0"):
+            return short
+        return base or short or silent
+    # An unstressed vowel or two letters of a vowel before the ending go with a base without -e
+    if base and (base.translate(_NO_PHONES).endswith("0") or LONG_VOWEL.search(stem)):
+        return base
+    return silent or base
+
+
+def _look_up_variant(word: str, *, has_prefix: bool = True) -> str | None:
     """The sounds of a word of the dictionary in the British or an old spelling, with -ly or with a
-    prefix"""
+    prefix, has_prefix off for the word after one of LAST_PREFIXES"""
     for british, american in BRITISH:
         spelling = british.sub(american, word)
         phones = _look_up(spelling) if spelling != word else None
@@ -440,18 +512,29 @@ def _look_up_variant(word: str) -> str | None:
         spelling = old.sub(modern, word)
         if spelling == word:
             continue
+        if modern == "ed" and (base := _look_up(word[:-1])):
+            # Stript is stripped, not striped
+            return _add_ed(base)
         # Owest is no past of owes
-        phones = _look_up(spelling) or (None if modern == "ssed" else _look_up_past(spelling))
+        phones = _look_up(spelling) or (None if modern == "ssed" else _look_up_form(spelling))
         if phones:
             return phones
     if phones := _look_up_adverb(word):
         return phones
-    for prefix, sounds in PREFIXES.items():
+    for prefix, sounds in PREFIXES.items() if has_prefix else ():
         base = word.removeprefix(prefix)
         if MIN_PREFIXED_PART <= len(base) < len(word):
-            phones = _look_up(base) or _look_up_variant(base)
+            phones = (
+                _look_up(base)
+                or _look_up_form(base)
+                or _look_up_variant(base, has_prefix=prefix not in LAST_PREFIXES)
+            )
+            if phones and FRONT_STRESSED.fullmatch(word):
+                return f"{sounds.replace('0', '1')} {phones.replace('1', '2')}"
             if phones:
-                return f"{sounds} {phones}"
+                # One sound for the two letters of immodest
+                is_double = prefix in LAST_PREFIXES and base[0] == prefix[-1]
+                return f"{sounds.rpartition(' ')[0] if is_double else sounds} {phones}"
     return None
 
 
@@ -460,26 +543,23 @@ def _look_up_old_verb(run: str) -> str | None:
     for ending, sounds in OLD_VERB_ENDINGS:
         if run.endswith(ending):
             stem = run.removesuffix(ending)
-            if stem.endswith("e"):
-                # seest, see'st
-                base = _look_up(f"{stem}e") or _look_up(stem)
-            elif stem.endswith("i"):
-                base = _look_up(f"{stem[:-1]}y")
+            if len(stem) < MIN_STEM:
+                return None
+            if stem in SHORT_VERBS:
+                base = _look_up(stem)
             else:
-                base = _past_base(f"{stem}ed")
+                # Love'st
+                base = _look_up_verb(stem) or (_look_up(stem) if stem.endswith("e") else None)
             return f"{base} {sounds}" if base else None
     return None
-
-
-def _look_up_past(word: str) -> str | None:
-    base = _past_base(word) if word.endswith("ed") else None
-    return _add_ed(base) if base else None
 
 
 def _look_up_adverb(word: str) -> str | None:
     """The sounds of an adverb in -ly by its adjective: sublimely, tolerably"""
     # The ending -edly has a syllable more than -ed: supposedly
-    if not word.endswith("ly") or (word.endswith("edly") and word[-5] not in "td"):
+    if len(word) < MIN_STEM + 2 or not word.endswith("ly"):
+        return None
+    if word.endswith("edly") and word[-5:-4] not in ("t", "d"):
         return None
     for ending, letters, last, sounds in ADVERB_ENDINGS:
         if word.endswith(ending):
@@ -534,24 +614,12 @@ def _restore(run: str) -> str | None:
     return None
 
 
-def _past_base(run: str) -> str | None:
-    """The sounds of the word of the dictionary under a past form: reveng(e)d, mason(ed)"""
-    if run.endswith("eed"):
-        return None
-    stem = run[:-2]
-    base, silent = _look_up(stem), _look_up(f"{stem}e")
-    if stem[-1:] == stem[-2:-1]:
-        return base or _look_up(stem[:-1]) or silent
-    # An unstressed vowel or two letters of a vowel before the ending go with a base without -e
-    if base and (base.translate(_NO_PHONES).endswith("0") or LONG_VOWEL.search(stem)):
-        return base
-    return silent or base
-
-
 def _past_stem(run: str) -> str:
-    """A past form with 'd without its ending, a y after a consonant as i: descri(ed)"""
+    """A past form with 'd without its ending, a y after a consonant as i: descri(ed), lov(ed)"""
     if run.endswith("y'd") and run[-4:-3] not in VOWELS:
         return f"{run[:-3]}i"
+    if run.endswith("e'd") and run[-4:-3] != "e":
+        return run[:-3]
     return run[:-2]
 
 

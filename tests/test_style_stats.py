@@ -86,6 +86,7 @@ def test_words_extractor():
         ("And", True),
         ("don't", True),
         ("don’t", True),
+        ("af\u00adter", True),
         ("however", True),
         ("Moreover", True),
         ("finally", False),
@@ -230,7 +231,7 @@ def test_parentheticals_of_words():
     assert find_parentheticals(words) == [(0, 2), (4, 5), (7, 10)]
     assert find_parentheticals([*words, "of"]) == [(0, 2), (4, 5)]
     assert calc_parentheticals(words) == pytest.approx(30)
-    assert is_parenthetical("However")
+    assert is_parenthetical("However") and is_parenthetical("how\u00adever")
     assert not is_parenthetical("finally")
     assert StyleStats(RIDDLE).is_parenthetical("However")
     with pytest.raises(SourceTypeError):

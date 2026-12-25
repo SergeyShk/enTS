@@ -4,7 +4,9 @@ from ents.exceptions import SourceTypeError
 from ents.syllables import (
     STRESS_TYPES,
     _cmudict,
+    _key,
     _nuclei,
+    _pronounce,
     _rule_stress,
     count_syllables,
     stress_type,
@@ -56,44 +58,85 @@ WORDS = [
     # Suffixes that are words of the dictionary make no compound
     ("capering", 3, [0], 0),
     ("harbours", 2, [0], 0),
-    # The u of qu is no vowel
-    ("quoits", 1, [0], 0),
     # A word of the dictionary with -s
     ("intuitions", 4, [0, 2], 2),
     # The spelling rule
     ("gamification", 5, [3], 3),
     ("brexiteer", 3, [2], 2),
-    ("mansplaining", 3, [0], 0),
-    # Adverbs by their adjectives
-    ("sublimely", 3, [1], 1),
-    ("tolerably", 4, [0], 0),
-    ("steadily", 3, [0], 0),
-    ("heroically", 4, [0, 1], 1),
-    ("supposedly", 4, [1], 1),
-    # Old spellings
-    ("confest", 2, [1], 1),
-    ("drest", 1, [0], 0),
-    ("controul", 2, [1], 1),
-    ("surprized", 2, [1], 1),
-    ("musick", 2, [0], 0),
-    ("dropt", 1, [0], 0),
-    # Old endings of a verb
-    ("growest", 2, [0], 0),
-    ("owest", 2, [0], 0),
-    ("seest", 2, [0], 0),
-    ("carrieth", 3, [0], 0),
-    ("grow'st", 1, [0], 0),
+    ("mansplaining", 3, [0, 1], 0),
     # Capitals without a vowel letter, no Roman numerals
     ("NHS", 3, [0, 1, 2], 2),
     ("MPs", 2, [0, 1], 1),
     ("NHS’s", 4, [0, 1, 2], 2),
     ("non-WTC", 6, [0, 1, 4, 5], 5),
     ("PhDs", 3, [0, 1, 2], 2),
+    ("PS", 2, [0, 1], 1),
     ("XX", 0, [], None),
     # No vowels
     ("hmpf", 0, [], None),
     ("hmm", 0, [], None),
     ("", 0, [], None),
+]
+
+# Words missing from the dictionary read by its words
+SOUNDS = [
+    # Forms in -s, -ed and -ing
+    ("furies", "F Y UH1 R IY0 Z"),
+    ("reproaches", "R IY0 P R OW1 CH IH0 Z"),
+    ("smites", "S M AY1 T S"),
+    ("envied", "EH1 N V IY0 D"),
+    ("modelled", "M AA1 D AH0 L D"),
+    ("clasping", "K L AE1 S P IH0 NG"),
+    ("singeing", "S IH1 N JH IH0 NG"),
+    ("quarrelling", "K W AO1 R AH0 L IH0 NG"),
+    ("jingling", "JH IH1 NG G L IH0 NG"),
+    # The verb, not the adjective
+    ("intimating", "IH1 N T AH0 M EY2 T IH0 NG"),
+    ("love'd", "L AH1 V D"),
+    ("sted", "S T EH1 D"),
+    ("fing", "F IH1 NG"),
+    # Old and British spellings
+    ("confest", "K AH0 N F EH1 S T"),
+    ("controul", "K AH0 N T R OW1 L"),
+    ("surprized", "S ER0 P R AY1 Z D"),
+    ("majestick", "M AH0 JH EH1 S T IH0 K"),
+    ("stript", "S T R IH1 P T"),
+    ("unmixt", "AH0 N M IH1 K S T"),
+    # Adverbs by their adjectives
+    ("mystically", "M IH1 S T IH0 K L IY0"),
+    ("worthily", "W ER1 DH AH0 L IY0"),
+    ("tolerably", "T AA1 L ER0 AH0 B L IY0"),
+    ("sublimely", "S AH0 B L AY1 M L IY0"),
+    ("fearfully", "F IH1 R F AH0 L IY0"),
+    ("designedly", "D EH0 Z IH1 N AH0 D L IY0"),
+    ("mark-edly", "M AA2 R K EH1 D L IY0"),
+    # Prefixes
+    ("entreat", "EH0 N T R IY1 T"),
+    ("imploy", "IH0 M P L OY1"),
+    ("immodest", "IH0 M AA1 D AH0 S T"),
+    ("inhere", "IH0 N HH IY1 R"),
+    ("inmost", "IH1 N M OW2 S T"),
+    ("indolence", "IH1 N D OW2 L AH0 N S"),
+    ("transmute", "T R AE0 N Z M Y UW1 T"),
+    ("withholden", "W IH0 DH HH OW1 L D AH0 N"),
+    ("unwonted", "AH0 N W OW1 N T IH0 D"),
+    # No en- and vies, im- and aged, im- and pre-
+    ("envies", "EH1 N V IY0 Z"),
+    ("imaged", "IH1 M AH0 JH D"),
+    ("imprecation", "IH0 M P R AH0 K EY1 SH AH0 N"),
+    # Old endings of a verb
+    ("comest", "K AH1 M IH0 S T"),
+    ("owest", "OW1 IH0 S T"),
+    ("sayest", "S EY1 IH0 S T"),
+    ("uniteth", "Y UW0 N AY1 T IH0 TH"),
+    ("love'st", "L AH1 V S T"),
+    ("liveth", "L IH1 V IH0 TH"),
+    ("singeth", "S IH1 NG IH0 TH"),
+    ("can'st", "K AE1 N S T"),
+    ("hest", "HH EH1 S T"),
+    # Titles
+    ("Drs.", "D AA1 K T ER0 Z"),
+    ("LT", "L UW0 T EH1 N AH0 N T"),
 ]
 
 # Words of the dictionary counted by the spelling rule alone
@@ -165,6 +208,11 @@ def test_words(word, syllables, stresses, main):
     assert count_syllables(word) == syllables
     assert word_stresses(word) == stresses
     assert word_stress(word) == main
+
+
+@pytest.mark.parametrize(("word", "sounds"), SOUNDS)
+def test_sounds(word, sounds):
+    assert " ".join(part.phones for part in _pronounce(_key(word))) == sounds
 
 
 @pytest.mark.parametrize(("word", "syllables"), RULE_WORDS)

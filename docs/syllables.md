@@ -15,7 +15,7 @@ The number of vowels in the pronunciation of a word. A word missing from the dic
 | a possessive | the base, with a syllable more after a sibilant | Stillman's - 2, Hamas's - 3 |
 | a word with a hyphen or a period | the sum of its runs of letters | COVID-19 - 2, xml-based - 4 |
 | letters glued to a digit | no syllables | 21st, 1990s - 0 |
-| a word of the dictionary with `-s` or `-ed` | the word, with a syllable more after a sibilant or after `t` and `d` | intuitions - 4, affectioned - 3 |
+| a word of the dictionary with `-s`, `-ed` or `-ing` | the word, with a syllable more for `-ing`, for `-s` after a sibilant and for `-ed` after `t` and `d` | intuitions - 4, affectioned - 3, clasping - 2 |
 | a verb with the old `-est` or `-eth` | the verb with a syllable | growest - 2 |
 | an apostrophe for a vowel, as in verse | the word of the dictionary without the vowel | heav'n - 1, confin'd - 2 |
 | an `e` with an accent in `-èd` | a syllable | fixèd - 2 |
@@ -108,7 +108,7 @@ A form or a variant of a word of the dictionary ([above](#count_syllables)) keep
 | `-ee`, `-eer`, `-ese`, `-ette`, `-esque`, `-ique`, `-oon` and the like | the last syllable | brex-i-**teer** |
 | any other | the third syllable from the end, the first one of a shorter word | **man**-splai-ning |
 
-The stress of a word missing from the dictionary is right in 80% of cases, as measured on a held-out fifth of the dictionary.
+The stress of a word missing from the dictionary is right in 81% of cases, as measured on a held-out fifth of the dictionary.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

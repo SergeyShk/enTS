@@ -12,6 +12,7 @@ from ents.exceptions import ParameterError, SourceError, SourceTypeError
 from ents.utils import get_document
 from ents.verse_stats import (
     ELISION,
+    FREE,
     PATTERN_STRESSED,
     _ending,
     _fit,
@@ -75,7 +76,7 @@ Two Owls and a Hen,
 Four Larks and a Wren,
 Have all built their nests in my beard!'"""
 # Walt Whitman, Song of Myself
-FREE = """I celebrate myself, and sing myself,
+FREE_VERSE = """I celebrate myself, and sing myself,
 And what I assume you shall assume,
 For every atom belonging to me as good belongs to you.
 
@@ -279,7 +280,7 @@ def test_raven():
 
 def test_no_meter():
     """Free verse, the paragraphs of prose and a text too short"""
-    vs = VerseStats(FREE)
+    vs = VerseStats(FREE_VERSE)
     assert vs.meter is None
     assert vs.n_feet is None
     assert vs.c_feet == {}
@@ -515,6 +516,32 @@ def test_free_stress():
     assert nfc(vs.accentuate()) == (
         "The présent dáy is hére to stáy,\nAnd wé presént it on the wáy."
     )
+    # It is no evidence against a meter
+    vs = VerseStats(
+        "Little Miss Muffet\nSat on a tuffet,\nEating her curds and whey;\n"
+        "There came a big spider,\nWho sat down beside her\n"
+        "And frightened Miss Muffet away."
+    )
+    assert vs.meter == "dactylic"
+
+
+@pytest.mark.parametrize(
+    ("word", "is_free"),
+    [
+        ("present", True),
+        ("present's", True),
+        # Missing from the dictionary and from its words
+        ("tuffet", True),
+        ("scorning", False),
+        ("water", False),
+        # Another pronunciation of another number of syllables
+        ("dossier", False),
+        # A weak word
+        ("into", False),
+    ],
+)
+def test_words_of_free_stress(word, is_free):
+    assert (FREE in _read_word(word).kinds) is is_free
 
 
 def test_elision_in_the_inverted_foot():

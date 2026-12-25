@@ -306,6 +306,7 @@ def test_negations():
     text = "Nobody knows, and he doesn’t say no or not. Neither he nor she ever came."
     negations = found(text, is_negation)
     assert negations == ["Nobody", "n’t", "no", "not"]
+    assert found("I saw no\u00adbody.", is_negation) == ["no\u00adbody"]
     assert SyntaxStats(text).negations_per_sent == len(negations) / 2
 
 

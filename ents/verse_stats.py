@@ -74,8 +74,8 @@ ARTICLE, PROCLITIC, WEAK, SINGLE, PRIMARY, WEAK_PRIMARY, SECONDARY, NEXT, APART,
 STRESSED_KINDS = frozenset({SINGLE, PRIMARY, SECONDARY})
 WEAK_KINDS = frozenset({WEAK, WEAK_PRIMARY, FREE})
 # Costs of a syllable of a kind on an ictus and off it
-ICTUS_COSTS = (2.5, 0.8, 0.8, 0.0, 0.0, 0.3, 0.3, 2.0, 1.0, 0.3)
-WEAK_COSTS = (0.0, 0.0, 0.0, 1.0, 4.0, 2.0, 1.0, 0.0, 0.0, 1.0)
+ICTUS_COSTS = (2.5, 0.8, 0.8, 0.0, 0.0, 0.3, 0.3, 2.0, 1.0, 0.0)
+WEAK_COSTS = (0.0, 0.0, 0.0, 1.0, 4.0, 2.0, 1.0, 0.0, 0.0, 0.2)
 # Costs of the syllables before the first ictus, between two and after the last one by meter
 UPBEAT_COSTS = {
     "iambic": {1: 0.0, 0: 2.5, 2: 2.5},

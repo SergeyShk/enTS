@@ -41,6 +41,9 @@ if TYPE_CHECKING:
 
 CONNECTORS_FILE = Path(__file__).parent / "resources" / "connectors.tsv"
 CLOSING_QUOTES = frozenset("\"'”’")
+COORDINATORS = frozenset({"and", "or", "but", "&"})
+# Beginnings of the subject after an auxiliary: so did the price, but he was ill and so was sent home
+NOMINALS = frozenset({"DET", "NOUN", "NUM", "PRON", "PROPN"})
 
 
 class WordInfo(NamedTuple):
@@ -429,7 +432,11 @@ def is_connector_blocked(word: TreeWord) -> bool:
         )
     if form == "indeed":
         # Very well indeed
-        return _follows_word(word) and _ends_phrase(word)
+        return (
+            _follows_word(word)
+            and _form_after(word, -1) not in COORDINATORS
+            and _ends_phrase(word)
+        )
     if form == "thus":
         # He speaks thus
         return _is_after_head(word)
@@ -475,28 +482,48 @@ def _ends_clause(word: TreeWord) -> bool:
 
 def _is_inside_clause(word: TreeWord) -> bool:
     """Whether so stands inside its clause and opens none: it so fell out, to do so"""
-    if not _follows_word(word) or _form_after(word, -1) in ("and", "or", "but", "&"):
+    if not _follows_word(word) or _form_after(word, -1) in COORDINATORS:
         return False
     return _ends_clause(word) or (
         word.head is not None
         and any(
-            child.index < word.index
-            and _relation(child) in ("nsubj", "csubj", "aux", "cop", "mark", "case", "det")
+            child.index < word.index and _relation(child) in ("nsubj", "aux", "cop", "mark")
             for child in word.head.children
         )
     )
 
 
 def _stands_for_clause(word: TreeWord) -> bool:
-    """Whether so stands for the clause before: so did I, so it was"""
-    first, second = word.tree.words[word.index + 1 : word.index + 3] or (None, None)
+    """Whether so stands for the clause before: so did I, so did the price, so it was"""
+    words = word.tree.words[word.index + 1 : word.index + 3]
+    if len(words) < 2:
+        return False
+    first, second = words
+    if first.upos == "AUX":
+        return second.upos in NOMINALS and not _opens_question(word, first)
+    # He asked me to leave, so I did
     return (
-        first is not None
-        and second is not None
-        and {first.upos, second.upos} == {"AUX", "PRON"}
-        and _ends_phrase(second)
-        and (first.upos == "AUX" or _ends_clause(second))
+        first.upos == "PRON"
+        and second.upos == "AUX"
+        and _opens_sentence(word)
+        and _ends_clause(second)
     )
+
+
+def _opens_question(word: TreeWord, auxiliary: TreeWord) -> bool:
+    """Whether so and an auxiliary open a clause with a predicate of its own: so did he come?"""
+    head = word.head
+    return (
+        head is not None
+        and head is not auxiliary
+        and any(_relation(child) == "nsubj" for child in head.children)
+    )
+
+
+def _opens_sentence(word: TreeWord) -> bool:
+    """Whether nothing but marks stands in the sentence before a word"""
+    sentence = word.tree.sentences[word.sentence]
+    return all(before.upos == "PUNCT" for before in sentence[: word.index - sentence[0].index])
 
 
 def _is_after_head(word: TreeWord) -> bool:

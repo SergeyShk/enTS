@@ -149,8 +149,8 @@ def keyness(
         if context is None and lemmatize and not isinstance(target, Mapping):
             context = _target_tags(_target_texts(target))
         reference = _frequency_reference(reference, context, lemmatize=lemmatize)
-        if not is_text:
-            # A list of words keeps the possessive in its word, the dictionary counts it apart
+        if not (is_text or _counts_possessive(target)):
+            # Such words keep the possessive in them, the dictionary counts it apart
             counts = {key: count for key, count in reference.counts.items() if key != "'s"}
             reference = reference._replace(counts=counts)
     return anyts.corpus.keyness(
@@ -177,6 +177,14 @@ def _text_words(text: str, *, split: bool) -> tuple[tuple[str, ...], tuple[str, 
         tuple(token.text for token in tokens),
         tuple(token.words[0].upos or "" for token in tokens),
     )
+
+
+def _counts_possessive(
+    target: Mapping[str, int] | Sequence[str] | Sequence[Sequence[str]],
+) -> bool:
+    """Whether a target has the possessive as a word, as the text and the words of a Document do"""
+    texts = (target,) if isinstance(target, Mapping) else _target_texts(target)
+    return any(mark in text for text in texts for mark in ("'s", "’s"))
 
 
 def _target_texts(target: Sequence[str] | Sequence[Sequence[str]]) -> tuple[tuple[str, ...], ...]:

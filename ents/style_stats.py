@@ -358,7 +358,7 @@ def is_stopword(word: str) -> bool:
         (True, True, False)
     """
     check_word(word)
-    return fold_form(word) in STOPWORD_FORMS
+    return _fold(word) in STOPWORD_FORMS
 
 
 def is_parenthetical(word: str) -> bool:
@@ -380,7 +380,7 @@ def is_parenthetical(word: str) -> bool:
         SourceTypeError: If the word is not a string
     """
     check_word(word)
-    return fold_form(word) in PARENTHETICAL_WORDS
+    return _fold(word) in PARENTHETICAL_WORDS
 
 
 def calc_verbal_nouns(nouns: Sequence[str]) -> float:
