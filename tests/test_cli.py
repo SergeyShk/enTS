@@ -96,6 +96,8 @@ def test_a_report_is_analyzed_once(monkeypatch, text_file):
     analyzer = _get_morph_analyzer()
 
     class Spy:
+        analyze = analyzer.analyze
+
         def annotate(self, document):
             calls.append(document)
             return analyzer.annotate(document)

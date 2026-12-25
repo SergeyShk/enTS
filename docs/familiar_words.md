@@ -19,7 +19,7 @@ Finds the words outside a list of familiar words by the rules of Dale and Chall,
 | a number | `1947`, `3rd` | |
 | a word with a hyphen | both parts are in the list | |
 
-The words the list has itself are familiar whatever the rules say (`geese`, `owner`, `golden`). The article counts a word with a hyphen as one; here its parts are words of their own when anySeg splits it (`bottle-fed`).
+The words the list has itself are familiar whatever the rules say (`geese`, `owner`, `golden`), and so are their British spellings (`colour`, `grey`). The article counts a word with a hyphen as one; here its parts are words of their own when anySeg splits it (`bottle-fed`).
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
@@ -55,7 +55,7 @@ Raises:
 load_dale_list(*, size=3000)
 ```
 
-Loads a list in lower case: 3000 words known in reading to at least 80% of the pupils of the fourth grade (1948) or 769 easy words (1931). The words are those of the articles, which are in the public domain in the United States.
+Loads a list in lower case: the 2943 entries of the list of 3000 words known in reading to at least 80% of the pupils of the fourth grade (1948) or 769 easy words (1931). The words are those of the articles, which are in the public domain in the United States.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

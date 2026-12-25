@@ -37,6 +37,7 @@ from .syllables import (
     Part,
     _divide_parts,
     _full_forms,
+    _has_free_stress,
     _key,
     _plain,
     _pronounce,
@@ -67,13 +68,14 @@ PATTERN_UNSTRESSED = "-"
 ELISION = "‿"
 # Kinds of a syllable by its stress in the word: an article, a word without stress, a word
 # stressed on an ictus alone, a word of one syllable, the primary stress of a longer word and of
-# a weak one, the secondary stress, an unstressed syllable next to a stressed one and apart from it
-ARTICLE, PROCLITIC, WEAK, SINGLE, PRIMARY, WEAK_PRIMARY, SECONDARY, NEXT, APART = range(9)
+# a weak one, the secondary stress, an unstressed syllable next to a stressed one and apart from it,
+# a syllable of a word whose stress is not certain
+ARTICLE, PROCLITIC, WEAK, SINGLE, PRIMARY, WEAK_PRIMARY, SECONDARY, NEXT, APART, FREE = range(10)
 STRESSED_KINDS = frozenset({SINGLE, PRIMARY, SECONDARY})
-WEAK_KINDS = frozenset({WEAK, WEAK_PRIMARY})
+WEAK_KINDS = frozenset({WEAK, WEAK_PRIMARY, FREE})
 # Costs of a syllable of a kind on an ictus and off it
-ICTUS_COSTS = (2.5, 0.8, 0.8, 0.0, 0.0, 0.3, 0.3, 2.0, 1.0)
-WEAK_COSTS = (0.0, 0.0, 0.0, 1.0, 4.0, 2.0, 1.0, 0.0, 0.0)
+ICTUS_COSTS = (2.5, 0.8, 0.8, 0.0, 0.0, 0.3, 0.3, 2.0, 1.0, 0.0)
+WEAK_COSTS = (0.0, 0.0, 0.0, 1.0, 4.0, 2.0, 1.0, 0.0, 0.0, 0.2)
 # Costs of the syllables before the first ictus, between two and after the last one by meter
 UPBEAT_COSTS = {
     "iambic": {1: 0.0, 0: 2.5, 2: 2.5},
@@ -100,6 +102,8 @@ ELISION_COST = 0.7
 MAX_GAP = 5
 # An inverted foot at the start of an iambic line, after a pause and elsewhere
 INVERSION_COSTS = (1.2, 2.0, 3.5)
+# An elision in an inverted foot at the start of a line
+INVERSION_ELISION_COST = 1.5
 # A line of another number of feet than the lines of its place in the stanzas
 FEET_COST = 2.0
 FEET_SHARE = 2 / 3
@@ -470,6 +474,8 @@ def _read_word(word: str) -> _Reading:
         else:
             kind = NEXT if {"1", "2"} & {*marks[max(index - 1, 0) : index + 2]} else APART
         kinds.append(kind)
+    if len(kinds) == 2 and not is_weak and _has_free_stress(key):
+        kinds = [FREE, FREE]
     phones = [own for _, own in syllables]
     joins = {
         index
@@ -630,7 +636,11 @@ def _fit(line: _Line, meter: str, n_feet: int | None = None) -> _Scansion:
                     is_irregular = False
                     cost -= gaps[2]
                     if state.inverts == 1:
-                        cost += INVERSION_COSTS[0] - UPBEAT_COSTS[meter][0]
+                        cost += (
+                            INVERSION_COSTS[0]
+                            - UPBEAT_COSTS[meter][0]
+                            + INVERSION_ELISION_COST * n
+                        )
                     else:
                         cost += INVERSION_COSTS[1 if last in line.pauses else 2] - gaps[0]
                 add(

@@ -373,12 +373,12 @@ The medians of the two formulas by genre in the treebank [UD English GUM](https:
 
 | Genre | `p_unfamiliar_3000` | `dale_chall` | `p_unfamiliar_769` | `spache` |
 | :---- | -----: | -----: | -----: | -----: |
-| Conversation | 0.11 | 5.74 | 0.19 | 3.31 |
+| Conversation | 0.11 | 5.74 | 0.19 | 3.32 |
 | Fiction | 0.12 | 6.20 | 0.23 | 5.06 |
 | How-to guides | 0.17 | 7.06 | 0.28 | 5.19 |
-| Interviews | 0.20 | 7.61 | 0.26 | 5.37 |
+| Interviews | 0.21 | 7.64 | 0.26 | 5.40 |
 | News | 0.24 | 8.30 | 0.33 | 6.52 |
-| Academic | 0.35 | 10.21 | 0.42 | 7.86 |
+| Academic | 0.35 | 10.21 | 0.42 | 7.85 |
 
 Source: Dale, E., Chall, J. S. A formula for predicting readability. *Educational Research Bulletin*, 27(1), 1948.
 

@@ -553,7 +553,7 @@ More in the [documentation](https://sergeyshk.github.io/enTS/corpus/keyness/).
 
 <br>
 
-*   [english_literature](https://sergeyshk.github.io/enTS/datasets/englishliterature/) - English-language literature in the public domain: 200 works by 125 authors from England, Scotland, Ireland, the United States, Australia and Canada, from the 1590s to the 1920s, in prose, poems, drama and publicism
+*   [english_literature](https://sergeyshk.github.io/enTS/datasets/englishliterature/) - English-language literature in the public domain: 200 works by 125 authors from England, Scotland, Ireland, the United States, Australia and Canada, from the 1590s to the 1920s, in prose, poems, drama and nonfiction
 *   [eighteenth_century_poetry](https://sergeyshk.github.io/enTS/datasets/eighteenthcenturypoetry/) - 3,720 poems of the Eighteenth-Century Poetry Archive (ECPA) with the meter, the rhyme scheme and the tags of the stanza and the genre given by its editor (CC BY-SA 4.0)
 *   [one_stop_english](https://sergeyshk.github.io/enTS/datasets/onestopenglish/) - the OneStopEnglish corpus: 186 newspaper articles, each rewritten for elementary, intermediate and advanced learners of English (CC BY-SA 4.0)
 *   [freq_dict](https://sergeyshk.github.io/enTS/datasets/freqdict/) - a frequency dictionary of 90,359 English lemmas from the books of Google Books Ngram of 1980-2019: ipm, range and Juilland's D over the years, the number of books and the part of speech (CC BY 3.0)

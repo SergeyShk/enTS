@@ -16,7 +16,7 @@ from anyts.corpus.keyness import (
     calc_p_value as calc_p_value,
     check_keyness_params as check_keyness_params,
 )
-from anyts.utils import fold_form, has_words
+from anyts.utils import has_words
 
 from ..datasets.freq_dict import (
     _SAME_LEMMA,
@@ -28,7 +28,7 @@ from ..datasets.freq_dict import (
 )
 from ..exceptions import ParameterError
 from ..lexical_stats import _dictionary_lemma
-from ..utils import _annotated, _get_morph_analyzer
+from ..utils import _annotated, _fold, _get_morph_analyzer
 
 # A lemma rarer than this in ipm may be a wrong analysis of a word without context
 _RARE_IPM = 1.0
@@ -126,6 +126,7 @@ def keyness(
         [('cat', 2.77)]
     """
     context: dict[tuple[str, ...], tuple[str, ...]] | None = None
+    is_text = isinstance(target, str)
     if isinstance(target, str):
         words, tags = _text_words(target, split=isinstance(reference, FreqDict))
         context = {words: tags}
@@ -148,6 +149,10 @@ def keyness(
         if context is None and lemmatize and not isinstance(target, Mapping):
             context = _target_tags(_target_texts(target))
         reference = _frequency_reference(reference, context, lemmatize=lemmatize)
+        if not (is_text or _counts_possessive(target)):
+            # Such words keep the possessive in them, the dictionary counts it apart
+            counts = {key: count for key, count in reference.counts.items() if key != "'s"}
+            reference = reference._replace(counts=counts)
     return anyts.corpus.keyness(
         target,
         reference,
@@ -172,6 +177,14 @@ def _text_words(text: str, *, split: bool) -> tuple[tuple[str, ...], tuple[str, 
         tuple(token.text for token in tokens),
         tuple(token.words[0].upos or "" for token in tokens),
     )
+
+
+def _counts_possessive(
+    target: Mapping[str, int] | Sequence[str] | Sequence[Sequence[str]],
+) -> bool:
+    """Whether a target has the possessive as a word, as the text and the words of a Document do"""
+    texts = (target,) if isinstance(target, Mapping) else _target_texts(target)
+    return any(mark in text for text in texts for mark in ("'s", "’s"))
 
 
 def _target_texts(target: Sequence[str] | Sequence[Sequence[str]]) -> tuple[tuple[str, ...], ...]:
@@ -265,5 +278,5 @@ def _is_dictionary_word(word: str) -> bool:
 
 def _dictionary_form(word: str) -> str:
     """A form or a lemma as the frequency dictionary writes it (Mr. - mr, her - she)"""
-    form = _without_period(fold_form(word).replace("’", "'"))
+    form = _without_period(_fold(word))
     return _SAME_LEMMA.get(form, form)

@@ -1764,7 +1764,7 @@ WORKS = [
     (
         "thomas-hobbes_leviathan",
         "5fdabd041af5e0d4b8e2cb20184658367738fe7f",
-        "publicism",
+        "nonfiction",
         "hobbes",
         "Leviathan",
         1651,
@@ -1774,7 +1774,7 @@ WORKS = [
     (
         "john-locke_two-treatises-of-government",
         "c284d67f7ce2078f91c3a58b2f5780c411fc1a6c",
-        "publicism",
+        "nonfiction",
         "locke",
         "Two Treatises of Government",
         1689,
@@ -1784,7 +1784,7 @@ WORKS = [
     (
         "david-hume_an-enquiry-concerning-human-understanding",
         "13d5bae33919925dbbafbb81debc18bcaf6dbb49",
-        "publicism",
+        "nonfiction",
         "hume",
         "An Enquiry Concerning Human Understanding",
         1748,
@@ -1794,7 +1794,7 @@ WORKS = [
     (
         "edmund-burke_reflections-on-the-revolution-in-france",
         "72c574a8fa507eaaadb3fcf2b22fd6b2f0f597fd",
-        "publicism",
+        "nonfiction",
         "burke",
         "Reflections on the Revolution in France",
         1790,
@@ -1804,7 +1804,7 @@ WORKS = [
     (
         "thomas-paine_the-rights-of-man",
         "545abe3bc6048f7827093e9f97e325be9b1e0544",
-        "publicism",
+        "nonfiction",
         "paine",
         "The Rights of Man",
         1791,
@@ -1814,7 +1814,7 @@ WORKS = [
     (
         "mary-wollstonecraft_a-vindication-of-the-rights-of-woman",
         "987973f20be6cf2eb7e2082ee225e6c0433b9256",
-        "publicism",
+        "nonfiction",
         "wollstonecraft",
         "A Vindication of the Rights of Woman",
         1792,
@@ -1824,7 +1824,7 @@ WORKS = [
     (
         "benjamin-franklin_the-autobiography-of-benjamin-franklin",
         "3c45b63bf58a3aeba58f9ab23add1f25f96b7238",
-        "publicism",
+        "nonfiction",
         "benjamin_franklin",
         "The Autobiography of Benjamin Franklin",
         1791,
@@ -1834,7 +1834,7 @@ WORKS = [
     (
         "thomas-de-quincey_confessions-of-an-english-opium-eater",
         "99e71873dbcc79db5ce0ad82ca0cc596dc647a07",
-        "publicism",
+        "nonfiction",
         "de_quincey",
         "Confessions of an English Opium-Eater",
         1821,
@@ -1844,7 +1844,7 @@ WORKS = [
     (
         "william-hazlitt_table-talk",
         "981f65c07bdd51890831348ea62c908733208ce2",
-        "publicism",
+        "nonfiction",
         "hazlitt",
         "Table-Talk",
         1820,
@@ -1854,7 +1854,7 @@ WORKS = [
     (
         "thomas-carlyle_sartor-resartus",
         "b25a49c58f34e7b255c3557f5846c94681e6d250",
-        "publicism",
+        "nonfiction",
         "carlyle",
         "Sartor Resartus",
         1833,
@@ -1864,7 +1864,7 @@ WORKS = [
     (
         "charles-darwin_the-origin-of-species",
         "89ee3f1a6fb4eaa9c67fc80444ec69d12e0b4716",
-        "publicism",
+        "nonfiction",
         "darwin",
         "The Origin of Species",
         1859,
@@ -1874,7 +1874,7 @@ WORKS = [
     (
         "ralph-waldo-emerson_essays",
         "f548b7063f2efaabd86b9f809d22f893e561aa10",
-        "publicism",
+        "nonfiction",
         "emerson",
         "Essays",
         1841,
@@ -1884,7 +1884,7 @@ WORKS = [
     (
         "frederick-douglass_narrative-of-the-life-of-frederick-douglass",
         "c6d67391bc74e7d685d346da5289221f22dc1da2",
-        "publicism",
+        "nonfiction",
         "douglass",
         "Narrative of the Life of Frederick Douglass",
         1845,
@@ -1894,7 +1894,7 @@ WORKS = [
     (
         "henry-david-thoreau_walden",
         "73623f64b08fbb42c5c5fee2a057f3e5e8b69dfa",
-        "publicism",
+        "nonfiction",
         "thoreau",
         "Walden",
         1854,
@@ -1904,7 +1904,7 @@ WORKS = [
     (
         "john-stuart-mill_on-liberty",
         "5de96a518ab9addd11626818b8a05b742626582c",
-        "publicism",
+        "nonfiction",
         "mill",
         "On Liberty",
         1859,
@@ -1914,7 +1914,7 @@ WORKS = [
     (
         "john-ruskin_unto-this-last",
         "46a5a10b777e7c5773e0ebca90985d5e700c51c7",
-        "publicism",
+        "nonfiction",
         "ruskin",
         "Unto This Last",
         1860,
@@ -1924,7 +1924,7 @@ WORKS = [
     (
         "walter-bagehot_the-english-constitution",
         "5d35e2322e2e317b6b7926a9019554fe32332b5e",
-        "publicism",
+        "nonfiction",
         "bagehot",
         "The English Constitution",
         1865,
@@ -1934,7 +1934,7 @@ WORKS = [
     (
         "matthew-arnold_culture-and-anarchy",
         "6bf0db535fea9b0d48d3cfc63c9bce707622bbf4",
-        "publicism",
+        "nonfiction",
         "arnold",
         "Culture and Anarchy",
         1867,
@@ -1944,7 +1944,7 @@ WORKS = [
     (
         "jacob-riis_how-the-other-half-lives",
         "1a731b3347805122085d2ebaab8915c5df911329",
-        "publicism",
+        "nonfiction",
         "riis",
         "How the Other Half Lives",
         1890,
@@ -1954,7 +1954,7 @@ WORKS = [
     (
         "booker-t-washington_up-from-slavery",
         "8c2a43f371e9ebff52aaed0bfc6b7fbbbb84950c",
-        "publicism",
+        "nonfiction",
         "washington",
         "Up from Slavery",
         1900,
@@ -1964,7 +1964,7 @@ WORKS = [
     (
         "hilaire-belloc_the-path-to-rome",
         "70621995e62d8240344efbf6dd00f57a80627e6c",
-        "publicism",
+        "nonfiction",
         "belloc",
         "The Path to Rome",
         1902,
@@ -1974,7 +1974,7 @@ WORKS = [
     (
         "william-james_the-varieties-of-religious-experience",
         "49bc41d08ba6647cb55cc4b8a744d545d23184d5",
-        "publicism",
+        "nonfiction",
         "william_james",
         "The Varieties of Religious Experience",
         1902,
@@ -1984,7 +1984,7 @@ WORKS = [
     (
         "g-k-chesterton_heretics",
         "3f0fb59e8afc5db537edcf2e2269957ef16a667c",
-        "publicism",
+        "nonfiction",
         "chesterton",
         "Heretics",
         1905,
@@ -1994,7 +1994,7 @@ WORKS = [
     (
         "joseph-conrad_the-mirror-of-the-sea",
         "f5c2ffaf2eb7b040dba8a63a44fe7775de8fcb57",
-        "publicism",
+        "nonfiction",
         "conrad",
         "The Mirror of the Sea",
         1904,
@@ -2004,7 +2004,7 @@ WORKS = [
     (
         "ambrose-bierce_the-devils-dictionary",
         "cab12c8b87fa66ff44d4344f314923613f5a7406",
-        "publicism",
+        "nonfiction",
         "bierce",
         "The Devil's Dictionary",
         1881,
@@ -2014,7 +2014,7 @@ WORKS = [
     (
         "henry-adams_the-education-of-henry-adams",
         "dc32a27154004a77a51b583b6d41fee1eac579e3",
-        "publicism",
+        "nonfiction",
         "adams",
         "The Education of Henry Adams",
         1907,
@@ -2024,7 +2024,7 @@ WORKS = [
     (
         "jane-addams_twenty-years-at-hull-house",
         "a04a3170c4c29df82bf5a92c6dc6de8bdb8a2857",
-        "publicism",
+        "nonfiction",
         "addams",
         "Twenty Years at Hull-House",
         1910,
@@ -2034,7 +2034,7 @@ WORKS = [
     (
         "lytton-strachey_eminent-victorians",
         "4e8e19adf3e00f68922774f5ab35fd4435eead23",
-        "publicism",
+        "nonfiction",
         "strachey",
         "Eminent Victorians",
         1918,

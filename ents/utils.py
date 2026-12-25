@@ -7,11 +7,12 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, ParamSpec, Protocol, TypeVar, cast
 
+import anyts.document
 import enmorph
 import ensyntax
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
-from anyts.document import get_tree as get_tree, to_document
+from anyts.document import to_document
 from anyts.utils import (
     check_tree_word,
     check_word,
@@ -21,11 +22,11 @@ from anyts.utils import (
 )
 
 from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
-from .exceptions import SourceTypeError
+from .exceptions import SourceError, SourceTypeError
 
 if TYPE_CHECKING:
     from anyseg import Document
-    from anyts.document import TreeWord
+    from anyts.document import Tree, TreeWord
 
 # The segmenter of English into tokens and sentences
 _SEGMENTER = Segmenter("en")
@@ -44,6 +45,17 @@ _OWN_LEMMA = frozenset(
         "toll",
     }
 )  # fmt: skip
+
+# The soft hyphen, the ligatures of PDF and the curly apostrophe in the words of a typeset text
+_TYPESET = str.maketrans(
+    {"\u00ad": "", "ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
+)
+# The error of a source that is no Document names the function that parses one
+_TREE_MESSAGES = {
+    "tree_document_type": (
+        "A Document of anySeg is expected, not {type}: make it with parse_document"
+    )
+}
 
 F = TypeVar("F", bound=Callable[..., Any])
 P = ParamSpec("P")
@@ -290,6 +302,35 @@ def _parsed(document: Document) -> Document:
     return document
 
 
+def get_tree(document: Document) -> Tree:
+    """
+    Getting the dependency tree of a document
+
+    Description:
+        The tree of the words of a document with a dependency parse; an empty document
+        has an empty tree
+
+    Arguments:
+        document (Document): Document with a dependency parse (parse_document)
+
+    Returns:
+        Tree: Tree of the document
+
+    Raises:
+        SourceTypeError: If the document is not a Document
+        SourceError: If the document has no dependency parse
+
+    Example:
+        >>> from ents.utils import get_tree, parse_document
+        >>> [(word.form, word.deprel) for word in get_tree(parse_document("The cat sleeps.")).words]
+        [('The', 'det'), ('cat', 'nsubj'), ('sleeps', 'root'), ('.', 'punct')]
+    """
+    tree = anyts.document.get_tree(document, messages=_TREE_MESSAGES)
+    if tree.words and not any(document.column("deprel")):
+        raise SourceError(f"{MESSAGES['no_parse']}, for example from parse_document")
+    return tree
+
+
 def _annotated(source: str | Document) -> Document:
     """The document of a source (get_document) with the lemmas, the parts of speech and the
     features of enMorph in the context of its sentences: a Document with lemmas as it is, a copy
@@ -451,6 +492,11 @@ def _get_syntax_parser() -> ensyntax.Parser:
         Parser: Dependency parser
     """
     return ensyntax.Parser()
+
+
+def _fold(word: str) -> str:
+    """The form of fold_form without the marks of typesetting (com\u00admittee, ﬁrst, don’t)"""
+    return fold_form(word).translate(_TYPESET)
 
 
 def _check_text(text: object) -> None:

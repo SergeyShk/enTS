@@ -73,6 +73,7 @@ def test_layers_of_the_constants():
     assert set(HIGHLIGHT_LAYER_GROUPS["Syntax"]) == set(SYNTAX_FINDERS)
     consonants = SONORANT_SOUNDS | VOICED_SOUNDS | VOICELESS_SOUNDS
     assert set(CONSONANT_FREQUENCIES) == set(SOUND_SPELLINGS) == consonants
+    assert sum(CONSONANT_FREQUENCIES.values()) == pytest.approx(0.6193, abs=5e-5)
 
 
 def test_layers(doc):
@@ -205,6 +206,12 @@ def test_passive_with_an_agent():
 )
 def test_auxiliary_of_the_passive(text, expected):
     assert notes(highlight(text, layers="passive"), "passive") == expected
+
+
+@pytest.mark.parametrize("find", SYNTAX_FINDERS.values())
+def test_finders_without_a_parse(find):
+    with pytest.raises(SourceError, match="parse_document"):
+        find(get_document("The road safety review was written."))
 
 
 def test_of_chains():

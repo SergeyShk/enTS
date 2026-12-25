@@ -13,6 +13,7 @@ from ..utils import (
     _OWN_LEMMA,
     _annotated,
     _first_word,
+    _fold,
     _get_morph_analyzer,
     iter_text_sents,
     iter_tokens,
@@ -111,8 +112,3 @@ def _lemmas(form: str, words: Sequence[Word]) -> list[str]:
         return [form, lemma]
     analyses = _get_morph_analyzer().analyze(first)
     return [form, *(analysis.lemma for analysis in analyses if analysis.prob >= _MIN_KEYWORD_PROB)]
-
-
-def _fold(form: str) -> str:
-    """Lower case with the curly apostrophe as the straight one"""
-    return form.lower().replace("’", "'")

@@ -190,6 +190,13 @@ class EighteenthCenturyPoetry(Dataset):
 
         Returns:
             iterator[str]: Texts of the poems
+
+        Raises:
+            ParameterError: If the author, the title or the tag is not a string
+            ParameterError: If a length is not an integer, not greater than 0 or
+                the minimum is greater than the maximum
+            ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         for record in self.get_records(
             author=author, title=title, tag=tag, min_len=min_len, max_len=max_len, limit=limit
@@ -233,6 +240,7 @@ class EighteenthCenturyPoetry(Dataset):
             ParameterError: If a length is not an integer, not greater than 0 or
                 the minimum is greater than the maximum
             ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         filters = self._get_filters(author, title, tag, min_len, max_len)
         check_limit(limit)

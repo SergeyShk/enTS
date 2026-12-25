@@ -42,6 +42,9 @@ def unfamiliar(text, **params):
         # Words with a hyphen that stay one token
         ("The cross-eyed boy sent an e-mail.", ["e-mail"]),
         ("They’d go if he’ll go.", []),
+        # British spellings and the marks of typesetting
+        ("My favourite colours are grey and coloured greys.", []),
+        ("In\u00addeed the ﬁrst chil\u00addren came.", []),
         ("I wanna go, I'm gonna go.", []),
     ],
 )

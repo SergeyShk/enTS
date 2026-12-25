@@ -219,7 +219,7 @@ The layer `verbal_nouns`: the words tagged `NOUN` whose lemma is derived from a 
 find_rare_words(words)
 ```
 
-The layer `rare_words`: the words `p_beyond_top10000` of [`LexicalStats`](../stats/lexical_stats.md#bands) counts, without the numbers, the abbreviations with periods and the words of one or two letters.
+The layer `rare_words`: the words `p_beyond_top10000` of [`LexicalStats`](../stats/lexical_stats.md#bands) counts, proper nouns among them, without the numbers, the abbreviations with periods and the words of one or two letters.
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |

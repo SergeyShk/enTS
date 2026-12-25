@@ -168,6 +168,13 @@ class OneStopEnglish(Dataset):
 
         Returns:
             iterator[str]: Texts
+
+        Raises:
+            ParameterError: If the level is unknown or the title is not a string
+            ParameterError: If a length is not an integer, not greater than 0 or
+                the minimum is greater than the maximum
+            ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         for record in self.get_records(
             level=level, title=title, min_len=min_len, max_len=max_len, limit=limit
@@ -206,6 +213,7 @@ class OneStopEnglish(Dataset):
             ParameterError: If a length is not an integer, not greater than 0 or
                 the minimum is greater than the maximum
             ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         filters = self._get_filters(level, title, min_len, max_len)
         check_limit(limit)

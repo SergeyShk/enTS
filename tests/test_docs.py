@@ -59,6 +59,7 @@ CORE_MODULES = [
 CONSTANTS = [ents.constants, anyts.constants, *MODULES, *CORE_MODULES]
 # Pages whose name is not that of their module
 PAGE_MODULES = {
+    "document": "ents.utils",
     "extractors": "ents.extractors",
     "datasets/eighteenthcenturypoetry": "ents.datasets",
     "datasets/englishliterature": "ents.datasets",

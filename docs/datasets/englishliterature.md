@@ -11,7 +11,7 @@ A collection of English-language literature in the public domain: 200 works by 1
 | Prose | `prose` | 75, among them Austen (5), Dickens (5), Doyle (4), Hardy (4), Henry James (4), Woolf (4), Joyce (3), London (3), Stevenson (3), Twain (3), Wells (3), Wharton (3) | 122 |
 | Poetry | `poems` | 20: Arnold, Browning, Byron, Donne, Gray, James Weldon Johnson, Keats, Lear, Masters, Milton, Owen, Poe, Shakespeare, Stevenson, Tennyson, Edward Thomas, Wheatley, Whitman, Wilde, Yeats | 20 |
 | Drama | `drama` | 13: Shakespeare (12), Shaw (5), Wilde (3), Congreve, Gay, Goldsmith, Jonson, Marlowe, O'Neill, Sheridan, Synge, Webster, Wycherley | 30 |
-| Publicism | `publicism` | 28, among them Hobbes, Locke, Hume, Paine, Burke, Wollstonecraft, Emerson, Thoreau, Mill, Darwin, Douglass, William James | 28 |
+| Nonfiction | `nonfiction` | 28, among them Hobbes, Locke, Hume, Paine, Burke, Wollstonecraft, Emerson, Thoreau, Mill, Darwin, Douglass, William James | 28 |
 
 By the country of the author: England (101), the United States (58), Ireland (22), Scotland (15), Australia (2), Canada (2). Every work is in the public domain both in the United States, where it was published before 1931, and in the countries that protect it for the life of the author and 70 years, as the author died before 1956. The collection suits authorship attribution and the comparison of genres, of periods and of the English of Britain and of America.
 
@@ -197,34 +197,34 @@ The archive (27 MB) is kept in the repository of the library and downloaded once
     | Oscar Wilde | An Ideal Husband | `drama` | 1899 | Ireland |
     | Oscar Wilde | The Importance of Being Earnest | `drama` | 1899 | Ireland |
     | William Wycherley | The Country Wife | `drama` | 1675 | England |
-    | Henry Adams | The Education of Henry Adams | `publicism` | 1907 | United States |
-    | Jane Addams | Twenty Years at Hull-House | `publicism` | 1910 | United States |
-    | Matthew Arnold | Culture and Anarchy | `publicism` | 1867-1869 | England |
-    | Walter Bagehot | The English Constitution | `publicism` | 1865-1867 | England |
-    | Hilaire Belloc | The Path to Rome | `publicism` | 1902 | England |
-    | Benjamin Franklin | The Autobiography of Benjamin Franklin | `publicism` | 1791-1868 | United States |
-    | Ambrose Bierce | The Devil's Dictionary | `publicism` | 1881-1911 | United States |
-    | Edmund Burke | Reflections on the Revolution in France | `publicism` | 1790 | Ireland |
-    | Thomas Carlyle | Sartor Resartus | `publicism` | 1833-1834 | Scotland |
-    | G. K. Chesterton | Heretics | `publicism` | 1905 | England |
-    | Joseph Conrad | The Mirror of the Sea | `publicism` | 1904-1906 | England |
-    | Charles Darwin | The Origin of Species | `publicism` | 1859 | England |
-    | Thomas De Quincey | Confessions of an English Opium-Eater | `publicism` | 1821-1822 | England |
-    | Frederick Douglass | Narrative of the Life of Frederick Douglass | `publicism` | 1845 | United States |
-    | Ralph Waldo Emerson | Essays | `publicism` | 1841-1844 | United States |
-    | William Hazlitt | Table-Talk | `publicism` | 1820-1822 | England |
-    | Thomas Hobbes | Leviathan | `publicism` | 1651 | England |
-    | David Hume | An Enquiry Concerning Human Understanding | `publicism` | 1748 | Scotland |
-    | John Locke | Two Treatises of Government | `publicism` | 1689 | England |
-    | John Stuart Mill | On Liberty | `publicism` | 1859 | England |
-    | Thomas Paine | The Rights of Man | `publicism` | 1791-1792 | England |
-    | Jacob Riis | How the Other Half Lives | `publicism` | 1890 | United States |
-    | John Ruskin | Unto This Last | `publicism` | 1860 | England |
-    | Lytton Strachey | Eminent Victorians | `publicism` | 1918 | England |
-    | Henry David Thoreau | Walden | `publicism` | 1854 | United States |
-    | Booker T. Washington | Up from Slavery | `publicism` | 1900-1901 | United States |
-    | William James | The Varieties of Religious Experience | `publicism` | 1902 | United States |
-    | Mary Wollstonecraft | A Vindication of the Rights of Woman | `publicism` | 1792 | England |
+    | Henry Adams | The Education of Henry Adams | `nonfiction` | 1907 | United States |
+    | Jane Addams | Twenty Years at Hull-House | `nonfiction` | 1910 | United States |
+    | Matthew Arnold | Culture and Anarchy | `nonfiction` | 1867-1869 | England |
+    | Walter Bagehot | The English Constitution | `nonfiction` | 1865-1867 | England |
+    | Hilaire Belloc | The Path to Rome | `nonfiction` | 1902 | England |
+    | Benjamin Franklin | The Autobiography of Benjamin Franklin | `nonfiction` | 1791-1868 | United States |
+    | Ambrose Bierce | The Devil's Dictionary | `nonfiction` | 1881-1911 | United States |
+    | Edmund Burke | Reflections on the Revolution in France | `nonfiction` | 1790 | Ireland |
+    | Thomas Carlyle | Sartor Resartus | `nonfiction` | 1833-1834 | Scotland |
+    | G. K. Chesterton | Heretics | `nonfiction` | 1905 | England |
+    | Joseph Conrad | The Mirror of the Sea | `nonfiction` | 1904-1906 | England |
+    | Charles Darwin | The Origin of Species | `nonfiction` | 1859 | England |
+    | Thomas De Quincey | Confessions of an English Opium-Eater | `nonfiction` | 1821-1822 | England |
+    | Frederick Douglass | Narrative of the Life of Frederick Douglass | `nonfiction` | 1845 | United States |
+    | Ralph Waldo Emerson | Essays | `nonfiction` | 1841-1844 | United States |
+    | William Hazlitt | Table-Talk | `nonfiction` | 1820-1822 | England |
+    | Thomas Hobbes | Leviathan | `nonfiction` | 1651 | England |
+    | David Hume | An Enquiry Concerning Human Understanding | `nonfiction` | 1748 | Scotland |
+    | John Locke | Two Treatises of Government | `nonfiction` | 1689 | England |
+    | John Stuart Mill | On Liberty | `nonfiction` | 1859 | England |
+    | Thomas Paine | The Rights of Man | `nonfiction` | 1791-1792 | England |
+    | Jacob Riis | How the Other Half Lives | `nonfiction` | 1890 | United States |
+    | John Ruskin | Unto This Last | `nonfiction` | 1860 | England |
+    | Lytton Strachey | Eminent Victorians | `nonfiction` | 1918 | England |
+    | Henry David Thoreau | Walden | `nonfiction` | 1854 | United States |
+    | Booker T. Washington | Up from Slavery | `nonfiction` | 1900-1901 | United States |
+    | William James | The Varieties of Religious Experience | `nonfiction` | 1902 | United States |
+    | Mary Wollstonecraft | A Vindication of the Rights of Woman | `nonfiction` | 1792 | England |
 
 Raises:
 
@@ -262,7 +262,7 @@ Raises:
 
 | Attribute | Type | Description |
 | :-------- | :--- | :---------- |
-| `genres` | `tuple[str]` | Tuple of genres: `prose`, `poems`, `drama`, `publicism` |
+| `genres` | `tuple[str]` | Tuple of genres: `prose`, `poems`, `drama`, `nonfiction` |
 | `authors` | `dict[str, str]` | Names of the authors by the names of their folders |
 | `name` | `str` | Name of the dataset, `english_literature` |
 | `meta` | `dict[str, str]` | Reference information: the source, the description, the author and the licence |
@@ -288,7 +288,7 @@ An archive that cannot be downloaded or fails the checksum twice raises `Downloa
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `genre` | `str` | `None` | Genre: `prose`, `poems`, `drama` or `publicism` |
+| `genre` | `str` | `None` | Genre: `prose`, `poems`, `drama` or `nonfiction` |
 | `author` | `str` | `None` | Author: the words of the name or the name with initials, regardless of case and accents |
 | `title` | `str` | `None` | Title: a substring, regardless of case, accents and punctuation |
 | `country` | `str` | `None` | Country: a substring of the name, regardless of case |

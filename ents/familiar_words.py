@@ -6,13 +6,13 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from anyts.constants import MESSAGES
-from anyts.utils import check_integer, check_words, fold_form, has_words, is_punctuation
+from anyts.utils import check_integer, check_words, has_words, is_punctuation
 
-from .constants import DALE_LISTS, FAMILIAR_ABBREVIATIONS, TITLE_WORDS
+from .constants import BRITISH_FAMILIAR_WORDS, DALE_LISTS, FAMILIAR_ABBREVIATIONS, TITLE_WORDS
 from .exceptions import ParameterError, SourceError
 from .extractors import NUMBER_PATTERN
 from .syllables import TITLES
-from .utils import _annotated, _get_morph_analyzer, _load_once, get_document
+from .utils import _annotated, _fold, _get_morph_analyzer, _load_once, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document, Token, Word
@@ -31,6 +31,15 @@ REGULAR_ENDINGS = (
 def _dale_list(size: int) -> frozenset[str]:
     """The words of load_dale_list"""
     return frozenset((RESOURCES / f"dale_{size}.txt").read_text(encoding="utf-8").split())
+
+
+@_load_once
+def _familiar_words(size: int) -> frozenset[str]:
+    """The words of a list of Dale, which is American, in the British spelling too"""
+    words = _dale_list(size)
+    return words | {
+        british for british, american in BRITISH_FAMILIAR_WORDS.items() if american in words
+    }
 
 
 def load_dale_list(*, size: int = 3000) -> frozenset[str]:
@@ -102,7 +111,7 @@ def find_unfamiliar_words(
         [(4, 10, 'doctor')]
     """
     if words is None:
-        words = load_dale_list()
+        words = _familiar_words(3000)
     else:
         check_words(words, "familiar words", ordered=False)
         words = frozenset(map(_fold, words))
@@ -125,7 +134,7 @@ def _count_unfamiliar_words(source: str | Document) -> dict[int, tuple[int, int,
     n_sents = sum(has_words(sentence.text) for sentence in document.sentences)
     return {
         size: (
-            sum(not _is_familiar(token, load_dale_list(size=size)) for token in tokens),
+            sum(not _is_familiar(token, _familiar_words(size)) for token in tokens),
             len(tokens),
             n_sents,
         )
@@ -146,11 +155,6 @@ def _check_annotation(document: Document) -> None:
 
 def _iter_words(document: Document) -> Iterator[Token]:
     return (token for token in document.tokens if not is_punctuation(token.text))
-
-
-def _fold(form: str) -> str:
-    """Folded form with the straight apostrophe for the curly one"""
-    return fold_form(form).replace("’", "'")
 
 
 def _is_familiar(token: Token, words: Collection[str]) -> bool:

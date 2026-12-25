@@ -6,11 +6,12 @@ import pytest
 from anyseg import read_conllu
 
 from ents import BasicStats, parse_document
-from ents.exceptions import SourceTypeError
+from ents.exceptions import SourceError, SourceTypeError
 from ents.utils import (
     _NOUNS_IN_S,
     _load_once,
     get_document,
+    get_tree,
     iter_text_sents,
     iter_text_words,
     iter_tokens,
@@ -262,6 +263,16 @@ def test_parse_document_segments_like_a_string(text):
         sent for *_, sent in iter_text_sents(text)
     ]
     assert BasicStats(document).get_stats() == BasicStats(text).get_stats()
+
+
+def test_get_tree():
+    tree = get_tree(parse_document("The cat sleeps."))
+    assert [word.deprel for word in tree.words] == ["det", "nsubj", "root", "punct"]
+    assert get_tree(get_document("")).words == ()
+    with pytest.raises(SourceError, match="parse_document"):
+        get_tree(get_document("The cat sleeps."))
+    with pytest.raises(SourceTypeError, match="parse_document"):
+        get_tree("The cat sleeps.")
 
 
 def test_parse_document_type():

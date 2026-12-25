@@ -12,6 +12,7 @@ from ents.exceptions import ParameterError, SourceError, SourceTypeError
 from ents.utils import get_document
 from ents.verse_stats import (
     ELISION,
+    FREE,
     PATTERN_STRESSED,
     _ending,
     _fit,
@@ -75,7 +76,7 @@ Two Owls and a Hen,
 Four Larks and a Wren,
 Have all built their nests in my beard!'"""
 # Walt Whitman, Song of Myself
-FREE = """I celebrate myself, and sing myself,
+FREE_VERSE = """I celebrate myself, and sing myself,
 And what I assume you shall assume,
 For every atom belonging to me as good belongs to you.
 
@@ -279,7 +280,7 @@ def test_raven():
 
 def test_no_meter():
     """Free verse, the paragraphs of prose and a text too short"""
-    vs = VerseStats(FREE)
+    vs = VerseStats(FREE_VERSE)
     assert vs.meter is None
     assert vs.n_feet is None
     assert vs.c_feet == {}
@@ -498,7 +499,8 @@ def test_form_by_the_scheme(scheme, c_feet, strophe, form):
 def test_forms():
     assert VerseStats(TRIPLET).form == "heroic couplets"
     petrarchan = VerseStats(PETRARCHAN)
-    assert petrarchan.rhyme_schemes == ("ABBA-BBACDECDE",)
+    # Present rhymes with spent by the stress of the meter
+    assert petrarchan.rhyme_schemes == ("ABBAABBACDECDE",)
     assert petrarchan.form == "Petrarchan sonnet"
     assert VerseStats(BLANK_VERSE).form == "blank verse"
     assert VerseStats(COUPLETS).form == "heroic couplets"
@@ -506,6 +508,48 @@ def test_forms():
     assert VerseStats(f"{BALLAD}\n\n{SONNET[:178]}").form is None
     # Fourteen lines without the rhymes of a sonnet
     assert VerseStats("\n".join(sorted(SONNET.split("\n")))).form is None
+
+
+def test_free_stress():
+    """A word whose stress is not certain takes the stress of the meter"""
+    vs = VerseStats("The present day is here to stay,\nAnd we present it on the way.")
+    assert nfc(vs.accentuate()) == (
+        "The présent dáy is hére to stáy,\nAnd wé presént it on the wáy."
+    )
+    # It is no evidence against a meter
+    vs = VerseStats(
+        "Little Miss Muffet\nSat on a tuffet,\nEating her curds and whey;\n"
+        "There came a big spider,\nWho sat down beside her\n"
+        "And frightened Miss Muffet away."
+    )
+    assert vs.meter == "dactylic"
+
+
+@pytest.mark.parametrize(
+    ("word", "is_free"),
+    [
+        ("present", True),
+        ("present's", True),
+        # Missing from the dictionary and from its words
+        ("tuffet", True),
+        ("scorning", False),
+        ("water", False),
+        # Another pronunciation of another number of syllables
+        ("dossier", False),
+        # A weak word
+        ("into", False),
+    ],
+)
+def test_words_of_free_stress(word, is_free):
+    assert (FREE in _read_word(word).kinds) is is_free
+
+
+def test_elision_in_the_inverted_foot():
+    vs = VerseStats(
+        "Mary had a little lamb,\nIts fleece was white as snow,\n"
+        "And everywhere that Mary went\nThe lamb was sure to go."
+    )
+    assert (vs.c_feet, vs.form) == ({3: 2, 4: 2}, "ballad stanza")
 
 
 def test_stanzas():

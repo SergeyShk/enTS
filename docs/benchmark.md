@@ -35,7 +35,7 @@ The share of words with the right number of syllables, by the American transcrip
 
 | Library | Words of CMUdict (18,412) | Other words (1,460) | All, by their frequency in the texts |
 | :------ | :------------------------ | :------------------ | :----------------------------------- |
-| enTS | 99.1% | 91.9% | 99.8% |
+| enTS | 99.1% | 92.1% | 99.8% |
 | textstat | 98.6% | 58.1% | 99.7% |
 | textacy | 68.8% | 51.8% | 88.9% |
 | py-readability-metrics | 85.7% | 78.8% | 95.0% |

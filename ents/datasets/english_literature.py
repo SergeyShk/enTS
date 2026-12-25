@@ -20,7 +20,7 @@ from ..constants import DEFAULT_DATA_DIR, USER_AGENT
 from ..exceptions import DatasetNotFoundError, ParameterError
 
 NAME = "english_literature"
-VERSION = 1
+VERSION = 2
 META = {
     "url": "https://standardebooks.org",
     "description": "English-language literature in the public domain",
@@ -29,10 +29,10 @@ META = {
 }
 ARCHIVE = f"{NAME}_v{VERSION}.tar.xz"
 # Archive commit: a new archive in master does not break released versions
-COMMIT = "effdf432d8bb8830b59a5847aeda521ff69edc0a"
+COMMIT = "fef590ea779848e5c007300ddd20fe37a563752a"
 DOWNLOAD_URL = f"https://github.com/SergeyShk/enTS/raw/{COMMIT}/ents/datasets/data/{ARCHIVE}"
-ARCHIVE_SHA256 = "05e9246247c5f526cda3986ed00121cf23c394beec08a0b1de01727ef7e71dd8"
-GENRES = ("prose", "poems", "drama", "publicism")
+ARCHIVE_SHA256 = "75d7df4af4e447f6c2b32c9f15c63dbf42e43e6cebe7fb46f35baa7a6f1810fa"
+GENRES = ("prose", "poems", "drama", "nonfiction")
 AUTHORS = {
     "adams": "Henry Adams",
     "addams": "Jane Addams",
@@ -171,7 +171,7 @@ class EnglishLiterature(Dataset):
     Description:
         200 works by 125 authors from England, Scotland, Ireland, the United
         States, Australia and Canada, from the 1590s to the 1920s, in four
-        genres: prose, poems, drama and publicism. The texts are those of
+        genres: prose, poems, drama and nonfiction. The texts are those of
         Standard Ebooks, cut to the work itself (no title pages, prefaces,
         lists of characters or notes); their spelling is lightly modernized
         (today for to-day). Every work is in the public domain
@@ -313,7 +313,7 @@ class EnglishLiterature(Dataset):
         Getting the texts (without the headers) of the dataset
 
         Arguments:
-            genre (str): Genre from GENRES - prose, poems, drama or publicism
+            genre (str): Genre from GENRES - prose, poems, drama or nonfiction
             author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case, accents and punctuation)
@@ -326,6 +326,15 @@ class EnglishLiterature(Dataset):
 
         Returns:
             iterator[str]: Texts
+
+        Raises:
+            ParameterError: If the genre is unknown, the author, the title or the country is not
+                a string or a year is not an integer, or the earliest year is greater than
+                the latest
+            ParameterError: If a length is not an integer, not greater than 0 or the minimum is
+                greater than the maximum
+            ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         fields, lengths = self._get_filters(
             genre, author, title, country, year_from, year_to, min_len, max_len
@@ -351,7 +360,7 @@ class EnglishLiterature(Dataset):
         Getting the records (with the headers) of the dataset
 
         Arguments:
-            genre (str): Genre from GENRES - prose, poems, drama or publicism
+            genre (str): Genre from GENRES - prose, poems, drama or nonfiction
             author (str): Author (the words of the name or the name with initials,
                 regardless of case and accents)
             title (str): Title (a substring, regardless of case, accents and punctuation)
@@ -372,6 +381,7 @@ class EnglishLiterature(Dataset):
             ParameterError: If a length is not an integer, not greater than 0 or the minimum is
                 greater than the maximum
             ParameterError: If the number of records is not an integer or is negative
+            DatasetNotFoundError: If the dataset is not downloaded
         """
         fields, lengths = self._get_filters(
             genre, author, title, country, year_from, year_to, min_len, max_len
