@@ -118,7 +118,7 @@ The medians by genre in the treebank [UD English GUM](https://github.com/Univers
 | Genre | `content_overlap_adjacent` | `p_given` | `p_pronouns` | `temporal_cohesion` | `connectors` | `connectors_inter` | `connectors_causal` |
 | :---- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
 | Conversation | 0.14 | 0.54 | 0.20 | 0.80 | 53.69 | 17.76 | 8.70 |
-| Fiction | 0.25 | 0.30 | 0.14 | 0.82 | 56.47 | 6.19 | 2.24 |
+| Fiction | 0.25 | 0.30 | 0.14 | 0.82 | 56.47 | 6.19 | 1.77 |
 | Interviews | 0.38 | 0.42 | 0.11 | 0.79 | 51.08 | 4.37 | 5.16 |
 | How-to guides | 0.51 | 0.47 | 0.10 | 0.88 | 57.49 | 3.19 | 3.51 |
 | News | 0.60 | 0.39 | 0.04 | 0.75 | 38.65 | 0.54 | 2.09 |

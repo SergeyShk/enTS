@@ -71,7 +71,7 @@ OLD_SPELLINGS = (
 # Prefixes that stand before a word of the dictionary itself: imprecation has no im- and pre-
 LAST_PREFIXES = frozenset({"en", "im", "in"})
 # Words of in- and im- with the stress on it
-FRONT_STRESSED = re.compile(r"impost|in(dolence|grate|gress|most|rush|step)s?")
+FRONT_STRESSED = re.compile(r"(impost|in(dolence|grate|gress|most|rush|step))s?")
 # Endings of an adverb and of its adjective, with the last sounds of the adjective that change:
 # heroically, steadily, tolerably
 ADVERB_ENDINGS = (
@@ -440,7 +440,14 @@ def _has_free_stress(key: str) -> bool:
 
 
 def _look_up_form(word: str) -> str | None:
-    """The sounds of a word of the dictionary with -s, -ed or -ing: intuitions, furies, envied"""
+    """The sounds of a word of the dictionary in the British spelling or with -s, -ed or -ing:
+    emphasised, intuitions, furies, envied"""
+    for british, american in BRITISH:
+        spelling = british.sub(american, word)
+        phones = _look_up(spelling) if spelling != word else None
+        # One l stands for two after an unstressed vowel only: traveling, but tilling
+        if phones and (american != "l" or "0 L" in phones):
+            return phones
     if word.endswith("s") and not word.endswith("ss"):
         base = _look_up(word[:-1])
         if base is None and word.endswith("ies"):
@@ -500,14 +507,8 @@ def _look_up_stem(stem: str) -> str | None:
 
 
 def _look_up_variant(word: str, *, has_prefix: bool = True) -> str | None:
-    """The sounds of a word of the dictionary in the British or an old spelling, with -ly or with a
-    prefix, has_prefix off for the word after one of LAST_PREFIXES"""
-    for british, american in BRITISH:
-        spelling = british.sub(american, word)
-        phones = _look_up(spelling) if spelling != word else None
-        # One l stands for two after an unstressed vowel only: traveling, but tilling
-        if phones and (american != "l" or "0 L" in phones):
-            return phones
+    """The sounds of a word of the dictionary in an old spelling, with -ly or with a prefix,
+    has_prefix off for the word after one of LAST_PREFIXES"""
     for old, modern in OLD_SPELLINGS:
         spelling = old.sub(modern, word)
         if spelling == word:
@@ -566,7 +567,8 @@ def _look_up_adverb(word: str) -> str | None:
             base = _look_up(word.removesuffix(ending) + letters)
             if base and base.endswith(last):
                 return base.removesuffix(last) + sounds
-    base = _look_up(word[:-2]) or _look_up_variant(word[:-2])
+    word = word[:-2]
+    base = _look_up(word) or _look_up_form(word) or _look_up_variant(word)
     return base and f"{base.removesuffix(' L')} L IY0"
 
 

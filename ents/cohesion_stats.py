@@ -42,6 +42,7 @@ if TYPE_CHECKING:
 CONNECTORS_FILE = Path(__file__).parent / "resources" / "connectors.tsv"
 CLOSING_QUOTES = frozenset("\"'”’")
 COORDINATORS = frozenset({"and", "or", "but", "&"})
+DO_FORMS = frozenset({"do", "does", "did", "done", "doing"})
 # Beginnings of the subject after an auxiliary: so did the price, but he was ill and so was sent home
 NOMINALS = frozenset({"DET", "NOUN", "NUM", "PRON", "PROPN"})
 
@@ -484,12 +485,11 @@ def _is_inside_clause(word: TreeWord) -> bool:
     """Whether so stands inside its clause and opens none: it so fell out, to do so"""
     if not _follows_word(word) or _form_after(word, -1) in COORDINATORS:
         return False
-    return _ends_clause(word) or (
-        word.head is not None
-        and any(
-            child.index < word.index and _relation(child) in ("nsubj", "aux", "cop", "mark")
-            for child in word.head.children
-        )
+    if _form_after(word, -1) in DO_FORMS or _ends_clause(word):
+        return True
+    return word.head is not None and any(
+        child.index < word.index and _relation(child) in ("nsubj", "aux", "cop", "mark", "case")
+        for child in word.head.children
     )
 
 
@@ -499,8 +499,10 @@ def _stands_for_clause(word: TreeWord) -> bool:
     if len(words) < 2:
         return False
     first, second = words
-    if first.upos == "AUX":
-        return second.upos in NOMINALS and not _opens_question(word, first)
+    # Before a noun the parser takes did for a verb with an object: so did the price
+    if first.upos == "AUX" or first.form.lower() in ("did", "does"):
+        is_pronoun = second.upos == "PRON" and _ends_phrase(second)
+        return is_pronoun or (second.upos in NOMINALS and not _opens_question(word, first))
     # He asked me to leave, so I did
     return (
         first.upos == "PRON"

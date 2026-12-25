@@ -106,7 +106,7 @@ A form or a variant of a word of the dictionary ([above](#count_syllables)) keep
 | :----- | :----- | :------ |
 | `-tion`, `-ic`, `-ical`, `-ity`, `-ial`, `-ian`, `-ious`, `-ient`, `-ience` and the like | the syllable before the ending | ga-mi-fi-**ca**-tion |
 | `-ee`, `-eer`, `-ese`, `-ette`, `-esque`, `-ique`, `-oon` and the like | the last syllable | brex-i-**teer** |
-| any other | the third syllable from the end, the first one of a shorter word | **man**-splai-ning |
+| any other | the third syllable from the end, the first one of a shorter word | **jab**-ber-wock |
 
 The stress of a word missing from the dictionary is right in 81% of cases, as measured on a held-out fifth of the dictionary.
 

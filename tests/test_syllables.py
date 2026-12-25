@@ -63,7 +63,7 @@ WORDS = [
     # The spelling rule
     ("gamification", 5, [3], 3),
     ("brexiteer", 3, [2], 2),
-    ("mansplaining", 3, [0, 1], 0),
+    ("jabberwock", 3, [0], 0),
     # Capitals without a vowel letter, no Roman numerals
     ("NHS", 3, [0, 1, 2], 2),
     ("MPs", 2, [0, 1], 1),
@@ -85,10 +85,10 @@ SOUNDS = [
     ("reproaches", "R IY0 P R OW1 CH IH0 Z"),
     ("smites", "S M AY1 T S"),
     ("envied", "EH1 N V IY0 D"),
-    ("modelled", "M AA1 D AH0 L D"),
+    ("jewelled", "JH UW1 AH0 L D"),
     ("clasping", "K L AE1 S P IH0 NG"),
     ("singeing", "S IH1 N JH IH0 NG"),
-    ("quarrelling", "K W AO1 R AH0 L IH0 NG"),
+    ("carolling", "K AE1 R AH0 L IH0 NG"),
     ("jingling", "JH IH1 NG G L IH0 NG"),
     # The verb, not the adjective
     ("intimating", "IH1 N T AH0 M EY2 T IH0 NG"),
@@ -102,12 +102,16 @@ SOUNDS = [
     ("majestick", "M AH0 JH EH1 S T IH0 K"),
     ("stript", "S T R IH1 P T"),
     ("unmixt", "AH0 N M IH1 K S T"),
+    # Emphasize, not emphasis
+    ("emphasised", "EH1 M F AH0 S AY2 Z D"),
+    ("unemphasised", "AH0 N EH1 M F AH0 S AY2 Z D"),
     # Adverbs by their adjectives
     ("mystically", "M IH1 S T IH0 K L IY0"),
     ("worthily", "W ER1 DH AH0 L IY0"),
     ("tolerably", "T AA1 L ER0 AH0 B L IY0"),
     ("sublimely", "S AH0 B L AY1 M L IY0"),
     ("fearfully", "F IH1 R F AH0 L IY0"),
+    ("entrancingly", "IH0 N T R AE1 N S IH0 NG L IY0"),
     ("designedly", "D EH0 Z IH1 N AH0 D L IY0"),
     ("mark-edly", "M AA2 R K EH1 D L IY0"),
     # Prefixes
@@ -116,6 +120,7 @@ SOUNDS = [
     ("immodest", "IH0 M AA1 D AH0 S T"),
     ("inhere", "IH0 N HH IY1 R"),
     ("inmost", "IH1 N M OW2 S T"),
+    ("imposts", "IH1 M P OW2 S T S"),
     ("indolence", "IH1 N D OW2 L AH0 N S"),
     ("transmute", "T R AE0 N Z M Y UW1 T"),
     ("withholden", "W IH0 DH HH OW1 L D AH0 N"),
