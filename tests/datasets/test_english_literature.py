@@ -19,8 +19,8 @@ WORKS = [
     ("poems/keats/two.txt", "poems", "John Keats", "Two", 1816, 1848, "England", "2", "b"),
     ("drama/synge/three.txt", "drama", "J. M. Synge", "Three", 1907, 1907, "Ireland", "3", "c"),
     (
-        "publicism/mill/four.txt",
-        "publicism",
+        "nonfiction/mill/four.txt",
+        "nonfiction",
         "John Stuart Mill",
         "Four",
         1859,
@@ -75,7 +75,7 @@ def test_info():
     dataset = EnglishLiterature(data_dir="/tmp")
     assert repr(dataset) == "Dataset('english_literature')"
     assert dataset.info["license"] == "Public domain"
-    assert dataset.genres == ("prose", "poems", "drama", "publicism")
+    assert dataset.genres == ("prose", "poems", "drama", "nonfiction")
     assert dataset.authors["henry_james"] == "Henry James"
 
 
@@ -111,17 +111,17 @@ def test_download_once(small):
     assert calls == [False, True]
 
 
-@pytest.mark.parametrize("missing", ["metadata.tsv", "publicism/mill/four.txt"])
+@pytest.mark.parametrize("missing", ["metadata.tsv", "nonfiction/mill/four.txt"])
 def test_download_restores_missing_files(small, missing):
     dataset, calls = small
     dataset.download()
     (dataset._dirpath / missing).unlink()
     assert dataset.filepath is None
     with pytest.raises(DatasetNotFoundError):
-        list(dataset.get_texts(genre="publicism"))
+        list(dataset.get_texts(genre="nonfiction"))
     dataset.download()
     assert calls == [False, False]
-    assert next(dataset.get_texts(genre="publicism")) == "The text of publicism/mill/four.txt"
+    assert next(dataset.get_texts(genre="nonfiction")) == "The text of nonfiction/mill/four.txt"
 
 
 def test_download_checksum_error(small, monkeypatch):
@@ -143,7 +143,7 @@ def test_records(records):
     assert Counter(record["genre"] for record in records) == {
         "prose": 122,
         "drama": 30,
-        "publicism": 28,
+        "nonfiction": 28,
         "poems": 20,
     }
     assert Counter(record["country"] for record in records) == {
