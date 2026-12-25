@@ -1,6 +1,6 @@
 # Examples
 
-Notebooks with examples of the library at work. The outputs of the cells are kept, so the notebooks read without running; the button opens a notebook in Google Colab, where the notebook installs the library - enTS 0.3 or newer.
+Notebooks with examples of the library at work. The outputs of the cells are kept, so the notebooks read without running; the button opens a notebook in Google Colab, where the notebook installs the library - enTS 1.0 or newer.
 
 | Notebook | What it shows | Colab |
 |---|---|---|

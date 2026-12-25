@@ -22,7 +22,7 @@ body:
     attributes:
       label: Versions of enTS and its dependencies
       description: "`ents --version`"
-      placeholder: "ents 0.3.0 (anyTS 1.0.1, anySeg 0.7.0, enMorph 0.1.1, enSyntax 0.1.0)"
+      placeholder: "ents 1.0.0 (anyTS 1.0.1, anySeg 0.7.0, enMorph 0.1.1, enSyntax 0.1.0)"
     validations:
       required: true
   - type: input

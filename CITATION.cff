@@ -10,7 +10,7 @@ repository-code: "https://github.com/SergeyShk/enTS"
 url: "https://sergeyshk.github.io/enTS/"
 doi: 10.5281/zenodo.25426631
 license: MIT
-version: 0.3.0
+version: 1.0.0
 date-released: 2026-12-24
 keywords:
   - english

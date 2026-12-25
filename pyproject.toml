@@ -1,6 +1,6 @@
 [project]
 name = "pyents"
-version = "1.0.0.dev2"
+version = "1.0.0"
 description = "English Texts Statistics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,7 +21,7 @@ keywords = [
     "english",
 ]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
