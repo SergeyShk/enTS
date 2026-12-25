@@ -2891,7 +2891,7 @@ Secondary connectors per 1000 words                                |  58.82
 <td style="text-align: right;">0.82</td>
 <td style="text-align: right;">56.47</td>
 <td style="text-align: right;">6.19</td>
-<td style="text-align: right;">2.24</td>
+<td style="text-align: right;">1.77</td>
 </tr>
 <tr>
 <td style="text-align: left;">Interviews</td>
@@ -3266,7 +3266,7 @@ Secondary connectors per 1000 words                                |  58.82
 <h2 id="is_connector_blocked">Blocked connectors<a class="headerlink" href="#is_connector_blocked" title="Permanent link">&para;</a></h2>
 <div class="signature highlight"><pre><span></span><code><span class="n">is_connector_blocked</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
-<p>Checks whether a word of the tree opens no connector by its place in the tree: <code>if</code> of an indirect question (<code>I wonder if he came</code>), <code>when</code> of a direct question or a relative clause (<code>the day when he came</code>), an adverb that modifies the next word (<code>so good</code>, <code>too late</code>, <code>however hard</code>), <code>so</code> after its verb (<code>I think so</code>), <code>then</code> after a preposition (<code>before then</code>). The rules of the parts of speech work in a <code>Document</code> without a tree too: <code>once</code>, <code>since</code>, <code>before</code> and <code>after</code> as adverbs (<code>once a day</code>), <code>yet</code> of time (<code>not yet</code>), <code>soon after</code> and <code>shortly after</code> before a phrase or a clause (<code>soon after the war</code>), <code>due to</code> before an infinitive (<code>due to arrive</code>), <code>so to speak</code>, <code>given that</code> and the like before a noun (<code>given that book</code>), <code>that is</code> that opens a clause (<code>that is a dog</code>).</p>
+<p>Checks whether a word of the tree opens no connector by its place in the tree: <code>if</code> of an indirect question (<code>I wonder if he came</code>), <code>when</code> of a direct question or a relative clause (<code>the day when he came</code>), an adverb that modifies the next word (<code>so good</code>, <code>too late</code>, <code>however hard</code>), <code>so</code> inside a clause or for a whole one (<code>I think so</code>, <code>it so happened</code>, <code>so did I</code>), <code>thus</code> after its verb (<code>he spoke thus</code>), <code>then</code> after a preposition (<code>before then</code>) and in <code>now and then</code>, <code>indeed</code> after a word at the end of a phrase (<code>very well indeed</code>). The rules of the parts of speech work in a <code>Document</code> without a tree too: <code>once</code>, <code>since</code>, <code>before</code> and <code>after</code> as adverbs (<code>once a day</code>), <code>yet</code> of time (<code>not yet</code>, <code>as yet</code>), <code>soon after</code> and <code>shortly after</code> before a phrase or a clause (<code>soon after the war</code>), <code>due to</code> before an infinitive (<code>due to arrive</code>), <code>so to speak</code>, <code>given that</code> and the like before a noun (<code>given that book</code>), <code>that is</code> that opens a clause (<code>that is a dog</code>).</p>
 <table>
 <thead>
 <tr>

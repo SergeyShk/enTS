@@ -2253,9 +2253,14 @@
 <td style="text-align: left;">21st, 1990s - 0</td>
 </tr>
 <tr>
-<td style="text-align: left;">a word of the dictionary with <code>-s</code> or <code>-ed</code></td>
-<td style="text-align: left;">the word, with a syllable more after a sibilant or after <code>t</code> and <code>d</code></td>
-<td style="text-align: left;">intuitions - 4, affectioned - 3</td>
+<td style="text-align: left;">a word of the dictionary with <code>-s</code>, <code>-ed</code> or <code>-ing</code></td>
+<td style="text-align: left;">the word, with a syllable more for <code>-ing</code>, for <code>-s</code> after a sibilant and for <code>-ed</code> after <code>t</code> and <code>d</code></td>
+<td style="text-align: left;">intuitions - 4, affectioned - 3, clasping - 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">a verb with the old <code>-est</code> or <code>-eth</code></td>
+<td style="text-align: left;">the verb with a syllable</td>
+<td style="text-align: left;">growest - 2</td>
 </tr>
 <tr>
 <td style="text-align: left;">an apostrophe for a vowel, as in verse</td>
@@ -2268,14 +2273,24 @@
 <td style="text-align: left;">fixèd - 2</td>
 </tr>
 <tr>
-<td style="text-align: left;">a British spelling</td>
+<td style="text-align: left;">a British or an old spelling</td>
 <td style="text-align: left;">the American word of the dictionary</td>
-<td style="text-align: left;">organised - 3, favourable - 4</td>
+<td style="text-align: left;">organised - 3, favourable - 4, surprized - 2</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>un-</code>, <code>re-</code>, <code>dis-</code>, <code>mis-</code>, <code>non-</code> or <code>pre-</code> before a word of the dictionary</td>
+<td style="text-align: left;">an adverb in <code>-ly</code></td>
+<td style="text-align: left;">the adjective of the dictionary with a syllable</td>
+<td style="text-align: left;">sublimely - 3, tolerably - 4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>un-</code>, <code>re-</code>, <code>dis-</code>, <code>mis-</code>, <code>non-</code>, <code>pre-</code>, <code>en-</code>, <code>im-</code>, <code>in-</code>, <code>trans-</code> or <code>with-</code> before a word of the dictionary</td>
 <td style="text-align: left;">the word with the syllable of the prefix</td>
 <td style="text-align: left;">untamed - 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">capitals without a vowel letter</td>
+<td style="text-align: left;">the names of the letters</td>
+<td style="text-align: left;">NHS - 3, MPs - 2</td>
 </tr>
 <tr>
 <td style="text-align: left;">a compound of two words of the dictionary, each of at least four letters</td>
@@ -2289,7 +2304,7 @@
 </tr>
 </tbody>
 </table>
-<p>Words missing from the dictionary are counted right in 95% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (<code>Dvořák</code>), the ligatures <code>æ</code> and <code>œ</code> read as <code>ae</code> and <code>oe</code> (<code>Cæsar</code> - 2), titles in full (<code>Dr.</code> - 2, as doctor), and a word without a vowel letter, such as the abbreviation <code>CSS</code>, has no syllables.</p>
+<p>Words missing from the dictionary are counted right in 95% of cases, as measured on a held-out fifth of the dictionary. Diacritics are dropped (<code>Dvořák</code>), the ligatures <code>æ</code> and <code>œ</code> read as <code>ae</code> and <code>oe</code> (<code>Cæsar</code> - 2), titles in full (<code>Dr.</code> - 2, as doctor), and another word without a vowel letter (<code>hmpf</code>) has no syllables. An abbreviation with a vowel letter that the dictionary lacks is read as a word (<code>IMF</code> - 1).</p>
 <table>
 <thead>
 <tr>
@@ -2425,11 +2440,11 @@
 <tr>
 <td style="text-align: left;">any other</td>
 <td style="text-align: left;">the third syllable from the end, the first one of a shorter word</td>
-<td style="text-align: left;"><strong>man</strong>-splai-ning</td>
+<td style="text-align: left;"><strong>jab</strong>-ber-wock</td>
 </tr>
 </tbody>
 </table>
-<p>The stress of a word missing from the dictionary is right in 80% of cases, as measured on a held-out fifth of the dictionary.</p>
+<p>The stress of a word missing from the dictionary is right in 81% of cases, as measured on a held-out fifth of the dictionary.</p>
 <table>
 <thead>
 <tr>
@@ -2499,7 +2514,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ents.syllables</span><span class="w"> </span><span class="kn">import</span> <span class="n">word_stresses</span>
 
-<span class="n">word_stresses</span><span class="p">(</span><span class="s2">"understand"</span><span class="p">),</span> <span class="n">word_stresses</span><span class="p">(</span><span class="s2">"datasheet"</span><span class="p">),</span> <span class="n">word_stresses</span><span class="p">(</span><span class="s2">"CSS"</span><span class="p">)</span>
+<span class="n">word_stresses</span><span class="p">(</span><span class="s2">"understand"</span><span class="p">),</span> <span class="n">word_stresses</span><span class="p">(</span><span class="s2">"datasheet"</span><span class="p">),</span> <span class="n">word_stresses</span><span class="p">(</span><span class="s2">"hmpf"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

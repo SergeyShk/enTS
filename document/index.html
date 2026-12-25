@@ -2228,10 +2228,9 @@
 </div>
 </div>
 <h2 id="get_tree">Dependency tree<a class="headerlink" href="#get_tree" title="Permanent link">&para;</a></h2>
-<div class="signature highlight"><pre><span></span><code><span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">get_tree</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
 </code></pre></div>
-<p>Returns the dependency tree of a document: its words of Universal Dependencies with the columns <code>lemma</code>, <code>upos</code>, <code>xpos</code>, <code>feats</code>, <code>head</code> and <code>deprel</code>, linked by their heads within their sentences. A word without a head heads its sentence. The syntactic statistics and their language hooks read the words of this tree. The tree of the document a command or a report counts, of a text <code>HighlightedText</code> highlights and of a part <code>by_parts</code> counts is built once and shared by the classes and the layers that read it, and it is not to be changed. The tree of a text highlighted alone and of a part is broken after them - its words lose <code>head</code>, <code>children</code> and <code>tree</code> - so a hook keeps no word of it; a report keeps the tree of its text until its page is made.</p>
-<p>The words of a tree refer to each other and to the tree, so an unused tree waits for the garbage collector of Python rather than going at once: a loop over many large texts may hold several of them, and <code>gc.collect()</code> between the texts frees them. A value that is not a <code>Document</code> raises <code>SourceTypeError</code>.</p>
+<p>The dependency tree of a parsed document, such as one of <code>parse_document</code>: its words, linked by their heads, and its sentences, a <code>Tree</code> of the <a href="https://sergeyshk.github.io/anyTS/document/#get_tree">anyTS core</a>. An empty document has an empty tree.</p>
 <table>
 <thead>
 <tr>
@@ -2246,18 +2245,15 @@
 <td style="text-align: left;"><code>document</code></td>
 <td style="text-align: left;"><code>Document</code></td>
 <td style="text-align: left;">-</td>
-<td style="text-align: left;">Document of anySeg</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>messages</code></td>
-<td style="text-align: left;"><code>dict[str, str]</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Messages of the errors by key, in place of those of the library</td>
+<td style="text-align: left;">Document with a dependency parse</td>
 </tr>
 </tbody>
 </table>
-<p>The result is a <code>Tree</code> named tuple: <code>text</code>, <code>words</code> - the words of the document, punctuation marks included - and <code>sentences</code> - the words of every sentence. Its method <code>word_at(position, end=None)</code> gives the word whose token covers a position of the text, or with <code>end</code> the first one whose token overlaps the span; the first word of a multiword token, or <code>None</code> where no word stands, as at whitespace.</p>
-<p>In enTS <code>get_tree</code> is imported from <code>ents.utils</code>, and <code>parse_document</code> gives the parsed document.</p>
+<p>Raises:</p>
+<ul>
+<li><code>SourceTypeError</code> - a value that is not a <code>Document</code>;</li>
+<li><code>SourceError</code> - a document with words but without a dependency parse.</li>
+</ul>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
