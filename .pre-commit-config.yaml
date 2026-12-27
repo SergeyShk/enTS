@@ -59,6 +59,6 @@ repos:
         name: pytest
         stages: [pre-push]
         language: system
-        entry: uv run pytest --cov ents
+        entry: uv run pytest -m "not network" --cov ents
         pass_filenames: false
         always_run: true

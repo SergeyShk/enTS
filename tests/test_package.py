@@ -2,15 +2,18 @@ import importlib
 import importlib.metadata
 import importlib.util
 import re
+import shutil
 import subprocess
 import sys
 import time
 import tomllib
+import zipfile
 from itertools import chain
 from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
+from anyts.stats import Stats
 from packaging.requirements import Requirement
 from packaging.version import Version
 
@@ -18,8 +21,22 @@ import ents
 import ents.datasets
 
 ROOT = Path(__file__).parent.parent
-PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+PROJECT = PYPROJECT["project"]
 VERSION = Version(PROJECT["version"])
+STATS_CLASSES = [
+    "BasicStats",
+    "CohesionStats",
+    "DiversityStats",
+    "LexicalStats",
+    "MorphStats",
+    "PhonStats",
+    "ReadabilityStats",
+    "StyleStats",
+    "SyntaxStats",
+    "UnadaptedReadabilityStats",
+    "VerseStats",
+]
 
 
 def test_version():
@@ -48,6 +65,48 @@ def test_version_of_a_release():
     assert f"ents {VERSION} (" in template.read_text(encoding="utf-8")
     extras = chain.from_iterable(PROJECT["optional-dependencies"].values())
     assert ".dev" not in " ".join((*PROJECT["dependencies"], *extras))
+    assert "sources" not in PYPROJECT["tool"].get("uv", {})
+
+
+@pytest.mark.skipif(shutil.which("uv") is None, reason="the wheel is built by uv")
+def test_wheel_contents(tmp_path):
+    subprocess.run(
+        ["uv", "build", "--wheel", "--out-dir", str(tmp_path), str(ROOT)],
+        capture_output=True,
+        check=True,
+    )
+    (wheel,) = tmp_path.glob("*.whl")
+    with zipfile.ZipFile(wheel) as archive:
+        names = set(archive.namelist())
+    assert "ents/py.typed" in names
+    resources = {f"ents/resources/{path.name}" for path in (ROOT / "ents/resources").iterdir()}
+    assert resources <= names
+    # The archives of the datasets are downloaded, not installed
+    assert not any(name.startswith("ents/datasets/data/") for name in names)
+
+
+def test_license_of_the_resources():
+    """The metadata names the licences of the resources and ships the README that states them"""
+    readme = "ents/resources/README.md"
+    assert readme in PROJECT["license-files"]
+    text = (ROOT / readme).read_text(encoding="utf-8")
+    assert "Redistribution and use in source and binary forms" in text
+    versions = sorted(set(re.findall(r"creativecommons\.org/licenses/by/([\d.]+)/", text)))
+    licenses = ["MIT", "BSD-2-Clause", *(f"CC-BY-{version}" for version in versions)]
+    assert PROJECT["license"] == " AND ".join(licenses)
+
+
+def test_installation_bounds():
+    """The installation page states the lower bounds of the packages of the family"""
+    text = (ROOT / "docs" / "installation.md").read_text(encoding="utf-8")
+    bounds = {
+        match[1]: match[2]
+        for requirement in PROJECT["dependencies"]
+        if (match := re.match(r"(anyts|anyseg|enmorph|ensyntax)>=([\w.]+)", requirement))
+    }
+    assert len(bounds) == 4
+    stated = dict(re.findall(r"\[`(\w+)`\]\([^)]+\) ([\w.]+) or newer", text))
+    assert {name: stated.get(name) for name in bounds} == bounds
 
 
 def test_metadata():
@@ -114,6 +173,59 @@ def test_kwic_loads_no_pandas():
         "print(' '.join(sorted(sys.modules)))"
     ).split()
     assert "pandas" not in loaded
+
+
+@pytest.mark.parametrize("name", STATS_CLASSES)
+def test_stats_interface(name):
+    stats_class = getattr(ents, name)
+    assert issubclass(stats_class, Stats)
+    assert stats_class.stats_desc
+
+
+def _attributes(stats_class: type[Stats]) -> str:
+    """Section Attributes of the docstring of a class"""
+    return re.search(r"Attributes:\n(.*?)\n\n", stats_class.__doc__, re.DOTALL)[1]
+
+
+@pytest.mark.parametrize("name", STATS_CLASSES)
+def test_stats_in_docstring(name):
+    """Every statistic of get_stats is described in the docstring of its class"""
+    stats_class = getattr(ents, name)
+    attributes = _attributes(stats_class)
+    assert [key for key in stats_class.stats_desc if f" {key} (" not in attributes] == []
+
+
+@pytest.mark.parametrize("name", STATS_CLASSES)
+def test_docstring_attributes_exist(name, freq_dict):
+    """Every attribute of the docstring of a class is one of its object"""
+    stats_class = getattr(ents, name)
+    names = [
+        attribute
+        for line in re.findall(
+            r"^        (\w+(?:, \w+)*) \(", _attributes(stats_class), re.MULTILINE
+        )
+        for attribute in line.split(", ")
+    ]
+    options = {"LexicalStats": {"freq_dict": freq_dict}, "BasicStats": {"normalize": True}}
+    stats = stats_class("The cat sleeps in the house. The dog barks.", **options.get(name, {}))
+    assert [attribute for attribute in names if not hasattr(stats, attribute)] == []
+
+
+@pytest.mark.parametrize("name", STATS_CLASSES)
+def test_parsed_document_counts_as_its_string(name, freq_dict):
+    """A class counts the document of parse_document as the string it parses"""
+    options = {"freq_dict": freq_dict} if name == "LexicalStats" else {}
+    stats_class = getattr(ents, name)
+    for text in (
+        "The report prepared by the committee was approved yesterday, and the accounts are "
+        "being reviewed. It’s necessary to carry out a review of the use of the resources.",
+        "Don’t give it up, they’re gone. The U.S. team’s well-known coach, etc.\n\n"
+        "Mrs. Smith arrived on the 3rd day.",
+    ):
+        document = ents.parse_document(text)
+        assert repr(stats_class(document, **options).get_stats(flat=True)) == repr(
+            stats_class(text, **options).get_stats(flat=True)
+        )
 
 
 def test_demo_gradio_version():

@@ -23,6 +23,7 @@ from ents.syntax_stats import (
     find_split_predicates,
     is_agentless,
     is_clause_head,
+    is_gerund,
     is_gerund_clause,
     is_get_passive,
     is_infinitive,
@@ -296,6 +297,8 @@ def test_predicates_and_participles():
     text = "She is a doctor and wants to go home."
     assert found(text, is_predicate) == ["is", "doctor", "wants", "go"]
     assert found("The broken window was closed.", is_participle) == ["closed"]
+    text = "Reading books is fun. He is running. A man reading a book left without saying a word."
+    assert found(text, is_gerund) == ["Reading", "saying"]
 
 
 def test_infinitive_clauses():

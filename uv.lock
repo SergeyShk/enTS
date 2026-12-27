@@ -2848,13 +2848,16 @@ wheels = [
 
 [[package]]
 name = "pyents"
-version = "1.0.0"
+version = "1.1.0.dev1"
 source = { editable = "." }
 dependencies = [
     { name = "anyseg" },
     { name = "anyts" },
     { name = "enmorph" },
     { name = "ensyntax" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pandas" },
 ]
 
 [package.optional-dependencies]
@@ -2906,6 +2909,8 @@ requires-dist = [
     { name = "anyts", extras = ["viz"], marker = "extra == 'viz'" },
     { name = "enmorph", specifier = ">=0.1.1,<0.2" },
     { name = "ensyntax", specifier = ">=0.1,<0.2" },
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "pandas", specifier = ">=2.1" },
 ]
 provides-extras = ["viz"]
 

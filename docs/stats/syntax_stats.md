@@ -273,6 +273,12 @@ is_participle(word)
 
 Checks whether a word has the feature `VerbForm=Part`; a participle that the annotation takes for an adjective (`a broken window`) has none.
 
+``` {.python .signature}
+is_gerund(word)
+```
+
+Checks whether the form of a word by `verb_form` is `Ger`. The annotation gives most gerunds the feature `VerbForm=Part`, so `is_participle` is true for them too.
+
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
 | `word` | `TreeWord` | - | Word of the tree |
