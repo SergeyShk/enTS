@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
-from types import MappingProxyType
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple, cast
 
 import anyts.cohesion_stats
 from anyts.cohesion_stats import (
@@ -13,7 +12,7 @@ from anyts.cohesion_stats import (
     calc_forward_overlap as calc_forward_overlap,
 )
 from anyts.constants import CONTENT_UD_POS
-from anyts.utils import fold_form, has_feature, unchecked
+from anyts.utils import fold_form, has_feature, load_once, takes_word, unchecked
 
 from .constants import (
     COHESION_STATS_DESC,
@@ -33,7 +32,7 @@ from .constants import (
     CONNECTOR_SUBORDINATORS,
     CONNECTOR_THAT_WORDS,
 )
-from .utils import _first_conjunct, _fold, _load_once, _takes_word, get_document, parse_document
+from .utils import _ENGLISH, _first_conjunct, _fold, _has_morphology
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -118,12 +117,12 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
     Class for computing the cohesion statistics of a text
 
     Description:
-        Extends the CohesionStats of the anyTS core with the English layer: a string is
-        parsed by enMorph and enSyntax (parse_document), a Document is read as it is and
-        must carry the parts of speech and the lemmas; the tense and the aspect are
-        those of the finite predicates (token_info), and the connectors (because,
-        however, for example) are found in the dictionary of load_connectors by
-        EnglishConnectorMatcher and is_connector_blocked
+        Extends the CohesionStats of the anyTS core with the English layer: a source is
+        parsed by enMorph and enSyntax (parse_document), but a Document with the parts of
+        speech and the lemmas is read as it is; the tense and the aspect are those of the
+        finite predicates (token_info), and the connectors (because, however, for example)
+        are found in the dictionary of load_connectors by EnglishConnectorMatcher and
+        is_connector_blocked
 
     References:
         https://doi.org/10.1017/CBO9780511894664 (McNamara et al. 2014, Coh-Metrix)
@@ -230,11 +229,14 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         SourceTypeError: If the source is neither a string nor a Document, the
             extractor is of another type, or the connectors are not a dictionary of
             phrases and pairs of strings
-        SourceError: If the source has no words, or a Document has no parts of speech
-            or no lemmas
+        SourceError: If the source has no words, or a Document with a dependency parse has
+            no parts of speech or no lemmas
         ParameterError: If the dictionary of connectors has an unknown class or kind,
             or blank_lines is not a bool
     """
+
+    language = _ENGLISH
+    annotations = ("deprel", "upos", "lemma", "feats")
 
     connector_matcher_class = EnglishConnectorMatcher
     stats_desc = COHESION_STATS_DESC
@@ -257,11 +259,9 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         return load_connectors()
 
     def parse(self, source: str | Document) -> Document:
-        """The document of anySeg: a string with the parse of enMorph and enSyntax
-        (parse_document), a Document as it is (get_document)"""
-        if isinstance(source, str):
-            return parse_document(source)
-        return get_document(source)
+        """The document of the core; the tree only helps to tell the connectors, so a Document
+        with the parts of speech and the lemmas is not parsed for it"""
+        return cast("Document", source) if _has_morphology(source) else super().parse(source)
 
     def word_info(self, word: TreeWord) -> CohesionWord:
         """
@@ -284,7 +284,7 @@ class CohesionStats(anyts.cohesion_stats.CohesionStats):
         )
 
 
-@_load_once
+@load_once
 def load_connectors() -> Mapping[str, tuple[str, str]]:
     """
     Loading the dictionary of the connectors
@@ -297,13 +297,7 @@ def load_connectors() -> Mapping[str, tuple[str, str]]:
         Mapping[str, tuple[str, str]]: Class and kind by connector, read-only
             and shared by every caller
     """
-    connectors: dict[str, tuple[str, str]] = {}
-    with CONNECTORS_FILE.open(encoding="utf-8") as file:
-        next(file)
-        for line in file:
-            connector, cls, kind = line.rstrip("\n").split("\t")
-            connectors[connector] = (cls, kind)
-    return MappingProxyType(connectors)
+    return anyts.cohesion_stats.read_connectors(CONNECTORS_FILE)
 
 
 def find_connectors(
@@ -366,7 +360,7 @@ def find_connectors(
     return matcher.find(words, sent_index=sent_index, pos=pos, breaks=breaks, blocked=blocked)
 
 
-@_takes_word
+@takes_word
 def is_connector_blocked(word: TreeWord) -> bool:
     """
     Checking whether no connector starts at a word of the tree by its place in the tree
@@ -611,7 +605,7 @@ def _is_question(clause: TreeWord) -> bool:
     return any("?" in child.form for child in _first_conjunct(clause).children)
 
 
-@_takes_word
+@takes_word
 def token_info(word: TreeWord) -> WordInfo:
     """
     Getting the features of a word by the annotation of Universal Dependencies

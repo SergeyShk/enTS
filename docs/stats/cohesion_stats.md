@@ -4,12 +4,12 @@
 CohesionStats(source, *, sents_extractor=None, connectors=None, blank_lines=False)
 ```
 
-The cohesion statistics of a text in the manner of [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) and [TAACO](https://doi.org/10.3758/s13428-015-0651-7): the overlap of the sentences, the givenness, the temporal cohesion and the connectors of a dictionary. The sentences are compared by lemmas. The source is a string or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg): a string is parsed by [`parse_document`](../document.md#parse_document), and a `Document` is read as it is and must carry the parts of speech and the lemmas; its dependency tree, when it has one, tells the [connectors](#is_connector_blocked) from the same words in other places. The words of a contraction and of a possessive are counted apart (`don't` - `do`, `n't`), and those of a connector of several words (`in fact`, `because of this`) count as the connector alone, not as nouns, pronouns or content words.
+The cohesion statistics of a text in the manner of [Coh-Metrix](https://doi.org/10.1017/CBO9780511894664) and [TAACO](https://doi.org/10.3758/s13428-015-0651-7): the overlap of the sentences, the givenness, the temporal cohesion and the connectors of a dictionary. The sentences are compared by lemmas. The source is a string or a `Document` of [anySeg](https://github.com/SergeyShk/anySeg): it is parsed by [`parse_document`](../document.md#parse_document), but a `Document` with the parts of speech and the lemmas is read as it is; the dependency tree, when there is one, tells the [connectors](#is_connector_blocked) from the same words in other places. The words of a contraction and of a possessive are counted apart (`don't` - `do`, `n't`), and those of a connector of several words (`in fact`, `because of this`) count as the connector alone, not as nouns, pronouns or content words.
 
 Raises:
 
 - `SourceTypeError` - a source that is neither a string nor a `Document`, an extractor of another type, connectors that are not a dictionary of phrases and pairs of strings;
-- `SourceError` - a source without words, a `Document` without the parts of speech or the lemmas;
+- `SourceError` - a source without words, a `Document` with a dependency parse but without the parts of speech or the lemmas;
 - `ParameterError` - an unknown class or kind of a connector, a `blank_lines` that is not a `bool`.
 
 The class extends the `CohesionStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/cohesion_stats/) core with the features of the English words ([`token_info`](#token_info)) and the English [connectors](#connectors). The words are:

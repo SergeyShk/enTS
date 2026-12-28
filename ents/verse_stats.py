@@ -11,8 +11,16 @@ from itertools import accumulate, groupby, pairwise
 from math import inf, nan
 from typing import TYPE_CHECKING, NamedTuple
 
+from anyts.constants import MESSAGES
 from anyts.stats import Stats
-from anyts.utils import BLANK_LINE, LINE_BREAK, is_document, safe_divide, source_type_error
+from anyts.utils import (
+    BLANK_LINE,
+    LINE_BREAK,
+    check_word,
+    is_document,
+    safe_divide,
+    source_type_error,
+)
 
 from .constants import (
     RHYME_WINDOW,
@@ -43,7 +51,7 @@ from .syllables import (
     _pronounce,
     _stresses,
 )
-from .utils import _check_text, get_document
+from .utils import _ENGLISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -315,6 +323,8 @@ class VerseStats(Stats):
         SourceError: If the source has no words
     """
 
+    language = _ENGLISH
+
     stats_desc = VERSE_STATS_DESC
     # A line of verse is no line or sentence of a document, a stanza is a paragraph
     part_kinds = ("paragraphs",)
@@ -421,10 +431,6 @@ class VerseStats(Stats):
             for own in stanzas
         )
         self.form = _form(self, groups)
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ents.utils.get_document)"""
-        return get_document(source)
 
     def accentuate(self) -> str:
         """
@@ -564,7 +570,7 @@ def split_stanzas(text: str) -> list[list[str]]:
     Raises:
         SourceTypeError: If the text is not a string
     """
-    _check_text(text)
+    check_word(text, "text", message=MESSAGES["text_type"])
     stanzas = []
     for block in BLANK_LINE.split(unicodedata.normalize("NFC", text).strip()):
         lines = [line.strip() for line in LINE_BREAK.split(block)]
@@ -1011,7 +1017,7 @@ def accentuate(text: str) -> str:
     Raises:
         SourceTypeError: If the text is not a string
     """
-    _check_text(text)
+    check_word(text, "text", message=MESSAGES["text_type"])
     text = unicodedata.normalize("NFC", text)
     words = []
     for match in WORD_PATTERN.finditer(text):
@@ -1037,7 +1043,7 @@ def detect_meter(text: str) -> str | None:
         SourceTypeError: If the text is not a string
         SourceError: If the text has no words
     """
-    _check_text(text)
+    check_word(text, "text", message=MESSAGES["text_type"])
     return VerseStats(text).meter
 
 
@@ -1055,5 +1061,5 @@ def rhyme_scheme(text: str) -> str:
         SourceTypeError: If the text is not a string
         SourceError: If the text has no words
     """
-    _check_text(text)
+    check_word(text, "text", message=MESSAGES["text_type"])
     return " ".join(VerseStats(text).rhyme_schemes)

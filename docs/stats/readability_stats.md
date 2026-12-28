@@ -58,7 +58,7 @@ The class extends the `ReadabilityStats` of the [anyTS](https://sergeyshk.github
 | `preset` | `str` | `None` | Coefficient preset: `original`, the only one; `None` - the class attribute `default_preset` |
 | `filter_nums` | `bool` | `None` | Leave out the numbers among the words; `None` - the class attribute `filter_nums`, `True` in enTS, for ready `BasicStats` - as in them; a value that differs from theirs raises `ParameterError` |
 
-The four metrics over the lists of familiar words need the parts of speech and the lemmas: a string is analyzed by [enMorph](https://github.com/SergeyShk/enMorph) when one of them is first read, and for a `Document` without them they are `nan`. They read the text itself, not the words and the sentences of the extractors.
+The four metrics over the lists of familiar words need the parts of speech and the lemmas: a source without them is analyzed by [enMorph](https://github.com/SergeyShk/enMorph) when one of them is first read. They read the text itself, not the words and the sentences of the extractors.
 
 The object keeps the basic statistics of the text in `bs`, the name of the preset in `preset`, read-only, and the coefficients of the preset by formula in `coefficients`, a copy that can be changed for one object. A ready `BasicStats(text)` counts the numbers as words; the formulas of `ReadabilityStats(text)` come from `BasicStats(text, filter_nums=True)`, as a number has no syllables, and the reading time counts the numbers left out.
 

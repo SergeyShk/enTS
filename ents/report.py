@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from typing import TYPE_CHECKING, ClassVar
+from collections.abc import Mapping
+from typing import Any, ClassVar
 
 import anyts.report
-from anyts.constants import COMPLEX_SYL_FACTOR
+from anyts.constants import COMPLEX_SYL_FACTOR, STATS_TITLES as STATS_TITLES
 from anyts.stats import Stats
 
 from .basic_stats import BasicStats
@@ -17,11 +17,8 @@ from .readability_stats import ReadabilityStats
 from .style_stats import StyleStats
 from .syntax_stats import SyntaxStats
 from .unadapted_readability_stats import UnadaptedReadabilityStats
-from .utils import parse_document
+from .utils import _ENGLISH
 from .visualizers.highlight import HighlightedText
-
-if TYPE_CHECKING:
-    from anyseg import Document
 
 STATS_CLASSES: Mapping[str, type[Stats]] = {
     "basic": BasicStats,
@@ -35,26 +32,6 @@ STATS_CLASSES: Mapping[str, type[Stats]] = {
     "cohesion": CohesionStats,
     "syntax": SyntaxStats,
 }
-STATS_TITLES: Mapping[str, str] = {
-    "basic": "Basic statistics",
-    "readability": "Readability metrics",
-    "unadapted_readability": "Formulas of other languages",
-    "diversity": "Lexical diversity metrics",
-    "morph": "Morphological statistics",
-    "lexical": "Lexical sophistication statistics",
-    "style": "Style metrics",
-    "phon": "Phonostatistics",
-    "cohesion": "Cohesion statistics",
-    "syntax": "Syntactic statistics",
-    "verse": "Verse statistics",
-}
-
-
-class _ReportText(HighlightedText):
-    """The highlighted text of the report, its complex words those of the tables"""
-
-    def __init__(self, source: str | Document):
-        super().__init__(source, complex_syl_factor=COMPLEX_SYL_FACTOR)
 
 
 class Report(anyts.report.Report):
@@ -101,19 +78,6 @@ class Report(anyts.report.Report):
     """
 
     stats_classes: ClassVar[Mapping[str, type[Stats]]] = STATS_CLASSES
-    titles: ClassVar[Mapping[str, str]] = STATS_TITLES
-    # The first column picks the hard sentences: characters are closer than words to how
-    # readers rate them
-    sentence_columns: ClassVar[Sequence[tuple[str, str]]] = (
-        ("basic", "n_chars"),
-        ("basic", "n_words"),
-        ("basic", "n_syllables"),
-        ("readability", "flesch_reading_ease"),
-        ("style", "water"),
-    )
-    highlight_class = _ReportText
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg with the tree of enSyntax, which the highlighted text reads
-        whatever the classes are"""
-        return parse_document(source)
+    language = _ENGLISH
+    highlight_class = HighlightedText
+    highlight_params: ClassVar[Mapping[str, Any]] = {"complex_syl_factor": COMPLEX_SYL_FACTOR}

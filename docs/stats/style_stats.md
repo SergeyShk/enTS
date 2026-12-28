@@ -8,7 +8,7 @@ StyleStats(source, *, words_extractor=None, stopwords=None, top_n=10, cliches=No
 
 The class extends the `StyleStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/style_stats/) core with the hooks of English, given in the cards of the metrics: the stopwords, the compound prepositions and clichés that the guides to plain English warn about, found with the forms of their verbs, the parenthetical expressions, the nouns derived from a verb among the nouns, and the mean length of a sentence with its [norm](#norms). The words are not lemmatized, so the forms of one word count as different words, as in Advego; to compute by lemmas, pass a [`WordsExtractor`](../extractors/words.md) with `use_lexemes=True` and `lowercase=True`.
 
-The verbal nouns need the parts of speech and the lemmas: a `Document` gives its own annotation, also when an extractor takes its text, and a string gets those of [enMorph](https://github.com/SergeyShk/enMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics of a string need no analysis of its sentences. Besides the errors above, reading `verbal_nouns` or `markers()` raises `SourceError` for a `Document` without the parts of speech or the lemmas.
+The verbal nouns need the parts of speech and the lemmas: a `Document` with them gives its own annotation, also when an extractor takes its text, and any other source gets those of [enMorph](https://github.com/SergeyShk/enMorph) in the context of its sentences the first time `verbal_nouns` or [`markers()`](#methods) is read - the other metrics need no analysis of the sentences.
 
 The examples of this page take a notice written in the administrative style:
 

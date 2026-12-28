@@ -13,7 +13,7 @@ import pytest
 import ents
 from ents.cli import Command
 from ents.datasets import FreqDict
-from ents.utils import _annotated, _get_morph_analyzer, parse_document
+from ents.utils import _ENGLISH, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill. The dog barks in the yard.\n\n"
@@ -70,30 +70,23 @@ def test_json_is_the_flat_statistics(capsys, text_file):
     [
         ("basic", []),
         ("phon", []),
-        ("morph", ["_annotated"]),
-        ("lexical", ["_annotated"]),
-        ("readability", ["_annotated"]),
-        ("style", ["_annotated"]),
-        ("syntax", ["parse_document"]),
-        ("cohesion", ["parse_document"]),
+        ("morph", ["morphology"]),
+        ("lexical", ["morphology"]),
+        ("readability", ["morphology"]),
+        ("style", ["morphology"]),
+        ("syntax", ["morphology", "tree"]),
+        ("cohesion", ["morphology", "tree"]),
     ],
 )
-def test_analyzed_when_read(capsys, monkeypatch, text_file, name, expected):
+def test_analyzed_when_read(capsys, annotated, text_file, name, expected):
     """A text is analyzed by enMorph and parsed by enSyntax only for the classes that read it"""
-    calls = []
-
-    def spy(function):
-        return lambda text: calls.append(function.__name__) or function(text)
-
-    for function in (_annotated, parse_document):
-        monkeypatch.setattr(f"ents.cli.{function.__name__}", spy(function))
     assert Command().run(["stats", "-s", name, text_file]) == 0
-    assert calls == expected
+    assert annotated == expected
 
 
 def test_a_report_is_analyzed_once(monkeypatch, text_file):
     calls = []
-    analyzer = _get_morph_analyzer()
+    analyzer = _ENGLISH.analyzer
 
     class Spy:
         analyze = analyzer.analyze
@@ -102,7 +95,7 @@ def test_a_report_is_analyzed_once(monkeypatch, text_file):
             calls.append(document)
             return analyzer.annotate(document)
 
-    monkeypatch.setattr("ents.utils._get_morph_analyzer", Spy)
+    monkeypatch.setattr(type(_ENGLISH), "analyzer", Spy())
     assert Command().run(["report", "-s", "style", text_file]) == 0
     assert len(calls) == 1
 
@@ -174,7 +167,7 @@ def test_report_of_verse(capsys, text_file):
 
 def test_missing_dictionary(capsys, text_file, tmp_path, monkeypatch):
     """A class without the downloaded dictionary is left out with the command that downloads it"""
-    monkeypatch.setattr(FreqDict.__init__, "__kwdefaults__", {"data_dir": tmp_path})
+    monkeypatch.setattr(FreqDict, "default_dir", tmp_path)
     assert Command().run(["stats", "-s", "basic,lexical", "-f", "json", text_file]) == 1
     out, err = capsys.readouterr()
     assert list(by_source(out)[text_file]) == ["basic"]

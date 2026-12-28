@@ -23,15 +23,12 @@ The words the list has itself are familiar whatever the rules say (`geese`, `own
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `source` | `str` or `Document` | - | Data source |
+| `source` | `str` or `Document` | - | Data source; one without the parts of speech or the lemmas is analyzed by [enMorph](https://github.com/SergeyShk/enMorph) |
 | `words` | `set[str]` | `None` | Familiar words in lower case; the list of 3000 words by default |
 
 Returns a list of the start, the end and the text of each word.
 
-Raises:
-
-- `SourceTypeError` - a source that is neither a string nor a `Document`, words that are not a collection of strings;
-- `SourceError` - a `Document` without the parts of speech or the lemmas.
+Raises `SourceTypeError` for a source that is neither a string nor a `Document` and for words that are not a collection of strings.
 
 === "Code"
 

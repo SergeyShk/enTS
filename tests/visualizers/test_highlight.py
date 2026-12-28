@@ -1,5 +1,3 @@
-import importlib
-
 import pytest
 from anyts.visualizers.highlight import Sent, Word
 
@@ -124,22 +122,15 @@ def test_a_document_without_the_annotation_of_a_layer():
         ("alliteration", []),
         (["cliches", "rare_words"], ["morphology"]),
         ("verbal_nouns", ["morphology"]),
-        ("connectors", ["tree"]),
-        (["rare_words", "passive"], ["tree"]),
-        ("all", ["tree"]),
-        (None, ["tree"]),
+        ("connectors", ["morphology", "tree"]),
+        (["rare_words", "passive"], ["morphology", "tree"]),
+        ("all", ["morphology", "tree"]),
+        (None, ["morphology", "tree"]),
     ],
 )
-def test_only_the_annotations_of_the_layers(monkeypatch, layers, expected):
-    module = importlib.import_module("ents.visualizers.highlight")
-    calls = []
-    for name, what in (("_annotated", "morphology"), ("parse_document", "tree")):
-        function = getattr(module, name)
-        monkeypatch.setattr(
-            module, name, lambda source, f=function, w=what: calls.append(w) or f(source)
-        )
+def test_only_the_annotations_of_the_layers(annotated, layers, expected):
     highlight(TEXT, layers=layers)
-    assert calls == expected
+    assert annotated == expected
 
 
 def test_counts_of_the_statistics(ht, doc, freq_dict):

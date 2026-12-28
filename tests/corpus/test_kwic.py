@@ -3,7 +3,7 @@ from anyseg import read_conllu
 
 from ents.corpus import Concordance, format_kwic, kwic, print_kwic
 from ents.exceptions import ParameterError, SourceTypeError
-from ents.utils import _get_morph_analyzer, get_document, parse_document
+from ents.utils import _ENGLISH, get_document, parse_document
 
 text = (
     "The cat was at the window. They called the cat Tom, and the cats wanted the window. "
@@ -93,7 +93,7 @@ def test_kwic_by_lemma_leaves_the_document():
 
 
 def test_kwic_by_lemma_annotates_a_document_once(monkeypatch):
-    analyzer = _get_morph_analyzer()
+    analyzer = _ENGLISH.analyzer
     calls = []
 
     class Counting:
@@ -103,7 +103,7 @@ def test_kwic_by_lemma_annotates_a_document_once(monkeypatch):
             calls.append(document)
             return analyzer.annotate(document, **params)
 
-    monkeypatch.setattr("ents.utils._get_morph_analyzer", Counting)
+    monkeypatch.setattr(type(_ENGLISH), "analyzer", Counting())
     document = get_document(text)
     for keyword in ("cat", "window", "sleep"):
         assert kwic(document, keyword, by_lemma=True)
@@ -118,6 +118,8 @@ def test_kwic_by_lemma_of_a_treebank():
         "sleep",
         "sleeps",
     ]
+    document.set_columns(upos=[None] * len(document.words))
+    assert len(kwic(document, "feline", by_lemma=True)) == 2
 
 
 def test_kwic_by_lemma_of_a_keyword_in_any_form():

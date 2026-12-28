@@ -1,7 +1,7 @@
 # Texts by level
 
 ``` {.python .signature}
-OneStopEnglish(*, data_dir=DEFAULT_DATASET_DIR)
+OneStopEnglish(*, data_dir=None)
 ```
 
 The [OneStopEnglish](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) corpus of Sowmya Vajjala and Ivana Lučić: 186 newspaper articles, each rewritten by teachers for three levels of learners of English, 558 texts and 379,000 words. The texts of an article tell the same story in simpler and in harder words, so the collection suits the [checking of readability formulas](../stats/readability_stats.md#levelled_texts) and the study of text simplification.
@@ -41,7 +41,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Path to the dataset directory; `texts` in `DEFAULT_DATA_DIR` by default, the data directory is described in [Installation](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Path to the dataset directory; `DEFAULT_DATASET_DIR`, `texts` in `DEFAULT_DATA_DIR`, by default, the data directory is described in [Installation](../installation.md#datasets) |
 
 ## Attributes
 

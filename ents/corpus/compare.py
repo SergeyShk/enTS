@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from math import nan
 
 import anyts.corpus.compare
@@ -9,6 +9,7 @@ import pandas as pd
 from anyts.corpus.compare import (
     COMPARISON_COLUMNS as COMPARISON_COLUMNS,
     WINDOW_UNSTABLE_DIVERSITY as WINDOW_UNSTABLE_DIVERSITY,
+    Features as Features,
     bootstrap_median_diff as bootstrap_median_diff,
     calc_cliff_delta as calc_cliff_delta,
     calc_cohen_d as calc_cohen_d,
@@ -17,21 +18,20 @@ from anyts.corpus.compare import (
     holm_correction as holm_correction,
     sentence_rhythm as sentence_rhythm,
 )
-from anyts.utils import check_bool, check_words, is_number, safe_divide
+from anyts.utils import check_bool, is_number, safe_divide
 
 from ..basic_stats import BasicStats, punctuation_profile
 from ..cohesion_stats import CohesionStats
 from ..constants import MORPHOLOGY_VALUES
 from ..diversity_stats import DiversityStats
-from ..exceptions import SourceError, SourceTypeError
+from ..exceptions import SourceTypeError
 from ..extractors import NUMBER_PATTERN
 from ..morph_stats import MorphStats
 from ..readability_stats import ReadabilityStats
 from ..syntax_stats import SyntaxStats
-from ..utils import _annotated, iter_text_words, parse_document
+from ..utils import _ENGLISH, iter_text_words, parse_document
 from ..visualizers.sentences import sentence_lengths
 
-Features = Callable[[str], Mapping[str, float]]
 # Complements of other values, markers that follow from the shares, and FORCAST (monosyllables)
 REDUNDANT_FEATURES = anyts.corpus.compare.REDUNDANT_FEATURES | frozenset(
     {
@@ -88,11 +88,6 @@ def split_windows(
     )
 
 
-def _check_windows(window: int | None, min_words: int | None) -> None:
-    """Checking the size of a window and the smallest number of words in it before the texts"""
-    split_windows("", window=window, min_words=min_words)
-
-
 def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
     """
     Computing the features of a text for the comparison of corpora
@@ -134,7 +129,7 @@ def text_features(text: str, *, syntax: bool = True) -> dict[str, float]:
     if not isinstance(text, str):
         raise SourceTypeError(f"A text string is expected, not {type(text).__name__}")
     check_bool(syntax, "syntax")
-    document = parse_document(text) if syntax else _annotated(text)
+    document = parse_document(text) if syntax else _ENGLISH.annotate_document(text)
     basic = BasicStats(document, normalize=True)
     shares = {
         key: getattr(basic, key)
@@ -191,6 +186,11 @@ def _morph_shares(morph: MorphStats) -> dict[str, float]:
     return shares
 
 
+def _only_numbers(window: str) -> bool:
+    """Numbers are words for the windows, but not for the readability"""
+    return all(is_number(word, pattern=NUMBER_PATTERN) for *_, word in iter_text_words(window))
+
+
 def corpus_features(
     texts: Sequence[str],
     *,
@@ -234,43 +234,14 @@ def corpus_features(
              1        13.0
         1    0         9.0
     """
-    check_words(texts, "texts")
-    if not callable(features):
-        raise SourceTypeError(f"The features must be a function, not {type(features).__name__}")
-    _check_windows(window, min_words)
-    rows = {}
-    for text_index, text in enumerate(texts):
-        for window_index, chunk in enumerate(
-            split_windows(text, window=window, min_words=min_words)
-        ):
-            # Numbers are words for the windows, but not for the readability
-            if all(is_number(word, pattern=NUMBER_PATTERN) for *_, word in iter_text_words(chunk)):
-                continue
-            rows[text_index, window_index] = _feature_row(features(chunk))
-    if not rows:
-        raise SourceError("The data source has no window of enough words")
-    table = pd.DataFrame.from_dict(rows, orient="index").astype(float)
-    table.index = pd.MultiIndex.from_tuples(table.index, names=["text", "window"])
-    return table
-
-
-def _feature_row(found: object) -> dict[str, float]:
-    """The features of a window as numbers by name"""
-    message = "The features must give a mapping of numbers by name, not {}"
-    if not isinstance(found, Mapping):
-        raise SourceTypeError(message.format(type(found).__name__))
-    row = {}
-    for name, value in found.items():
-        if value is None:
-            row[name] = nan
-            continue
-        try:
-            if isinstance(value, str):
-                raise TypeError
-            row[name] = float(value)
-        except (TypeError, ValueError):
-            raise SourceTypeError(message.format(f"{name!r}: {value!r}")) from None
-    return row
+    return anyts.corpus.compare.corpus_features(
+        texts,
+        features,
+        window=window,
+        min_words=min_words,
+        split=split_windows,
+        skip=_only_numbers,
+    )
 
 
 def compare_corpora(
@@ -341,11 +312,15 @@ def compare_corpora(
         >>> result.loc["chars", ["mean_A", "mean_B", "cliff_delta"]].tolist()
         [14.333333333333334, 31.5, -1.0]
     """
-    check_comparison_params(labels=labels, n_bootstrap=n_bootstrap, seed=seed)
-    check_words(a, "texts")
-    check_words(b, "texts")
-    _check_windows(window, min_words)
-    feature_function = text_features if features is None else features
-    table_a = corpus_features(a, window=window, features=feature_function, min_words=min_words)
-    table_b = corpus_features(b, window=window, features=feature_function, min_words=min_words)
-    return compare_features(table_a, table_b, labels=labels, n_bootstrap=n_bootstrap, seed=seed)
+    return anyts.corpus.compare.compare_corpora(
+        a,
+        b,
+        text_features if features is None else features,
+        window=window,
+        min_words=min_words,
+        labels=labels,
+        n_bootstrap=n_bootstrap,
+        seed=seed,
+        split=split_windows,
+        skip=_only_numbers,
+    )

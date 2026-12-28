@@ -5,14 +5,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from anyts.constants import MESSAGES
-from anyts.utils import check_integer, check_words, has_words, is_punctuation
+from anyts.utils import check_integer, check_words, has_words, is_punctuation, load_once
 
 from .constants import BRITISH_FAMILIAR_WORDS, DALE_LISTS, FAMILIAR_ABBREVIATIONS, TITLE_WORDS
-from .exceptions import ParameterError, SourceError
+from .exceptions import ParameterError
 from .extractors import NUMBER_PATTERN
 from .syllables import TITLES
-from .utils import _annotated, _fold, _get_morph_analyzer, _load_once, get_document
+from .utils import _ENGLISH, _fold
 
 if TYPE_CHECKING:
     from anyseg import Document, Token, Word
@@ -27,13 +26,13 @@ REGULAR_ENDINGS = (
 )  # fmt: skip
 
 
-@_load_once
+@load_once
 def _dale_list(size: int) -> frozenset[str]:
     """The words of load_dale_list"""
     return frozenset((RESOURCES / f"dale_{size}.txt").read_text(encoding="utf-8").split())
 
 
-@_load_once
+@load_once
 def _familiar_words(size: int) -> frozenset[str]:
     """The words of a list of Dale, which is American, in the British spelling too"""
     words = _dale_list(size)
@@ -90,8 +89,8 @@ def find_unfamiliar_words(
         counts
 
     Arguments:
-        source (str|Document): Data source; a Document must carry the parts of speech and
-            the lemmas
+        source (str|Document): Data source; one without the parts of speech or the lemmas is
+            analyzed by enMorph
         words (set[str]): Familiar words in lower case; the list of 3000 words by default
 
     Returns:
@@ -101,7 +100,6 @@ def find_unfamiliar_words(
     Raises:
         SourceTypeError: If the source is neither a string nor a Document, or the words are
             not a collection of strings
-        SourceError: If a Document has no parts of speech or no lemmas
 
     Example:
         >>> from ents.familiar_words import find_unfamiliar_words
@@ -115,21 +113,16 @@ def find_unfamiliar_words(
     else:
         check_words(words, "familiar words", ordered=False)
         words = frozenset(map(_fold, words))
-    document = _document(source)
-    tokens = list(_iter_words(document))
-    if tokens:
-        _check_annotation(document)
     return [
-        (token.start, token.end, token.text) for token in tokens if not _is_familiar(token, words)
+        (token.start, token.end, token.text)
+        for token in _iter_words(_ENGLISH.annotate_document(source))
+        if not _is_familiar(token, words)
     ]
 
 
 def _count_unfamiliar_words(source: str | Document) -> dict[int, tuple[int, int, int]]:
-    """Words outside every list of Dale, words and sentences of a text; zeros, which make the
-    formulas nan, for a Document without the parts of speech or the lemmas"""
-    document = _document(source)
-    if not (any(document.column("upos")) and any(document.column("lemma"))):
-        return dict.fromkeys(DALE_LISTS, (0, 0, 0))
+    """Words outside every list of Dale, words and sentences of a text"""
+    document = _ENGLISH.annotate_document(source)
     tokens = list(_iter_words(document))
     n_sents = sum(has_words(sentence.text) for sentence in document.sentences)
     return {
@@ -140,17 +133,6 @@ def _count_unfamiliar_words(source: str | Document) -> dict[int, tuple[int, int,
         )
         for size in DALE_LISTS
     }
-
-
-def _document(source: str | Document) -> Document:
-    """A string with the analyses of enMorph, a Document as it is"""
-    return _annotated(source) if isinstance(source, str) else get_document(source)
-
-
-def _check_annotation(document: Document) -> None:
-    for column, message in (("upos", "no_pos"), ("lemma", "no_lemmas")):
-        if not any(document.column(column)):
-            raise SourceError(MESSAGES[message])
 
 
 def _iter_words(document: Document) -> Iterator[Token]:
@@ -212,7 +194,7 @@ def _is_name(form: str) -> bool:
     (Building Association, National Guard)"""
     if {_fold(form), _fold(form).removesuffix("s")} & TITLE_WORDS:
         return False
-    analyses = _get_morph_analyzer().analyze(form)
+    analyses = _ENGLISH.analyzer.analyze(form)
     return not analyses or analyses[0].pos == "PROPN" or not analyses[0].lemma.islower()
 
 

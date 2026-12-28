@@ -18,7 +18,7 @@ from ents.corpus.compare import (
     WINDOW_UNSTABLE_DIVERSITY,
 )
 from ents.exceptions import ParameterError, SourceError, SourceTypeError
-from ents.utils import get_document
+from ents.utils import get_document, get_tree
 
 text = (
     "The cat sat by the window. It watched the birds, but the birds flew away. "
@@ -159,6 +159,12 @@ def test_text_features_of_the_markers_and_the_rhythm():
     assert {key: features[key] for key in rhythm} == rhythm
 
 
+@pytest.mark.parametrize("syntax", [True, False])
+def test_text_features_annotate_once(annotated, syntax):
+    text_features(text, syntax=syntax)
+    assert annotated == ["morphology", "tree"][: 1 + syntax]
+
+
 def test_text_features_syntax():
     """Without the syntax there are no statistics of the tree, and the cohesion reads none"""
     features = text_features(text)
@@ -213,23 +219,40 @@ def test_corpus_features_skip_the_texts_without_words():
     """A text of numbers has words for the windows, but not for the statistics"""
     table = corpus_features(["Great place!", "!!!", "10/10", "It was good."], window=None)
     assert list(table.index) == [(0, 0), (3, 0)]
-    with pytest.raises(SourceError, match="no window of enough words"):
+    with pytest.raises(SourceError, match="no words"):
         corpus_features(["10/10", "5"], window=None)
 
 
 def test_corpus_features_keep_the_errors_of_the_function():
     """A window the function refuses is not left out"""
-    with pytest.raises(SourceError, match="no parts of speech"):
+    with pytest.raises(SourceError, match="no dependency parse"):
         corpus_features(
             [text],
             window=None,
-            features=lambda chunk: MorphStats(get_document(chunk)).get_markers(),
+            features=lambda chunk: {"words": len(get_tree(get_document(chunk)).words)},
         )
 
 
 def test_corpus_features_with_a_missing_value():
     table = corpus_features([text], window=None, features=lambda chunk: {"a": None, "b": 1})
     assert table["a"].isna().all() and table["b"].tolist() == [1.0]
+
+
+def test_windows_of_english():
+    """The windows do not split a contraction, and a text of numbers alone gives none"""
+    windows = []
+
+    def features(window):
+        windows.append(window)
+        return {"chars": len(window)}
+
+    texts = ["The cat doesn't sleep.", "10/10"]
+    other = ["The dog can't run."]
+    compare_corpora(texts, other, window=4, min_words=1, features=features, n_bootstrap=10)
+    assert windows == ["The cat doesn't sleep.", "The dog can't run."]
+    windows.clear()
+    corpus_features(texts, window=4, min_words=1, features=features)
+    assert windows == ["The cat doesn't sleep."]
 
 
 def test_compare_corpora():

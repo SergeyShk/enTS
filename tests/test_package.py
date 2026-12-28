@@ -20,6 +20,7 @@ from packaging.version import Version
 
 import ents
 import ents.datasets
+from ents.utils import get_document
 
 ROOT = Path(__file__).parent.parent
 PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -65,6 +66,7 @@ def test_version_of_the_files():
     for path in notebooks:
         text = path.read_text(encoding="utf-8")
         assert f"< ({RELEASE.major}, {RELEASE.minor})\\n" in text, path.name
+        assert 'find_spec(\\"matplotlib\\") is None' in text, path.name
         assert f"pyents[viz]>={version}" in text, path.name
     template = ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml"
     assert f"ents {RELEASE} (" in template.read_text(encoding="utf-8")
@@ -88,7 +90,8 @@ def test_wheel_contents(tmp_path):
     (wheel,) = tmp_path.glob("*.whl")
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
-    assert "ents/py.typed" in names
+    modules = {path.relative_to(ROOT).as_posix() for path in (ROOT / "ents").rglob("*.py")}
+    assert {"ents/py.typed", *modules} <= names
     resources = [path.name for path in (ROOT / "ents/resources").iterdir()]
     assert {f"ents/resources/{name}" for name in resources if name[0] != "."} <= names
     # The archives of the datasets are downloaded, not installed
@@ -223,8 +226,8 @@ def test_docstring_attributes_exist(name, freq_dict):
 
 
 @pytest.mark.parametrize("name", STATS_CLASSES)
-def test_parsed_document_counts_as_its_string(name, freq_dict):
-    """A class counts the document of parse_document as the string it parses"""
+def test_document_counts_as_its_string(name, freq_dict):
+    """A class counts the document of a string as the string, with the analyses and without"""
     options = {"freq_dict": freq_dict} if name == "LexicalStats" else {}
     stats_class = getattr(ents, name)
     for text in (
@@ -233,10 +236,10 @@ def test_parsed_document_counts_as_its_string(name, freq_dict):
         "Don’t give it up, they’re gone. The U.S. team’s well-known coach, etc.\n\n"
         "Mrs. Smith arrived on the 3rd day.",
     ):
-        document = ents.parse_document(text)
-        assert repr(stats_class(document, **options).get_stats(flat=True)) == repr(
-            stats_class(text, **options).get_stats(flat=True)
-        )
+        expected = repr(stats_class(text, **options).get_stats(flat=True))
+        for document in (ents.parse_document(text), get_document(text)):
+            assert repr(stats_class(document, **options).get_stats(flat=True)) == expected
+        assert not any(document.column("upos"))
 
 
 def test_demo_gradio_version():

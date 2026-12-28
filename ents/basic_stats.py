@@ -15,7 +15,7 @@ from .exceptions import ParameterError
 from .extractors import NUMBER_PATTERN, WordsExtractor
 from .familiar_words import _count_unfamiliar_words
 from .syllables import count_syllables
-from .utils import get_document
+from .utils import _ENGLISH, _has_morphology
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -126,6 +126,8 @@ class BasicStats(anyts.basic_stats.BasicStats):
             filter_nums is not a bool
     """
 
+    language = _ENGLISH
+
     number_pattern = NUMBER_PATTERN
 
     def __init__(
@@ -148,14 +150,11 @@ class BasicStats(anyts.basic_stats.BasicStats):
             long_word_letter_factor=long_word_letter_factor,
             filter_nums=filter_nums,
         )
-        # For ReadabilityStats: a string is analyzed on demand, a Document is not kept
+        # For ReadabilityStats: a Document with the analyses is not kept, any other source gets
+        # them on demand
         self._unfamiliar_words = (
-            source if isinstance(source, str) else _count_unfamiliar_words(source)
+            _count_unfamiliar_words(source) if _has_morphology(source) else source
         )
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ents.utils.get_document)"""
-        return get_document(source)
 
     def count_syllables(self, word: str) -> int:
         """

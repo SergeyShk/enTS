@@ -1,7 +1,7 @@
 # Eighteenth-century poetry
 
 ``` {.python .signature}
-EighteenthCenturyPoetry(*, data_dir=DEFAULT_DATASET_DIR)
+EighteenthCenturyPoetry(*, data_dir=None)
 ```
 
 A collection of English poems from the [Eighteenth-Century Poetry Archive](https://www.eighteenthcenturypoetry.org) (ECPA) of Alexander Huber: 3,720 poems, the known years of birth of their poets from 1650 to 1777, 336,348 lines, 2.4 million words. The editor of the archive gave the poems their meter, their rhyme scheme and the tags of their stanza and genre, so the collection suits the study of verse and the checking of a scansion against the annotation of an editor.
@@ -37,7 +37,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Path to the dataset directory; `texts` in `DEFAULT_DATA_DIR` by default, the data directory is described in [Installation](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Path to the dataset directory; `DEFAULT_DATASET_DIR`, `texts` in `DEFAULT_DATA_DIR`, by default, the data directory is described in [Installation](../installation.md#datasets) |
 
 ## Attributes
 

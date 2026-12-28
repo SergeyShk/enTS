@@ -2,6 +2,7 @@ import unicodedata
 from collections import Counter
 from math import isnan, log2, log10
 
+import numpy as np
 import pytest
 
 from ents import LexicalStats
@@ -153,14 +154,15 @@ def test_numbers_are_no_words(freq_dict):
 
 def test_sources(ls, freq_dict):
     assert LexicalStats(parse_document(TEXT), freq_dict=freq_dict).get_stats() == ls.get_stats()
+    document = get_document("The cat sleeps")
+    document.set_columns(upos=["DET", "PROPN", "VERB"])
+    assert LexicalStats(document).p_proper_nouns == 1 / 3
     for source in (666, ["a", "b"], {"a": "b"}):
         with pytest.raises(SourceTypeError):
             LexicalStats(source, freq_dict=freq_dict)
     for source in ("", "   ", "?!", "+ _"):
         with pytest.raises(SourceError):
             LexicalStats(source, freq_dict=freq_dict)
-    with pytest.raises(SourceError, match="parts of speech"):
-        LexicalStats(get_document(TEXT), freq_dict=freq_dict)
     with pytest.raises(SourceTypeError):
         LexicalStats(TEXT, freq_dict="x")
 
@@ -173,6 +175,11 @@ def test_without_the_dictionary(tmp_path):
         _ = ls.coverage
     with pytest.raises(DatasetNotFoundError):
         ls.get_stats()
+
+
+def test_no_word_in_the_bands(freq_dict):
+    ls = LexicalStats("Mr. J. U.S.", freq_dict=freq_dict)
+    assert np.isnan([ls.p_top1000, ls.p_beyond_top10000]).all()
 
 
 def test_default_dictionary(monkeypatch, freq_dict):
