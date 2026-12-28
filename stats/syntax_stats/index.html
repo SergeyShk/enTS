@@ -3479,6 +3479,9 @@ Ratio of nouns to verbs                                    |   1.29
 <div class="signature highlight"><pre><span></span><code><span class="n">is_participle</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
 </code></pre></div>
 <p>Checks whether a word has the feature <code>VerbForm=Part</code>; a participle that the annotation takes for an adjective (<code>a broken window</code>) has none.</p>
+<div class="signature highlight"><pre><span></span><code><span class="n">is_gerund</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</code></pre></div>
+<p>Checks whether the form of a word by <code>verb_form</code> is <code>Ger</code>. The annotation gives most gerunds the feature <code>VerbForm=Part</code>, so <code>is_participle</code> is true for them too.</p>
 <table>
 <thead>
 <tr>
