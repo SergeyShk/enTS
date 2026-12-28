@@ -28,7 +28,7 @@ from ..datasets.freq_dict import (
 )
 from ..exceptions import ParameterError
 from ..lexical_stats import _dictionary_lemma
-from ..utils import _annotated, _fold, _get_morph_analyzer
+from ..utils import _ENGLISH, _fold
 
 # A lemma rarer than this in ipm may be a wrong analysis of a word without context
 _RARE_IPM = 1.0
@@ -169,7 +169,7 @@ def _text_words(text: str, *, split: bool) -> tuple[tuple[str, ...], tuple[str, 
     """Words of a text with their parts of speech by enMorph in the context of the sentence: the
     tokens of WordsExtractor with the part of speech of their first word, or, split, both words of
     a contraction, as the frequency dictionary counts them"""
-    tokens = [token for token in _annotated(text).tokens if has_words(token.text)]
+    tokens = [token for token in _ENGLISH.annotate_document(text).tokens if has_words(token.text)]
     if split:
         words = [word for token in tokens for word in token.words if has_words(word.form)]
         return tuple(word.form for word in words), tuple(word.upos or "" for word in words)
@@ -199,7 +199,7 @@ def _target_tags(texts: tuple[tuple[str, ...], ...]) -> dict[tuple[str, ...], tu
     """Parts of speech of the words of every text of a target by enMorph in the context of the
     text; the last target is kept, so the positive and the negative keywords of one target
     analyze it once"""
-    analyzer = _get_morph_analyzer()
+    analyzer = _ENGLISH.analyzer
     return {
         text: tuple(found[0].pos if found else "" for found in analyzer.analyze_sentence(text))
         for text in texts
@@ -258,7 +258,7 @@ def _word_key(ipms: Mapping[str, float]) -> Callable[[str], str]:
         ipm = ipms.get(lemma, 0)
         if ipm >= _RARE_IPM or (ipm and lemma.endswith(("er", "ing"))):
             return lemma
-        analyses = _get_morph_analyzer().analyze(_dictionary_form(word))
+        analyses = _ENGLISH.analyzer.analyze(_dictionary_form(word))
         if analyses and analyses[0].pos == "PROPN":
             return lemma
         lemmas = {lemma_key(word, pos=item.pos): None for item in analyses if item.pos != "PROPN"}

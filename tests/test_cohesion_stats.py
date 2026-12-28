@@ -28,7 +28,7 @@ from ents.constants import (
     CONNECTOR_THAT_WORDS,
 )
 from ents.exceptions import ParameterError, SourceError, SourceTypeError
-from ents.utils import _annotated, get_document, get_tree, parse_document
+from ents.utils import _ENGLISH, get_document, get_tree, parse_document
 
 TEXT = (
     "The cat was at the window. It was watching the birds. "
@@ -69,18 +69,19 @@ def test_connectors(cs):
     assert cs.connectors_primary == cs.connectors_reformulative == pytest.approx(1000 / 22)
 
 
-def test_document_source(cs):
-    assert CohesionStats(parse_document(TEXT)).get_stats() == cs.get_stats()
-    # without a tree the rules of the tree let every word count
-    document = _annotated("He came when it rained, so we left. I once slept.")
+def test_document_source(cs, annotated):
+    document = _ENGLISH.annotate_document("He came when it rained, so we left. I once slept.")
+    annotated.clear()
+    # not parsed: without a tree the rules of the tree let every word count
     assert [c.text for c in CohesionStats(document).connector_spans] == ["when", "so"]
+    assert annotated == []
 
 
 def test_errors():
     for source in (1, ["The", "cat"], None):
         with pytest.raises(SourceTypeError):
             CohesionStats(source)
-    for source in ("", "...", get_document("The cat sleeps.")):
+    for source in ("", "...", get_document("...")):
         with pytest.raises(SourceError):
             CohesionStats(source)
     for connectors in ({"and": ("unknown", "primary")}, {"and": ("additive", "unknown")}):

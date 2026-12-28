@@ -4,7 +4,6 @@ from collections import Counter
 from collections.abc import Iterable, Sequence
 from functools import lru_cache
 from itertools import chain, pairwise
-from typing import TYPE_CHECKING
 
 import anyts.phon_stats
 from anyts.constants import PHON_WINDOW_LEN
@@ -17,10 +16,7 @@ from anyts.utils import check_word, check_words, shannon_entropy
 
 from .constants import SONORANT_SOUNDS, SOUNDS, VOICED_SOUNDS, VOICELESS_SOUNDS, VOWEL_SOUNDS
 from .syllables import _divide, _key, syllabify
-from .utils import get_document
-
-if TYPE_CHECKING:
-    from anyseg import Document
+from .utils import _ENGLISH
 
 CONSONANT_SOUNDS = SONORANT_SOUNDS | VOICED_SOUNDS | VOICELESS_SOUNDS
 CACHE_SIZE = 1 << 16
@@ -97,14 +93,12 @@ class PhonStats(anyts.phon_stats.PhonStats):
         ParameterError: If the window is not an integer or is below 2
     """
 
+    language = _ENGLISH
+
     vowels = VOWEL_SOUNDS
     sonorants = SONORANT_SOUNDS
     voiced = VOICED_SOUNDS
     voiceless = VOICELESS_SOUNDS
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg (ents.utils.get_document)"""
-        return get_document(source)
 
     def transcribe(self, word: str) -> tuple[str, ...]:
         """Sounds of a word by the pronouncing dictionary (transcribe)"""

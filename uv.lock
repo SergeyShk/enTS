@@ -66,8 +66,8 @@ wheels = [
 
 [[package]]
 name = "anyts"
-version = "1.0.1"
-source = { registry = "https://pypi.org/simple" }
+version = "1.1.0.dev6"
+source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "anyseg" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -76,9 +76,9 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8e/a7/0ddd9e8d01ac630eee75f64421201c5e2533836027700dca9a34fcebc726/anyts-1.0.1.tar.gz", hash = "sha256:edb2106af825271d27350952ba22e773c44658676d24265009bfdfc15bf502be", size = 226365, upload-time = "2026-12-17T21:42:48.509Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/e4/d9/8cb40b426cdcf42421b9a630a4477ecb84bb8ac0ed31e9d331b972908368/anyts-1.1.0.dev6.tar.gz", hash = "sha256:493af7ec37e26be5a5bd6a5938404ad395454afbbe991159c468340ddc001535", size = 248637, upload-time = "2026-12-28T00:23:41.401Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/aa/23eced7e6a997386dd13b1eb5ddf638701a3a5c659980f5063fea5c8a201/anyts-1.0.1-py3-none-any.whl", hash = "sha256:3424d4684a1655b3411bb81982677917e90b038839336fb2f8873af83b0aa1bf", size = 253108, upload-time = "2026-12-17T21:42:47.131Z" },
+    { url = "https://test-files.pythonhosted.org/packages/1a/eb/1a492bb8c16e14a52c7d4e039e5a9adff74d55f22894ac7189f27c23962a/anyts-1.1.0.dev6-py3-none-any.whl", hash = "sha256:6df2b528929afefb7c7fc38b640d6a1f189ff55e0cdc177ba397d24fea66d1c8", size = 278228, upload-time = "2026-12-28T00:23:40.085Z" },
 ]
 
 [package.optional-dependencies]
@@ -2864,7 +2864,7 @@ wheels = [
 
 [[package]]
 name = "pyents"
-version = "1.1.0.dev1"
+version = "1.1.0.dev2"
 source = { editable = "." }
 dependencies = [
     { name = "anyseg" },
@@ -2923,8 +2923,8 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "anyseg", specifier = ">=0.7,<0.8" },
-    { name = "anyts", specifier = ">=1.0.1,<1.1" },
-    { name = "anyts", extras = ["viz"], marker = "extra == 'viz'" },
+    { name = "anyts", specifier = ">=1.1.0.dev6,<1.2", index = "https://test.pypi.org/simple/" },
+    { name = "anyts", extras = ["viz"], marker = "extra == 'viz'", index = "https://test.pypi.org/simple/" },
     { name = "enmorph", specifier = ">=0.1.1,<0.2" },
     { name = "ensyntax", specifier = ">=0.1,<0.2" },
     { name = "numpy", specifier = ">=1.26" },

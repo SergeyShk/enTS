@@ -34,7 +34,7 @@ from ents.readability_stats import (
     level_features,
     level_norms,
 )
-from ents.utils import _annotated, get_document, parse_document
+from ents.utils import _ENGLISH, get_document, parse_document
 
 TEXT = "There are three kinds of lies: lies, damned lies, and statistics"
 WORD_LISTS = ("dale_chall", "spache", "p_unfamiliar_3000", "p_unfamiliar_769")
@@ -141,21 +141,22 @@ def test_numbers_are_left_out():
 
 
 def test_sources(rs):
-    assert ReadabilityStats(_annotated(TEXT)).get_stats() == rs.get_stats()
+    assert ReadabilityStats(_ENGLISH.annotate_document(TEXT)).get_stats() == rs.get_stats()
     bs = BasicStats(TEXT, filter_nums=True)
     assert ReadabilityStats(bs).bs is bs
     assert ReadabilityStats(bs).get_stats() == rs.get_stats()
 
 
-def test_document_without_parts_of_speech(rs):
-    """The formulas over the lists of words are undefined, the others are not"""
-    stats = ReadabilityStats(get_document(TEXT))
-    assert all(isnan(getattr(stats, stat)) for stat in WORD_LISTS)
-    assert stats.describe("dale_chall") is None
-    expected = {stat: value for stat, value in rs.get_stats().items() if stat not in WORD_LISTS}
-    assert {
-        stat: value for stat, value in stats.get_stats().items() if stat in expected
-    } == expected
+@pytest.mark.parametrize("get_source", [str, get_document])
+def test_analyzed_when_read(rs, annotated, get_source):
+    """The formulas over the lists of words need the analyses, the others do not"""
+    for stats in (
+        ReadabilityStats(get_source(TEXT)),
+        ReadabilityStats(BasicStats(get_source(TEXT))),
+    ):
+        assert stats.flesch_reading_ease == rs.flesch_reading_ease and annotated == []
+        assert stats.get_stats() == rs.get_stats() and annotated == ["morphology"]
+        annotated.clear()
 
 
 @pytest.mark.parametrize(("text", "expected"), SAMPLES)
@@ -232,7 +233,8 @@ def test_reexports():
         if inspect.isfunction(value) and value.__module__ == core.__name__ and name[0] != "_"
     ]
     assert "calc_mu_index" in functions
-    for name in functions:
+    # The norms are those of the tables of enTS
+    for name in set(functions) - {"level_norms", "describe_level_norm"}:
         assert getattr(ents.readability_stats, name) is getattr(core, name), name
     assert ents.readability_stats.calc_forcast is anyts.unadapted_readability_stats.calc_forcast
 
@@ -316,7 +318,7 @@ def test_level_norms_grade_errors(grade):
 
 @pytest.mark.parametrize("genre", ["textbook", None, ["fiction"]])
 def test_level_norms_genre_errors(genre):
-    message = r"^Unknown genre of the norms: .+'fiction', 'informational'"
+    message = r"^Unknown genre: .+fiction, informational"
     with pytest.raises(ParameterError, match=message):
         level_norms(2, genre=genre)
     with pytest.raises(ParameterError, match=message):
@@ -337,7 +339,7 @@ def test_describe_level_norm():
     with pytest.raises(UnknownStatError, match=r"^Unknown statistic: n_words"):
         describe_level_norm("n_words", 12, 7)
     for value in ("12", True, None):
-        with pytest.raises(ParameterError, match=r"^The value must be a number, not"):
+        with pytest.raises(ParameterError, match=r"^The value must be a finite number, not"):
             describe_level_norm("words_per_sent", value, 7)
 
 

@@ -1,5 +1,4 @@
 from math import isnan
-from typing import ClassVar
 
 import pytest
 from anyts.document import get_tree
@@ -13,7 +12,7 @@ from ents.constants import (
 )
 from ents.exceptions import SourceError, SourceTypeError, UnknownStatError
 from ents.morph_stats import is_contracted, is_modal
-from ents.utils import _annotated, get_document, parse_document
+from ents.utils import _ENGLISH, get_document, parse_document
 
 TEXT = (
     "The cat sleeps on the windowsill while the children play. "
@@ -83,8 +82,12 @@ def test_feature_values(text, stat, expected):
 
 
 def test_document_source(ms):
-    """A Document of parse_document has the analyses of enMorph, as a string"""
-    assert MorphStats(parse_document(TEXT)).tags == ms.tags
+    """A Document of parse_document has the analyses of enMorph, as a string; one without the
+    lemmas gets them"""
+    document = parse_document(TEXT)
+    assert MorphStats(document).tags == ms.tags
+    document.set_columns(lemma=[None] * len(document.words))
+    assert MorphStats(document).lemmas == ms.lemmas
 
 
 @pytest.mark.parametrize("source", [1, ["The", "cat"], None])
@@ -97,25 +100,6 @@ def test_source_type_error(source):
 def test_source_without_words(source):
     with pytest.raises(SourceError, match="no words"):
         MorphStats(source)
-
-
-def test_source_without_annotation():
-    with pytest.raises(SourceError, match="parts of speech"):
-        MorphStats(get_document("The children play"))
-    document = _annotated("The children play")
-    document.set_columns(lemma=[None] * len(document.words))
-    with pytest.raises(SourceError, match="no lemmas"):
-        MorphStats(document)
-
-
-def test_messages_of_a_subclass():
-    class Translated(MorphStats):
-        messages: ClassVar = {**MorphStats.messages, "no_lemmas": "Without lemmas"}
-
-    document = _annotated("The children play")
-    document.set_columns(lemma=[None] * len(document.words))
-    with pytest.raises(SourceError, match=r"^Without lemmas$"):
-        Translated(document)
 
 
 def test_get_stats(ms, short):
@@ -178,7 +162,9 @@ def test_markers_without_base():
 
 
 def test_is_modal():
-    tree = get_tree(_annotated("I'd say she'll swim, but she won't. He had a will and a can."))
+    tree = get_tree(
+        _ENGLISH.annotate_document("I'd say she'll swim, but she won't. He had a will and a can.")
+    )
     assert [word.form for word in tree.words if is_modal(word)] == ["'d", "'ll", "wo"]
     with pytest.raises(SourceTypeError):
         is_modal("can")
@@ -186,7 +172,7 @@ def test_is_modal():
 
 def test_is_contracted():
     text = "It’s Ann's cat. She cannot sleep, so let's go. We're gonna win, aren't we? I do."
-    tree = get_tree(_annotated(text))
+    tree = get_tree(_ENGLISH.annotate_document(text))
     found = [word.form for word in tree.words if is_contracted(word)]
     assert found == ["’s", "let", "'re", "gon", "are"]
 

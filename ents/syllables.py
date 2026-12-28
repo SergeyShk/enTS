@@ -9,10 +9,11 @@ from string import ascii_lowercase
 from typing import NamedTuple
 
 from anyts.constants import MESSAGES
+from anyts.utils import load_once
 
 from .exceptions import SourceTypeError
 from .letter_sounds import VOWEL_PHONES, align, read_letters
-from .utils import _TYPESET, _load_once
+from .utils import _TYPESET
 
 CACHE_SIZE = 1 << 16
 CMUDICT_FILE = Path(__file__).parent / "resources" / "cmudict.dict.gz"
@@ -823,13 +824,13 @@ def _first_vowel_letter(word: str, letters: list[tuple[str, ...]], begin: int, s
     return begin - (first < begin and word[begin - 1 : begin + 1] in ("ou", "io", "ee"))
 
 
-@_load_once
+@load_once
 def _cmudict() -> dict[str, str]:
     """The first pronunciations of the dictionary by word"""
     return {word: phones for word, phones in _read_cmudict() if not word.endswith(")")}
 
 
-@_load_once
+@load_once
 def _full_forms() -> dict[str, str]:
     """The other pronunciations of the words of the dictionary that have a syllable more after the
     same stressed vowel: temperate, desperate, beloved"""
@@ -843,7 +844,7 @@ def _full_forms() -> dict[str, str]:
     return forms
 
 
-@_load_once
+@load_once
 def _shifting_words() -> frozenset[str]:
     """The words of the dictionary with another pronunciation of as many syllables stressed on
     another one: present, content"""

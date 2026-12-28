@@ -1,26 +1,18 @@
 from __future__ import annotations
 
 import sys
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, ClassVar
 
 import anyts.cli
 from anyts.constants import CLI_TEXTS
 
 from . import __version__
-from .cohesion_stats import CohesionStats
 from .datasets.freq_dict import NAME as FREQ_DICT_NAME, FreqDict
-from .lexical_stats import LexicalStats
-from .morph_stats import MorphStats
-from .readability_stats import ReadabilityStats
 from .report import STATS_CLASSES, Report
-from .style_stats import StyleStats
-from .syntax_stats import SyntaxStats
-from .utils import _annotated, get_document, parse_document
 from .verse_stats import VerseStats
 
 if TYPE_CHECKING:
-    from anyseg import Document
     from anyts.datasets import Dataset
     from anyts.stats import Stats
 
@@ -64,27 +56,6 @@ class Command(anyts.cli.Command):
     report_class = Report
     version = __version__
     suppliers: ClassVar[Mapping[str, str]] = {"enMorph": "enmorph", "enSyntax": "ensyntax"}
-
-    def parse(self, text: str) -> Document:
-        """The document of anySeg, with the analyses of enMorph and the tree of enSyntax when a
-        class or the highlighted text of a report reads them"""
-        if self.args.command == "report":
-            return parse_document(text)
-        return _document_for(text, (self.stats_classes[name] for name in self.names))
-
-
-def _document_for(text: str, classes: Iterable[type[Stats]]) -> Document:
-    """The document of a text for the classes: with the tree of enSyntax for the syntax and the
-    cohesion, with the analyses of enMorph for the other classes that read them"""
-    classes = tuple(classes)
-    if any(issubclass(cls, SyntaxStats | CohesionStats) for cls in classes):
-        return parse_document(text)
-    if any(
-        issubclass(cls, ReadabilityStats | StyleStats | MorphStats | LexicalStats)
-        for cls in classes
-    ):
-        return _annotated(text)
-    return get_document(text)
 
 
 def main() -> None:

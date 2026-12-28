@@ -1,7 +1,7 @@
 # Frequency dictionary
 
 ``` {.python .signature}
-FreqDict(*, data_dir=DEFAULT_DATASET_DIR)
+FreqDict(*, data_dir=None)
 ```
 
 A frequency dictionary of English lemmas built from the American books of [Google Books Ngram](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) (version 20200217): 90,359 lemmas (108,718 rows of a lemma and a part of speech) of the books of 1980-2019, 415 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `PRON`, `DET`, `ADP`, `CONJ` (coordinating and subordinating together), `PART` (with the adverbs of the phrasal verbs), `NUM` and `INTJ`.
@@ -39,7 +39,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Path to the dictionary directory; `dicts` in `DEFAULT_DATA_DIR` by default, the data directory is described in [Installation](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Path to the dictionary directory; `DEFAULT_DATASET_DIR`, `dicts` in `DEFAULT_DATA_DIR`, by default, the data directory is described in [Installation](../installation.md#datasets) |
 
 ## Attributes
 

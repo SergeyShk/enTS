@@ -16,7 +16,7 @@ from ents.lexical_stats import (
     is_abbreviation,
     load_top_lemmas,
 )
-from ents.utils import get_document, get_tree, parse_document
+from ents.utils import get_tree, parse_document
 
 TEXT = "The cat was sitting at the window and watching the birds"
 LEMMAS = ("the", "cat", "be", "sit", "at", "the", "window", "and", "watch", "the", "bird")
@@ -159,8 +159,6 @@ def test_sources(ls, freq_dict):
     for source in ("", "   ", "?!", "+ _"):
         with pytest.raises(SourceError):
             LexicalStats(source, freq_dict=freq_dict)
-    with pytest.raises(SourceError, match="parts of speech"):
-        LexicalStats(get_document(TEXT), freq_dict=freq_dict)
     with pytest.raises(SourceTypeError):
         LexicalStats(TEXT, freq_dict="x")
 

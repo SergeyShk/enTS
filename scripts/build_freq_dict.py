@@ -58,7 +58,7 @@ from ents.datasets.freq_dict import (
     _without_period,
     lemma_key,
 )
-from ents.utils import _get_morph_analyzer
+from ents.utils import _ENGLISH
 
 FIRST_YEAR, LAST_YEAR = 1980, 2019
 N_YEARS = LAST_YEAR - FIRST_YEAR + 1
@@ -309,12 +309,12 @@ def is_vocabulary(lemma: str) -> bool:
         return lemma in SHORT_WORDS
     if lemma in FRAGMENTS or (ROMAN_NUMERAL.fullmatch(lemma) and lemma != "mix"):
         return False
-    return _get_morph_analyzer().is_known(lemma)
+    return _ENGLISH.analyzer.is_known(lemma)
 
 
 def is_adjective(lemma: str) -> bool:
     """Whether enMorph knows a lemma as an adjective"""
-    return any(item.pos == "ADJ" for item in _get_morph_analyzer().analyze(lemma))
+    return any(item.pos == "ADJ" for item in _ENGLISH.analyzer.analyze(lemma))
 
 
 def top_lemmas(rows: list[tuple], size: int) -> list[str]:

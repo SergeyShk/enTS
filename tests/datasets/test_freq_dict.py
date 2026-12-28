@@ -7,10 +7,7 @@ from pathlib import Path
 import pytest
 
 from ents.datasets import FreqDict, freq_dict as module
-from ents.datasets.freq_dict import (
-    Entry,
-    lemma_key,
-)
+from ents.datasets.freq_dict import Entry, lemma_key
 from ents.exceptions import DatasetNotFoundError, ParameterError, SourceTypeError
 
 BUNDLED_ARCHIVE = Path(__file__).parents[2] / "ents" / "datasets" / "data" / module.ARCHIVE
@@ -44,7 +41,7 @@ def test_not_downloaded_with_another_version(tmp_path):
     old = tmp_path / f"{module.NAME}_v{module.VERSION + 1}"
     old.mkdir()
     (old / module.FILENAME).write_text("lemma\n", encoding="utf-8")
-    message = f"has freq_dict_v{module.VERSION + 1}, but this version of enTS reads freq_dict_v"
+    message = f"has {old.name}, but this version of the library reads {FILE.parent}\n"
     with pytest.raises(DatasetNotFoundError, match=message):
         FreqDict(data_dir=tmp_path).check_data()
 

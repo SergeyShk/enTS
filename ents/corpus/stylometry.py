@@ -21,7 +21,7 @@ from anyts.utils import check_words, has_words, is_document
 
 from ..constants import FUNCTION_UD_POS
 from ..exceptions import SourceError
-from ..utils import _annotated, _annotated_copy, get_document
+from ..utils import _ENGLISH, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -58,11 +58,11 @@ def function_words_profile(source: Sequence[str] | Document) -> dict[str, float]
     if is_document(source):
         document = get_document(source)
         if not any(document.column("upos")):
-            document = _annotated_copy(document)
+            document = _ENGLISH.annotate_document(document)
     else:
         items = cast("Sequence[str]", source)
         check_words(items)
-        document = _annotated(" ".join(items))
+        document = _ENGLISH.annotate_document(" ".join(items))
     tags = [word.upos or "" for word in document.words if has_words(word.form)]
     if not tags:
         raise SourceError("The data source has no words")

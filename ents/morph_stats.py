@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, ClassVar
 import anyts.morph_stats
 from anyts.document import get_tree
 from anyts.morph_stats import MorphWord as MorphWord
-from anyts.utils import has_words, safe_divide, unchecked
+from anyts.utils import has_words, safe_divide, takes_word, unchecked
 
 from .constants import (
     FLAT_LY_ADVERBS,
@@ -18,8 +18,7 @@ from .constants import (
     MORPHOLOGY_MARKERS_DESC,
     MORPHOLOGY_STATS_DESC,
 )
-from .exceptions import SourceError
-from .utils import _annotated, _takes_word, get_document
+from .utils import _ENGLISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -29,7 +28,7 @@ if TYPE_CHECKING:
 VERBAL_POS = ("VERB", "AUX")
 
 
-@_takes_word
+@takes_word
 def is_modal(word: TreeWord) -> bool:
     """
     Checking whether a word of the tree is a modal verb
@@ -55,7 +54,7 @@ def is_modal(word: TreeWord) -> bool:
     return word.upos == "AUX" and word.lemma in MODAL_VERBS
 
 
-@_takes_word
+@takes_word
 def is_contracted(word: TreeWord) -> bool:
     """
     Checking whether a verb form of the tree is written in a contraction
@@ -95,10 +94,10 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
     Description:
         Extends the MorphStats of the anyTS core with the English layer: a
-        string gets the analyses of enMorph in the context of its sentences,
-        with the words of a contraction and of a possessive apart (don't - do +
-        n't, Mary's - Mary + 's); a Document must carry the lemmas next to the
-        parts of speech; get_markers gives the markers of English computed from
+        source without the parts of speech or the lemmas gets the analyses of
+        enMorph in the context of its sentences, with the words of a
+        contraction and of a possessive apart (don't - do + n't, Mary's -
+        Mary + 's); get_markers gives the markers of English computed from
         the features. The statistics are the parts of speech and the features of
         MORPHOLOGY_FEATURES in the tags of Universal Dependencies (NOUN, VERB;
         Ind, Imp; Pres, Past), and tags holds the whole annotation of every
@@ -154,9 +153,11 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
     Raises:
         SourceTypeError: If the source is neither a string nor a Document
-        SourceError: If the source has no words, no annotation of the parts of
-            speech or no lemmas
+        SourceError: If the source has no words
     """
+
+    language = _ENGLISH
+    annotations = ("upos", "feats", "lemma")
 
     feature_names = MORPHOLOGY_FEATURES
     stats_desc: ClassVar[Mapping[str, str]] = {
@@ -169,32 +170,12 @@ class MorphStats(anyts.morph_stats.MorphStats):
         # analyze can be called again on the object; the markers read the words of the source
         self.lemmas, self._modal, self._contracted = self._found
 
-    def parse(self, source: str | Document) -> Document:
-        """
-        Getting the document of a source
-
-        Description:
-            A string is segmented by anySeg and analyzed by enMorph in the
-            context of its sentences; a Document goes to get_document
-
-        Arguments:
-            source (str|Document): Data source
-
-        Returns:
-            Document: Document of anySeg
-
-        Raises:
-            SourceTypeError: If the source is neither a string nor a Document
-        """
-        return _annotated(source) if isinstance(source, str) else get_document(source)
-
     def analyze(self, source: str | Document) -> list[MorphWord]:
         """
         Getting the words of a source with their features
 
         Description:
-            The words of the core; the document must carry the lemmas too, which
-            the markers read
+            The words of the core; their lemmas are kept for the markers
 
         Arguments:
             source (str|Document): Data source
@@ -204,15 +185,12 @@ class MorphStats(anyts.morph_stats.MorphStats):
 
         Raises:
             SourceTypeError: If the source is neither a string nor a Document
-            SourceError: If the words have no parts of speech or no lemmas
         """
         document = self.document_of(source)
         # A source without words: the core raises no_words, whatever its annotation
         words = list(super().analyze(document))
         if not words:
             return []
-        if not any(document.column("lemma")):
-            raise SourceError(self.messages["no_lemmas"])
         found = [word for word in get_tree(document).words if has_words(word.form)]
         self._found = (
             tuple(word.lemma or "" for word in found),

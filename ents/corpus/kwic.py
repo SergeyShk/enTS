@@ -8,16 +8,9 @@ from anyts.corpus.kwic import (
     format_kwic as format_kwic,
     print_kwic as print_kwic,
 )
+from anyts.utils import is_document
 
-from ..utils import (
-    _OWN_LEMMA,
-    _annotated,
-    _first_word,
-    _fold,
-    _get_morph_analyzer,
-    iter_text_sents,
-    iter_tokens,
-)
+from ..utils import _ENGLISH, _OWN_LEMMA, _first_word, _fold, iter_text_sents, iter_tokens
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -85,8 +78,8 @@ def kwic(
         >>> [line.keyword for line in kwic(text, "cat", by_lemma=True)]
         ['cat', 'cats', 'cat']
     """
-    if by_lemma is True:
-        source = _annotated(source)
+    if by_lemma is True and not (is_document(source) and any(source.column("lemma"))):
+        source = _ENGLISH.annotate_document(source)
     return anyts.corpus.kwic(
         source,
         keyword,
@@ -110,5 +103,5 @@ def _lemmas(form: str, words: Sequence[Word]) -> list[str]:
     first, lemma = _first_word(form)
     if lemma:
         return [form, lemma]
-    analyses = _get_morph_analyzer().analyze(first)
+    analyses = _ENGLISH.analyzer.analyze(first)
     return [form, *(analysis.lemma for analysis in analyses if analysis.prob >= _MIN_KEYWORD_PROB)]

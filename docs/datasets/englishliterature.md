@@ -1,7 +1,7 @@
 # English-language literature
 
 ``` {.python .signature}
-EnglishLiterature(*, data_dir=DEFAULT_DATASET_DIR)
+EnglishLiterature(*, data_dir=None)
 ```
 
 A collection of English-language literature in the public domain: 200 works by 125 authors from England, Scotland, Ireland, the United States, Australia and Canada, from the 1590s to the 1920s, 96 million characters (about 17 million words) in four genres:
@@ -256,7 +256,7 @@ Raises:
 
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
-| `data_dir` | `str` / `Path` | `DEFAULT_DATASET_DIR` | Path to the dataset directory; `texts` in `DEFAULT_DATA_DIR` by default, the data directory is described in [Installation](../installation.md#datasets) |
+| `data_dir` | `str` / `Path` | `None` | Path to the dataset directory; `DEFAULT_DATASET_DIR`, `texts` in `DEFAULT_DATA_DIR`, by default, the data directory is described in [Installation](../installation.md#datasets) |
 
 ## Attributes
 

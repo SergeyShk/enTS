@@ -2,7 +2,7 @@ import pytest
 from anyseg import read_conllu
 
 from ents.constants import DALE_LISTS
-from ents.exceptions import ParameterError, SourceError, SourceTypeError
+from ents.exceptions import ParameterError, SourceTypeError
 from ents.familiar_words import find_unfamiliar_words, load_dale_list
 from ents.utils import get_document
 
@@ -84,6 +84,10 @@ def test_lists():
 def test_errors():
     with pytest.raises(SourceTypeError):
         find_unfamiliar_words(5)
-    with pytest.raises(SourceError, match="parts of speech"):
-        find_unfamiliar_words(get_document("The cat sleeps."))
+
+
+def test_document_source():
+    """A Document without the analyses gets them, as a string"""
+    text = "The Austrian doctor treats three diseases."
+    assert find_unfamiliar_words(get_document(text)) == find_unfamiliar_words(text) != []
     assert find_unfamiliar_words(get_document("...")) == []

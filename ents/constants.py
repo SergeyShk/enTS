@@ -1119,6 +1119,7 @@ HIGHLIGHT_LAYER_ANNOTATIONS = {
     "split_predicates": ("deprel", "upos", "lemma"),
     "phrasal_verbs": ("deprel", "upos"),
     "verbal_nouns": ("upos", "lemma"),
+    "connectors": ("deprel",),
 }
 # CSS declarations of the layers; a later one wins where the backgrounds of layers overlap
 HIGHLIGHT_LAYER_STYLES = {

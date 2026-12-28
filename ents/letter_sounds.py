@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
 
-from .utils import _load_once
+from anyts.utils import load_once
 
 LETTER_SOUNDS_FILE = Path(__file__).parent / "resources" / "letter_sounds.tsv.gz"
 # Vowels of ARPAbet
@@ -39,7 +39,7 @@ class LetterSounds(NamedTuple):
     rules: Mapping[str, Phones]
 
 
-@_load_once
+@load_once
 def load_letter_sounds() -> LetterSounds:
     """The table of the letters and their sounds, built by scripts/build_letter_sounds.py"""
     costs: dict[str, dict[Phones, int]] = {}

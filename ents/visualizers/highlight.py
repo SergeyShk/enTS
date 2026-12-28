@@ -8,11 +8,12 @@ import anyts.visualizers.highlight
 from anyts.constants import ALLITERATION_MIN_WORD_LEN, ALLITERATION_THRESHOLD
 from anyts.document import TreeWord
 from anyts.syntax_stats import get_children, get_phrase, get_words, is_root, phrase_len
-from anyts.utils import check_words, has_words, in_order, is_number, unchecked
+from anyts.utils import check_words, has_words, is_number, unchecked
 from anyts.visualizers.highlight import (
     Highlight as Highlight,
     Sent as Sent,
     Word as Word,
+    find_chain_highlights,
     find_long_sents as find_long_sents,
     find_words,
     tokens_span,
@@ -46,7 +47,6 @@ from ..syllables import count_syllables
 from ..syntax_stats import (
     PARTICLE_DEP,
     PASSIVE_AUX_DEP,
-    _calc_of_chains,
     _noun_strings,
     _passive_auxiliaries,
     _phrasal_lemma,
@@ -60,14 +60,12 @@ from ..syntax_stats import (
     is_phrasal_verb,
 )
 from ..utils import (
-    _annotated,
+    _ENGLISH,
     _first_word,
     _fold,
-    get_document,
     get_tree,
     is_verbal_noun,
     lemmatize,
-    parse_document,
 )
 
 if TYPE_CHECKING:
@@ -117,10 +115,10 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
                 unlikely by the frequencies of the English sounds
         HIGHLIGHT_LAYER_GROUPS groups the layers. For the syntactic layers and
         the connectors a string and a Document without a dependency parse are
-        parsed (parse_document); for rare_words and verbal_nouns a string is
-        analyzed by enMorph, and a Document must carry the parts of speech.
-        By default the layers of HIGHLIGHT_DEFAULT_LAYERS are on. A word is
-        complex from 4 syllables here; complex_syl_factor=3 shows the words of
+        parsed (parse_document); for rare_words and verbal_nouns those without
+        the parts of speech or the lemmas are analyzed by enMorph. By default
+        the layers of HIGHLIGHT_DEFAULT_LAYERS are on. A word is complex from 4
+        syllables here; complex_syl_factor=3 shows the words of
         n_complex_words. The result shows in Jupyter as HTML with a legend
         (to_html); fragments of different layers may overlap
 
@@ -175,6 +173,7 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
     layer_annotations = HIGHLIGHT_LAYER_ANNOTATIONS
     layer_styles = HIGHLIGHT_LAYER_STYLES
     css_prefix = "ents"
+    language = _ENGLISH
 
     def __init__(
         self,
@@ -187,42 +186,15 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         cliches: Collection[str] | None = None,
         alliteration_threshold: float = ALLITERATION_THRESHOLD,
     ):
-        anyts.visualizers.highlight.check_params(
-            long_sent_word_factor,
-            complex_syl_factor,
-            alliteration_threshold,
-            messages=self.messages,
+        super().__init__(
+            source,
+            layers=layers,
+            long_sent_word_factor=long_sent_word_factor,
+            complex_syl_factor=complex_syl_factor,
+            stopwords=stopwords,
+            cliches=cliches,
+            alliteration_threshold=alliteration_threshold,
         )
-        if stopwords is not None:
-            check_words(stopwords, "stopwords", ordered=False)
-            stopwords = in_order(stopwords)
-        if cliches is not None:
-            check_words(cliches, "clichés", ordered=False)
-            cliches = in_order(cliches)
-        self._long_sent_word_factor = long_sent_word_factor
-        self._complex_syl_factor = complex_syl_factor
-        self._stopwords = stopwords
-        self._cliches = cliches
-        self._alliteration_threshold = alliteration_threshold
-        # A generator or a set of layers is read twice: here and in the core
-        chosen = (
-            tuple(layers)
-            if isinstance(layers, Iterable) and not isinstance(layers, str | Sequence)
-            else layers
-        )
-        read = _layer_names(self.default_layers if chosen is None else chosen)
-        self._needs_tree = not read.isdisjoint(TREE_LAYERS)
-        self._needs_morphology = not read.isdisjoint(HIGHLIGHT_LAYER_ANNOTATIONS)
-        super().__init__(source, layers=chosen)
-
-    def parse(self, source: str | Document) -> Document:
-        """The document of anySeg with the annotations the layers read: the tree of enSyntax
-        (ents.utils.parse_document), the analyses of enMorph for a string"""
-        if self._needs_tree:
-            return parse_document(source)
-        if self._needs_morphology and isinstance(source, str):
-            return _annotated(source)
-        return get_document(source)
 
     def find(
         self, layer: str, words: Sequence[Word], sents: Sequence[Sent], doc: Document
@@ -242,28 +214,20 @@ class HighlightedText(anyts.visualizers.highlight.HighlightedText):
         if layer in SYNTAX_FINDERS:
             return SYNTAX_FINDERS[layer](doc)
         finders: dict[str, Callable[[], list[Highlight]]] = {
-            "long_sents": lambda: find_long_sents(sents, self._long_sent_word_factor),
-            "complex_words": lambda: find_complex_words(words, self._complex_syl_factor),
+            "long_sents": lambda: find_long_sents(sents, self.long_sent_word_factor),
+            "complex_words": lambda: find_complex_words(words, self.complex_syl_factor),
             "rare_words": lambda: find_rare_words(words),
-            "stopwords": lambda: find_stopwords(words, stopwords=self._stopwords),
+            "stopwords": lambda: find_stopwords(words, stopwords=self.stopwords),
             "verbal_nouns": lambda: find_verbal_nouns(words),
             "compound_prepositions": lambda: find_compound_prepositions(words),
-            "cliches": lambda: find_cliches(words, cliches=self._cliches),
+            "cliches": lambda: find_cliches(words, cliches=self.cliches),
             "parentheticals": lambda: find_parentheticals(words, document=doc),
             "connectors": lambda: find_connector_highlights(words, sents, document=doc),
             "alliteration": lambda: find_alliteration(
-                words, threshold=self._alliteration_threshold, sents=sents
+                words, threshold=self.alliteration_threshold, sents=sents
             ),
         }
         return finders[layer]()
-
-
-def _layer_names(layers: object) -> frozenset[str]:
-    """Names of the layers turned on; the core checks wrong ones"""
-    if isinstance(layers, str):
-        return frozenset(HIGHLIGHT_LAYERS_DESC if layers == "all" else (layers,))
-    names = layers if isinstance(layers, Sequence) else ()
-    return frozenset(name for name in names if isinstance(name, str))
 
 
 def highlight(
@@ -836,15 +800,6 @@ def find_noun_strings(doc: Document) -> list[Highlight]:
     ]
 
 
-def _of_chain(token: TreeWord) -> list[TreeWord]:
-    """The words of a chain from its first complement"""
-    tokens = [token]
-    for child in _get_children(token):
-        if _is_of_modifier(child):
-            tokens += _of_chain(child)
-    return tokens
-
-
 def find_of_chains(doc: Document) -> list[Highlight]:
     """
     Finding the chains of of
@@ -863,15 +818,12 @@ def find_of_chains(doc: Document) -> list[Highlight]:
         SourceTypeError: If the source is not a Document
         SourceError: If the document has no dependency parse
     """
-    return [
-        Highlight(
-            *tokens_span([token.head or token, *_of_chain(token)]),
-            "of_chains",
-            f"chain of {length} complements with of",
-        )
-        for token in _get_words(get_tree(doc).words)
-        for length in _calc_of_chains([token])
-    ]
+    return find_chain_highlights(
+        get_tree(doc).words,
+        _is_of_modifier,
+        "of_chains",
+        note=lambda length: f"chain of {length} complements with of",
+    )
 
 
 # Finders of the layers read from the dependency tree of a document

@@ -18,7 +18,7 @@ from ents.corpus.compare import (
     WINDOW_UNSTABLE_DIVERSITY,
 )
 from ents.exceptions import ParameterError, SourceError, SourceTypeError
-from ents.utils import get_document
+from ents.utils import get_document, get_tree
 
 text = (
     "The cat sat by the window. It watched the birds, but the birds flew away. "
@@ -159,6 +159,12 @@ def test_text_features_of_the_markers_and_the_rhythm():
     assert {key: features[key] for key in rhythm} == rhythm
 
 
+@pytest.mark.parametrize("syntax", [True, False])
+def test_text_features_annotate_once(annotated, syntax):
+    text_features(text, syntax=syntax)
+    assert annotated == ["morphology", "tree"][: 1 + syntax]
+
+
 def test_text_features_syntax():
     """Without the syntax there are no statistics of the tree, and the cohesion reads none"""
     features = text_features(text)
@@ -213,17 +219,17 @@ def test_corpus_features_skip_the_texts_without_words():
     """A text of numbers has words for the windows, but not for the statistics"""
     table = corpus_features(["Great place!", "!!!", "10/10", "It was good."], window=None)
     assert list(table.index) == [(0, 0), (3, 0)]
-    with pytest.raises(SourceError, match="no window of enough words"):
+    with pytest.raises(SourceError, match="no words"):
         corpus_features(["10/10", "5"], window=None)
 
 
 def test_corpus_features_keep_the_errors_of_the_function():
     """A window the function refuses is not left out"""
-    with pytest.raises(SourceError, match="no parts of speech"):
+    with pytest.raises(SourceError, match="no dependency parse"):
         corpus_features(
             [text],
             window=None,
-            features=lambda chunk: MorphStats(get_document(chunk)).get_markers(),
+            features=lambda chunk: {"words": len(get_tree(get_document(chunk)).words)},
         )
 
 

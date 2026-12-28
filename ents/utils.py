@@ -1,35 +1,34 @@
 from __future__ import annotations
 
-import copy
-import functools
-import threading
-from collections.abc import Callable, Iterable, Iterator, Sequence
+from collections.abc import Iterator, Sequence
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, ParamSpec, Protocol, TypeVar, cast
+from typing import TYPE_CHECKING
 
-import anyts.document
 import enmorph
 import ensyntax
 from anyseg import Segmenter
 from anyts.constants import MESSAGES
-from anyts.document import to_document
-from anyts.utils import (
-    check_tree_word,
-    check_word,
-    find_phrases as find_phrases,
-    fold_form,
-    is_punctuation,
-)
+from anyts.language import Language
+from anyts.utils import check_word, find_phrases as find_phrases, fold_form, is_document
 
 from .constants import VERBAL_NOUN_EXCLUDED, VERBAL_NOUN_LEMMAS, VERBAL_NOUN_SUFFIXES
-from .exceptions import SourceError, SourceTypeError
 
 if TYPE_CHECKING:
     from anyseg import Document
     from anyts.document import Tree, TreeWord
 
-# The segmenter of English into tokens and sentences
-_SEGMENTER = Segmenter("en")
+# The input of English: the errors of a tree name the function that parses a document
+_ENGLISH = Language(
+    Segmenter("en"),
+    enmorph.Analyzer,
+    ensyntax.Parser,
+    messages={
+        "tree_document_type": (
+            "A Document of anySeg is expected, not {type}: make it with parse_document"
+        ),
+        "no_parse": f"{MESSAGES['no_parse']}, for example from parse_document",
+    },
+)
 # Nouns in -s that are no plurals, though enMorph gives them a singular (measle)
 _NOUNS_IN_S = frozenset(
     {
@@ -50,77 +49,6 @@ _OWN_LEMMA = frozenset(
 _TYPESET = str.maketrans(
     {"\u00ad": "", "ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 )
-# The error of a source that is no Document names the function that parses one
-_TREE_MESSAGES = {
-    "tree_document_type": (
-        "A Document of anySeg is expected, not {type}: make it with parse_document"
-    )
-}
-
-F = TypeVar("F", bound=Callable[..., Any])
-P = ParamSpec("P")
-R = TypeVar("R", covariant=True)
-
-
-class _Loader(Protocol[P, R]):
-    """A function of _load_once"""
-
-    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...
-
-    def cache_clear(self) -> None: ...
-
-
-def _load_once(function: Callable[P, R]) -> _Loader[P, R]:
-    """A loader of a resource that keeps what it has loaded; threads that meet the first use
-    wait for one load instead of loading each"""
-    loaded: dict[Any, R] = {}
-    lock = threading.Lock()
-
-    @functools.wraps(function)
-    def load(*args: P.args, **kwargs: P.kwargs) -> R:
-        key = args, tuple(sorted(kwargs.items()))
-        try:
-            return loaded[key]
-        except KeyError:
-            pass
-        with lock:
-            if key not in loaded:
-                loaded[key] = function(*args, **kwargs)
-            return loaded[key]
-
-    load.cache_clear = loaded.clear  # type: ignore[attr-defined]
-    return cast("_Loader[P, R]", load)
-
-
-def _takes_word(function: F) -> F:
-    """A function of a word of the tree: a value that is not a TreeWord raises SourceTypeError;
-    the package calls the version without the check (unchecked of the core)"""
-
-    @functools.wraps(function)
-    def checked(word: object, *args: Any, **kwargs: Any) -> Any:
-        check_tree_word(word)
-        return function(word, *args, **kwargs)
-
-    checked.__unchecked__ = function  # type: ignore[attr-defined]
-    return cast(F, checked)
-
-
-def _takes_words(function: F) -> F:
-    """A function of words of the tree: a value that is not iterable raises SourceTypeError, and
-    every word is checked as in _takes_word"""
-
-    @functools.wraps(function)
-    def checked(words: object, *args: Any, **kwargs: Any) -> Any:
-        if not isinstance(words, Iterable):
-            kind = type(words).__name__
-            raise SourceTypeError(MESSAGES["list_param"].format(param="words", type=kind))
-        items = list(words)
-        for word in items:
-            check_tree_word(word)
-        return function(items, *args, **kwargs)
-
-    checked.__unchecked__ = function  # type: ignore[attr-defined]
-    return cast(F, checked)
 
 
 def _first_conjunct(word: TreeWord) -> TreeWord:
@@ -159,8 +87,7 @@ def iter_tokens(text: str) -> Iterator[tuple[int, int, str]]:
         >>> [token for *_, token in iter_tokens("Dr. Smith's well-known cat doesn't sleep.")]
         ['Dr.', "Smith's", 'well', '-', 'known', 'cat', "doesn't", 'sleep', '.']
     """
-    _check_text(text)
-    return ((span.start, span.end, span.text) for span in _SEGMENTER.tokenize(text))
+    return _ENGLISH.iter_tokens(text)
 
 
 def iter_text_words(text: str) -> Iterator[tuple[int, int, str]]:
@@ -186,7 +113,7 @@ def iter_text_words(text: str) -> Iterator[tuple[int, int, str]]:
         >>> list(iter_text_words("Hello, world!"))
         [(0, 5, 'Hello'), (7, 12, 'world')]
     """
-    return (token for token in iter_tokens(text) if not is_punctuation(token[2]))
+    return _ENGLISH.iter_text_words(text)
 
 
 def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
@@ -220,8 +147,7 @@ def iter_text_sents(text: str) -> Iterator[tuple[int, int, str]]:
         >>> [sent for *_, sent in iter_text_sents("Dr. Smith came at 5 p.m. He left.")]
         ['Dr. Smith came at 5 p.m.', 'He left.']
     """
-    _check_text(text)
-    return ((span.start, span.end, span.text) for span in _SEGMENTER.sentenize(text))
+    return _ENGLISH.iter_text_sents(text)
 
 
 def get_document(source: str | Document) -> Document:
@@ -249,9 +175,12 @@ def get_document(source: str | Document) -> Document:
         >>> [word.form for word in document.tokens[1].words]
         ['do', "n't"]
     """
-    if isinstance(source, str):
-        return _SEGMENTER.segment(source)
-    return to_document(source)
+    return _ENGLISH.get_document(source)
+
+
+def _has_morphology(source: object) -> bool:
+    """Whether a source is a Document with the parts of speech and the lemmas"""
+    return is_document(source) and any(source.column("upos")) and any(source.column("lemma"))
 
 
 def parse_document(source: str | Document) -> Document:
@@ -281,25 +210,7 @@ def parse_document(source: str | Document) -> Document:
         >>> [(word.form, word.lemma, word.upos, word.head, word.deprel) for word in document.words]
         [('She', 'she', 'PRON', 4, 'nsubj'), ('did', 'do', 'AUX', 4, 'aux'), ("n't", 'not', 'PART', 4, 'advmod'), ('sleep', 'sleep', 'VERB', 0, 'root'), ('.', '.', 'PUNCT', 4, 'punct')]
     """
-    document = get_document(source)
-    if isinstance(source, str):
-        return _parsed(document)
-    if any(head is not None for head in document.column("head")):
-        return document
-    return _parsed_copy(document)
-
-
-@lru_cache(maxsize=1)
-def _parsed_copy(document: Document) -> Document:
-    """The parsed copy of a document, that of the last one kept"""
-    return _parsed(copy.copy(document))
-
-
-def _parsed(document: Document) -> Document:
-    """The document with the analyses of enMorph and the tree of enSyntax"""
-    document = _get_morph_analyzer().annotate(document)
-    _get_syntax_parser().annotate(document)
-    return document
+    return _ENGLISH.parse_document(source)
 
 
 def get_tree(document: Document) -> Tree:
@@ -325,28 +236,7 @@ def get_tree(document: Document) -> Tree:
         >>> [(word.form, word.deprel) for word in get_tree(parse_document("The cat sleeps.")).words]
         [('The', 'det'), ('cat', 'nsubj'), ('sleeps', 'root'), ('.', 'punct')]
     """
-    tree = anyts.document.get_tree(document, messages=_TREE_MESSAGES)
-    if tree.words and not any(document.column("deprel")):
-        raise SourceError(f"{MESSAGES['no_parse']}, for example from parse_document")
-    return tree
-
-
-def _annotated(source: str | Document) -> Document:
-    """The document of a source (get_document) with the lemmas, the parts of speech and the
-    features of enMorph in the context of its sentences: a Document with lemmas as it is, a copy
-    of one without them"""
-    document = get_document(source)
-    if isinstance(source, str):
-        return _get_morph_analyzer().annotate(document)
-    if any(document.column("lemma")):
-        return document
-    return _annotated_copy(document)
-
-
-@lru_cache(maxsize=1)
-def _annotated_copy(document: Document) -> Document:
-    """The copy of a document with the analyses of enMorph, that of the last one kept"""
-    return _get_morph_analyzer().annotate(copy.copy(document))
+    return _ENGLISH.get_tree(document)
 
 
 def lemmatize(word: str, *, pos: str = "") -> str:
@@ -384,7 +274,7 @@ def lemmatize(word: str, *, pos: str = "") -> str:
 def _lemma(word: str, pos: str) -> str:
     """The lemma of lemmatize"""
     form, lemma = _first_word(word)
-    analyses = _get_morph_analyzer().analyze(form)
+    analyses = _ENGLISH.analyzer.analyze(form)
     found = [analysis for analysis in analyses if analysis.pos == pos]
     if found:
         return _first_lemma(found)
@@ -420,7 +310,7 @@ def _is_noun(word: str) -> bool:
     return (
         len(word) > 2
         and word.islower()
-        and sum(item.prob for item in _get_morph_analyzer().analyze(word) if item.pos == "NOUN")
+        and sum(item.prob for item in _ENGLISH.analyzer.analyze(word) if item.pos == "NOUN")
         >= 0.05
     )
 
@@ -428,17 +318,17 @@ def _is_noun(word: str) -> bool:
 @lru_cache(maxsize=131072)
 def _verb_lemmas(form: str) -> tuple[str, ...]:
     """The lemmas of a form as a verb or an auxiliary, the most probable first"""
-    analyses = _get_morph_analyzer().analyze(form)
+    analyses = _ENGLISH.analyzer.analyze(form)
     return tuple(dict.fromkeys(item.lemma for item in analyses if item.pos in ("VERB", "AUX")))
 
 
 def _first_word(word: str) -> tuple[str, str | None]:
     """The form of the first word of a contraction or a possessive, before not with the lemma
     enMorph gives it in the token (can of CAN'T, not CA); any other word is returned as it is"""
-    document = _SEGMENTER.segment(word)
+    document = _ENGLISH.segmenter.segment(word)
     if len(document.tokens) != 1 or len(document.words) == 1:
         return word, None
-    first, second = _get_morph_analyzer().annotate(document, context=False).words[:2]
+    first, second = _ENGLISH.analyzer.annotate(document, context=False).words[:2]
     return first.form, first.lemma if second.lemma == "not" else None
 
 
@@ -472,34 +362,6 @@ def is_verbal_noun(lemma: str) -> bool:
     )
 
 
-@_load_once
-def _get_morph_analyzer() -> enmorph.Analyzer:
-    """
-    Getting the morphological analyzer enMorph
-
-    Returns:
-        Analyzer: Morphological analyzer
-    """
-    return enmorph.Analyzer()
-
-
-@_load_once
-def _get_syntax_parser() -> ensyntax.Parser:
-    """
-    Getting the dependency parser enSyntax
-
-    Returns:
-        Parser: Dependency parser
-    """
-    return ensyntax.Parser()
-
-
 def _fold(word: str) -> str:
     """The form of fold_form without the marks of typesetting (com\u00admittee, ﬁrst, don’t)"""
     return fold_form(word).translate(_TYPESET)
-
-
-def _check_text(text: object) -> None:
-    """A text that is not a string"""
-    if not isinstance(text, str):
-        raise SourceTypeError(MESSAGES["text_type"].format(type=type(text).__name__))

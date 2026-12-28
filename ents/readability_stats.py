@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from functools import cached_property
-from math import floor, isnan, nan
-from numbers import Real
-from typing import TYPE_CHECKING, Any, ClassVar
+from math import nan
+from typing import TYPE_CHECKING, ClassVar
 
 import anyts.readability_stats
 import anyts.unadapted_readability_stats
@@ -38,7 +37,6 @@ from anyts.unadapted_readability_stats import (
 )
 from anyts.utils import (
     check_integer,
-    check_number,
     fold_form,
     is_document,
     is_number,
@@ -48,16 +46,13 @@ from anyts.utils import (
 from .basic_stats import BasicStats
 from .constants import (
     DALE_CHALL_LEVELS,
-    GRADE_AGE_LEVELS,
-    LEVEL_NORM_BANDS,
     LEVEL_NORMS,
-    LEVEL_NORMS_DESC,
     READABILITY_GRADE_STATS,
     READABILITY_STATS_DESC,
 )
-from .exceptions import ParameterError, UnknownStatError
+from .exceptions import ParameterError
 from .familiar_words import _count_unfamiliar_words
-from .utils import _annotated, get_document
+from .utils import _ENGLISH, get_document
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -71,9 +66,10 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         The readability formulas of English with the coefficients of their
         authors, LIX and RIX, over the syllables of the CMU Pronouncing
         Dictionary; the original formulas of Dale-Chall (1948) and Spache (1953) over the
-        words outside the lists of Edgar Dale (find_unfamiliar_words), for which a string is
-        analyzed by enMorph when they are first read; the school stages of the United States
-        and the silent reading speed of adults in English
+        words outside the lists of Edgar Dale (find_unfamiliar_words), for which a source
+        without the parts of speech or the lemmas is analyzed by enMorph when they are first
+        read; the school stages of the United States and the silent reading speed of adults in
+        English
 
     Example:
         >>> from ents import ReadabilityStats
@@ -133,8 +129,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         strain_index (float): Strain index
         elf (float): Easy listening formula (ELF)
         wheeler_smith (float): Wheeler-Smith index
-        dale_chall (float): Raw score of the Dale-Chall formula; nan, as the next three, for a
-            Document without the parts of speech or the lemmas
+        dale_chall (float): Raw score of the Dale-Chall formula
         spache (float): Grade of the Spache formula
         p_unfamiliar_3000 (float): Share of the words outside the Dale list of 3000 words
         p_unfamiliar_769 (float): Share of the words outside the Dale list of 769 words
@@ -165,6 +160,9 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
             filter_nums is not a bool or differs from the ready basic statistics
     """
 
+    language = _ENGLISH
+    annotations = ("upos", "lemma")
+
     bs: BasicStats
     basic_stats_class = BasicStats
     grade_stats = READABILITY_GRADE_STATS
@@ -173,14 +171,6 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
         **anyts.readability_stats.ReadabilityStats.level_scales,
         "dale_chall": DALE_CHALL_LEVELS,
     }
-
-    @classmethod
-    def parts_document(cls, source: str | Document, /, **params: Any) -> Document:
-        """The document of parse, a string with the analyses of enMorph in the context of its
-        sentences, so that the unfamiliar words of a part are those of the whole text"""
-        if isinstance(source, str):
-            return _annotated(source)
-        return super().parts_document(source, **params)
 
     def _english(self) -> anyts.unadapted_readability_stats.UnadaptedReadabilityStats:
         """The formulas of other languages of the core over the basic statistics, of which
@@ -219,7 +209,7 @@ class ReadabilityStats(anyts.readability_stats.ReadabilityStats):
     def _unfamiliar_words(self) -> dict[int, tuple[int, int, int]]:
         """Counts of the source of the basic statistics by the list of Dale"""
         found = self.bs._unfamiliar_words
-        return _count_unfamiliar_words(found) if isinstance(found, str) else found
+        return found if isinstance(found, dict) else _count_unfamiliar_words(found)
 
     @property
     def dale_chall(self) -> float:
@@ -405,17 +395,7 @@ def level_norms(grade: float, *, genre: str = "fiction") -> dict[str, tuple[floa
         >>> level_norms(7, genre="informational")["consensus_grade"]
         (8.8, 11.5)
     """
-    check_number(grade, "grade")
-    if not isinstance(genre, str) or genre not in LEVEL_NORMS:
-        raise ParameterError(
-            f"Unknown genre of the norms: {genre!r}. Available genres: {tuple(LEVEL_NORMS)}"
-        )
-    year = floor(grade + 0.5)
-    for low, high, _, _ in GRADE_AGE_LEVELS:
-        if year <= high:
-            norms = LEVEL_NORMS[genre].get(low)
-            return None if norms is None else dict(norms)
-    return None
+    return anyts.readability_stats.level_norms(grade, LEVEL_NORMS, genre)
 
 
 def describe_level_norm(
@@ -452,16 +432,4 @@ def describe_level_norm(
         >>> describe_level_norm("consensus_grade", 8.0, 10, genre="informational")
         'below the norm of the stage'
     """
-    if not isinstance(stat, str) or stat not in LEVEL_NORMS_DESC:
-        raise UnknownStatError(
-            MESSAGES["unknown_stat"].format(stat=stat, stats=tuple(LEVEL_NORMS_DESC))
-        )
-    number: object = value
-    if isinstance(number, bool) or not isinstance(number, Real):
-        raise ParameterError(f"The value must be a number, not {type(value).__name__}")
-    norms = level_norms(grade, genre=genre)
-    if norms is None or isnan(value):
-        return None
-    low, high = norms[stat]
-    below, within, above = LEVEL_NORM_BANDS
-    return below if value < low else above if value > high else within
+    return anyts.readability_stats.describe_level_norm(stat, value, grade, LEVEL_NORMS, genre)

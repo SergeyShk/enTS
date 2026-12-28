@@ -57,10 +57,10 @@ from anyts.diversity_stats import (
     vocabulary_growth as vocabulary_growth,
 )
 from anyts.document import document_words
-from anyts.utils import fold_form, is_document, source_type_error
+from anyts.utils import fold_form
 
 from .exceptions import SourceTypeError
-from .utils import get_document
+from .utils import _ENGLISH
 
 if TYPE_CHECKING:
     from anyseg import Document
@@ -162,6 +162,8 @@ class DiversityStats(anyts.DiversityStats):
         ParameterError: If the parameters of the metrics are set incorrectly
     """
 
+    language = _ENGLISH
+
     def __init__(
         self,
         source: str | Document,
@@ -183,12 +185,11 @@ class DiversityStats(anyts.DiversityStats):
             log_base=log_base,
             messages=self.messages,
         )
-        if not (isinstance(source, str) or is_document(source)):
-            raise source_type_error(source, messages=self.messages)
+        document = self.document_of(source)
         words: Sequence[str] = (
-            document_words(get_document(source))
+            document_words(document)
             if words_extractor is None
-            else words_extractor.extract(source if isinstance(source, str) else source.text)
+            else words_extractor.extract(document.text)
         )
         super().__init__(
             [fold_form(word) for word in words],

@@ -56,10 +56,10 @@ def _archive() -> bytes:
 def small(tmp_path, monkeypatch):
     """Dataset over the small archive, with the network replaced by a copy of the archive"""
     archive = _archive()
-    monkeypatch.setattr(module, "ARCHIVE_SHA256", hashlib.sha256(archive).hexdigest())
+    monkeypatch.setattr(EnglishLiterature, "checksum", hashlib.sha256(archive).hexdigest())
     calls = []
 
-    def fake_download(url, dirpath, filename=None, force=False, user_agent=None):
+    def fake_download(url, dirpath, filename=None, force=False, **params):
         calls.append(force)
         path = Path(dirpath) / filename
         if path.is_file() and not force:
@@ -94,7 +94,7 @@ def test_not_downloaded(tmp_path):
 def test_download(tmp_path):
     dataset = EnglishLiterature(data_dir=tmp_path)
     dataset.download()
-    assert dataset.filepath == str(dataset._dirpath)
+    assert dataset.filepath == str(dataset.dirpath)
     assert not (tmp_path / module.ARCHIVE).exists()
     assert sum(1 for _ in dataset.get_records(genre="poems")) == 20
 
@@ -103,7 +103,7 @@ def test_download_once(small):
     dataset, calls = small
     dataset.download()
     assert dataset.check_data()
-    assert not dataset._filepath.exists()
+    assert not (dataset.data_dir / module.ARCHIVE).exists()
     assert [record["title"] for record in dataset] == ["One", "Two", "Three", "Four"]
     dataset.download()
     assert calls == [False]
@@ -115,7 +115,7 @@ def test_download_once(small):
 def test_download_restores_missing_files(small, missing):
     dataset, calls = small
     dataset.download()
-    (dataset._dirpath / missing).unlink()
+    (dataset.dirpath / missing).unlink()
     assert dataset.filepath is None
     with pytest.raises(DatasetNotFoundError):
         list(dataset.get_texts(genre="nonfiction"))
@@ -126,7 +126,7 @@ def test_download_restores_missing_files(small, missing):
 
 def test_download_checksum_error(small, monkeypatch):
     dataset, calls = small
-    monkeypatch.setattr(module, "ARCHIVE_SHA256", "0" * 64)
+    monkeypatch.setattr(EnglishLiterature, "checksum", "0" * 64)
     with pytest.raises(DownloadError, match="checksum"):
         dataset.download()
     assert calls == [False, True]
