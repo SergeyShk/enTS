@@ -130,10 +130,14 @@ jobs:
         with:
           enable-cache: true
           python-version: "3.13"
-      - name: Install dependencies
+      - name: Install Graphviz
+        # Newer Ubuntu ships the layout engine neato of the network of collocations apart
         run: |
-          uv sync --locked --no-default-groups --group test
-          sudo apt-get update && sudo apt-get install --yes --no-install-recommends graphviz
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          echo "graph {}" | dot -Kneato -Tsvg > /dev/null || sudo apt-get install -y libgvplugin-neato-layout8
+      - name: Install dependencies
+        run: uv sync --locked --no-default-groups --group test
       - name: Run the examples of the pages
         run: uv run --no-sync pytest -m examples
       - name: Run the examples of the docstrings that need the datasets
