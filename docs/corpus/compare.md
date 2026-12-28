@@ -55,7 +55,7 @@ The advanced and the elementary versions of the same newspaper articles, from th
                                         median_adv  median_elem  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
     cohesion_p_given                         0.229        0.333  -0.121   -0.087   -1.834       -0.802  0.099     0.0
     diversity_baayen_p                       0.463        0.383   0.067    0.093    1.699        0.774  0.887     0.0
-    readability_spache                       6.358        5.148   1.050    1.379    1.557        0.757  0.879     0.0
+    readability_spache                       6.358        5.134   1.053    1.389    1.554        0.756  0.878     0.0
     syntax_participle_clauses_per_sent       0.222        0.056   0.133    0.194    1.267        0.749  0.874     0.0
     diversity_ttr                            0.608        0.550   0.050    0.067    1.588        0.744  0.872     0.0
                                      median_adv  median_elem  ci_low  ci_high  cohen_d  cliff_delta    auc  p_holm
@@ -66,7 +66,7 @@ The advanced and the elementary versions of the same newspaper articles, from th
     syntax_phrasal_verbs_per_sent         0.082        0.000   0.035    0.087    0.759        0.448  0.724   0.000
     diversity_mtld                      115.591       90.554  20.656   30.538    1.095        0.587  0.793   0.000
     cohesion_content_overlap_2_sent       0.113        0.161  -0.058   -0.035   -0.939       -0.485  0.258   0.000
-    cohesion_connectors                  46.205       49.261  -5.086   -0.154   -0.218       -0.120  0.440   0.761
+    cohesion_connectors                  46.129       49.261  -5.989   -0.154   -0.222       -0.122  0.439   0.675
     {'n_adv': 428, 'n_elem': 240, 'n_texts_adv': 186, 'n_texts_elem': 184}
     ```
 

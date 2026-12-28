@@ -88,7 +88,7 @@ docs-serve: docs-core ## Serve the documentation locally
 	uv run mkdocs serve
 
 docs-deploy: docs-core ## Deploy the documentation
-	uv run mkdocs gh-deploy
+	uv run mkdocs gh-deploy --strict
 
 notebooks: uv ## Run the notebooks of examples/ and write their output into the files
 	uv sync --group examples

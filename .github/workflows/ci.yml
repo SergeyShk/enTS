@@ -117,8 +117,13 @@ jobs:
           python-version: "3.13"
       - name: Install dependencies
         run: uv sync --locked --no-default-groups --group test
-      - name: Run the network tests
-        run: uv run --no-sync pytest -m network tests/datasets
+      - name: Run the network tests and the examples of the pages
+        run: uv run --no-sync pytest -m network
+      - name: Run the examples of the docstrings that need the datasets
+        run: |
+          uv run --no-sync python -c "import ents.datasets
+          for name in ents.datasets.__all__: getattr(ents.datasets, name)().download()"
+          uv run --no-sync pytest ents
 
   docs:
     runs-on: ubuntu-latest

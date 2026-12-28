@@ -662,7 +662,9 @@ The value of a feature against the norm: below it, within it (the quartiles incl
 
     level_norms(4)["words_per_sent"], level_norms(7)
     level_norms(7, genre="informational")["consensus_grade"]
-    text = next(EnglishLiterature().get_texts(title="Wizard of Oz"))
+    el = EnglishLiterature()
+    el.download()
+    text = next(el.get_texts(title="Wizard of Oz"))
     features = level_features(text)
     {stat: describe_level_norm(stat, value, 4) for stat, value in features.items()}
     ```

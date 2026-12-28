@@ -156,7 +156,7 @@ Try it without installing in the [demo on Hugging Face Spaces](https://huggingfa
 
     The exceptions of the core under the names of enTS, with the base class `EntsError`
 
-    [:octicons-arrow-right-24: Exceptions](exceptions.md)
+    [:octicons-arrow-right-24: Exceptions and logging](exceptions.md)
 
 </div>
 

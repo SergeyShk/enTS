@@ -13,7 +13,7 @@ nav:
       - Installation: installation.md
       - Examples: examples.md
       - Comparison with other libraries: benchmark.md
-      - Exceptions: exceptions.md
+      - Exceptions and logging: exceptions.md
       - Authors: authors.md
     - Extraction:
       - Sentence extraction: extractors/sentences.md

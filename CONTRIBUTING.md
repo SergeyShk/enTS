@@ -35,7 +35,7 @@ CI runs the same on Python 3.11-3.15 and the free-threaded 3.14t and 3.15t (Linu
 ## What a pull request is expected to contain
 
 - **One topic per pull request.** Unrelated changes go separately.
-- **Tests.** New code is covered by tests in `tests/` (mirroring the package), coverage stays at 100%. A test that downloads data is marked `network`; CI runs these in a job of their own. The values of new metrics are checked against an example computed by hand or against a reference implementation (textstat, py-readability-metrics, textacy, LexicalRichness and the like).
+- **Tests.** New code is covered by tests in `tests/` (mirroring the package), coverage stays at 100%. A test that downloads data is marked `network`, as the examples of the pages are; CI runs these in a job of their own, and here they run with `uv run pytest -m network`. The values of new metrics are checked against an example computed by hand or against a reference implementation (textstat, py-readability-metrics, textacy, LexicalRichness and the like).
 - **Documentation.** Every module has a page in `docs/`. Examples in docstrings and documentation show the actual output. The pages of the parts that come from [anyTS](https://github.com/SergeyShk/anyTS) include its text (`--8<-- "page:section"`), which `make docs-core` fetches into `docs/core` at the version of `uv.lock`; `make docs-serve ANYTS_DIR=../anyTS`, like the other targets that need the pages, takes them from a local clone of anyTS to preview its unreleased changes.
 - **Sources.** A new statistic cites the source of its formula in the docstring and on the documentation page; the implementation is checked against it, and differences from other libraries are stated explicitly.
 - **Compatibility.** What a version promises is in [Compatibility](https://sergeyshk.github.io/enTS/installation/#compatibility): a change that breaks the API for users waits for a major version, and a change of the numbers of a statistic comes with an explanation in the pull request description, for the release notes. A public parameter with a default is keyword-only (`tests/test_api.py`).
@@ -47,9 +47,9 @@ The pull request description answers two questions: what was done and why. If it
 ## Repository layout
 
 - `ents/` - the package.
-- `tests/` - tests mirroring the package; `tests/test_docs.py` checks the sections of anyTS the pages include.
+- `tests/` - tests mirroring the package; `tests/test_docs.py` checks the signatures of the pages and runs their examples.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - its navigation.
-- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion, the comparison with other libraries, the comparison of the outputs of the notebooks with the committed ones.
+- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion, the figure of the pipeline, the comparison with other libraries, the comparison of the outputs of the notebooks with the committed ones.
 - `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).
 - `examples/` - notebooks with examples; their dependencies are a group of their own (`uv sync --group examples`), after a change the notebooks run with `make notebooks`, and the outputs stay in the files.
 - `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand), the notebooks (`examples.yml`, every week and by hand; it fails when an output has changed).

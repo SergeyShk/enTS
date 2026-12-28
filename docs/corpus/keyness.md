@@ -70,13 +70,15 @@ Against the dictionary a passage of *Alice's Adventures in Wonderland* gives its
     from ents.corpus import keyness
     from ents.datasets import FreqDict
 
+    freq_dict = FreqDict()
+    freq_dict.download()
     text = (
         "Alice was beginning to get very tired of sitting by her sister on the bank, and of having "
         "nothing to do: once or twice she had peeped into the book her sister was reading, but it had "
         "no pictures or conversations in it, “and what is the use of a book,” thought Alice “without "
         "pictures or conversations?”"
     )
-    for k in keyness(text, FreqDict(), top_n=5):
+    for k in keyness(text, freq_dict, top_n=5):
         print(k.word, k.freq_target, round(k.ipm_reference, 2), round(k.g2, 1), round(k.log_ratio, 2))
     ```
 
