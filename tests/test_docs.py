@@ -1,14 +1,18 @@
 """The pages of the documentation match the code"""
 
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
 from anyts.testing import Pages, doctest_errors
 
 import ents
+import ents.datasets
+from tests.conftest import DATA
 
 ROOT = Path(__file__).parent.parent
 # Pages whose name is not that of their module
@@ -42,13 +46,21 @@ def test_readme_examples():
     assert doctest_errors(ROOT / "README.md", need_datasets=True) == []
 
 
-@pytest.fixture(scope="session")
-def data_dir(tmp_path_factory):
-    """Directory where the pages download the datasets, once for all of them"""
-    return tmp_path_factory.mktemp("ents_data")
+@pytest.fixture
+def data_dir():
+    """Directory where a page has only the archives of the datasets, for its download() to extract
+    without the network"""
+    with tempfile.TemporaryDirectory() as folder:
+        for name in ents.datasets.__all__:
+            dataset = getattr(ents.datasets, name)
+            path = Path(folder) / dataset.default_dir.name
+            path.mkdir(exist_ok=True)
+            shutil.copy(DATA / dataset.archive, path)
+        yield folder
 
 
-@pytest.mark.network
+@pytest.mark.core_sync
+@pytest.mark.examples
 @pytest.mark.parametrize("page", EXAMPLES, ids=lambda page: str(page.relative_to(PAGES.docs)))
 def test_examples(page, data_dir, tmp_path):
     # A page runs in an interpreter of its own, without the modules the tests have imported
@@ -58,6 +70,6 @@ def test_examples(page, data_dir, tmp_path):
         check=False,
         cwd=tmp_path,
         encoding="utf-8",
-        env={**os.environ, "ENTS_DATA_DIR": str(data_dir)},
+        env={**os.environ, "ENTS_DATA_DIR": data_dir},
     )
     assert completed.returncode == 0, completed.stderr

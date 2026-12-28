@@ -174,6 +174,7 @@ testpaths = ["tests", "ents"]
 doctest_optionflags = ["NORMALIZE_WHITESPACE", "ELLIPSIS"]
 markers = [
     "network: test downloads data from the network; disable with -m 'not network'",
+    "examples: the examples of a page of the documentation, run apart for their time",
     "core_sync: test checks the pages or the messages against the released core; the libraries job of anyTS skips it",
 ]
 
