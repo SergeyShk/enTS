@@ -1,6 +1,7 @@
 import importlib
 import importlib.metadata
 import importlib.util
+import inspect
 import re
 import shutil
 import subprocess
@@ -193,7 +194,7 @@ def test_stats_interface(name):
 
 def _attributes(stats_class: type[Stats]) -> str:
     """Section Attributes of the docstring of a class"""
-    return re.search(r"Attributes:\n(.*?)\n\n", stats_class.__doc__, re.DOTALL)[1]
+    return re.search(r"Attributes:\n(.*?)\n\n", inspect.getdoc(stats_class), re.DOTALL)[1]
 
 
 @pytest.mark.parametrize("name", STATS_CLASSES)
@@ -211,10 +212,11 @@ def test_docstring_attributes_exist(name, freq_dict):
     names = [
         attribute
         for line in re.findall(
-            r"^        (\w+(?:,\s+\w+)*) \(", _attributes(stats_class), re.MULTILINE
+            r"^    (\w+(?:,\s+\w+)*) \(", _attributes(stats_class), re.MULTILINE
         )
         for attribute in re.split(r",\s+", line)
     ]
+    assert names
     options = {"LexicalStats": {"freq_dict": freq_dict}, "BasicStats": {"normalize": True}}
     stats = stats_class("The cat sleeps in the house. The dog barks.", **options.get(name, {}))
     assert [attribute for attribute in names if not hasattr(stats, attribute)] == []
