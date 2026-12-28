@@ -5,6 +5,7 @@ on:
     branches:
       - master
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,8 +28,8 @@ jobs:
         run: uv sync --locked --no-default-groups --group lint
       - name: Ruff
         run: |
-          uv run --no-sync ruff check ents tests demo examples scripts
-          uv run --no-sync ruff format ents tests demo examples scripts --check
+          uv run --no-sync ruff check ents tests demo examples scripts conftest.py
+          uv run --no-sync ruff format ents tests demo examples scripts conftest.py --check
       - name: Ruff format of the Python in Markdown
         run: git ls-files -z '*.md' | xargs -0 uv run --no-sync ruff format --check
       - name: Mypy
@@ -98,7 +99,7 @@ jobs:
       - name: Install the package without the extra viz
         run: |
           uv sync --locked --no-default-groups
-          uv pip install pytest
+          uv pip install hatchling pytest
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run the tests without matplotlib and graphviz

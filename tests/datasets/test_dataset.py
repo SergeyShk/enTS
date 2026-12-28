@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import anyts.datasets
 import pytest
@@ -8,12 +9,16 @@ import pytest
 from ents.datasets import EighteenthCenturyPoetry, EnglishLiterature, FreqDict, OneStopEnglish
 from ents.exceptions import DownloadError
 
+ROOT = Path(__file__).parents[2]
 DATASETS = [EighteenthCenturyPoetry, EnglishLiterature, FreqDict, OneStopEnglish]
 
 
 def test_data_directory_of_the_environment(tmp_path):
+    """A relative path is that of the directory the package is imported in"""
     code = (
+        "import os;"
         "from ents.datasets import *;"
+        "os.chdir('..');"
         "print(*(dataset().data_dir for dataset in"
         " (EighteenthCenturyPoetry, EnglishLiterature, FreqDict, OneStopEnglish)), sep='\\n')"
     )
@@ -22,9 +27,11 @@ def test_data_directory_of_the_environment(tmp_path):
         capture_output=True,
         text=True,
         check=True,
-        env={**os.environ, "ENTS_DATA_DIR": str(tmp_path)},
+        cwd=tmp_path,
+        env={**os.environ, "ENTS_DATA_DIR": "data", "PYTHONPATH": str(ROOT)},
     )
-    texts, dicts = str((tmp_path / "texts").resolve()), str((tmp_path / "dicts").resolve())
+    data = (tmp_path / "data").resolve()
+    texts, dicts = str(data / "texts"), str(data / "dicts")
     assert result.stdout.splitlines() == [texts, texts, dicts, texts]
 
 

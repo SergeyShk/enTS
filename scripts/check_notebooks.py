@@ -50,7 +50,7 @@ def main() -> int:
     for path in paths:
         relative = path.resolve().relative_to(ROOT).as_posix()
         committed = subprocess.run(
-            ["git", "show", f"HEAD:{relative}"], cwd=ROOT, capture_output=True, text=True
+            ["git", "show", f"HEAD:{relative}"], cwd=ROOT, capture_output=True, encoding="utf-8"
         )
         if committed.returncode:
             print(f"{relative}: not committed")

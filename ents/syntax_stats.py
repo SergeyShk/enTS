@@ -658,6 +658,24 @@ def is_participle(word: TreeWord) -> bool:
 
 
 @_takes_word
+def is_gerund(word: TreeWord) -> bool:
+    """
+    Checking whether a word is a gerund
+
+    Description:
+        A form with -ing in the place of a noun (verb_form): reading books is
+        fun, thanks for reading it, but not is reading or a man reading a book
+
+    Arguments:
+        word (TreeWord): Word of the tree
+
+    Returns:
+        bool: Result of the check
+    """
+    return _verb_form(word) == "Ger"
+
+
+@_takes_word
 def is_participle_clause(word: TreeWord) -> bool:
     """
     Checking whether a word heads a participial clause

@@ -6,7 +6,7 @@ import anyts.constants
 
 # Default directory of the datasets: ENTS_DATA_DIR or ents_data next to the package
 DEFAULT_DATA_DIR = (
-    Path(os.environ["ENTS_DATA_DIR"]).expanduser()
+    Path(os.environ["ENTS_DATA_DIR"]).expanduser().resolve()
     if os.environ.get("ENTS_DATA_DIR")
     else Path(__file__).parent.parent.resolve() / "ents_data"
 )
