@@ -836,5 +836,3 @@ SYNTAX_FINDERS: dict[str, Callable[[Document], list[Highlight]]] = {
     "split_predicates": find_split_predicate_highlights,
     "phrasal_verbs": find_phrasal_verbs,
 }
-# Layers that read the dependency tree: the syntactic ones and the connectors (is_connector_blocked)
-TREE_LAYERS = frozenset({*SYNTAX_FINDERS, "connectors"})

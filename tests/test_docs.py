@@ -25,4 +25,4 @@ def test_signatures_match_the_code():
 
 @pytest.mark.usefixtures("default_dictionary", "default_literature")
 def test_readme_examples():
-    assert doctest_errors(ROOT / "README.md") == []
+    assert doctest_errors(ROOT / "README.md", need_datasets=True) == []

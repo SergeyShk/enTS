@@ -38,6 +38,12 @@ def test_function_words_profile_untagged():
     assert function_words_profile([*words[:3], " ", ",", "", *words[3:]]) == profile
 
 
+def test_function_words_profile_own_tags():
+    document = get_document("The cat sleeps")
+    document.set_columns(upos=["PRON", "NOUN", "VERB"])
+    assert function_words_profile(document)["PRON"] == 1 / 3
+
+
 def test_function_words_profile_possessive():
     """The 's of a possessive in a list is a particle, as in a text"""
     text = "Mary's cat is on the table. Tom's dog is under the chair."

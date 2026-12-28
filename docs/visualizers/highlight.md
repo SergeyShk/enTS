@@ -32,7 +32,7 @@ The function `highlight` returns a `HighlightedText` object of enTS with the lay
 | | `connectors` | Discourse markers, the class and the kind in the note | [CohesionStats](../stats/cohesion_stats.md#connectors) |
 | Phonics | `alliteration` | Repetitions of a consonant sound in neighbouring words; the note gives the sound and the letters that write it | - |
 
-The layers of `HIGHLIGHT_DEFAULT_LAYERS` are on by default: long sentences, complex words, the passive, chains of `of`, noun strings, split predicates and clichés; `layers="all"` turns on every layer. For the layers of the group "Syntax" and `connectors` a string and a `Document` without a dependency parse are parsed ([`parse_document`](../document.md#parse_document)).
+The layers of `HIGHLIGHT_DEFAULT_LAYERS` are on by default: long sentences, complex words, the passive, chains of `of`, noun strings, split predicates and clichés; `layers="all"` turns on every layer. For the layers of the group "Syntax" and `connectors` a string and a `Document` without a dependency parse are parsed ([`parse_document`](../document.md#parse_document)); for `rare_words` and `verbal_nouns` a `Document` without the parts of speech or, for the second, the lemmas is annotated by [enMorph](https://github.com/SergeyShk/enMorph).
 
 A sentence is long from 26 words: the [style guide of GOV.UK](https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/) advises to break up the sentences longer than 25. A word is complex from four syllables; `complex_syl_factor=3`, the bound of `BasicStats`, shows the words of `n_complex_words`.
 
@@ -117,7 +117,7 @@ In Jupyter the object `ht` displays like this (hover over a fragment to see its 
 .ents-hl-alliteration { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: #db2777; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 </style><div class="ents-highlight-legend"><span><span class="ents-hl ents-hl-long_sents">Long sentences</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-complex_words">Complex words</span><span class="ents-highlight-count">5</span></span><span><span class="ents-hl ents-hl-passive">Passive</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-of_chains">Chains of of</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-noun_strings">Noun strings</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-split_predicates">Split predicates</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-cliches">Clichés</span><span class="ents-highlight-count">1</span></span></div><div class="ents-highlight-text">The draft of the rules, prepared during the summer, <span class="ents-hl ents-hl-passive" title="passive with be">was approved</span> by the council without debate. It looks at the <span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of">growth of the </span><span class="ents-hl ents-hl-complex_words ents-hl-of_chains" title="complex word, 4 syllables; chain of 3 complements with of">efficiency</span><span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of"> of the use of public resources</span>, following the advice of the <span class="ents-hl ents-hl-noun_strings" title="string of 4 nouns">staff safety training committee</span>. <span class="ents-hl ents-hl-long_sents ents-hl-cliches" title="long sentence, 41 words; cliché: &quot;in the near future&quot;">In the near future</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> the </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">representatives</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the regional </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 4 syllables">authorities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> will </span><span class="ents-hl ents-hl-long_sents ents-hl-split_predicates" title="long sentence, 41 words; split predicate: carry out review">carry out a </span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains ents-hl-split_predicates" title="long sentence, 41 words; chain of 2 complements with of; split predicate: carry out review">review</span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains" title="long sentence, 41 words; chain of 2 complements with of"> of the questions of funding</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> and of the division of </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 6 syllables">responsibilities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> between the agencies, because each of them stands by its own </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">interpretation</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the agreement.</span> However, the board has <span class="ents-hl ents-hl-split_predicates" title="split predicate: make decision">made a decision</span> to put off the vote until the next meeting.</div></div>
 
-The other layers leave a string unparsed and are quicker; `rare_words` and `verbal_nouns` read the analyses of [enMorph](https://github.com/SergeyShk/enMorph):
+The other layers leave the source unparsed and are quicker:
 
 === "Code"
 
@@ -140,19 +140,15 @@ The other layers leave a string unparsed and are quicker; `rare_words` and `verb
 
 ## Parameters
 
---8<-- "visualizers/highlight.md:HighlightedText-parameters"
-
-The parameters of the layers of enTS:
-
 | Parameter | Type | Default | Description |
 | :-------- | :--- | :------ | :---------- |
+| `source` | `str` / `Document` | - | Data source |
+| `layers` | `list[str]` / `str` | `None` | Layers of the highlighting; if not given, those of `HIGHLIGHT_DEFAULT_LAYERS`; `"all"` - every layer |
 | `long_sent_word_factor` | `int` | `26` | Minimum number of words of a long sentence |
 | `complex_syl_factor` | `int` | `4` | Minimum number of syllables of a complex word |
 | `stopwords` | `list[str]` / `set[str]` | `None` | List or set of stopwords; if not given, `STOPWORDS` and the one-word parenthetical expressions |
 | `cliches` | `list[str]` / `set[str]` | `None` | List or set of clichés; if not given, `OFFICIALESE_CLICHES` |
 | `alliteration_threshold` | `float` | `0.001` | Probability of a repetition of a consonant under an independent spread of the sounds, below which the repetition is alliteration |
-
-A number of words or syllables that is not an integer of at least one or a threshold outside (0, 1] raises `ParameterError`, stopwords or clichés that are not a list or a set of strings `SourceTypeError`.
 
 ## Attributes
 

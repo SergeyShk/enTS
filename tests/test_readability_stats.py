@@ -225,6 +225,7 @@ def test_no_words():
         ReadabilityStats("...")
 
 
+@pytest.mark.core_sync
 def test_reexports():
     core = anyts.readability_stats
     functions = [

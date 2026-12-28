@@ -8,7 +8,6 @@ from anyts.corpus.kwic import (
     format_kwic as format_kwic,
     print_kwic as print_kwic,
 )
-from anyts.utils import is_document
 
 from ..utils import _ENGLISH, _OWN_LEMMA, _first_word, _fold, iter_text_sents, iter_tokens
 
@@ -78,8 +77,8 @@ def kwic(
         >>> [line.keyword for line in kwic(text, "cat", by_lemma=True)]
         ['cat', 'cats', 'cat']
     """
-    if by_lemma is True and not (is_document(source) and any(source.column("lemma"))):
-        source = _ENGLISH.annotate_document(source)
+    if by_lemma is True:
+        source = _ENGLISH.get_document(source, annotations=("lemma",))
     return anyts.corpus.kwic(
         source,
         keyword,

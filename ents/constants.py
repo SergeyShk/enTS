@@ -1108,7 +1108,7 @@ HIGHLIGHT_DEFAULT_LAYERS = (
     "split_predicates",
     "cliches",
 )
-# Annotations of a Document a layer needs; a string gets them all
+# Annotations a layer needs; a source without them is analyzed
 HIGHLIGHT_LAYER_ANNOTATIONS = {
     "rare_words": ("upos",),
     "passive": ("deprel", "upos", "lemma"),

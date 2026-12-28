@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from math import nan
 
 import anyts.corpus.compare
@@ -9,6 +9,7 @@ import pandas as pd
 from anyts.corpus.compare import (
     COMPARISON_COLUMNS as COMPARISON_COLUMNS,
     WINDOW_UNSTABLE_DIVERSITY as WINDOW_UNSTABLE_DIVERSITY,
+    Features as Features,
     bootstrap_median_diff as bootstrap_median_diff,
     calc_cliff_delta as calc_cliff_delta,
     calc_cohen_d as calc_cohen_d,
@@ -31,7 +32,6 @@ from ..syntax_stats import SyntaxStats
 from ..utils import _ENGLISH, iter_text_words, parse_document
 from ..visualizers.sentences import sentence_lengths
 
-Features = Callable[[str], Mapping[str, float]]
 # Complements of other values, markers that follow from the shares, and FORCAST (monosyllables)
 REDUNDANT_FEATURES = anyts.corpus.compare.REDUNDANT_FEATURES | frozenset(
     {

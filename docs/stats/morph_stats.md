@@ -6,7 +6,7 @@ MorphStats(source)
 
 --8<-- "stats/morph_stats.md:MorphStats"
 
-The class extends the `MorphStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) core with the English layer and the [markers of English](#markers). A string and a `Document` without the parts of speech or the lemmas get the analyses of [enMorph](https://sergeyshk.github.io/enMorph/) in the context of the sentences, the same as [`parse_document`](../document.md#parse_document) gives. The words of a contraction and of a possessive are counted apart (`don't` - `do`, `n't`; `Mary's` - `Mary`, `'s`), so their number is above that of [`BasicStats`](basic_stats.md).
+The class extends the `MorphStats` of the [anyTS](https://sergeyshk.github.io/anyTS/stats/morph_stats/) core with the English layer and the [markers of English](#markers). A string and a `Document` without the parts of speech or the lemmas get the analyses of [enMorph](https://sergeyshk.github.io/enMorph/) in the context of the sentences, the same as [`parse_document`](../document.md#parse_document) gives, instead of an error. The words of a contraction and of a possessive are counted apart (`don't` - `do`, `n't`; `Mary's` - `Mary`, `'s`), so their number is above that of [`BasicStats`](basic_stats.md).
 
 === "Code"
 

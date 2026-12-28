@@ -238,6 +238,23 @@ def test_corpus_features_with_a_missing_value():
     assert table["a"].isna().all() and table["b"].tolist() == [1.0]
 
 
+def test_windows_of_english():
+    """The windows do not split a contraction, and a text of numbers alone gives none"""
+    windows = []
+
+    def features(window):
+        windows.append(window)
+        return {"chars": len(window)}
+
+    texts = ["The cat doesn't sleep.", "10/10"]
+    other = ["The dog can't run."]
+    compare_corpora(texts, other, window=4, min_words=1, features=features, n_bootstrap=10)
+    assert windows == ["The cat doesn't sleep.", "The dog can't run."]
+    windows.clear()
+    corpus_features(texts, window=4, min_words=1, features=features)
+    assert windows == ["The cat doesn't sleep."]
+
+
 def test_compare_corpora():
     result = compare_corpora(short, long, window=None, labels=("short", "long"), n_bootstrap=200)
     columns = [

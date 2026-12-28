@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
@@ -18,7 +18,6 @@ from anyts.utils import (
     has_words,
     is_number,
     load_once,
-    safe_divide,
     takes_word,
     unchecked,
 )
@@ -116,7 +115,7 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         frequency dictionary of Google Books Ngram (FreqDict) with its embedded
         list of the 10000 most frequent lemmas, the lemmas of lemma_key by the
         part of speech of every word and the content words, as in
-        CohesionStats. A source without the parts of speech or the lemmas gets
+        CohesionStats. A source without the parts of speech gets
         those of enMorph in the context of its sentences. A contraction is two
         words (did, n't), a number in figures (2020, 5.5, 3rd) is none, and the
         frequency bands leave out the abbreviations with periods and the words
@@ -197,6 +196,8 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
     """
 
     language = _ENGLISH
+    # The lemmas are those of lemma_key
+    annotations = ("upos",)
 
     freq_dict: FreqDict
     freq_dict_class = FreqDict
@@ -259,25 +260,9 @@ class LexicalStats(anyts.lexical_stats.LexicalStats):
         """Rank of a lemma by the embedded list of FreqDict (get_rank)"""
         return get_rank(lemma)
 
-    def band_coverage(
-        self, *, bands: Iterable[int] = FREQUENCY_BANDS, unique: bool = False
-    ) -> dict[int, float]:
-        """The shares of the core over the words of the bands, without the abbreviations with
-        periods and the words of one or two letters out of the list"""
-        shares = super().band_coverage(bands=bands, unique=unique)
-        kept = [
-            (lemma, rank)
-            for word, lemma, rank in zip(self.words, self.lemmas, self.ranks, strict=True)
-            if not _is_out_of_bands(word, rank)
-        ]
-        if unique:
-            ranks = [self.rank(lemma) for lemma in {lemma for lemma, _ in kept}]
-        else:
-            ranks = [rank for _, rank in kept]
-        return {
-            band: safe_divide(sum(1 for rank in ranks if rank and rank <= band), len(ranks))
-            for band in shares
-        }
+    def in_bands(self, word: str, rank: int | None) -> bool:
+        """Not an abbreviation with periods or a word of one or two letters out of the list"""
+        return not _is_out_of_bands(word, rank)
 
     def top_size(self) -> int:
         """Size of the embedded list, 10000"""
