@@ -16,7 +16,9 @@ DATASETS = [EighteenthCenturyPoetry, EnglishLiterature, FreqDict, OneStopEnglish
 def test_data_directory_of_the_environment(tmp_path):
     """A relative path is that of the directory the package is imported in"""
     code = (
+        "import os;"
         "from ents.datasets import *;"
+        "os.chdir('..');"
         "print(*(dataset().data_dir for dataset in"
         " (EighteenthCenturyPoetry, EnglishLiterature, FreqDict, OneStopEnglish)), sep='\\n')"
     )

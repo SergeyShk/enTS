@@ -24,6 +24,12 @@ ROOT = Path(__file__).parent.parent
 PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 PROJECT = PYPROJECT["project"]
 VERSION = Version(PROJECT["version"])
+# The last release: the version itself or, for a dev version, the one before it
+RELEASE = Version(
+    re.search(
+        r"^version: (\S+)$", (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.MULTILINE
+    )[1]
+)
 STATS_CLASSES = [
     "BasicStats",
     "CohesionStats",
@@ -46,23 +52,26 @@ def test_version():
 
 def test_version_of_the_citation():
     """Zenodo takes the version of a release from the file"""
-    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    cited = Version(re.search(r"^version: (\S+)$", citation, re.MULTILINE)[1])
-    assert cited < VERSION if VERSION.is_devrelease else cited == VERSION
+    assert RELEASE < VERSION if VERSION.is_devrelease else RELEASE == VERSION
 
 
-@pytest.mark.skipif(VERSION.is_devrelease, reason="the files name the last release")
-def test_version_of_a_release():
-    version = f"{VERSION.major}.{VERSION.minor}"
+def test_version_of_the_files():
+    """The notebooks, their pages and the template of an issue name the last release"""
+    version = f"{RELEASE.major}.{RELEASE.minor}"
     notebooks = sorted((ROOT / "examples").glob("*.ipynb"))
     for path in (*notebooks, ROOT / "examples" / "README.md", ROOT / "docs" / "examples.md"):
         assert f"enTS {version} or newer" in path.read_text(encoding="utf-8"), path.name
     for path in notebooks:
         text = path.read_text(encoding="utf-8")
-        assert f"< ({VERSION.major}, {VERSION.minor}):" in text, path.name
-        assert f">={version}" in text, path.name
+        assert f"< ({RELEASE.major}, {RELEASE.minor})\\n" in text, path.name
+        assert f"pyents[viz]>={version}" in text, path.name
     template = ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml"
-    assert f"ents {VERSION} (" in template.read_text(encoding="utf-8")
+    assert f"ents {RELEASE} (" in template.read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(VERSION.is_devrelease, reason="a dev version may depend on dev versions")
+def test_requirements_of_a_release():
+    """A release depends on released versions only and takes nothing from TestPyPI"""
     extras = chain.from_iterable(PROJECT["optional-dependencies"].values())
     assert ".dev" not in " ".join((*PROJECT["dependencies"], *extras))
     assert "sources" not in PYPROJECT["tool"].get("uv", {})
@@ -71,7 +80,7 @@ def test_version_of_a_release():
 @pytest.mark.skipif(shutil.which("uv") is None, reason="the wheel is built by uv")
 def test_wheel_contents(tmp_path):
     subprocess.run(
-        ["uv", "build", "--wheel", "--out-dir", str(tmp_path), str(ROOT)],
+        ["uv", "build", "--no-build-isolation", "--python", sys.executable, "-o", tmp_path, ROOT],
         capture_output=True,
         check=True,
     )
@@ -79,8 +88,8 @@ def test_wheel_contents(tmp_path):
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
     assert "ents/py.typed" in names
-    resources = {f"ents/resources/{path.name}" for path in (ROOT / "ents/resources").iterdir()}
-    assert resources <= names
+    resources = [path.name for path in (ROOT / "ents/resources").iterdir()]
+    assert {f"ents/resources/{name}" for name in resources if name[0] != "."} <= names
     # The archives of the datasets are downloaded, not installed
     assert not any(name.startswith("ents/datasets/data/") for name in names)
 
@@ -97,16 +106,16 @@ def test_license_of_the_resources():
 
 
 def test_installation_bounds():
-    """The installation page states the lower bounds of the packages of the family"""
+    """The installation page states the bounds of the packages of the family"""
     text = (ROOT / "docs" / "installation.md").read_text(encoding="utf-8")
-    bounds = {
-        match[1]: match[2]
-        for requirement in PROJECT["dependencies"]
-        if (match := re.match(r"(anyts|anyseg|enmorph|ensyntax)>=([\w.]+)", requirement))
-    }
+    bounds = re.findall(
+        r"(anyts|anyseg|enmorph|ensyntax)>=([\w.]+),<(\d+)\.(\d+)",
+        " ".join(PROJECT["dependencies"]),
+    )
     assert len(bounds) == 4
-    stated = dict(re.findall(r"\[`(\w+)`\]\([^)]+\) ([\w.]+) or newer", text))
-    assert {name: stated.get(name) for name in bounds} == bounds
+    for name, lower, major, minor in bounds:
+        stated = rf"\[`{name}`\]\(\S+\) {lower} or newer within {major}\.{int(minor) - 1},"
+        assert re.search(stated, text), name
 
 
 def test_metadata():
@@ -202,9 +211,9 @@ def test_docstring_attributes_exist(name, freq_dict):
     names = [
         attribute
         for line in re.findall(
-            r"^        (\w+(?:, \w+)*) \(", _attributes(stats_class), re.MULTILINE
+            r"^        (\w+(?:,\s+\w+)*) \(", _attributes(stats_class), re.MULTILINE
         )
-        for attribute in line.split(", ")
+        for attribute in re.split(r",\s+", line)
     ]
     options = {"LexicalStats": {"freq_dict": freq_dict}, "BasicStats": {"normalize": True}}
     stats = stats_class("The cat sleeps in the house. The dog barks.", **options.get(name, {}))
