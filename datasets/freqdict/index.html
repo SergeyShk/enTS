@@ -2206,7 +2206,7 @@
 
 
 <h1 id="frequency-dictionary">Frequency dictionary<a class="headerlink" href="#frequency-dictionary" title="Permanent link">&para;</a></h1>
-<div class="signature highlight"><pre><span></span><code><span class="n">FreqDict</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="signature highlight"><pre><span></span><code><span class="n">FreqDict</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="n">DEFAULT_DATASET_DIR</span><span class="p">)</span>
 </code></pre></div>
 <p>A frequency dictionary of English lemmas built from the American books of <a href="https://storage.googleapis.com/books/ngrams/books/datasetsv3.html">Google Books Ngram</a> (version 20200217): 90,359 lemmas (108,718 rows of a lemma and a part of speech) of the books of 1980-2019, 415 billion words. Every row has the frequency per million words (ipm), the range (the number of years out of 40 in which the lemma occurs), Juilland's D over the years (0-100) and the number of books with the most widespread form of the lemma. The parts of speech are those of Google, with the names of Universal Dependencies: <code>NOUN</code>, <code>PROPN</code>, <code>VERB</code>, <code>ADJ</code>, <code>ADV</code>, <code>PRON</code>, <code>DET</code>, <code>ADP</code>, <code>CONJ</code> (coordinating and subordinating together), <code>PART</code> (with the adverbs of the phrasal verbs), <code>NUM</code> and <code>INTJ</code>.</p>
 <p>The dictionary is built by <code>scripts/build_freq_dict.py</code> from the 1-grams: only the forms tagged with a part of speech and made of letters are counted (numbers in figures, punctuation and the tag <code>X</code> are dropped, but for the interjections: <code>oh</code>, <code>yeah</code>), and every form goes to its key by <a href="#lemma_key"><code>lemma_key</code></a>. Google splits the contractions, and so does enTS: <code>they're</code> is <code>they</code> and <code>be</code>, <code>don't</code> is <code>do</code> and <code>not</code>, and the possessive <code>'s</code> is a lemma of its own. Google has no tag for proper nouns, so a noun form capitalized in at least 90% of its occurrences is <code>PROPN</code> and keeps its form, but for some usual nouns and acronyms (<code>university</code>, <code>internet</code>, <code>TV</code>). A participle that is more often an adjective in the treebanks of Universal Dependencies (<code>pleased</code>, <code>involved</code>), a verb to Google, is <code>ADJ</code> and a lemma of its own. The rows below 0.1 ipm or found in fewer than 5 years are left out. The dispersion is computed on the relative frequency of every year; the number of books is a lower bound, as a book with several forms of the lemma is counted once.</p>
@@ -2250,8 +2250,8 @@
 <tr>
 <td style="text-align: left;"><code>data_dir</code></td>
 <td style="text-align: left;"><code>str</code> / <code>Path</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Path to the dictionary directory; <code>DEFAULT_DATASET_DIR</code>, <code>dicts</code> in <code>DEFAULT_DATA_DIR</code>, by default, the data directory is described in <a href="../../installation/#datasets">Installation</a></td>
+<td style="text-align: left;"><code>DEFAULT_DATASET_DIR</code></td>
+<td style="text-align: left;">Path to the dictionary directory; <code>dicts</code> in <code>DEFAULT_DATA_DIR</code> by default, the data directory is described in <a href="../../installation/#datasets">Installation</a></td>
 </tr>
 </tbody>
 </table>

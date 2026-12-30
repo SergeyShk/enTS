@@ -2331,9 +2331,9 @@
 <p>Highlighting of a text by layers, in the manner of the style checkers: every layer marks the fragments of a text that a statistic counts - long sentences, complex words, the passive. The data source is a text or a <code>Document</code> of <a href="https://github.com/SergeyShk/anySeg">anySeg</a>, read through its <a href="https://sergeyshk.github.io/anyTS/document/">document</a>. The result shows in Jupyter as HTML with styles and a legend; <code>to_html</code> returns the markup, and <code>highlights</code> keeps the fragments for a rendering of one's own. Fragments of different layers may overlap.</p>
 <p>Raises:</p>
 <ul>
-<li><code>SourceTypeError</code> - a source that is neither a string nor a <code>Document</code>, a <code>parse</code> that returns no <code>Document</code>, stopwords or cliches that are not a list or a set of strings;</li>
+<li><code>SourceTypeError</code> - a source that is neither a string nor a <code>Document</code>, a <code>parse</code> that returns no <code>Document</code>;</li>
 <li><code>SourceError</code> - a source without words;</li>
-<li><code>ParameterError</code> - layers that are not a name or a list of names, a layer that is unknown or one that needs an annotation the source lacks, a number of words or syllables that is not an integer of at least one, a threshold outside the interval (0, 1].</li>
+<li><code>ParameterError</code> - layers that are not a name or a list of names, a layer that is unknown or one that needs an annotation the source lacks.</li>
 </ul>
 <div class="signature highlight"><pre><span></span><code><span class="n">highlight</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">layers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">long_sent_word_factor</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">complex_syl_factor</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stopwords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cliches</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alliteration_threshold</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 </code></pre></div>
@@ -2452,7 +2452,7 @@
 </tr>
 </tbody>
 </table>
-<p>The layers of <code>HIGHLIGHT_DEFAULT_LAYERS</code> are on by default: long sentences, complex words, the passive, chains of <code>of</code>, noun strings, split predicates and clichés; <code>layers="all"</code> turns on every layer. For the layers of the group "Syntax" and <code>connectors</code> a string and a <code>Document</code> without a dependency parse are parsed (<a href="../../document/#parse_document"><code>parse_document</code></a>); for <code>rare_words</code> and <code>verbal_nouns</code> a <code>Document</code> without the parts of speech or, for the second, the lemmas is annotated by <a href="https://github.com/SergeyShk/enMorph">enMorph</a>.</p>
+<p>The layers of <code>HIGHLIGHT_DEFAULT_LAYERS</code> are on by default: long sentences, complex words, the passive, chains of <code>of</code>, noun strings, split predicates and clichés; <code>layers="all"</code> turns on every layer. For the layers of the group "Syntax" and <code>connectors</code> a string and a <code>Document</code> without a dependency parse are parsed (<a href="../../document/#parse_document"><code>parse_document</code></a>).</p>
 <p>A sentence is long from 26 words: the <a href="https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/">style guide of GOV.UK</a> advises to break up the sentences longer than 25. A word is complex from four syllables; <code>complex_syl_factor=3</code>, the bound of <code>BasicStats</code>, shows the words of <code>n_complex_words</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Alliteration</p>
@@ -2535,7 +2535,7 @@
 .ents-hl-alliteration { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: #db2777; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 </style><div class="ents-highlight-legend"><span><span class="ents-hl ents-hl-long_sents">Long sentences</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-complex_words">Complex words</span><span class="ents-highlight-count">5</span></span><span><span class="ents-hl ents-hl-passive">Passive</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-of_chains">Chains of of</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-noun_strings">Noun strings</span><span class="ents-highlight-count">1</span></span><span><span class="ents-hl ents-hl-split_predicates">Split predicates</span><span class="ents-highlight-count">2</span></span><span><span class="ents-hl ents-hl-cliches">Clichés</span><span class="ents-highlight-count">1</span></span></div><div class="ents-highlight-text">The draft of the rules, prepared during the summer, <span class="ents-hl ents-hl-passive" title="passive with be">was approved</span> by the council without debate. It looks at the <span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of">growth of the </span><span class="ents-hl ents-hl-complex_words ents-hl-of_chains" title="complex word, 4 syllables; chain of 3 complements with of">efficiency</span><span class="ents-hl ents-hl-of_chains" title="chain of 3 complements with of"> of the use of public resources</span>, following the advice of the <span class="ents-hl ents-hl-noun_strings" title="string of 4 nouns">staff safety training committee</span>. <span class="ents-hl ents-hl-long_sents ents-hl-cliches" title="long sentence, 41 words; cliché: &quot;in the near future&quot;">In the near future</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> the </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">representatives</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the regional </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 4 syllables">authorities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> will </span><span class="ents-hl ents-hl-long_sents ents-hl-split_predicates" title="long sentence, 41 words; split predicate: carry out review">carry out a </span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains ents-hl-split_predicates" title="long sentence, 41 words; chain of 2 complements with of; split predicate: carry out review">review</span><span class="ents-hl ents-hl-long_sents ents-hl-of_chains" title="long sentence, 41 words; chain of 2 complements with of"> of the questions of funding</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> and of the division of </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 6 syllables">responsibilities</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> between the agencies, because each of them stands by its own </span><span class="ents-hl ents-hl-long_sents ents-hl-complex_words" title="long sentence, 41 words; complex word, 5 syllables">interpretation</span><span class="ents-hl ents-hl-long_sents" title="long sentence, 41 words"> of the agreement.</span> However, the board has <span class="ents-hl ents-hl-split_predicates" title="split predicate: make decision">made a decision</span> to put off the vote until the next meeting.</div></div>
 
-<p>The other layers leave the source unparsed and are quicker:</p>
+<p>The other layers leave a string unparsed and are quicker; <code>rare_words</code> and <code>verbal_nouns</code> read the analyses of <a href="https://github.com/SergeyShk/enMorph">enMorph</a>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Code</label><label for="__tabbed_2_2">Result</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2576,8 +2576,21 @@
 <td style="text-align: left;"><code>layers</code></td>
 <td style="text-align: left;"><code>list[str]</code> / <code>str</code></td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Layers of the highlighting; if not given, those of <code>HIGHLIGHT_DEFAULT_LAYERS</code>; <code>"all"</code> - every layer</td>
+<td style="text-align: left;">Layers of the highlighting; if not given, the default layers the source allows; <code>"all"</code> - every layer allowed</td>
 </tr>
+</tbody>
+</table>
+<p>The parameters of the layers of enTS:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: left;"><code>long_sent_word_factor</code></td>
 <td style="text-align: left;"><code>int</code></td>
@@ -2610,6 +2623,7 @@
 </tr>
 </tbody>
 </table>
+<p>A number of words or syllables that is not an integer of at least one or a threshold outside (0, 1] raises <code>ParameterError</code>, stopwords or clichés that are not a list or a set of strings <code>SourceTypeError</code>.</p>
 <h2 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2629,11 +2643,6 @@
 <td style="text-align: left;"><code>layers</code></td>
 <td style="text-align: left;"><code>tuple[str]</code></td>
 <td style="text-align: left;">Layers turned on, in the order of drawing</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>annotations</code></td>
-<td style="text-align: left;"><code>frozenset[str]</code></td>
-<td style="text-align: left;">Columns of the document the layers asked for need</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>highlights</code></td>
