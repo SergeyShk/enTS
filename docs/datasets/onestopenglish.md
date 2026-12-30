@@ -113,8 +113,8 @@ The filters are combined. An unknown level, a `title` that is not a string, a le
 === "Result"
 
     ```
-    elementary 9.2
-    intermediate 10.7
+    elementary 9.3
+    intermediate 10.8
     advanced 12.1
     ```
 

@@ -12,6 +12,9 @@
 
 The dependencies are installed with the package, those of the plots with the extra `viz`. anySeg, enMorph and enSyntax are written in Rust and come as wheels for Linux, macOS and Windows on x86-64 and arm64; elsewhere pip builds them from the source, which needs [Rust](https://rustup.rs/).
 
+!!! warning "Graphviz"
+    The `graphviz` package of the extra `viz` is only a wrapper: rendering the [word tree](visualizers/word_tree.md) and the [network of collocations](visualizers/corpus.md#collocation_network) requires the executables of [Graphviz](https://graphviz.org/download/), installed separately (`brew install graphviz`, `apt install graphviz`, `conda install graphviz`), otherwise `render()` and displaying the graph in Jupyter fail with `ExecutableNotFound`. The network of collocations uses the layout engine `neato`, which newer Ubuntu ships apart (`apt install libgvplugin-neato-layout8`).
+
 ## From PyPI
 
 The distribution on PyPI is `pyents`, the package it installs is `ents`:

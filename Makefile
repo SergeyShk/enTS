@@ -1,4 +1,4 @@
-.PHONY: help uv deps lock lint ruff format mypy test test-cov clean clean-build clean-pyc clean-test build publish publish-test docs-core docs-build docs-serve docs-deploy notebooks demo demo-login demo-upload
+.PHONY: help uv deps lock lint ruff format mypy test test-cov test-examples clean clean-build clean-pyc clean-test build publish publish-test docs-core docs-build docs-serve docs-deploy notebooks demo demo-login demo-upload
 .DEFAULT_GOAL := help
 APP_PATH := ents
 TESTS_PATH := tests
@@ -46,10 +46,13 @@ mypy: deps ## Check types with mypy
 	uv run mypy
 
 test: docs-core ## Run the tests
-	uv run pytest -m "not network"
+	uv run pytest -m "not network and not examples"
 
 test-cov: docs-core ## Run the tests with a coverage threshold
-	uv run pytest -m "not network" --cov $(APP_PATH)
+	uv run pytest -m "not network and not examples" --cov $(APP_PATH)
+
+test-examples: deps ## Run the examples of the docs against their results
+	uv run pytest -m examples
 
 clean: clean-build clean-pyc clean-test ## Remove all artifacts
 	rm -f .coverage coverage.xml
@@ -88,7 +91,7 @@ docs-serve: docs-core ## Serve the documentation locally
 	uv run mkdocs serve
 
 docs-deploy: docs-core ## Deploy the documentation
-	uv run mkdocs gh-deploy
+	uv run mkdocs gh-deploy --strict
 
 notebooks: uv ## Run the notebooks of examples/ and write their output into the files
 	uv sync --group examples

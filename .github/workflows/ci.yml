@@ -65,7 +65,7 @@ jobs:
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run tests
-        run: uv run --no-sync pytest -m "not network" --cov ents
+        run: uv run --no-sync pytest -m "not network and not examples" --cov ents
 
   test-lowest:
     name: test (lowest)
@@ -83,7 +83,7 @@ jobs:
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run tests
-        run: uv run --no-sync pytest -m "not network"
+        run: uv run --no-sync pytest -m "not network and not examples"
 
   test-no-viz:
     name: test (no viz)
@@ -103,7 +103,7 @@ jobs:
       - name: Fetch the pages of anyTS
         run: uv run --no-sync python scripts/core_docs.py
       - name: Run the tests without matplotlib and graphviz
-        run: uv run --no-sync pytest -m "not network"
+        run: uv run --no-sync pytest -m "not network and not examples"
 
   network:
     runs-on: ubuntu-latest
@@ -118,7 +118,33 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --no-default-groups --group test
       - name: Run the network tests
-        run: uv run --no-sync pytest -m network tests/datasets
+        run: uv run --no-sync pytest -m network
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.13"
+      - name: Install Graphviz
+        # Newer Ubuntu ships the layout engine neato of the network of collocations apart
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          echo "graph {}" | dot -Kneato -Tsvg > /dev/null || sudo apt-get install -y libgvplugin-neato-layout8
+      - name: Install dependencies
+        run: uv sync --locked --no-default-groups --group test
+      - name: Run the examples of the pages
+        run: uv run --no-sync pytest -m examples
+      - name: Run the examples of the docstrings that need the datasets
+        run: |
+          uv run --no-sync python -c "import ents.datasets
+          for name in ents.datasets.__all__: getattr(ents.datasets, name)().download()"
+          uv run --no-sync pytest ents
 
   docs:
     runs-on: ubuntu-latest

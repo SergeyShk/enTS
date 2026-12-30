@@ -28,6 +28,7 @@ Before submitting a pull request, these must pass:
 make lint        # ruff check --fix, ruff format (code and Python in Markdown), mypy
 make test        # pytest: tests and docstring examples (doctest), without the network
 make docs-build  # mkdocs build --strict, if the documentation changed
+make test-examples  # the examples of the pages, if they or the numbers changed; needs Graphviz
 ```
 
 CI runs the same on Python 3.11-3.15 and the free-threaded 3.14t and 3.15t (Linux) and on Windows and macOS for one Python version.
@@ -47,9 +48,9 @@ The pull request description answers two questions: what was done and why. If it
 ## Repository layout
 
 - `ents/` - the package.
-- `tests/` - tests mirroring the package; `tests/test_docs.py` checks the sections of anyTS the pages include.
+- `tests/` - tests mirroring the package; `tests/test_docs.py` checks the signatures of the pages and runs their examples.
 - `docs/` - MkDocs (Material) documentation, `mkdocs.yml` - its navigation.
-- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion, the comparison with other libraries, the comparison of the outputs of the notebooks with the committed ones.
+- `scripts/` - the download of the anyTS pages of the documentation, the builds of the datasets and resources, the check of the scansion, the figure of the pipeline, the comparison with other libraries, the comparison of the outputs of the notebooks with the committed ones.
 - `demo/` - the Gradio demo for Hugging Face Spaces (`make demo` runs it locally).
 - `examples/` - notebooks with examples; their dependencies are a group of their own (`uv sync --group examples`), after a change the notebooks run with `make notebooks`, and the outputs stay in the files.
 - `.github/workflows/` - CI (`ci.yml`), publishing (`publish.yml`), documentation (`docs.yml`), the demo (`demo.yml`, on a release and by hand), the notebooks (`examples.yml`, every week and by hand; it fails when an output has changed).
